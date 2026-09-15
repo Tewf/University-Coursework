@@ -84,6 +84,15 @@ Master/M1/**/sample_images/
 Master/M1/**/sample_images.zip
 Master/M1/**/TSP-instances/
 Master/M1/**/TSP-instances.zip
+# Dans les solution/ des TP C++, les fichiers fournis utilisés tels quels ; ceux
+# que l'exercice complète sont publiés comme travail dérivé (voir NOTICE).
+Master/M1/S7/Programming/C++/TP1-first-programs/solution/apps/hello-world.cpp
+Master/M1/S7/Programming/C++/TP2-without-objects/solution/include/vector2D.hpp
+Master/M1/S7/Programming/C++/TP2-without-objects/solution/tests/tests_vector2D.cpp
+Master/M1/S7/Programming/C++/TP8-interoperability/solution/include/fractions.hpp
+Master/M1/S7/Programming/C++/TP8-interoperability/solution/src/fractions.cpp
+Master/M1/S7/Programming/C++/TP8-interoperability/solution/apps/main.cpp
+Master/M1/S7/Programming/C++/TP8-interoperability/solution/tests/tests.cpp
 
 # Sujets des APP d'Algorithmic Problem Solving, et le squelette C fourni avec
 # l'APP1 ; voir NOTICE. Seul mon travail est publié.

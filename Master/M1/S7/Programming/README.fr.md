@@ -75,22 +75,20 @@ CMake les trouve dans `/usr` comme n'importe quelle bibliothèque système :
 sudo apt install libboost-all-dev libgtest-dev
 ```
 
-Le TP8 fait exception : son `CMakeLists.txt` appelle `add_subdirectory(pybind11)`
-et attend donc une copie clonée dans le projet plutôt que celle de
-l'environnement conda. Lancer `git clone https://github.com/pybind/pybind11.git`
-depuis le dossier du TP, comme l'indique son sujet.
-
-Chaque TP C++ part du même squelette, `C++/cmake-template/`, avec la
-bibliothèque dans `src/`, les en-têtes dans `include/` et les tests dans
-`tests/` :
+Le `solution/` de chaque TP C++ part du même modèle, `C++/template/` (`cpp`,
+ou `cpp-python` pour le TP8, dont pybind11 vient de l'environnement conda) :
+la bibliothèque dans `src/`, les en-têtes dans `include/`, un programme par
+fichier dans `apps/`, les tests dans `tests/`, et les fichiers fournis par le
+sujet déplacés dans ces dossiers, le README de chaque TP disant lequel est allé où.
 
 ```bash
-cmake -S . -B build          # ajouter -DBUILD_TESTS=ON pour compiler les tests
-cmake --build build
-./build/main                 # ./build/tests
+cd solution
+cmake --preset debug && cmake --build --preset debug   # release, asan : mêmes mots
+ctest --preset debug
+./build/debug/main                                     # un programme par fichier dans apps/
 ```
 
-**Un dossier de TP neuf doit échouer à sa première compilation.** Le squelette
+**Une solution neuve doit échouer à sa première compilation.** Le modèle
 compile avec `-Wall -Wextra -Wpedantic -Werror`, et les sources fournies sont des
 souches qui font `throw std::runtime_error("Not implemented yet")` : chaque
 paramètre inutilisé est donc une erreur tant que la fonction n'est pas écrite.
@@ -98,10 +96,11 @@ C'est l'exercice, pas une installation cassée.
 
 ## Structure du dossier
 
-Chaque TP a la même forme. Une archive est décompressée dans le dossier auquel
-elle appartient plutôt que laissée à côté, pour que chacun se lise comme un
-projet qui tourne : le dossier `provided-files/` disparaît une fois vidé, et ce
-qui en est sorti est listé dans le README du dossier.
+Chaque TP a la même forme : le sujet dans `handout/`, l'archive du sujet à côté
+de son déballage intact dans `provided-files/`, le pas à pas dans `steps/`, et
+le travail dans `solution/`, un projet sur le modèle dans lequel les fichiers
+fournis ont été copiés. Le README de chaque TP liste ce qui est sorti de
+l'archive et où c'est allé.
 
 ```
 Programming/
@@ -113,13 +112,18 @@ Programming/
 |   |   |-- meteo.py         <- le code fourni, installé à sa place
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
-|   |-- cmake-template/      <- le squelette dont part chaque TP C++
+|   |-- template/            <- les deux modèles dont part chaque solution C++
 |   |-- reference/           <- la note du cours sur les pointeurs et références
-|   |-- TP1-first-programs/ ... TP8-interoperability/
+|   |-- TP1-first-programs/
+|   |   |-- handout/         <- le sujet
+|   |   |-- provided-files/  <- le code fourni, intact, à côté de son zip
+|   |   |-- solution/        <- le travail, sur le modèle
+|   |   |-- steps/           <- le pas à pas
+|   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- le projet, et les instances TSPLIB
 ```
 
-`handout/` est gitignoré partout : les sujets ne sont pas à moi pour être republiés.
+`handout/` est retenu partout par `.publishignore` : les sujets ne sont pas à moi pour être republiés.
 
 ## Outils et bibliothèques
 

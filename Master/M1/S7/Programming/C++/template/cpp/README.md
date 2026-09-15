@@ -57,6 +57,12 @@ A concurrency exercise is observed in `debug` (no optimisation), a timing one in
 
 ## From a handout's provided files
 
+The course ships each practical on its own skeleton: one `CMakeLists.txt`,
+`include/`, `src/` with `main.cpp` inside, `tests/`. Moving to this template
+is four steps: start a blank project with `new-project.sh`, copy the folders
+below, drop the skeleton's `CMakeLists.txt` and `.vscode/`, and wire any system
+library in `cmake/targets.cmake`. Nothing else is edited.
+
 | The handout gives | Put it in |
 |---|---|
 | `include/*.hpp`, `src/*.cpp`, `tests/*.cpp` | the same folders |

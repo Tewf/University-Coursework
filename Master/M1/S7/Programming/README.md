@@ -75,21 +75,20 @@ them in `/usr` like any system library:
 sudo apt install libboost-all-dev libgtest-dev
 ```
 
-TP8 is the exception: its `CMakeLists.txt` calls `add_subdirectory(pybind11)`,
-so it wants a checkout inside the project rather than the copy in the conda
-environment. Run `git clone https://github.com/pybind/pybind11.git` from the TP
-folder, as its handout says.
-
-Every C++ TP starts from the same skeleton, `C++/cmake-template/`, with the
-library in `src/`, headers in `include/` and tests in `tests/`:
+Every C++ TP's `solution/` starts from the same template, `C++/template/`
+(`cpp`, or `cpp-python` for TP8, whose pybind11 comes from the conda
+environment): library in `src/`, headers in `include/`, one program per file
+in `apps/`, tests in `tests/`, and the handout's provided files moved into
+those folders, each TP README saying which went where.
 
 ```bash
-cmake -S . -B build          # add -DBUILD_TESTS=ON to build the tests too
-cmake --build build
-./build/main                 # ./build/tests
+cd solution
+cmake --preset debug && cmake --build --preset debug   # release, asan: same words
+ctest --preset debug
+./build/debug/main                                     # one program per file in apps/
 ```
 
-**A fresh TP folder is expected to fail its first build.** The template compiles
+**A fresh solution is expected to fail its first build.** The template compiles
 with `-Wall -Wextra -Wpedantic -Werror`, and the provided sources are stubs that
 `throw std::runtime_error("Not implemented yet")`, so every unused parameter is
 an error until you implement the function. That is the exercise, not a broken
@@ -97,10 +96,11 @@ setup.
 
 ## Folder Structure
 
-Every practical has the same shape. An archive is unpacked into the folder it
-belongs to rather than left sitting beside it, so each one reads as a working
-project: the `provided-files/` wrapper is removed once emptied, and what came
-out of it is listed in that folder's README.
+Every practical has the same shape: the subject in `handout/`, the handout's
+archive beside its pristine unpacking in `provided-files/`, the walkthrough in
+`steps/`, and the work in `solution/`, a project on the template into which the
+provided files were copied. The README of each TP lists what came out of the
+archive and where it went.
 
 ```
 Programming/
@@ -112,9 +112,14 @@ Programming/
 |   |   |-- meteo.py         <- the provided code, set up in place
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
-|   |-- cmake-template/      <- the skeleton every C++ TP starts from
+|   |-- template/            <- the two templates every C++ solution starts from
 |   |-- reference/           <- the course note on pointers and references
-|   |-- TP1-first-programs/ ... TP8-interoperability/
+|   |-- TP1-first-programs/
+|   |   |-- handout/         <- the subject
+|   |   |-- provided-files/  <- the handout's code, untouched, beside its zip
+|   |   |-- solution/        <- the work, on the template
+|   |   |-- steps/           <- the walkthrough
+|   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- the project, and the TSPLIB instances
 ```
 

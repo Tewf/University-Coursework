@@ -72,12 +72,14 @@
     </a>
   </div>
 
-  <h2>One skeleton, and a first build that fails</h2>
-  <p>Every practical starts from the same CMake template: library in
-  <code>src/</code>, headers in <code>include/</code>, tests in
-  <code>tests/</code>. It compiles with
+  <h2>One template, and a first build that fails</h2>
+  <p>Every practical's <code>solution/</code> starts from the same template:
+  library in <code>src/</code>, headers in <code>include/</code>, one program
+  per file in <code>apps/</code>, tests in <code>tests/</code>, and the
+  handout's provided files moved into those folders, each README saying which
+  went where. It compiles with
   <code>-Wall -Wextra -Wpedantic -Werror</code>, and the provided sources are
-  stubs that throw. So a fresh folder is <em>expected</em> to fail its first
+  stubs that throw. So a fresh solution is <em>expected</em> to fail its first
   build: every unused parameter is an error until the function is written. That
   is the exercise, not a broken setup.</p>
 

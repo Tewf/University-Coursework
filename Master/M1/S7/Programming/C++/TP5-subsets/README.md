@@ -4,14 +4,23 @@ A Subset class and its iterators, written to the STL's iterator contract.
 
 ## State
 
-Not started.
+Not started; `solution/` is the blank template. TP8's last questions reuse this library, so it is written as one: `include/` and `src/` there are what gets copied.
+
+## Layout
+
+| Path | Holds |
+|---|---|
+| `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
+| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`) |
+| `steps.json`, `steps/` | the walkthrough, one page per question |
 
 ## Running it
 
 ```bash
-cmake -S . -B build          # add -DBUILD_TESTS=ON for the tests
-cmake --build build
-./build/main
+cd solution
+cmake --preset debug && cmake --build --preset debug   # release, asan: same words
+ctest --preset debug                                   # once tests/ has a file
+./build/debug/main                                     # one program per file in apps/
 ```
 
 ## Where the explanation lives
@@ -24,5 +33,4 @@ This folder holds code. The concept note for it is in the Notes vault, under
 The handout is by E. Foussard (UGA) and is **not redistributed here**: see
 [NOTICE](../../../../../../NOTICE). It sits in `handout/`, the PDF beside the `.txt`
 extraction that makes it greppable, and `.publishignore` keeps that whole directory
-out of this copy. The code the handout provides is listed above and is
-credited in NOTICE.
+out of this copy. Nothing but the subject was provided.

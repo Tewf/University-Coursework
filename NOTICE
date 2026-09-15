@@ -59,7 +59,9 @@ E. Foussard, with J. Perier-Camby on one practical (UGA)
   Mathématiques 2 files above, not as original. Files consumed unchanged are
   not committed at all: the cmake-template skeleton, the pybind11 project
   scaffold, the TSP instance generator, the sample images and the TSPLIB
-  instances stay local, and .publishignore keeps them out.
+  instances stay local, and .publishignore keeps them out. So does each
+  provided file a practical's solution/ uses unchanged, named there one by
+  one; the ones the exercise completes are the derived work above.
 
 Nguyen Kim Thang, Enikő Kevi and Lorena León (UGA)
   Project subjects APP1–APP4 of Algorithmic Problem Solving (M1 AI), and the
