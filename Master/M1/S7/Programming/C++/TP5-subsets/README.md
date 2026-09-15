@@ -11,7 +11,7 @@ Not started; `solution/` is the blank template. TP8's last questions reuse this 
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`) |
+| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
 | `steps.json`, `steps/` | the walkthrough, one page per question |
 
 ## Running it

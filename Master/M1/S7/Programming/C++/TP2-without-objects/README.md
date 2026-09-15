@@ -12,24 +12,12 @@ Not started. The build stops on the stubs in `src/vector2D.cpp`, whose unused pa
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
 | `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`) |
+| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
 | `steps.json`, `steps/` | the walkthrough, one page per question |
 
 ## What the handout provides
 
 - the course skeleton with `include/vector2D.hpp`, `src/vector2D.cpp` (stubs that throw), `src/main.cpp`, `tests/tests_vector2D.cpp`
-
-## How the provided files were laid out in `solution/`
-
-The general recipe is the template's [From a handout's provided files](../template/cpp/README.md#from-a-handouts-provided-files); here, file by file:
-
-| From `provided-files/` | To `solution/` | Why |
-|---|---|---|
-| `include/vector2D.hpp` | `include/vector2D.hpp` | used unchanged, withheld from the public copy |
-| `src/vector2D.cpp` | `src/vector2D.cpp` | the stubs the whole practical fills |
-| `src/main.cpp` | `apps/main.cpp` | the program |
-| `tests/tests_vector2D.cpp` | `tests/tests_vector2D.cpp` | given tests; withheld until a test of mine is added |
-| `CMakeLists.txt` | nowhere | the template's covers it |
 
 ## Running it
 

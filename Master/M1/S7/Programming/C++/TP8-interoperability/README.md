@@ -12,7 +12,7 @@ Not started. The C++ side builds and its one test passes; `my_math` builds and i
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
 | `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp-python`) |
+| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp-python`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
 | `steps.json`, `steps/` | the walkthrough, one page per question |
 
 ## What the handout provides
@@ -20,20 +20,6 @@ Not started. The C++ side builds and its one test passes; `my_math` builds and i
 - `module.cpp`: a self-contained module, `my_math`, to complete (Q1 to Q3)
 - `fractions.cpp`: a self-contained module with the `Fraction` class inside (Q4, Q5)
 - `pybind_cmake_project.zip`, unpacked beside them: the class split into header and source, a demo program, one test, an empty binding file, and the course skeleton with the pybind11 option (Q6, Q7)
-
-## How the provided files were laid out in `solution/`
-
-The general recipe is the template's [From a handout's provided files](../template/cpp/README.md#from-a-handouts-provided-files); here, file by file:
-
-| From `provided-files/` | To `solution/` | Why |
-|---|---|---|
-| `pybind_cmake_project/include/fractions.hpp`, `src/fractions.cpp` | `include/`, `src/` | the library; used unchanged, withheld from the public copy |
-| `pybind_cmake_project/src/main.cpp` | `apps/main.cpp` | the demo; unchanged, withheld |
-| `pybind_cmake_project/tests/tests.cpp` | `tests/tests.cpp` | unchanged, withheld |
-| `pybind_cmake_project/src/fractions_binding_module.cpp` | `bindings/fractions_lib.cpp` | the empty stub, named as the provided CMake named the module; Q7 |
-| `module.cpp` | `bindings/my_math.cpp` | Q1 to Q3; `gcd` and `lcm` live in the file, the module needs nothing from the library |
-| `fractions.cpp` | nowhere | its class is the library's, line for line; Q4 and Q5 are written straight into `bindings/fractions_lib.cpp` |
-| `pybind_cmake_project/CMakeLists.txt`, the pybind11 clone Q7 asks for | nowhere | `cmake/pybind11.cmake` uses the course env's pybind11 and the `python` preset replaces `-DBUILD_PYTHON_LIB=ON` |
 
 ## Running it
 

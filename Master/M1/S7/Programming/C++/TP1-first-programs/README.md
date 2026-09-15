@@ -12,7 +12,7 @@ Not started. The build stops on `compute-circle.cpp`, whose unused `argc` and `a
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
 | `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`) |
+| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
 | `steps.json`, `steps/` | the walkthrough, one page per question |
 
 ## What the handout provides
@@ -21,20 +21,6 @@ Not started. The build stops on `compute-circle.cpp`, whose unused `argc` and `a
 - `compute-circle/`: a skeleton to complete
 - `calculator/`: the library project (`include/`, `src/`, `tests/`) on the course skeleton
 - `other-files/calculator.cpp`: the Boost command-line program of Q8
-
-## How the provided files were laid out in `solution/`
-
-The general recipe is the template's [From a handout's provided files](../template/cpp/README.md#from-a-handouts-provided-files); here, file by file:
-
-| From `provided-files/` | To `solution/` | Why |
-|---|---|---|
-| `hello-world/hello-world.cpp` | `apps/hello-world.cpp` | used unchanged, withheld from the public copy |
-| `compute-circle/compute-circle.cpp` | `apps/compute-circle.cpp` | completed in Q2 to Q4 |
-| `calculator/include/utils.hpp`, `calculator/src/utils.cpp` | `include/`, `src/` | the library; `gcd` (Q5) is already written, `lcm` is Q6 and Q9 |
-| `calculator/src/main.cpp` | `apps/main.cpp` | the program of Q5 |
-| `other-files/calculator.cpp` | `apps/calculator.cpp` | Q8; Boost is linked to this one target in `cmake/targets.cmake` |
-| `calculator/tests/tests.cpp` | `tests/tests.cpp` | extended in Q7 |
-| the three `CMakeLists.txt`, the `.vscode/` folders | nowhere | the template's files cover them: C++20 (Q4) is on, and Q6's `compute-lcm` is one file dropped in `apps/` |
 
 ## Running it
 
