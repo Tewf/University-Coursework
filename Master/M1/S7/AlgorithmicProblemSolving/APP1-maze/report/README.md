@@ -1,8 +1,9 @@
 # APP1 deliverable — LaTeX source
 
-Random maze generation by recursive division, returning two structures, and a
-way out of each: A* on the graph, a lowest-common-ancestor descent on the tree.
-Seven pages.
+Random maze generation by recursive division, the binary tree it leaves behind,
+and the way back to the exit: a lowest-common-ancestor descent on that tree,
+with A* on the graph as the other lead. Nine pages with figures, under eight of
+text. Five authors.
 
 ## Building it
 
@@ -25,12 +26,10 @@ macros — lives once in `preamble.tex`.
 
 ```
 main.tex  preamble.tex  references.bib  Makefile
-sections/01-problem/        the problem, as a graph problem, and the plan
-         02-generation/     recursive division, filling the graph and the tree
-         03-graph-astar/    A* on the graph output
-         04-tree-lca/       lowest common ancestor on the tree output
-         05-comparison/     both solvers measured side by side
-         06-conclusion/
+sections/01-problem/        the problem, its model as a graph and as a tree, the plan
+         02-binary/         recursive division, the tree, the LCA route, worst and average case
+         03-graph-astar/    the graph, A*, measured against the tree, A* converging to the tree
+         04-conclusion/     conclusion and discussion
 ```
 
 ## Where the numbers come from

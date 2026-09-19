@@ -1,0 +1,40 @@
+% Section 4: what the report established, and the discussion.
+\section{Conclusion and discussion}
+\label{sec:conclusion}
+
+The requirements force the maze to be a spanning tree of the grid, and the
+construction rule forces the algorithm to be a binary tree: recursive division
+builds one in $\Theta(n)$ and the tree of divisions it leaves behind is the
+maze. On that tree, a lowest common ancestor finds the first wall the route
+crosses in $\Theta(\log n)$ expected, and the whole route in $\Theta(n^{0.68})$
+expected node visits, below the length of the route it returns. The worst case
+is $\Theta(n)$ and cannot be improved by any solver, because the answer itself
+can be $n$ cells long.
+
+The graph and A* are the general-purpose lead: correct, $\Theta(n)$ in time and
+memory, and in practice settling most of the maze because a tree gives a
+heuristic nothing to prune. The two leads meet: A* with a heuristic read off the
+tree converges to the tree solver, which is A* with a perfect heuristic. The
+generator knows where the walls are; keeping that knowledge, rather than
+rediscovering it by search, is the whole of the gain.
+
+\paragraph{Improvements.} The palace has many entries and one exit, and the
+route to the exit is the same from every cell on it. One breadth-first search
+from the exit, $\Theta(n)$ once, stores for each cell the door that leads out;
+every later query then costs $\Theta(d)$, the output bound, with no search at
+all. The tree remains the right structure when the exit moves, or when the
+maze must be transmitted: $2L-1$ small nodes describe it, against $n$ cells.
+
+\paragraph{What was tried and did not work.} Using the heuristic only to break
+ties between equal costs: zero gain, since the order of expansion within a
+level does not change the level. The Euclidean distance as heuristic: slightly
+worse than Manhattan, being a looser lower bound on a grid. Reading the whole
+route in $\Theta(\log n)$ from the tree: impossible, since the route depends on
+nodes below the top $\log_2 n$ levels, as the pairs of mazes in
+Section~\ref{sec:binary} show.
+
+\paragraph{Alternative ideas.} Any spanning-tree generator, such as randomised
+depth-first search or Wilson's algorithm~\cite{wilson1996generating}, produces a
+maze the graph solver handles unchanged; only recursive division leaves a
+binary tree behind, and only that tree makes the logarithmic first step
+possible.

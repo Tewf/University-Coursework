@@ -1,0 +1,30 @@
+% The worst case in one picture: every division horizontal, every door at the
+% end of its wall, alternating sides, so the unique route from the top-left cell
+% to the bottom-right one is a boustrophedon through all n cells.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.62]
+    \fill[cellgrey] (0,0) rectangle (6,-4);
+    \draw[black!20] (1,0) -- (1,-4); \draw[black!20] (2,0) -- (2,-4);
+    \draw[black!20] (3,0) -- (3,-4); \draw[black!20] (4,0) -- (4,-4);
+    \draw[black!20] (5,0) -- (5,-4);
+    \draw[wall segment] (0,0) rectangle (6,-4);
+    % three horizontal divisions, doors at alternating ends
+    \draw[wall segment] (0,-1) -- (5,-1); \draw[door] (5,-1) -- (6,-1);
+    \draw[wall segment] (1,-2) -- (6,-2); \draw[door] (0,-2) -- (1,-2);
+    \draw[wall segment] (0,-3) -- (5,-3); \draw[door] (5,-3) -- (6,-3);
+    \draw[linkblue, line width=1.2pt, rounded corners=4pt]
+      (0.5,-0.5) -- (5.5,-0.5) -- (5.5,-1.5) -- (0.5,-1.5) -- (0.5,-2.5)
+      -- (5.5,-2.5) -- (5.5,-3.5);
+    \node[node vertex, fill=exitorange!25, draw=exitorange] at (0.5,-0.5) {};
+    \node[exit vertex] at (5.5,-3.5) {};
+    \node[font=\scriptsize, left] at (-0.15,-0.5) {start};
+    \node[exitorange, font=\scriptsize, right] at (6.15,-3.5) {exit};
+  \end{tikzpicture}
+  \caption{The serpentine: a $6\times4$ area divided by three horizontal walls
+  whose doors alternate ends. Recursive division produces it with probability
+  greater than zero, and the route from the top-left cell to the bottom-right
+  one passes through all $n=24$ cells, $d=n-1$. Any solver that returns the
+  route writes it out, so no solver runs in less than $\Omega(n)$ here.}
+  \label{fig:serpentine}
+\end{figure}

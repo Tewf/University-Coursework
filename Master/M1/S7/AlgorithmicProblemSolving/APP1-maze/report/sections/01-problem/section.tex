@@ -1,12 +1,12 @@
-% Section 1: the problem, and the plan of the report.
-\section{The problem}
+% Section 1: the problem, the model, and the plan of the report.
+\section{The problem, and how to model it}
 \label{sec:problem}
 
 \subsection{Statement}
 
 A rectangular area of $W\times H$ cells is to be laid out as a maze, at random.
-The area is enclosed and has one exit, which may be any cell. Two things are
-asked:
+The area is enclosed and has one exit, which may be any cell; there are many
+possible entries. Two things are asked:
 
 \begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt]
   \item generate the maze from $W$ and $H$;
@@ -21,27 +21,38 @@ door in it, and apply the same rule to each of the two halves.
 Let $\cells=\{(x,y): 0\le x<W,\ 0\le y<H\}$ and let $\gridgraph$ be the grid
 graph joining cells that share a side. A maze is a spanning subgraph
 $\maze=(\cells,E)$: an edge of $E$ is a \doorword{door}, a missing edge is a
-\wallword{wall}. Every door is one step, $w(e)=1$.
+\wallword{wall}. Every door is one step, $w(e)=1$. We write $n=WH$ for the
+number of cells.
 
 \begin{keypoint}
 Every cell must reach the exit, and the route must not fork. So $\maze$ is
-connected and acyclic: a \keyterm{spanning tree} of $\gridgraph$, with $WH-1$
+connected and acyclic: a \keyterm{spanning tree} of $\gridgraph$, with $n-1$
 doors and exactly one simple route between any two cells.
 \end{keypoint}
 
 Because the route is unique, every correct solver returns the same one. What
-distinguishes solvers is \keyterm{how much of the maze they examine} to find it.
+distinguishes solvers is \keyterm{how much of the maze they examine} to find
+it. We write $d$ for the number of doors on the route from the start to the
+exit: $d+1$ cells, which every solver has to write down.
 
 \input{figure-maze-and-its-graph.tex}
+
+\subsection{As a binary tree}
+
+The construction rule is a recursion, and a recursion that splits one region
+into two is a \keyterm{binary tree}: one node per division, its two children
+the two halves it created. This is the second way of looking at the same maze,
+and the report is organised around it.
 
 \subsection{Plan}
 
 \begin{description}[leftmargin=*,style=nextline,itemsep=3pt]
-  \item[Section~\ref{sec:generation}] generates the maze and returns two
-    structures: the graph, and the binary tree of divisions. The tree exists so
-    that a route can be located by a lowest common ancestor.
-  \item[Section~\ref{sec:astar}] solves the graph with A*.
-  \item[Section~\ref{sec:lca}] solves the tree with the common ancestor.
-  \item[Section~\ref{sec:comparison}] compares the two, with measurements.
-  \item[Section~\ref{sec:conclusion}] concludes.
+  \item[Section~\ref{sec:binary}] takes the binary approach: recursive division
+    builds the tree, and a lowest-common-ancestor search on that tree solves
+    the maze. Both are analysed, worst case and average case, and the worst case
+    is proved tight by a maze whose route visits every cell.
+  \item[Section~\ref{sec:graph}] takes the other lead: the graph representation
+    and A*, analysed and measured against the tree, ending with the heuristic
+    that turns A* back into the binary approach.
+  \item[Section~\ref{sec:conclusion}] concludes and discusses.
 \end{description}

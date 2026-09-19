@@ -1,0 +1,225 @@
+% Section 2: the binary approach -- recursive division builds a binary tree of
+% divisions, and a lowest common ancestor on that tree finds the route.
+\section{The binary approach}
+\label{sec:binary}
+
+\subsection{Recursive division}
+
+A region is a rectangle of cells named by two corners, $p$ upper-left and $q$
+lower-right, with $p[0]$ the $x$ coordinate and $p[1]$ the $y$.
+
+A region one cell thick is a \keyterm{corridor}: its cells lie in a line, so it
+has exactly one spanning tree, and the recursion stops there. Otherwise both
+sides are at least $2$, so either axis admits a wall: toss for the axis $t$,
+draw the wall position $j$ and the door position $i$, open that one door, and
+recurse on the two halves. The axis is drawn at random rather than taken to be
+the longest side, as the subject suggests; this is a deliberate choice that
+makes the maze more corridor-like and changes nothing below.
+
+\subsection{The binary tree of divisions}
+
+Each division is recorded as one node holding the axis $t$, the wall position
+$j$, the door position $i$, and its two children, the two halves. A leaf is a
+corridor, recorded by its two corners. Nothing else is needed: every wall of the
+maze is the wall of exactly one division, every door is either a division's
+door $(t,j,i)$ or a forced door inside a corridor. Every cell lies in exactly
+one leaf, and the path from the root to that leaf is the cell's
+\keyterm{address}.
+
+\begin{keypoint}
+The tree is the maze. It is built for one purpose beyond drawing: a division's
+door is on the route between two cells exactly when that division separates
+them, so the first door of the route is found by a \keyterm{lowest common
+ancestor} search, in depth-many steps rather than cell-many.
+\end{keypoint}
+
+\input{figure-region-tree.tex}
+
+\begin{algorithm}[H]
+\caption{Generation: returns the tree of divisions.}
+\label{alg:generate}
+\SetKwFunction{Divide}{Divide}
+\SetKwFunction{Node}{Node}
+\SetKwFunction{Rand}{Random}
+\Fn{\Divide{$p$, $q$}}{
+  \If{$p[0]=q[0]$ \textup{\textbf{or}} $p[1]=q[1]$}{
+    \Return \Node{$p$, $q$}\tcp*{leaf: a corridor, its doors forced}
+  }
+  $t \leftarrow$ \Rand{$\{0,1\}$}\tcp*{axis to cut}
+  $j \leftarrow$ \Rand{$[\,p[t],\,q[t]-1\,]$}\tcp*{wall, between $j$ and $j{+}1$}
+  $i \leftarrow$ \Rand{$[\,p[1-t],\,q[1-t]\,]$}\tcp*{door}
+  $\ell \leftarrow$ \Divide{$p$, $q$ with $q[t]\leftarrow j$}\;
+  $r \leftarrow$ \Divide{$p$ with $p[t]\leftarrow j{+}1$, $q$}\;
+  \Return \Node{$p$, $q$, $t$, $j$, $i$, $\ell$, $r$}\;
+}
+\end{algorithm}
+
+The call is \Divide{$(0,0)$, $(W{-}1,H{-}1)$}, for $W,H\ge1$.
+
+\subsection{Correctness and cost of generation}
+
+\begin{proposition}
+\label{prop:tree}
+On a region of $m$ cells, \textup{\texttt{Divide}} describes a connected,
+acyclic maze with $m-1$ doors. The whole area is a spanning tree of $\gridgraph$.
+\end{proposition}
+
+\begin{proof}
+By induction on $m$. A corridor of $m$ cells joined end to end is a path: $m-1$
+doors, connected, acyclic. Otherwise the two halves are spanning trees by
+induction, and the single door is the only edge between them; joining two
+disjoint trees by one edge gives a tree, with $(m_\ell-1)+(m_r-1)+1=m-1$ doors.
+\end{proof}
+
+Each call does constant work besides recursing, so generation costs one unit per
+tree node. A tree with $L$ leaves has $2L-1$ nodes and $L\le n$: generation is
+\keyterm{$O(n)$}, and $\Theta(n)$ once the $n$ cells are drawn. This holds for
+every random draw, so worst case and average case coincide.
+
+The \keyterm{depth} of the tree does depend on the draws. The wall position $j$
+is uniform along the side it cuts, so a root-to-leaf path halves a side on
+average at each step, exactly as the pivot of quicksort or the root of a
+randomly built binary search tree~\cite{cormen2022introduction}: the expected
+depth is $\Theta(\log n)$, measured at about $2\log_2 n$. In the worst case
+every wall falls next to an edge and shaves off one row or column, and the
+depth is $W+H-2$, that is $\Theta(\sqrt n)$ for a square area.
+
+\subsection{Solving on the tree}
+
+\begin{proposition}[Separation]
+\label{prop:separation}
+Let $R$ be a division with children $R_\ell,R_r$ and door $(u,v)$, $u\in R_\ell$,
+$v\in R_r$. For cells $a,b$ in $R$, the route from $a$ to $b$ crosses $(u,v)$
+if and only if $a$ and $b$ lie in different children.
+\end{proposition}
+
+\begin{proof}
+$(u,v)$ is the only edge between the two halves (Proposition~\ref{prop:tree}).
+If $a,b$ are on different sides, any route between them uses it. If they are on
+the same side, that half's own spanning tree joins them, and the maze's unique
+route is that one; it never leaves the half.
+\end{proof}
+
+\input{figure-separation.tex}
+
+Deciding which side a cell is on is a comparison of its coordinates against a
+rectangle. So the search descends from the root while both cells stay on one
+side: the first node that separates them is their \keyterm{lowest common
+ancestor}, and its door is on the route. The route is then $a\to u$, the door,
+$v\to b$: two smaller instances of the same problem, one per half.
+Algorithm~\ref{alg:lca} writes exactly that.
+
+\begin{algorithm}[H]
+\caption{The route from $a$ to $b$, both inside the tree node $R$.}
+\label{alg:lca}
+\SetKwFunction{Side}{Side}
+\SetKwFunction{LCA}{LCA}
+\SetKwFunction{Route}{Route}
+\Fn{\Side{$R$, $c$}}{
+  \lIf{$c$ \textup{lies in the rectangle of} $R_\ell$}{\Return \textup{\textsc{left}}}
+  \Return \textup{\textsc{right}}\tcp*{two comparisons}
+}
+\BlankLine
+\Fn{\LCA{$R$, $a$, $b$}}{
+  \While{$R$ \textup{is not a corridor} \textup{\textbf{and}} \Side{$R$, $a$} $=$ \Side{$R$, $b$}}{
+    $R \leftarrow$ that child of $R$\;
+  }
+  \Return $R$\tcp*{one descent: $O(\text{depth})$}
+}
+\BlankLine
+\Fn{\Route{$R$, $a$, $b$}}{
+  $R \leftarrow$ \LCA{$R$, $a$, $b$}\;
+  \lIf{$R$ \textup{is a corridor}}{\Return the straight run $a\to b$}
+  $(u,v)\leftarrow$ door of $R$, $u\in R_\ell$, $v\in R_r$\;
+  \lIf{\Side{$R$, $a$} $=$ \textup{\textsc{left}}}{%
+    \Return \Route{$R_\ell$, $a$, $u$} $\cdot\,(u\!\to\!v)\,\cdot$ \Route{$R_r$, $v$, $b$}}
+  \Return \Route{$R_r$, $a$, $v$} $\cdot\,(v\!\to\!u)\,\cdot$ \Route{$R_\ell$, $u$, $b$}\;
+}
+\end{algorithm}
+
+The call is \Route{root, start, exit}. No cell of the maze is read: a corridor
+leaf returns its whole run in one step, and everything else is a comparison of
+coordinates against rectangles.
+
+\subsection{Analysis of the binary approach}
+
+Two quantities must be kept apart: locating the \emph{first} door, and
+producing the \emph{whole} route.
+
+\paragraph{The first door.} One call to \LCA{} is one descent: $\Theta(\text{depth})$,
+so $\Theta(\log n)$ in expectation and $O(W+H)$ in the worst case.
+
+\paragraph{The whole route: an upper bound.} The cost of \Route{} is the number
+of tree nodes it enters, plus the $d+1$ cells it writes. A node is entered at
+most once: the route's intersection with a region is a single segment, since
+two separate visits to a connected region would close a cycle in a maze that
+has none. So at most $2L-1$ nodes are entered and the cost is
+$O(L+d)=O(n)$.
+
+\paragraph{The whole route: the worst case is $\Theta(n)$, for every solver.}
+Two facts, and together they close the bound.
+
+\begin{proposition}[Output bound]
+\label{prop:output}
+Any algorithm that returns the route from $a$ to $b$ runs in $\Omega(d)$, since
+it writes down $d+1$ cells.
+\end{proposition}
+
+\begin{proposition}[A route through every cell]
+\label{prop:serpentine}
+For every $W,H\ge2$, recursive division can produce a maze, a start and an exit
+with $d=n-1$.
+\end{proposition}
+
+\begin{proof}
+Let every draw choose the horizontal axis and the wall directly under the
+first row of its region, so that the divisions peel the rows off one by one and
+every leaf is a row. Let the door under row $y$ sit at column $W-1$ when $y$ is
+even and at column $0$ when $y$ is odd. Each draw has positive probability, so
+the maze is one the generator produces. From the top-left cell the only way on
+is along row $0$ to its far end, down through the door, back along row $1$,
+and so on: the route to the last cell of the last row is a boustrophedon that
+visits all $n$ cells (Figure~\ref{fig:serpentine}).
+\end{proof}
+
+\input{figure-serpentine.tex}
+
+On this maze \Route{} enters all $2H-1$ tree nodes and writes $n$ cells:
+$\Theta(n)$. By Proposition~\ref{prop:output} nothing does better, since the
+answer itself is $\Theta(n)$ long, and the tree solver is $O(n)$ on every maze.
+
+\begin{keypoint}
+\keyterm{Worst case $\Theta(n)$}, and it is tight for any solver whatsoever:
+the time to find a route is at least the length of the route, and the route can
+be as long as the maze.
+\end{keypoint}
+
+\paragraph{The average case.} The worst case is a single draw sequence; the
+typical maze is far from it. Write $p$ for the fraction of descents at which the
+two endpoints are separated (both halves entered) rather than kept together
+(one half discarded). The nodes entered obey
+\[
+  T(m)=(1+p)\,T(m/2)+O(1)
+  \quad\Longrightarrow\quad
+  T(n)=\Theta\!\left(n^{\log_2(1+p)}\right),
+\]
+and the measured $p\approx0.61$ gives $\Theta(n^{0.68})$ nodes entered,
+confirmed by the fitted exponent in Section~\ref{sec:graph}. The route itself
+is longer: between opposite corners its measured length grows as about
+$n^{0.77}$, so on average the tree solver's cost is dominated by writing its
+answer, $\Theta(d)$, with a sublinear search overhead on top.
+
+Why not $\Theta(\log n)$ for the whole route? Because one descent finds one
+door, and the route crosses many division walls, each a distinct tree node:
+$21$ at $n=256$, $111$ at $4096$, $600$ at $65536$, against $\log_2 n=8$,
+$12$, $16$. That floor needs no parameter. And the route genuinely depends on
+nodes a logarithmic walk never reads: two mazes agreeing on the top $\log_2 n$
+levels of the tree and differing below had different routes in $20$ pairs out
+of $20$ at $256\times256$, and an algorithm reading only those levels must
+answer the same on both.
+
+\begin{keypoint}
+$\Theta(\log n)$ expected to find the first wall the route crosses;
+$\Theta(n^{0.68})$ expected nodes to lay the whole route down, below the length
+of the route itself; $\Theta(n)$ in the worst case, which no solver escapes.
+\end{keypoint}

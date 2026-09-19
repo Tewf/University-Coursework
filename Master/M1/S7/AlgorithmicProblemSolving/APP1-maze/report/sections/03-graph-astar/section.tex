@@ -1,24 +1,35 @@
-% Section 3: A* on the graph output.
-\section{Solving the graph: A*}
-\label{sec:astar}
+% Section 3: the other lead -- the graph representation, A* on it, measured
+% against the tree, and the heuristic that folds A* back onto the tree.
+\section{Other leads: the graph representation, and A*}
+\label{sec:graph}
 
-\subsection{Why A* applies}
+\subsection{The graph representation}
 
-All doors weigh $1$, so Dijkstra's algorithm~\cite{dijkstra1959note} applies.
-A*~\cite{hart1968formal} is Dijkstra with the queue ordered by
-$f(v)=g(v)+h(v)$: $g$ the doors walked so far, $h$ an estimate of the doors
-still to walk. With $h\equiv0$ it \emph{is} Dijkstra.
+The tree is the builder's view. The classical view of a maze is the graph of
+Section~\ref{sec:problem}: one node per cell, holding its coordinates and the
+list of neighbours it has a door to, at most four. The same generator fills it
+as it goes: each division links the two cells of its door, and each corridor
+leaf links its cells end to end, $n-1$ links in all, so the graph costs
+$\Theta(n)$ time and memory and comes for free with the tree.
+
+Its merit is independence. The graph does not remember how the maze was built;
+it is the representation one has of a maze read off a blueprint, and every
+graph algorithm applies to it as it stands.
+
+\subsection{Breadth-first search, Dijkstra, A*}
+
+All doors weigh $1$, so breadth-first search finds the route, and Dijkstra's
+algorithm~\cite{dijkstra1959note} is the same search with a priority queue.
+A*~\cite{hart1968formal} is Dijkstra with the queue ordered by $f(v)=g(v)+h(v)$:
+$g$ the doors walked so far, $h$ an estimate of the doors still to walk. With
+$h\equiv0$ it \emph{is} Dijkstra.
 
 The estimate is the \keyterm{Manhattan distance} to the exit,
 $h(x,y)=|x-x_e|+|y-y_e|$. Every step changes one coordinate by one, and walls
 only remove edges, so $h$ never overestimates: it is admissible, and A* returns
-a shortest route --- here, the unique one.
-
-\subsection{How it solves the maze}
-
-Each node holds its coordinates and its neighbours, which is all A* needs. It
-settles cells in order of $f$, relaxing each neighbour through one door, and
-stops when the exit is settled. Parent pointers give the route back.
+a shortest route, here the unique one. A* settles cells in order of $f$,
+relaxing each neighbour through one door, and stops when the exit is settled;
+parent pointers give the route back.
 
 \begin{algorithm}[H]
 \caption{A* from $s$ to the exit $e$ on the graph $N$.}
@@ -41,24 +52,105 @@ stops when the exit is settled. Parent pointers give the route back.
 }
 \end{algorithm}
 
-\subsection{Time complexity}
+\subsection{Analysis}
 
-Two factors: how many cells are expanded, and what each queue operation costs.
+Two factors: how many cells are settled, and what each queue operation costs.
 
-\keyterm{Expansions: $\Theta(n)$.} In the worst case every cell is settled, and
-in a maze that case is close to typical: $h$ prunes little, because a tree has
-no rival routes to prune, only dead ends whose depth plus estimate already
-exceeds the answer. Section~\ref{sec:comparison} measures $82\%$ of the cells.
+\keyterm{Settled cells: $\Theta(n)$ worst case.} A* settles every cell of the
+route before the exit, so it is $\Omega(d)$ like everything else, and on the
+serpentine of Proposition~\ref{prop:serpentine} it settles all $n$ cells. The
+average case is not far from it: a spanning tree offers no rival routes for the
+heuristic to prune, only dead ends, and the measurements below show $82\%$ of
+the cells settled.
 
-\keyterm{Per operation: $O(1)$, not $O(\log n)$.} With a binary heap each
-operation costs $\log F$, where $F$ is the queue size --- and with unit weights
-the queue holds only the current frontier, measured at $60$ cells for
-$n=65\,536$ ($F\approx n^{0.26}$). But the heap is unnecessary. The keys
-$f=g+h$ are small integers and, $h$ being consistent, the popped $f$ never
-decreases; a bucket queue with a moving pointer does each push and pop in
+\keyterm{Per operation: $O(1)$, not $O(\log n)$.} A heap is unnecessary: the
+keys $f=g+h$ are small integers and, $h$ being consistent, the popped $f$ never
+decreases, so a bucket queue with a moving pointer does each push and pop in
 $O(1)$. With $h\equiv0$ this is breadth-first search with a FIFO.
 
+\keyterm{Memory: $\Theta(n)$}, for $g$, the parent and the settled flag of every
+cell, against $\Theta(\text{depth})$ of recursion stack for the tree.
+
 \begin{keypoint}
-A* on the maze runs in \keyterm{$\Theta(n)$}: linear in the cells, and in
+A* on the graph runs in \keyterm{$\Theta(n)$}: linear in the cells, and in
 practice touching most of them.
+\end{keypoint}
+
+\subsection{Measured against the tree}
+
+Both solvers are implemented in C in \texttt{implementation/}, from the
+pseudocode above, with a shared generator and no shared solving code: $200$
+mazes per size, start $(0,0)$, exit at the far corner; every maze checked to be
+a spanning tree, both solvers checked to return the same cells in the same
+order.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+  \toprule
+  Size & Cells $n$ & Route $d$ & Dijkstra & A* & Tree \\
+  \midrule
+  $16\times16$   & $256$   & $64$   & $222$   & $175$   & $\mathbf{49}$ \\
+  $32\times32$   & $1024$  & $180$  & $873$   & $738$   & $\mathbf{116}$ \\
+  $64\times64$   & $4096$  & $538$  & $3533$  & $3199$  & $\mathbf{293}$ \\
+  $128\times128$ & $16384$ & $1564$ & $13939$ & $12983$ & $\mathbf{702}$ \\
+  $256\times256$ & $65536$ & $4493$ & $56193$ & $53753$ & $\mathbf{1776}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\input{figure-growth.tex}
+
+The recurrence of Section~\ref{sec:binary} is checked against its one
+parameter: at $n=1024$, $16384$ and $65536$ the measured $p$ is $0.62$, $0.61$,
+$0.61$, predicting exponents $0.69$, $0.69$, $0.68$; the exponents fitted to
+the tree column are $0.69$, $0.68$, $0.67$.
+
+\begin{description}[leftmargin=*,style=nextline,itemsep=4pt]
+  \item[A* over Dijkstra: $4\%$.] The estimate has almost nothing to prune.
+    Two variants were tried and did no better: the estimate used only to break
+    ties between equal $g$ changes nothing at all, and the Euclidean distance is
+    slightly worse than Manhattan, being a looser bound on a grid.
+  \item[Tree over A*: a factor of $30$.] $1776$ against $53\,753$, and the gap
+    widens with $n$: $\Theta(n^{0.68})$ against $\Theta(n)$. The tree search
+    estimates nothing; it knows where the walls are, having built them.
+\end{description}
+
+\subsection{From A* to the binary approach}
+
+The gap is not a defect of A* but of its heuristic. Let $h^*(v)$ be the true
+number of doors from $v$ to the exit.
+
+\begin{proposition}
+\label{prop:perfect}
+With $h=h^*$, A* settles exactly the $d+1$ cells of the route.
+\end{proposition}
+
+\begin{proof}
+For any cell $v$, $g(v)+h^*(v)\ge d$, with equality exactly when $v$ lies on a
+shortest route from $s$ to $e$; in a tree that route is unique. So every cell
+off the route has $f>d$, the exit has $f=d$, and the queue never pops an
+off-route cell before the exit.
+\end{proof}
+
+Manhattan is far from $h^*$ because it ignores the walls, and in a tree the
+walls force long detours. But the walls are known, to whoever built the maze:
+they are the tree of Section~\ref{sec:binary}. Give the heuristic one look at
+it. For a cell $v$, let $R$ be the lowest division separating $v$ from the exit,
+found by one \LCA{} descent, with door $(u,u')$ on $v$'s side and the exit's
+side respectively, and set
+\[
+  h_1(v)=\;|v-u|_1\;+\;1\;+\;|u'-e|_1 .
+\]
+By Proposition~\ref{prop:separation} the route crosses that door, and each
+segment is at least its Manhattan length, so $h_1$ is admissible and tighter
+than $h_0=$ Manhattan. Apply the same idea to each of the two segments and one
+gets $h_2$, then $h_3$; at the limit, $h_\infty$ is the length of the route
+that Algorithm~\ref{alg:lca} returns, that is $h^*$ itself, and by
+Proposition~\ref{prop:perfect} A* then settles only the route. Computing
+$h_\infty(s)$ once, at the start, \emph{is} running \Route{}.
+
+\begin{keypoint}
+A* with a heuristic that reads $k$ levels of the tree converges, as $k$ grows,
+to the binary approach: the tree solver is A* with a perfect heuristic, and the
+tree is that heuristic. What the graph search estimates, the tree knows.
 \end{keypoint}

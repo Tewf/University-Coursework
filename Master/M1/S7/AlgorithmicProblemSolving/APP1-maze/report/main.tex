@@ -4,8 +4,9 @@
 \input{preamble.tex}
 
 \title{Random maze generation by recursive division,\\
-       and two ways back to the exit}
-\author{Mohamed Ali Tewfik Hamlil\\[2pt]
+       and the way back to the exit}
+\author{Amine Nakari \and Amir Ben Cheikh \and Mohammed Mehdi Berrahou\\
+        Omar Fathi \and Mohamed Ali Tewfik Hamlil\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
   \small Algorithmic Problem Solving --- APP1}
 \date{\today}
@@ -14,22 +15,20 @@
 \maketitle
 
 \begin{abstract}
-A $W\times H$ area is turned into a maze by recursive division. The generator
-returns the maze twice: as a graph of cells joined by doors, and as a binary
-tree of the divisions that built it. The graph is solved with A*, the tree with
-a lowest-common-ancestor descent. Both return the unique route; the tree
-examines thirty times fewer nodes.
+A $W\times H$ area is turned into a maze by recursive division: a full wall, one
+door, and the same rule on each half. The divisions form a binary tree that both
+builds the maze and solves it: the first wall on the route to the exit is found
+by a lowest common ancestor, the whole route by recursing on it. The worst case
+is $\Theta(n)$, and no solver does better, since a maze exists whose unique
+route runs through every cell. The graph representation and A* are the other
+lead; they cost $\Theta(n)$ too, and with a heuristic that reads the walls off
+the tree, A* collapses onto the binary approach.
 \end{abstract}
 
-\tableofcontents
-\clearpage
-
 \subimport{sections/01-problem/}{section.tex}
-\subimport{sections/02-generation/}{section.tex}
+\subimport{sections/02-binary/}{section.tex}
 \subimport{sections/03-graph-astar/}{section.tex}
-\subimport{sections/04-tree-lca/}{section.tex}
-\subimport{sections/05-comparison/}{section.tex}
-\subimport{sections/06-conclusion/}{section.tex}
+\subimport{sections/04-conclusion/}{section.tex}
 
 \bibliographystyle{plain}
 \bibliography{references}

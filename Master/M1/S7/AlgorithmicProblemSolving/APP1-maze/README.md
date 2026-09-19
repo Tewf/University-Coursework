@@ -6,10 +6,11 @@ optional.
 
 ## State
 
-Written. The deliverable is [report/](report/), seven pages, one LaTeX folder
-per section: the problem as a graph problem, the generator and the two
-structures it returns, A* on the graph, a lowest-common-ancestor descent on the
-tree, the two compared on measurements, and a conclusion.
+Written, as the group deliverable, five authors. It is [report/](report/),
+nine pages with figures and under eight of text, one LaTeX folder per section:
+the problem and its model, the binary approach (recursive division, the tree of
+divisions, the route by lowest common ancestor, worst and average case), the
+graph representation and A* measured against the tree, and the conclusion.
 
 Implementing it was optional; it is done anyway, in
 [implementation/](implementation/), C11 with no dependency outside the standard
