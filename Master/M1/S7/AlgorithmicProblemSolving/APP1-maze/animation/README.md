@@ -1,11 +1,21 @@
-# APP1 maze — the animation
+# APP1 maze — the film
 
-A one-minute film in two scenes: recursive division building a $12\times8$
-maze while its binary tree of divisions grows beside it, then the same maze
-solved twice, A* settling cells on the left and the tree being descended on the
-right, both ending on the same route.
+Two and a half minutes in five chapters, following the report's order: the
+binary tree of divisions built node by node with what each node stores, that
+tree walked to find the route beside what the walk looks like on the maze, the
+same maze filled in as a graph, A* on that graph, and both solvers running
+side by side. A clock in the corner gives film time; the chapters are marks a
+player can jump to.
 
-Manim CE 0.21, in the `manim` conda env. Nothing is placed by hand: the walls
+| Start | Chapter | What it shows |
+|---|---|---|
+| 00:00 | The binary approach: generation | each `Divide` call draws a wall, opens a door, and adds one node; the panel spells out the node's record: region, t, j, i, children |
+| 00:35 | The binary approach: solving | `Route` on the tree and on the maze at once: nodes entered, halves discarded, doors fixed, corridors read in one step |
+| 01:21 | The maze as a graph | the same divisions filling the graph: one vertex per cell, one edge per door, n - 1 edges |
+| 01:46 | A* on the graph | vertices settled in order of g + h, the panel giving g, h and f at each step |
+| 02:10 | Both, side by side | one A* cell against one tree event per step, ending on the same route with both counts |
+
+Manim CE 0.21 in the `manim` conda env. Nothing is placed by hand: the walls
 appear in the order `Divide` drew them, the cells light up in the order A*
 settled them, the tree is walked as `Route` walked it. The algorithms are the
 report's pseudocode, transcribed in [maze_model.py](maze_model.py).
@@ -14,20 +24,27 @@ report's pseudocode, transcribed in [maze_model.py](maze_model.py).
 
 ```bash
 conda activate manim
-manim -qh scenes.py Generation Solving        # media/videos/scenes/1080p60/*.mp4
+./render.sh        # 1080p60, about five minutes -> media/maze-generation-and-solving.mp4
+./render.sh ql     # a 480p draft in under a minute
 ```
 
-`media/` is gitignored; the command above rebuilds it in under a minute. The
-two scenes concatenate with `ffmpeg -f concat` into
-`media/maze-generation-and-solving.mp4`.
+The script renders the five scenes, joins them, burns the clock in with
+`ffmpeg drawtext`, writes the chapter marks, and prints the table above.
+`media/` is gitignored.
 
 ## Layout
 
 | File | Role |
 |---|---|
-| `maze_model.py` | the maze as data: generation, the tree, the traces of both solvers |
-| `drawing.py` | where a cell, a wall, a door and a tree node go on the canvas; the report's palette |
-| `scenes.py` | the two scenes, replaying those records |
+| `maze_model.py` | the maze as data: generation with its node records, and the traces of both solvers |
+| `drawing.py` | where a cell, a wall, a door, a vertex, an edge and a tree node go on the canvas; the report's palette |
+| `captions.py` | chapter titles and the record panel at the bottom |
+| `tree_scenes.py` | chapters 1 and 2, the binary approach |
+| `graph_scenes.py` | chapters 3 and 4, the graph and A* |
+| `comparison_scene.py` | chapter 5, both side by side |
+| `render.sh` | the five renders, the join, the clock, the chapter marks |
 
-The maze shown is seed 6: A* settles 87 of its 96 cells, the tree enters 27
-nodes. Change `SEED` at the top of `scenes.py` for another.
+The maze shown is 9 by 6, seed 17: 7 divisions, 8 corridors, and a route of 41
+steps through 42 of the 54 cells, so it is close to the report's worst case.
+A* settles 50 cells; the tree enters 15 nodes. Change `SEED` at the top of the
+scene files, together, for another maze.

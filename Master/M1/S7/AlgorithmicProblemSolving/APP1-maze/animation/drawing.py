@@ -7,6 +7,27 @@ the route, so the film and the figures agree."""
 from manim import (DOWN, LEFT, RIGHT, UP, WHITE, Circle, DashedLine, Line, Rectangle,
                    Square, Text, VGroup, VMobject)
 
+AXIS_NAME = {0: "vertical wall, cuts x", 1: "horizontal wall, cuts y"}
+
+
+def region_name(node):
+    return f"({node.p[0]},{node.p[1]})-({node.q[0]},{node.q[1]})"
+
+
+def node_record(node, number):
+    """What the node stores, in words, for the record panel."""
+    if node.is_leaf:
+        cells = (node.q[0] - node.p[0] + 1) * (node.q[1] - node.p[1] + 1)
+        return (f"Leaf {number}: a corridor, region {region_name(node)}\n"
+                f"{cells} cells in a line, so its {cells - 1} doors are forced: "
+                "nothing to draw, nothing to store but the two corners")
+    cut, other = ("column", "row") if node.axis == 0 else ("row", "column")
+    return (f"Node {number}: the division of region {region_name(node)}\n"
+            f"t = {node.axis}  ({AXIS_NAME[node.axis]})     "
+            f"j = {node.wall}  (wall between {cut} {node.wall} and {cut} {node.wall + 1})     "
+            f"i = {node.door}  (door at {other} {node.door})\n"
+            f"children: left = {region_name(node.left)}, right = {region_name(node.right)}")
+
 WALL = "#C62828"
 DOOR = "#2E7D32"
 CELL = "#ECEFF1"
@@ -69,12 +90,27 @@ class MazeDrawing:
                                dash_length=0.06)
         return full, kept, door_line
 
-    def all_walls(self):
+    def all_walls(self, opacity=1.0):
         walls = VGroup(self.outer_wall())
         for node in self.maze.divisions:
             _, kept, _ = self.wall_pieces(node)
             walls.add(*kept)
-        return walls
+        return walls.set_stroke(opacity=opacity)
+
+    def vertex(self, cell, **style):
+        """The graph view: a cell is a vertex drawn at its centre."""
+        base = dict(radius=self.size * 0.17, stroke_color=INK, stroke_width=1.5,
+                    fill_color=WHITE, fill_opacity=1)
+        base.update(style)
+        return Circle(**base).move_to(self.center(cell))
+
+    def vertices(self):
+        return VGroup(*[self.vertex((x, y)) for y in range(self.maze.height)
+                        for x in range(self.maze.width)])
+
+    def edge(self, a, b):
+        """The graph view: a door is an edge between two vertices."""
+        return Line(self.center(a), self.center(b), stroke_color=DOOR, stroke_width=3.5)
 
     def door_marker(self, node):
         _, _, door = self.wall_pieces(node)
@@ -87,12 +123,12 @@ class MazeDrawing:
 
     def start_marker(self, cell):
         return Circle(radius=self.size * 0.28, stroke_color=EXIT, fill_color=EXIT,
-                      fill_opacity=0.35, stroke_width=2).move_to(self.center(cell))
+                      fill_opacity=0.8, stroke_width=2).move_to(self.center(cell))
 
     def exit_marker(self, cell):
-        box = self.cell_square(cell, fill_color=EXIT, fill_opacity=0.3,
+        box = self.cell_square(cell, fill_color=EXIT, fill_opacity=0.75,
                                stroke_color=EXIT, stroke_width=2)
-        label = Text("E", color=EXIT, weight="BOLD").scale(self.size * 0.6)
+        label = Text("E", color=WHITE, weight="BOLD").scale(self.size * 0.6)
         return VGroup(box, label.move_to(box))
 
 
@@ -103,6 +139,8 @@ class TreeDrawing:
     def __init__(self, maze, top, width, level_gap):
         self.maze = maze
         self.position = {}
+        self.marks = {}
+        self.leaf_rank = {}
         column = {}
         leaves = [0]
 
@@ -110,6 +148,7 @@ class TreeDrawing:
             """A leaf takes the next column; an internal node sits between its children."""
             if node.is_leaf:
                 column[node] = leaves[0]
+                self.leaf_rank[node] = leaves[0]
                 leaves[0] += 1
             else:
                 column[node] = (index(node.left) + index(node.right)) / 2
@@ -122,11 +161,37 @@ class TreeDrawing:
             self.position[node] = left + RIGHT * x * spacing + DOWN * node.depth * level_gap
 
     def mark(self, node):
+        """The node's symbol; kept in `marks` so a scene can recolour it later."""
         if node.is_leaf:
-            return Square(0.16, stroke_color=DOOR, fill_color=DOOR, fill_opacity=0.25,
-                          stroke_width=1.5).move_to(self.position[node])
-        return Circle(radius=0.09, stroke_color=INK, fill_color=WHITE, fill_opacity=1,
-                      stroke_width=1.5).move_to(self.position[node])
+            shape = Square(0.22, stroke_color=DOOR, fill_color=DOOR, fill_opacity=0.25,
+                           stroke_width=1.5)
+        else:
+            shape = Circle(radius=0.13, stroke_color=INK, fill_color=WHITE,
+                           fill_opacity=1, stroke_width=1.5)
+        self.marks[node] = shape.move_to(self.position[node])
+        return self.marks[node]
+
+    def label(self, node, number):
+        """What the node contains, next to it: t, j, i for a division, the
+        corners for a corridor. Leaves alternate height so neighbours do not
+        collide."""
+        if node.is_leaf:
+            text = Text(region_name(node), color=DOOR).scale(0.22)
+            drop = 0.16 if self.leaf_rank[node] % 2 == 0 else 0.42
+            return text.next_to(self.position[node], DOWN, buff=drop)
+        text = Text(f"{number}: t={node.axis} j={node.wall} i={node.door}",
+                    color=INK).scale(0.24)
+        return text.next_to(self.position[node], RIGHT, buff=0.08).shift(UP * 0.12)
+
+    def whole(self, maze):
+        """Edges, marks and labels of the finished tree, drawn at once."""
+        group = VGroup()
+        for node in maze.number:
+            if not node.is_leaf:
+                group.add(self.edge(node, node.left), self.edge(node, node.right))
+        for node, number in maze.number.items():
+            group.add(self.mark(node), self.label(node, number))
+        return group
 
     def edge(self, parent, child):
         return Line(self.position[parent], self.position[child],

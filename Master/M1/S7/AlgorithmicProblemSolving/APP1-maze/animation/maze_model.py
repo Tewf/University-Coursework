@@ -46,6 +46,8 @@ class Maze:
     doors: set = field(default_factory=set)     # frozenset({cell, cell}) per door
     divisions: list = field(default_factory=list)  # internal nodes, in the order drawn
     leaves: list = field(default_factory=list)     # corridors, in the order reached
+    events: list = field(default_factory=list)     # ("division"|"corridor", node), as Divide ran
+    number: dict = field(default_factory=dict)     # node -> its rank in that order, from 1
 
     def neighbours(self, cell):
         x, y = cell
@@ -72,6 +74,8 @@ def generate(width, height, seed):
                 link(a, b)
             leaf = Node(p, q, depth=depth)
             maze.leaves.append(leaf)
+            maze.events.append(("corridor", leaf))
+            maze.number[leaf] = len(maze.events)
             return leaf
         axis = rng.randint(0, 1)
         wall = rng.randint(p[axis], q[axis] - 1)
@@ -79,6 +83,8 @@ def generate(width, height, seed):
         node = Node(p, q, axis, wall, door, depth=depth)
         link(*node.door_cells())
         maze.divisions.append(node)
+        maze.events.append(("division", node))
+        maze.number[node] = len(maze.events)
         q_left = list(q); q_left[axis] = wall
         p_right = list(p); p_right[axis] = wall + 1
         node.left = divide(p, tuple(q_left), depth + 1)
@@ -91,7 +97,7 @@ def generate(width, height, seed):
 
 def astar_trace(maze, start, exit_cell):
     """Algorithm 3 of the report, recording the order in which cells are settled.
-    Returns (settled cells in order, route from start to exit)."""
+    Returns (settled, route): settled is a list of (cell, g, h) in order."""
     def h(c):
         return abs(c[0] - exit_cell[0]) + abs(c[1] - exit_cell[1])
     g = {start: 0}
@@ -105,7 +111,7 @@ def astar_trace(maze, start, exit_cell):
         if u in done:
             continue
         done.add(u)
-        settled.append(u)
+        settled.append((u, g[u], h(u)))
         if u == exit_cell:
             break
         for v in maze.neighbours(u):
@@ -123,11 +129,11 @@ def astar_trace(maze, start, exit_cell):
 def tree_trace(maze, start, exit_cell):
     """Algorithm 2 of the report, Route, recording what it looks at.
 
-    Events, in order: ("enter", node) when a node is entered by the descent;
-    ("discard", node) when a whole half is skipped because both endpoints lie in
-    the other one; ("door", node) when a division's door is put on the route;
-    ("corridor", node, cells) when a leaf returns a straight run.
-    Returns (events, route)."""
+    Events, in order: ("enter", node, a, b) when a node is entered by the descent
+    looking for the route from a to b; ("discard", node) when a whole half is
+    skipped because both endpoints lie in the other one; ("door", node) when a
+    division's door is put on the route; ("corridor", node, cells) when a leaf
+    returns a straight run. Returns (events, route)."""
     events = []
 
     def side(node, c):
@@ -141,12 +147,12 @@ def tree_trace(maze, start, exit_cell):
         return [(x0, y) for y in range(y0, y1 + step(y0, y1), step(y0, y1))]
 
     def route(node, a, b):
-        events.append(("enter", node))
+        events.append(("enter", node, a, b))
         while not node.is_leaf and side(node, a) == side(node, b):
             kept = node.left if side(node, a) == "left" else node.right
             events.append(("discard", node.right if kept is node.left else node.left))
             node = kept
-            events.append(("enter", node))
+            events.append(("enter", node, a, b))
         if node.is_leaf:
             cells = corridor_run(a, b)
             events.append(("corridor", node, cells))

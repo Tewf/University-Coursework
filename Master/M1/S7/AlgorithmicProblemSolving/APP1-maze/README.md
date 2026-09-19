@@ -11,7 +11,7 @@ nine pages with figures and under eight of text, one LaTeX folder per section:
 the problem and its model, the binary approach (recursive division, the tree of
 divisions, the route by lowest common ancestor, worst and average case), the
 graph representation and A* measured against the tree, and the conclusion. A
-short animation of generation and solving is in [animation/](animation/).
+film in five chapters, following that order, is in [animation/](animation/).
 
 Implementing it was optional; it is done anyway, in
 [implementation/](implementation/), C11 with no dependency outside the standard

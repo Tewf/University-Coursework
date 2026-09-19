@@ -56,7 +56,7 @@ AlgorithmicProblemSolving/
 |   |-- README.md              <- the ask in my words
 |   |-- report/                <- the deliverable, one LaTeX folder per section
 |   |-- implementation/        <- my C: generation, both solvers, tests, benchmark
-|   |-- animation/             <- the Manim film: generation, then A* against the tree
+|   |-- animation/             <- the Manim film, five chapters in the report's order
 |   |-- main.c maze.h svg.c/.h Makefile   <- the provided C skeleton, unbuilt
 |   |-- code-as-downloaded.tar.gz
 |-- APP2-candy-crush/ ... APP4-hole-drilling/
