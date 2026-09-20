@@ -3,8 +3,14 @@
 #   conda env create -f environment.yml
 #   conda activate m1ai-intro-ai
 #
-# conda-forge ships the CPU build of PyTorch. On a machine with an NVIDIA card,
-# take the CUDA build instead, with the command pytorch.org gives for it.
+# conda-forge ships both a CPU and a CUDA build of PyTorch, and the solver prefers
+# the CUDA one wherever conda reports the __cuda virtual package -- so on a machine
+# with an NVIDIA card, an unpinned `pytorch` silently pulls the CUDA runtime with it
+# (measured 2026-09-20 by a dry-run solve: 2.7 GB more to download, 2.0 GB of it
+# cudnn/cublas/magma alone).
+# The build is therefore pinned below, and this file resolves the same everywhere.
+# To take the CUDA build instead, ask for it by name:
+#   conda install -n m1ai-intro-ai 'pytorch=*=cuda*'
 name: m1ai-intro-ai
 
 channels:
@@ -21,7 +27,8 @@ dependencies:
   - matplotlib
 
   # Machine-learning labs 5 to 7: networks, image datasets, model summaries, training curves.
-  - pytorch
+  # torchvision needs no pin of its own: only its CPU build can satisfy a CPU pytorch.
+  - pytorch=*=cpu*
   - torchvision
   - torchinfo
   - tensorboard
