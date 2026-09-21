@@ -1,0 +1,60 @@
+% Entry 1: how the project is run and how it is recorded. Written first and
+% amended only when the working method itself changes.
+\section{How this project is run, and how it is recorded}
+\label{sec:method}
+
+\subsection{The record is the history, not this document}
+
+This document is a \keyterm{cahier de bord}: it tracks the thinking and the
+evolution of the project, not the state of the finished code. What the code
+does at any moment can be read from the code. What cannot be read from the
+code is why it looks like that rather than some other way, what was tried and
+abandoned, and which questions were open when a choice had to be made.
+
+The primary record is the \keyterm{git history}. Each commit is one subject,
+its subject line says what changed, and its body says why --- the diff already
+shows the what. Commits are therefore the fine-grained log, and each entry
+below names the commits it produced, so the two can be checked against each
+other. Anything that has no commit did not happen.
+
+\begin{decision}[Two records, one of them authoritative]
+The history carries the reasoning commit by commit. This document gathers it
+into entries a reader can follow in one sitting, and adds what a commit
+message has no room for: the measurements behind a choice, and the questions
+that were still open. Where they disagree, the history is right.
+\end{decision}
+
+\subsection{Declared use of AI}
+\label{sec:ai-use}
+
+The ceiling adopted for this project is \keyterm{level D2} on the course's
+scale, and the working rule that follows from it is stated here so that every
+later entry can be read against it.
+
+What AI assistance is used for:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item repository organisation and project setup --- directory layout, the
+        CMake configuration, the build and test scripts;
+  \item documentation --- docstrings and contract comments on declarations
+        whose behaviour was already decided;
+  \item review --- reading written code back for defects, and checking claims
+        about file formats and library behaviour against primary sources.
+\end{itemize}
+
+What it is not used for: the choice of algorithms, their design, and their
+implementation. Those are in \S\ref{sec:algorithms}, and they are written
+from the subject and the references in the bibliography.
+
+Where a review pass produced a finding that changed the code, the entry
+concerned says so and the commit message says so. The distance-function gap in
+\S\ref{sec:distances} is the clearest case: the defect was found by reading,
+the measurements that confirmed it are reproduced there, and the fix is
+attributed in its commit.
+
+\begin{openquestion}[To confirm before submission]
+The exact wording of level D2 is set by the course, not by this document. The
+list above is what was actually done; it must be read against the scale
+published for the module and amended if the two do not line up. Do not submit
+this section without that check.
+\end{openquestion}
