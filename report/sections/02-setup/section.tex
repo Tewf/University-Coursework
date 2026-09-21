@@ -1,0 +1,46 @@
+% Entry 2: the opening plan, before any code existed.
+\section{The opening plan}
+\label{sec:setup}
+
+\entrydate{14 September 2026}{\texttt{repo: initial layout}}
+
+\subsection{What was known}
+
+The subject had just been handed out. It asks for a program built by one
+script, taking an instance path and an output path with an optional method
+flag, a trivial method, Held--Karp, at least one method of our own choosing,
+and a performance evaluation comparing them. It also ships fifteen instances
+and a generator for more.
+
+Nothing had been written. The first question was therefore not which algorithm
+to write but how to run a project that is done in pairs, over several weeks,
+and that will end as an archive somebody else builds from a single command.
+
+\subsection{What was decided}
+
+\begin{decision}[A shared repository, from the first line]
+The project gets a git repository of its own, shared with the partner, rather
+than files exchanged as archives. Two reasons. A project graded partly on
+design choices needs those choices to be visible and dated; and a build that
+must work from one command on a machine we do not control needs to be tested
+from a clean checkout, which only a repository makes routine.
+\end{decision}
+
+The second decision was to fix the division of labour with AI assistance
+before starting rather than after, and to write it down --- \S\ref{sec:ai-use}
+is that statement. The reasoning was that setup work is where assistance is
+worth most and costs least: the directory layout, the CMake configuration and
+the docstrings are mechanical, their errors are visible on sight, and time not
+spent on them is time available for the algorithms, which are the graded part
+and are written unaided.
+
+\subsection{What it bought, and what it did not}
+
+It bought a working skeleton in one sitting: the layout, the build with its
+three presets, and the warning set the course asks for
+(\texttt{-Wall -Wextra -Wpedantic -Werror}).
+
+It did not buy any understanding of the problem, and the next entry is the
+consequence. The skeleton was in place before anyone had looked closely at
+what the fifteen instance files actually contain, and that turned out to be
+where the real design question was.
