@@ -1,0 +1,85 @@
+% Everything the logbook needs before the first entry: packages, page setup, the
+% environments an entry uses, and the shared styles. Entries declare nothing of
+% their own, so one edit here restyles the whole document.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+% Entries are short and dated; spacing separates them better than indents.
+\usepackage{parskip}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,backgrounds}
+\usepackage{import}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% --- Shared palette ------------------------------------------------------
+% Named by the role the colour plays, not by the colour itself, so changing
+% the palette does not turn a caption into a lie.
+\definecolor{linkblue}{HTML}{1F4E79}
+\definecolor{decisionink}{HTML}{2E7D32}  % a choice made and acted on
+\definecolor{openink}{HTML}{C62828}      % a question still open
+\definecolor{quietgrey}{HTML}{ECEFF1}
+
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+
+% --- Emphasis ------------------------------------------------------------
+% Three devices, and no more, so emphasis keeps meaning something:
+%   \keyterm   a term where it is defined -- never twice in a paragraph;
+%   decision   the box a later entry can point back to: what was chosen, and why;
+%   open       a question raised and not yet answered, so it stays visible.
+\definecolor{keyink}{HTML}{263238}
+\newcommand{\keyterm}[1]{\textbf{\textcolor{keyink}{#1}}}
+
+\newtcolorbox{decision}[1][]{%
+  enhanced, breakable, colback=decisionink!4, colframe=decisionink!65,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
+  title={#1}, fonttitle=\bfseries\small, coltitle=decisionink!75!black,
+  attach title to upper=\par}
+
+\newtcolorbox{openquestion}[1][]{%
+  enhanced, breakable, colback=openink!4, colframe=openink!65,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
+  title={#1}, fonttitle=\bfseries\small, coltitle=openink!75!black,
+  attach title to upper=\par}
+
+% --- Entry heading -------------------------------------------------------
+% Every entry carries the date it was written and the commits that came out
+% of it, so the document and the history can be checked against each other.
+\newcommand{\entrydate}[2]{%
+  \par\smallskip\noindent
+  {\small\textcolor{keyink}{\textbf{#1}}\quad\textcolor{black!55}{commits: #2}}\par\smallskip}
+
+% --- Code ----------------------------------------------------------------
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true,
+        frame=leftline, framesep=6pt, rulecolor=\color{black!25},
+        backgroundcolor=\color{quietgrey}, showstringspaces=false,
+        columns=fullflexible, keepspaces=true}
+
+% --- Notation ------------------------------------------------------------
+% The report says "the distance matrix" and "the instance" constantly; these
+% keep the symbols identical in prose, in displays and in pseudocode.
+\newcommand{\cities}{V}
+\newcommand{\dist}[2]{d(#1,#2)}
+\newcommand{\tour}{T}
+\newcommand{\weighttype}{\texttt{EDGE\_WEIGHT\_TYPE}}
+\SetKwProg{Fn}{Function}{:}{}
