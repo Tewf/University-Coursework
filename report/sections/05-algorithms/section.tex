@@ -1,0 +1,50 @@
+% Entry 5: the three methods. Open -- filled as each one is written.
+\section{The methods}
+\label{sec:algorithms}
+
+\entrydate{open}{---}
+
+Every method here takes the distance matrix of \S\ref{sec:instances} and
+nothing else, and returns a permutation of the cities. None of them reads a
+file.
+
+\subsection{Trivial}
+
+The cities in index order, closing back to the first. Its purpose is not to
+solve anything: it makes the path from a file on disk to a tour on disk
+testable before any real algorithm exists, so that a later wrong answer can be
+blamed on the algorithm rather than on the plumbing.
+
+\subsection{Held--Karp}
+
+Dynamic programming over subsets~\cite{held1962dynamic}. Fixing city $1$ as
+the start costs nothing, since a tour is a cycle. Writing $c(i,S)$ for the
+shortest path from $1$ to $i$ visiting exactly the cities of $S$:
+\[
+  c(i,S) =
+  \begin{cases}
+    \dist{1}{i} & |S| = 1,\\[2pt]
+    \min_{j \in S\setminus\{i\}}\;\bigl(c(j, S\setminus\{i\}) + \dist{j}{i}\bigr)
+      & \text{otherwise,}
+  \end{cases}
+\]
+and the optimum is $\min_{i\neq 1}\bigl(c(i, \cities\setminus\{1\}) +
+\dist{i}{1}\bigr)$. Time $O(n^2 2^n)$, space $O(n 2^n)$, and the tour itself
+needs the table kept and walked back, not just its minimum.
+
+\begin{openquestion}[To record once written]
+The size at which it stops being runnable on the machine used, measured rather
+than predicted --- the space bound is what bites first. Which of the fifteen
+instances are therefore inside its reach.
+\end{openquestion}
+
+\subsection{Third method}
+
+\begin{openquestion}[Not yet chosen]
+The subject requires one further method and asks that the idea be discussed
+with the teacher before coding. 2-opt~\cite{croes1958method} is the leading
+candidate: it starts from any tour and reverses segments while that shortens
+it. It is a natural pair with Held--Karp for the comparison, because it is the
+opposite trade --- no optimality guarantee, but it runs on the instances
+Held--Karp cannot reach at all.
+\end{openquestion}
