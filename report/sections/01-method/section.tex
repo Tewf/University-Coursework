@@ -27,34 +27,52 @@ that were still open. Where they disagree, the history is right.
 \subsection{Declared use of AI}
 \label{sec:ai-use}
 
-The ceiling adopted for this project is \keyterm{level D2} on the course's
-scale, and the working rule that follows from it is stated here so that every
-later entry can be read against it.
+Declared on the \keyterm{DALIA scale} v1.0 (\url{https://daliascale.org/}, CC
+BY-SA 4.0), which grades the \emph{locus of control} across three dimensions
+--- who originates the idea, who executes the work, who makes the final call
+--- rather than counting how much text a machine produced. It is
+self-declared: the scale is a transparency label, and labelling it honestly is
+the author's responsibility, not an auditor's.
 
-What AI assistance is used for:
+The scale allows different components of one work to carry different levels,
+and this project needs that, because two of its components are not at the same
+level.
 
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item repository organisation and project setup --- directory layout, the
-        CMake configuration, the build and test scripts;
-  \item documentation --- docstrings and contract comments on declarations
-        whose behaviour was already decided;
-  \item review --- reading written code back for defects, and checking claims
-        about file formats and library behaviour against primary sources.
-\end{itemize}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Component & Ideation & Execution & Level \\
+\midrule
+The solver (\texttt{solution/}) & Human & Human & \textbf{D1} \\
+This logbook (\texttt{report/})  & Human + AI & AI & \textbf{D4} \\
+\bottomrule
+\end{tabular}
+\caption{Declared per component, as the specification permits.}
+\end{table}
 
-What it is not used for: the choice of algorithms, their design, and their
-implementation. Those are in \S\ref{sec:algorithms}, and they are written
-from the subject and the references in the bibliography.
+\keyterm{The solver is D1}, \emph{tool-assisted}. Every line of the reader was
+written by hand. AI assistance read it back and reported defects without
+rewriting them --- which is the scale's own worked example of D1, a linter
+flagging errors rather than fixing them. The findings in
+\S\ref{sec:distances} came from such a pass; the diagnosis was machine, the
+verification is reproduced there, and the code is human.
 
-Where a review pass produced a finding that changed the code, the entry
-concerned says so and the commit message says so. The distance-function gap in
-\S\ref{sec:distances} is the clearest case: the defect was found by reading,
-the measurements that confirmed it are reproduced there, and the fix is
-attributed in its commit.
+\keyterm{This logbook is D4}, \emph{AI-generated, human-directed}, and saying
+otherwise would be false. The decisions it records are mine --- the shared
+repository, the normalisation to one distance matrix, the choice to raise the
+specification gap as an issue rather than bury it in a commit. But the prose
+that records them was generated, from my account of the chronology, and so
+were the commit messages in the history. Under the scale that is execution by
+AI with a human directing and approving, which is D4 and not D2.
 
-\begin{openquestion}[To confirm before submission]
-The exact wording of level D2 is set by the course, not by this document. The
-list above is what was actually done; it must be read against the scale
-published for the module and amended if the two do not line up. Do not submit
-this section without that check.
+\begin{openquestion}[The ceiling I set, and the gap to it]
+The ceiling I adopted for this project is \textbf{D2}, \emph{AI-augmented} ---
+generative assistance confined to small elements that do not change what the
+work says. The solver is inside it. This logbook is not, and one of two things
+has to happen before submission: either these entries are rewritten in my own
+words, using this draft only as an outline and keeping its evidence tables as
+data, which puts execution back with the human and the document at D2; or the
+D4 declaration above stands and is submitted as it is. The first is the
+intent. Until it is done, the table above is the accurate statement.
 \end{openquestion}

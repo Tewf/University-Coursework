@@ -59,13 +59,19 @@ callouts, and no other emphasis:
 
 ## Declared use of AI
 
-Stated in `sections/01-method/`, and the level adopted is **D2**. In short:
-assistance is used for repository organisation, project setup, documentation
-and review — not for choosing, designing or implementing the algorithms.
+Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component,
+as the specification allows:
 
-> The exact wording of D2 is set by the course. The entry lists what was
-> actually done; read it against the module's own scale and amend it if the
-> two do not line up before anything is submitted.
+| Component | Level | |
+|---|---|---|
+| `solution/` — the solver | **D1** tool-assisted | written by hand; AI read it back and reported defects without rewriting |
+| `report/` — this logbook | **D4** AI-directed | the decisions are the author's, the prose was generated from them |
+
+The ceiling adopted for the project is **D2**. The solver is inside it; this
+logbook is not, and `sections/01-method/` says so and states the gap. Closing
+it means rewriting the entries in the author's own words, keeping this draft
+as an outline and its evidence tables as data. Until that is done the D4 row
+is the accurate declaration, and submitting a D2 label would be false.
 
 ## Where the numbers come from
 
