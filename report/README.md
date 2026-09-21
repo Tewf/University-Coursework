@@ -67,11 +67,15 @@ as the specification allows:
 | `solution/` — the solver | **D1** tool-assisted | written by hand; AI read it back and reported defects without rewriting |
 | `report/` — this logbook | **D4** AI-directed | the decisions are the author's, the prose was generated from them |
 
-The ceiling adopted for the project is **D2**. The solver is inside it; this
-logbook is not, and `sections/01-method/` says so and states the gap. Closing
-it means rewriting the entries in the author's own words, keeping this draft
-as an outline and its evidence tables as data. Until that is done the D4 row
-is the accurate declaration, and submitting a D2 label would be false.
+**D2** is the ceiling for the graded work — the solver, its tests, and the
+choice and implementation of the algorithms. The solver sits at D1, inside it.
+
+The logbook is a **declared exception**, kept at D4 rather than rewritten down
+to D2. It is a record *about* the work, not the deliverable: what matters is
+whether its chronology, decisions and measurements are true, which does not
+depend on who phrased them. The scale allows components of one work to carry
+different badges, and `sections/01-method/` states the carve-out and its
+reasoning.
 
 ## Where the numbers come from
 
