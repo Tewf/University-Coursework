@@ -1,0 +1,32 @@
+# Generated output for the project as a whole. Two things are deliberately
+# NOT here: TSP-instances.zip and TSP-instances/ are the provided data and
+# belong in the repository, and handout/ stays too -- this repository is the
+# private one, where the work lives in full.
+#
+# Narrower rules live next to what they cover: solution/.gitignore holds the
+# CMake build trees, report/.gitignore the latexmk droppings. Add to those
+# rather than here when the thing being ignored belongs to one of them.
+
+# The build the subject asks for at the project root, produced by
+# build-TSPsolver.sh. Anchored with a leading slash so it cannot also swallow
+# a directory called build/ deeper in the tree.
+/build/
+
+# Where the solver writes the tours it computes. Kept as a directory rather
+# than a *.tour pattern on purpose: the published optimal tours are inputs we
+# check ourselves against, and a glob would silently ignore those too.
+/out/
+
+# The archive handed in at the end: rebuilt from the sources every time, and
+# named so it cannot match TSP-instances.zip.
+/TSPsolver.zip
+/TSPsolver.tar.gz
+
+# instance_generator.py
+__pycache__/
+*.py[cod]
+
+# Editor and OS. .vscode/ is committed on purpose -- it carries the shared
+# launch and CMake settings -- so only the per-user files are ignored.
+.vscode/*.local.json
+.DS_Store
