@@ -1,0 +1,64 @@
+% Entry 3: reading the instances, and the decision that followed from it.
+\section{Reading the instances, and one representation for all of them}
+\label{sec:instances}
+
+\entrydate{21 September 2026}{\texttt{reader: TSPLIB parsing}}
+
+\subsection{What the files turned out to be}
+
+The archive holds fifteen instances and they are not uniform. They divide by
+where the graph's weights come from:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item ten give \keyterm{coordinates} --- a \texttt{NODE\_COORD\_SECTION}
+        of one line per city, and the weights must be computed;
+  \item five give \keyterm{weights directly} --- an
+        \texttt{EDGE\_WEIGHT\_SECTION} holding the lower triangle of the
+        matrix, flattened, with \texttt{EDGE\_WEIGHT\_FORMAT:
+        LOWER\_DIAG\_ROW}.
+\end{itemize}
+
+They are not uniform in their spelling either, and this matters more than it
+looks. Some write \texttt{NAME: gr17} and others \texttt{NAME : att48}. Lines
+are padded with leading and repeated spaces, so a coordinate line may read
+\verb|   1  16.47       96.10|. Two files carry no \texttt{EOF} marker at all
+and simply stop; one ends with blank lines before it. The flattened triangle
+wraps across lines at no fixed width, so a row of the matrix and a line of the
+file have nothing to do with each other.
+
+\subsection{The question this raised}
+
+A solver needs one thing from an instance: the distance between any two
+cities. It has no use for knowing whether that number was read from the file
+or computed from a pair of coordinates. If each solver reads the file itself,
+then every solver learns every format, and each of the three methods the
+subject asks for pays the cost of the same parsing again --- and each gets it
+subtly wrong in its own way.
+
+\begin{decision}[Normalise every instance to one internal representation]
+Reading and solving are separated. One reader turns any supported file into a
+single \keyterm{lower-triangular distance matrix}, and every solver is written
+against that matrix alone. Past the reader, nothing in the program knows
+whether the instance came from coordinates or from explicit weights.
+\end{decision}
+
+The lower triangle rather than the full square, because the problem is
+symmetric: $\dist{i}{j}=\dist{j}{i}$, so half the square is redundant. It also
+happens to be the layout the explicit files already use, which means the file
+and the in-memory form share one indexing rule --- row $i$ starts at offset
+$i(i+1)/2$ --- and the explicit case becomes a copy rather than a conversion.
+
+\subsection{What it costs}
+
+Two things, both worth paying and both worth writing down.
+
+Storing only half the matrix means $\dist{i}{j}$ is not at
+\texttt{matrix[i][j]} when $j>i$; that half is simply absent. A solver that
+indexes the storage directly reads a value that was never written. So the
+matrix is not exposed as storage: access goes through one accessor that
+orders its two arguments, and no caller touches the rows.
+
+And normalising the input concentrates every format question into the reader,
+which is the right place for it --- but it also means a mistake there is
+invisible to everything downstream and corrupts every result at once. That is
+exactly what the next entry is about.

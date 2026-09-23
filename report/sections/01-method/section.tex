@@ -1,0 +1,90 @@
+% Entry 1: how the project is run and how it is recorded. Written first and
+% amended only when the working method itself changes.
+\section{How this project is run, and how it is recorded}
+\label{sec:method}
+
+\subsection{The record is the history, not this document}
+
+This document is a \keyterm{cahier de bord}: it tracks the thinking and the
+evolution of the project, not the state of the finished code. What the code
+does at any moment can be read from the code. What cannot be read from the
+code is why it looks like that rather than some other way, what was tried and
+abandoned, and which questions were open when a choice had to be made.
+
+The primary record is the \keyterm{git history}. Each commit is one subject,
+its subject line says what changed, and its body says why --- the diff already
+shows the what. Commits are therefore the fine-grained log, and each entry
+below names the commits it produced, so the two can be checked against each
+other. Anything that has no commit did not happen.
+
+\begin{decision}[Two records, one of them authoritative]
+The history carries the reasoning commit by commit. This document gathers it
+into entries a reader can follow in one sitting, and adds what a commit
+message has no room for: the measurements behind a choice, and the questions
+that were still open. Where they disagree, the history is right.
+\end{decision}
+
+\subsection{Declared use of AI}
+\label{sec:ai-use}
+
+Declared on the \keyterm{DALIA scale} v1.0 (\url{https://daliascale.org/}, CC
+BY-SA 4.0), which grades the \emph{locus of control} across three dimensions
+--- who originates the idea, who executes the work, who makes the final call
+--- rather than counting how much text a machine produced. It is
+self-declared: the scale is a transparency label, and labelling it honestly is
+the author's responsibility, not an auditor's.
+
+The scale allows different components of one work to carry different levels,
+and this project needs that, because two of its components are not at the same
+level.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Component & Ideation & Execution & Level \\
+\midrule
+The solver (\texttt{solution/}) & Human & Human & \textbf{D1} \\
+This logbook (\texttt{report/})  & Human + AI & AI & \textbf{D4} \\
+\bottomrule
+\end{tabular}
+\caption{Declared per component, as the specification permits.}
+\end{table}
+
+\keyterm{The solver is D1}, \emph{tool-assisted}. Every line of the reader was
+written by hand. AI assistance read it back and reported defects without
+rewriting them --- which is the scale's own worked example of D1, a linter
+flagging errors rather than fixing them. The findings in
+\S\ref{sec:distances} came from such a pass; the diagnosis was machine, the
+verification is reproduced there, and the code is human.
+
+\keyterm{This logbook is D4}, \emph{AI-generated, human-directed}, and saying
+otherwise would be false. The decisions it records are mine --- the shared
+repository, the normalisation to one distance matrix, the choice to raise the
+specification gap as an issue rather than bury it in a commit. But the prose
+that records them was generated, from my account of the chronology, and so
+were the commit messages in the history. Under the scale that is execution by
+AI with a human directing and approving, which is D4 and not D2.
+
+\begin{decision}[D2 is the ceiling; the logbook is a declared exception]
+\textbf{D2} --- \emph{AI-augmented}, generative assistance confined to small
+elements that do not change what the work says --- is the ceiling for the
+work that is graded: the solver, its tests, and the choice and implementation
+of the algorithms. The solver is inside it at D1 and stays there.
+
+This logbook is carved out of that ceiling deliberately, and declared at
+\textbf{D4} rather than brought down to it. The reasoning is that the two
+components are not the same kind of object. The solver is the deliverable and
+its authorship is the thing being assessed. The logbook is a record
+\emph{about} that work: its value is whether the chronology, the decisions
+and the measurements in it are true, and that is unaffected by who phrased
+them. Rewriting these entries by hand would change the declared level without
+changing a single fact in the document, which is effort spent on the label
+rather than on the work.
+
+The specification permits exactly this --- different components of one work
+carrying different badges --- and being explicit about it is the point of
+declaring at all. What is \emph{not} carved out: the decisions recorded here
+are mine, and \S\ref{sec:distances} separates the diagnosis that came from a
+review pass from the verification that was reproduced against published data.
+\end{decision}

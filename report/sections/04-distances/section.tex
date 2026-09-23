@@ -1,0 +1,101 @@
+% Entry 4: the gap found in the subject's specification while writing the
+% reader, and the evidence that settled it.
+\section{A gap in the specification of the distance}
+\label{sec:distances}
+
+\entrydate{21 September 2026}{\texttt{reader: weight functions} --- issue \#1}
+
+\subsection{How it surfaced}
+
+Writing the reader from the previous entry meant deciding, for the ten
+coordinate instances, how a pair of coordinates becomes a distance. The
+obvious answer is the Euclidean distance in the plane, and the subject gives
+no other. Re-reading it confirms this: it describes the two data layouts
+carefully, and says nothing about which function turns coordinates into
+weights. The default reading is that there is only one.
+
+The files disagree. Every instance declares a \weighttype{} in its header, and
+across the archive that field takes four values:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+\weighttype{} & What the two numbers per city mean & Files \\
+\midrule
+\texttt{EXPLICIT} & nothing --- weights are given & 5 \\
+\texttt{EUC\_2D}  & $x,y$ in the plane            & 7 \\
+\texttt{GEO}      & latitude, longitude in degrees and minutes & 2 \\
+\texttt{ATT}      & $x,y$, with a scaled pseudo-distance & 1 \\
+\bottomrule
+\end{tabular}
+\caption{The field is an instruction, not a comment. Read plainly, the subject
+implies one distance function; the archive it ships requires four.}
+\end{table}
+
+\subsection{Why it is not a detail}
+
+\texttt{GEO} is the case that cannot be waved away. Its two numbers are not a
+position in a plane at all, and the encoding is degrees-and-minutes: the value
+$16.47$ means $16^\circ 47'$, not $16.47^\circ$. Treating those as $x$ and $y$
+measures a distance across a coordinate grid that does not exist.
+
+The archive itself settles the encoding, without appeal to any outside
+document. Across the sixty coordinate values in the two \texttt{GEO}
+instances, the largest fractional part is $0.59$ and none reaches $0.60$ ---
+which is what minutes do and decimal degrees would not. Decoded as
+degrees-and-minutes, \texttt{burma14} lands between $14^\circ$ and
+$25^\circ$~N and $93^\circ$ and $98^\circ$~E, which is Myanmar, and its own
+\texttt{COMMENT} line reads \emph{14-Staedte in Burma}.
+
+\subsection{What the choice is worth, measured}
+
+Exact Held--Karp on the two small \texttt{GEO} instances, under the plain
+reading and under the great-circle function their headers call for:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Instance & Plain Euclidean & \texttt{GEO} & Published optimum \\
+\midrule
+\texttt{burma14}   & 30.88 & 3323 & 3323 \\
+\texttt{ulysses16} & 73.99 & 6859 & 6859 \\
+\bottomrule
+\end{tabular}
+\caption{The middle column reproduces the published optimum exactly; the left
+column is a number nothing can be checked against.}
+\end{table}
+
+Stronger than the lengths: solved under the great-circle function,
+Held--Karp returns the \emph{same permutation} as the published optimal tour
+for both instances --- the same cities in the same order, not merely the same
+total. Under a wrong metric it would not.
+
+This is what makes the entry worth its place. The subject asks in its
+\S2.5 for the methods to be compared on solution quality. Quality is measured
+against a reference, and the published optima are the only reference
+available. Get the distance wrong and every one of them becomes unusable, the
+program still runs, and nothing announces the problem.
+
+\subsection{Raised, not patched}
+
+\begin{openquestion}[Issue \#1 on the repository]
+The subject specifies the file layouts but not the weight function, while the
+instances it ships require four different ones. Opened as an issue rather than
+resolved quietly in a commit, because it is a question about the subject and
+the answer belongs to the teacher: implement all four and follow each file's
+own \weighttype{}, or restrict the program to the plane and accept that the
+\texttt{GEO} and \texttt{ATT} instances cannot be checked against anything.
+The first is implemented pending an answer; the second would need saying in
+the report.
+\end{openquestion}
+
+One constant is still owed a source. The great-circle function uses an Earth
+radius of $6378.388$~km, and that value comes from a widely-used reference
+implementation of the format, not from the specification: the specification
+document is hosted at Heidelberg, whose server has been returning nothing for
+the whole of this work. The measurements above cannot distinguish $6378.388$
+from the WGS-84 value $6378.137$ --- both give $3323$ --- so the digit is
+taken on the reference implementation's word until the specification can be
+read. It is noted here so that it is checked and not forgotten.
