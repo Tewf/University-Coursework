@@ -5,13 +5,36 @@ weather and snow data with SVMs, decision trees and random forests.
 
 ## State
 
-Not started. All fourteen questions are pending.
+All fourteen questions are answered in `Lab2-supervised-ml-solved.ipynb` at the
+root, committed with its output: 8 figures, one clean run top to bottom, no
+warnings left. Each question of the subject is followed by a markdown cell
+holding the answer. Ran end to end in 6 s.
+
+Three results worth the detour:
+
+- **The three-leaf tree rediscovers the thaw.** Its splits are on standardised
+  columns, so they have to be read back through the scaler — and the root split
+  lands on `16pm_temp <= 276.15 K`, which is **exactly 3.00 °C**. Nothing in the
+  fitting knew about the freezing point. The second split asks whether there was
+  any snow at all.
+- **Specifying `gamma` badly is worse than not specifying it.** The subject's
+  `gamma=0.001` scores 0.7737; sklearn's default `gamma="scale"` scores 0.8603 on
+  the same split, and a small grid reaches 0.8758.
+- **The forest does not overfit less — it fails more gracefully.** At 100 leaves
+  the train/test gap is comparable for both (+0.135 tree, +0.104 forest), but the
+  tree's test accuracy *falls* past its peak, from 0.8685 to 0.8472, while the
+  forest's climbs to 0.8864 and then flattens. Extra capacity stops helping it
+  rather than starting to hurt.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook and the staff's own worked solution. The
-lab root also carries the avalanche dataset as a CSV, the two reference
-figures the subject points at, and the archive they were unpacked from.
+`handout/` holds everything the staff distributed: the subject notebook, their
+own worked solution, the avalanche dataset, the two reference figures the subject
+embeds, and the archive it all arrived in. Nothing provided sits outside it, so
+one `.publishignore` rule covers the lot.
+
+That grouping also repaired the subject's own image links: it embeds `svm.png`
+resolved beside itself, and the file used to sit at the lab root.
 
 ## Running it
 
@@ -22,13 +45,22 @@ conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
+The answered notebook is at the root, under the `-solved` suffix that tells it
+apart from the subject it was filled from:
 
 ```bash
-cp handout/Lab2-supervised-ml.ipynb .
-jupyter lab Lab2-supervised-ml.ipynb
+jupyter lab Lab2-supervised-ml-solved.ipynb
 ```
+
+To start over from the blank subject, copy it out under that same suffix — the
+copy is what gets committed, `handout/` never changes:
+
+```bash
+cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
+```
+
+Note that the subject does not run as distributed: `plot_svm` calls
+`plt.cm.get_cmap`, removed from matplotlib in 3.9.
 
 ## Where the explanation lives
 
@@ -37,7 +69,7 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 ## Source material
 
-The lab notebook, its official solution, and the dataset it loads are by
-Nguyen Kim Thang (UGA) and are not redistributed here: see
-[NOTICE](../../../../../../NOTICE). `handout/` and the dataset stay with the
-work on the private side, and `.publishignore` keeps them out of this copy.
+The lab notebook, its official solution, the dataset it loads and the two
+reference figures are by Nguyen Kim Thang (UGA) and are not redistributed here:
+see [NOTICE](../../../../../../NOTICE). All of it lives in `handout/`, which
+`.publishignore` keeps out of this copy.
