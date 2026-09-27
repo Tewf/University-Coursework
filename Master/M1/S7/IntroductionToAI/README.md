@@ -47,24 +47,31 @@ conda env create -f environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Start a lab by copying its subject out of `handout/` and opening the copy:
+Start a lab by copying its subject out of `handout/` under the `-solved` suffix,
+and opening the copy:
 
 ```bash
 cd MachineLearning/Lab2-supervised-ml
-cp handout/Lab2-supervised-ml.ipynb .
-jupyter lab Lab2-supervised-ml.ipynb
+cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
+jupyter lab Lab2-supervised-ml-solved.ipynb
 ```
 
-That copy is the file that gets committed. The one in `handout/` never changes.
+That copy is the file that gets committed, and the suffix is what tells it apart
+from the subject it was filled from. The one in `handout/` never changes.
 
 ## Folder Structure
 
-Each lab keeps what the staff handed out in `handout/` (subject, official
-correction when one exists, and a `.txt` extraction of any PDF so it greps).
-Provided modules and datasets sit at the lab root, where the notebook expects
-them. `.publishignore` withholds all of it, so what a folder shows on GitHub is my
-work and nothing else: a README saying what it asks, in my words, and the
-completed notebook once there is one.
+Each lab keeps what the staff handed out in `handout/` — subject, official
+correction when one exists, a `.txt` extraction of any PDF so it greps, and the
+datasets and figures the notebook reads. Everything given lives there, so one
+`.publishignore` rule covers a lab; the solved notebook reads
+`handout/<file>`. The labs still to be done keep their provided files at the lab
+root, where the subject expects them, and they move in as each is taken up.
+
+What a folder shows on GitHub is then my work and nothing else: a README saying
+what it asks in my words, the `-solved` notebook once there is one, and a
+`departures-from-the-handout.local.md` recording how it differs from what the
+staff gave — withheld like every `.local.md`.
 
 ```
 IntroductionToAI/
@@ -72,11 +79,13 @@ IntroductionToAI/
 |-- MachineLearning/
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- subject, official correction
+|   |   |-- Lab1-...-solved.ipynb            <- my answers, committed with output
+|   |   |-- departures-from-the-handout.local.md
 |   |   |-- README.md            <- the ask in my words
 |   |-- Lab2-supervised-ml/
-|   |   |-- handout/
-|   |   |-- avalanche_data.csv svm.png svm0.png   <- what the notebook reads
-|   |   |-- as-downloaded.zip    <- the archive, for provenance
+|   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
+|   |   |                           as-downloaded.zip: everything given
+|   |   |-- Lab2-...-solved.ipynb
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/

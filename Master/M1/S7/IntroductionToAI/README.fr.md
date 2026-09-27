@@ -50,24 +50,32 @@ conda env create -f environment.yml
 conda activate m1ai-intro-ai
 ```
 
-On commence un TP en copiant son sujet hors de `handout/` et en ouvrant la copie :
+On commence un TP en copiant son sujet hors de `handout/` sous le suffixe
+`-solved`, et en ouvrant la copie :
 
 ```bash
 cd MachineLearning/Lab2-supervised-ml
-cp handout/Lab2-supervised-ml.ipynb .
-jupyter lab Lab2-supervised-ml.ipynb
+cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
+jupyter lab Lab2-supervised-ml-solved.ipynb
 ```
 
-Cette copie est le fichier versionné. Celui de `handout/` ne change jamais.
+Cette copie est le fichier versionné, et le suffixe est ce qui la distingue du
+sujet dont elle est partie. Celui de `handout/` ne change jamais.
 
 ## Structure du dossier
 
-Chaque TP garde ce que l'équipe a distribué dans `handout/` (sujet, correction
-officielle quand elle existe, et une extraction `.txt` de tout PDF pour qu'il
-soit greppable). Les modules fournis et les jeux de données sont à la racine du
-TP, là où le notebook les attend. `.publishignore` retient tout cela, donc ce qu'un
-dossier montre sur GitHub est mon travail et rien d'autre : un README qui dit,
-avec mes mots, ce qui est demandé, et le notebook complété dès qu'il existe.
+Chaque TP garde ce que l'équipe a distribué dans `handout/` : sujet, correction
+officielle quand elle existe, une extraction `.txt` de tout PDF pour qu'il soit
+greppable, et les jeux de données et figures que lit le notebook. Tout ce qui est
+fourni vit là, donc une seule règle `.publishignore` couvre un TP, et le notebook
+résolu lit `handout/<fichier>`. Les TP encore à faire gardent leurs fichiers
+fournis à la racine, là où le sujet les attend ; ils y entrent au moment où le TP
+est traité.
+
+Ce qu'un dossier montre alors sur GitHub est mon travail et rien d'autre : un
+README qui dit, avec mes mots, ce qui est demandé, le notebook `-solved` dès
+qu'il existe, et un `departures-from-the-handout.local.md` qui consigne ce qui
+l'écarte de ce que l'équipe a donné — retenu comme tout `.local.md`.
 
 ```
 IntroductionToAI/
@@ -75,11 +83,13 @@ IntroductionToAI/
 |-- MachineLearning/
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- sujet, correction officielle
+|   |   |-- Lab1-...-solved.ipynb            <- mes réponses, sorties comprises
+|   |   |-- departures-from-the-handout.local.md
 |   |   |-- README.md            <- la demande avec mes mots
 |   |-- Lab2-supervised-ml/
-|   |   |-- handout/
-|   |   |-- avalanche_data.csv svm.png svm0.png   <- ce que lit le notebook
-|   |   |-- as-downloaded.zip    <- l'archive, pour la provenance
+|   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
+|   |   |                           as-downloaded.zip : tout ce qui est fourni
+|   |   |-- Lab2-...-solved.ipynb
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/
