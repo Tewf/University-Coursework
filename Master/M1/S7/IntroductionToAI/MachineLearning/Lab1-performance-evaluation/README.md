@@ -4,7 +4,28 @@ Three classifiers and three baselines on the breast-cancer dataset, scored and r
 
 ## State
 
-Not started. All eleven questions are pending.
+All eleven questions are answered in `Lab1-performance-evaluation-solved.ipynb`
+at the root, committed with its output: nine figures, and one `UndefinedMetricWarning`
+left in place rather than silenced, because question 5 is about it. Each question
+of the subject is followed by a markdown cell holding the answer, so the reasoning
+sits beside the number it came from. Ran end to end in 7 s.
+
+Logistic regression wins, which is the answer to question 8: AUC 0.991 against
+0.954 for 3-NN and 0.922 for an unpruned tree. Two findings are worth the detour:
+
+- **The two constant baselines draw the same ROC curve** — two points, the
+  diagonal, AUC exactly 0.5 — although accuracy, precision and recall call them
+  opposites. A constant score induces no ranking, and a ROC curve sees nothing
+  else. Meanwhile "always cancer" scores F1 0.747, which is the case for always
+  quoting a baseline next to a metric.
+- **Stratifying the folds cuts the imbalance roughly five-fold.** Over ten folds
+  at the same seed, the largest train-test gap in positive ratio falls from 0.083
+  to 0.015, and the fold test ratios tighten from 0.579-0.702 onto 0.614-0.632.
+
+One correction to the subject, recorded in the notebook: `dataset.target_names` is
+`['malignant' 'benign']`, so class 1 is the *benign* one, and the 62.7 % are benign
+tumours. No number changes, since the metrics only need a fixed positive class, but
+the baseline the subject calls "always cancer" in fact always answers "harmless".
 
 ## What the handout provides
 
@@ -21,12 +42,18 @@ conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
+The answered notebook is at the root, under the `-solved` suffix that tells it
+apart from the subject it was filled from:
 
 ```bash
-cp handout/Lab1-performance-evaluation.ipynb .
-jupyter lab Lab1-performance-evaluation.ipynb
+jupyter lab Lab1-performance-evaluation-solved.ipynb
+```
+
+To start over from the blank subject, copy it out under that same suffix — the
+copy is what gets committed, `handout/` never changes:
+
+```bash
+cp handout/Lab1-performance-evaluation.ipynb Lab1-performance-evaluation-solved.ipynb
 ```
 
 ## Where the explanation lives
