@@ -5,10 +5,9 @@ two measured against each other.
 
 ## State
 
-In progress. The reader that turns any supported instance into one
-lower-triangular distance matrix is being written and does not compile yet;
-no solver exists. How the distances are defined is
-[issue #1](https://github.com/Tewf/TSP/issues/1), still open.
+In progress. The reader turns any provided instance into one
+lower-triangular distance matrix, with each file's own distance function
+([issue #1](https://github.com/Tewf/TSP/issues/1)); no solver exists yet.
 
 ## What the handout provides
 
