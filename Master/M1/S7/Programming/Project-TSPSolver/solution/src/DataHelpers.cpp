@@ -19,6 +19,12 @@ struct InstanceHeader {
     std::string dataSection;   // the keyword that ends the specification part
 };
 
+// One city of a NODE_COORD_SECTION.
+struct City {
+    double x = 0;
+    double y = 0;
+};
+
 // `text` without the spaces, tabs and carriage returns at either end.
 std::string trim(const std::string& text) {
     const std::string blanks = " \t\r";
@@ -76,6 +82,50 @@ DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int dimension) {
     return matrix;
 }
 
+// Reads the `dimension` lines of a NODE_COORD_SECTION. The index at the
+// start of each line is skipped: in the provided files it is always 1, 2, ...
+std::vector<City> readCities(std::ifstream& file, int dimension) {
+    std::vector<City> cities;
+    for (int i = 0; i < dimension; i++) {
+        int index = 0;
+        City city;
+        if (!(file >> index >> city.x >> city.y)) {
+            throw std::runtime_error("NODE_COORD_SECTION has fewer cities than DIMENSION");
+        }
+        cities.push_back(city);
+    }
+    return cities;
+}
+
+// EUC_2D, spec section 2.1: the straight-line distance, rounded to the
+// nearest integer.
+int euclideanDistance(City a, City b) {
+    double dx = a.x - b.x;
+    double dy = a.y - b.y;
+    return static_cast<int>(std::round(std::sqrt(dx * dx + dy * dy)));
+}
+
+// The distance between two different cities, as `weightType` defines it.
+int distanceBetweenCities(City a, City b, const std::string& weightType) {
+    if (weightType == "EUC_2D") {
+        return euclideanDistance(a, b);
+    }
+    throw std::runtime_error("unsupported EDGE_WEIGHT_TYPE: " + weightType);
+}
+
+// Fills the lower triangle from coordinates, 0 on the diagonal.
+DistanceMatrix computeDistances(const std::vector<City>& cities, const std::string& weightType) {
+    int dimension = static_cast<int>(cities.size());
+    DistanceMatrix matrix(dimension);
+    for (int row = 0; row < dimension; row++) {
+        for (int column = 0; column < row; column++) {
+            matrix[row].push_back(distanceBetweenCities(cities[row], cities[column], weightType));
+        }
+        matrix[row].push_back(0);
+    }
+    return matrix;
+}
+
 }  // namespace
 
 DistanceMatrix readDistanceMatrix(const std::string& instancePath) {
@@ -95,7 +145,8 @@ DistanceMatrix readDistanceMatrix(const std::string& instancePath) {
         }
         return readLowerDiagonalRows(file, header.dimension);
     }
-    throw std::runtime_error("NODE_COORD_SECTION is not supported yet");
+    std::vector<City> cities = readCities(file, header.dimension);
+    return computeDistances(cities, header.weightType);
 }
 
 int distanceBetween(const DistanceMatrix& matrix, int a, int b) {

@@ -5,9 +5,11 @@
 // being optional, then a data part. Only three keywords matter here:
 // DIMENSION, the number of cities n; EDGE_WEIGHT_TYPE; and EDGE_WEIGHT_FORMAT.
 // The subject asks for every format in the provided archive, which comes to
-// two data parts. Only the second is read so far:
+// two data parts, and nothing more is supported:
 //
-//   - NODE_COORD_SECTION: one `<index> <x> <y>` line per city, not yet read.
+//   - NODE_COORD_SECTION: one `<index> <x> <y>` line per city, in order.
+//     The distance is the one EDGE_WEIGHT_TYPE names, as section 2 of the
+//     spec defines it: EUC_2D (2.1).
 //   - EDGE_WEIGHT_SECTION, with EDGE_WEIGHT_TYPE: EXPLICIT and
 //     EDGE_WEIGHT_FORMAT: LOWER_DIAG_ROW: n(n+1)/2 integer weights, row by
 //     row, wrapped over lines of any length.
