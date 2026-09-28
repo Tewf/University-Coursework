@@ -68,9 +68,9 @@ CMake trees and `report/.gitignore` the LaTeX droppings.
 |---|---|
 | `solution/` | the C++ project: library in `src/`, programs in `apps/`, tests in `tests/` |
 | `report/` | the logbook, one folder per entry — `make` builds `main.pdf` |
-| `handout/` | the subject |
-| `TSP-instances/` | the provided instances |
-| `instance_generator.py` | the provided generator for making more |
+| `handout/` | the subject and the TSPLIB 95 format specification, each with a greppable `.txt` |
+| `provided-files/` | what the course gave, as downloaded: the instances archive, the generator, the tour checker |
+| `solution/TSP-instances/` | the provided instances, unpacked where the code reads them |
 
 Open questions are issues on the repository rather than remarks in a commit,
 so that the answer arrives somewhere both of us will find it.

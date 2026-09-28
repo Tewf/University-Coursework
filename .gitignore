@@ -1,5 +1,5 @@
 # Generated output for the project as a whole. Two things are deliberately
-# NOT here: TSP-instances.zip and TSP-instances/ are the provided data and
+# NOT here: provided-files/ and solution/TSP-instances/ are the provided data and
 # belong in the repository, and handout/ stays too -- this repository is the
 # private one, where the work lives in full.
 #
@@ -22,7 +22,7 @@
 /TSPsolver.zip
 /TSPsolver.tar.gz
 
-# instance_generator.py
+# The provided Python scripts in provided-files/
 __pycache__/
 *.py[cod]
 
