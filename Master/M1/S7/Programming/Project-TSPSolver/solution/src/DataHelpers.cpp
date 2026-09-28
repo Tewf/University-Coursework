@@ -1,6 +1,4 @@
-// the functions that given any txt file will return, a lower triangular distance matrix
-// the distance matrix is a square matrix where the element at row i and column j represents the
-// distance between node(city) i and node(city) j
+// The contract, formats and sources are in include/DataHelpers.h.
 #include <cmath>
 #include <fstream>
 #include <iostream>
