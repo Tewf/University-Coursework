@@ -105,15 +105,47 @@ int euclideanDistance(City a, City b) {
     return static_cast<int>(std::round(std::sqrt(dx * dx + dy * dy)));
 }
 
+// A GEO coordinate, written DDD.MM (degrees, then minutes), in radians.
+// The spec takes the degrees with nint(), but that would read 39.57 as
+// 40 degrees minus 43 minutes; the integer part is what the published
+// optima were computed with (see the commit adding GEO for the check).
+double geographicalToRadians(double degreesAndMinutes) {
+    const double pi = 3.141592;  // the spec's value, not M_PI
+    int degrees = static_cast<int>(degreesAndMinutes);
+    double minutes = degreesAndMinutes - degrees;
+    return pi * (degrees + 5.0 * minutes / 3.0) / 180.0;
+}
+
+// GEO, spec section 2.4: the distance in kilometres between two points on
+// a sphere the size of the Earth, x being the latitude and y the longitude.
+int geographicalDistance(City a, City b) {
+    const double earthRadius = 6378.388;  // kilometres, the spec's value
+    double latitudeA = geographicalToRadians(a.x);
+    double longitudeA = geographicalToRadians(a.y);
+    double latitudeB = geographicalToRadians(b.x);
+    double longitudeB = geographicalToRadians(b.y);
+
+    double q1 = std::cos(longitudeA - longitudeB);
+    double q2 = std::cos(latitudeA - latitudeB);
+    double q3 = std::cos(latitudeA + latitudeB);
+    double angle = std::acos(0.5 * ((1.0 + q1) * q2 - (1.0 - q1) * q3));
+    return static_cast<int>(earthRadius * angle + 1.0);
+}
+
 // The distance between two different cities, as `weightType` defines it.
 int distanceBetweenCities(City a, City b, const std::string& weightType) {
     if (weightType == "EUC_2D") {
         return euclideanDistance(a, b);
     }
+    if (weightType == "GEO") {
+        return geographicalDistance(a, b);
+    }
     throw std::runtime_error("unsupported EDGE_WEIGHT_TYPE: " + weightType);
 }
 
-// Fills the lower triangle from coordinates, 0 on the diagonal.
+// Fills the lower triangle from coordinates. The diagonal is set to 0 by
+// hand: the GEO formula only holds for two different cities, and would
+// give 1 kilometre from a city to itself.
 DistanceMatrix computeDistances(const std::vector<City>& cities, const std::string& weightType) {
     int dimension = static_cast<int>(cities.size());
     DistanceMatrix matrix(dimension);
