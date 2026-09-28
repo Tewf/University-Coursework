@@ -132,6 +132,19 @@ int geographicalDistance(City a, City b) {
     return static_cast<int>(earthRadius * angle + 1.0);
 }
 
+// ATT, spec section 2.5: a "pseudo-Euclidean" distance, the straight-line
+// distance divided by sqrt(10) and rounded up.
+int pseudoEuclideanDistance(City a, City b) {
+    double dx = a.x - b.x;
+    double dy = a.y - b.y;
+    double distance = std::sqrt((dx * dx + dy * dy) / 10.0);
+    int rounded = static_cast<int>(std::round(distance));
+    if (rounded < distance) {
+        return rounded + 1;
+    }
+    return rounded;
+}
+
 // The distance between two different cities, as `weightType` defines it.
 int distanceBetweenCities(City a, City b, const std::string& weightType) {
     if (weightType == "EUC_2D") {
@@ -139,6 +152,9 @@ int distanceBetweenCities(City a, City b, const std::string& weightType) {
     }
     if (weightType == "GEO") {
         return geographicalDistance(a, b);
+    }
+    if (weightType == "ATT") {
+        return pseudoEuclideanDistance(a, b);
     }
     throw std::runtime_error("unsupported EDGE_WEIGHT_TYPE: " + weightType);
 }
