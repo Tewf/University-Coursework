@@ -7,9 +7,10 @@ under `-Wall -Wextra -Wpedantic -Werror`. Started from the course's
 
 ## State
 
-The reader is being written and **does not compile yet**. Nothing in `apps/`
-or `tests/` exists, so there is no `TSPsolver` and no `tests` program. What
-the distances should be is [issue #1](https://github.com/Tewf/TSP/issues/1).
+The reader compiles and handles every instance in the archive: explicit
+weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
+([issue #1](https://github.com/Tewf/TSP/issues/1)). Nothing in `apps/` or
+`tests/` exists yet, so there is no `TSPsolver` and no `tests` program.
 
 ## Layout
 
