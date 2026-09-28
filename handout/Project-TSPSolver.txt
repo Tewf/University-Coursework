@@ -52,136 +52,162 @@ tionally intensive exact methods that find the optimal solution with exponential
 
 
                                                                                       1
-  bash build-TSPsolver.sh                                                              Specification part
+  bash build-TSPsolver.sh                                                               Specification part
 
-   This command compiles the project into a build subfolder which you contain          All entries in this section follow the format:
-the main executable TSPsolver and the test executable tests.                                 <keyword> : <value>
+   This command compiles the project into a build subfolder which you contain           All entries in this section follow the format:
+the main executable TSPsolver and the test executable tests.                                  <keyword> : <value>
 
-2.1.2     Basic usage                                                                  Every file contains at least the following entries: NAME, TYPE, and DIMENSION.
-                                                                                       These refer, respectively, to the instance name, the problem type (which, in our
-The TSPsolver executable takes two mandatory positional arguments:                     case, is always TSP), and the number of vertices.
- • The relative path to the instance file                                                  The data section begins with a keyword indicating the representation of the
-                                                                                       instance data. The end of the data section is marked by the keyword EOF, which
- • The relative path to the output file                                                also signifies the end of the file. For this project, we consider only two data
-                                                                                       representations.
+2.1.2     Basic usage                                                                   Every file contains at least the following entries: NAME, TYPE, and DIMENSION.
+                                                                                        These refer, respectively, to the instance name, the problem type (which, in our
+The TSPsolver executable takes two mandatory positional arguments:                      case, is always TSP), and the number of vertices.
+ • The relative path to the instance file                                                   The data section begins with a keyword indicating the representation of the
+                                                                                        instance data. The end of the data section is marked by the keyword EOF, which
+ • The relative path to the output file                                                 also signifies the end of the file. For this project, we consider only two data
+                                                                                        representations.
    After compilation, running the following command should run the solver with
 the default method on the specified instance and write the resulting tour to the
-                                                                                       Node Coordinates In this format, the data is represented as a list of 2D
+                                                                                        Node Coordinates In this format, the data is represented as a list of 2D
 output file:
-                                                                                       coordinates. The data section starts with the keyword NODE_COORD_SECTION.
-  ./build/TSPsolver <instance_path> <output_path>                                      Each line is formatted as:
-                                                                                             <index> <x_coordinate> <y_coordinate>
+                                                                                        coordinates. The data section starts with the keyword NODE_COORD_SECTION.
+  ./build/TSPsolver <instance_path> <output_path>                                       Each line is formatted as:
+                                                                                              <index> <x_coordinate> <y_coordinate>
 2.1.3     Selecting the solving method
-                                                                                       Here, <index> is an integer, and <x_coordinate> and <y_coordinate> are
-The TSPsolver executable also accepts an optional argument -m, to choose the           floating-point numbers.
-solving method. At minimum, the following options must be available:
- • trivial : first trivial method                                                      Lower Triangle of the Weight Matrix In this format, the data is repre-
-                                                                                       sented by the lower triangle of the graph’s weight matrix. The data section
- • held-karp : Held-Karp dynamic programming method                                    starts with the keyword EDGE_WEIGHT_SECTION, and the specification part must
-                                                                                       include the entry EDGE_WEIGHT_FORMAT: LOWER_DIAG_ROW. All weights are inte-
-At least another method of your choice should also be implemented. More details        gers, and the triangular matrix is flattened into a list of coefficients. The matrix
-on the algorithms are provided in section 2.4. With the algorithm option, the          structure can be reconstructed using the size specified by the DIMENSION entry.
-usage is the following:
+                                                                                        Here, <index> is an integer, and <x_coordinate> and <y_coordinate> are
+The TSPsolver executable also accepts an optional argument -m, to choose the            floating-point numbers.
+solving method. At minimum, the following options must be available:                        Instances in this format use by default the Euclidean distance to compute
+                                                                                        the weight of the edges. However, different distance metrics can be specified in
+ • trivial : first trivial method
+                                                                                        the EDGE_WEIGHT_TYPE entry. See the TSPlib documentation to have the exact
+ • held-karp : Held-Karp dynamic programming method                                     definitions of the different distance metrics.
 
-  ./build/TSPsolver <instance_path> <output_path> -m <algorithm>                       2.3     Solution files
-                                                                                       The solution files are also composed of a specification part and a data part. The
-2.1.4     Running the tests                                                            specification part is always as follows:
-The following command should run all the tests:
-                                                                                         NAME : <name>
-  ./build/tests                                                                          TYPE : TOUR
-                                                                                         DIMENSION : <number of cities>
-2.2     Instance files                                                                     The data part is delimited by the keyword TOUR_SECTION. The tour is de-
-We provide a set of problem instances of various sizes in the archive                  scribed as a permutation list, representing the order in which vertices are visited
-TSP-instances.tar.gz. These instances are sourced from TSPlib1 , a public              in the tour. The index in the list corresponds to the position in the tour, and
-library of sample instances for the Traveling Salesman Problem (TSP) and re-           the value at each index is the vertex to be visited at that step. We add the
-lated problems. The complete specifications of the file format are available at:       delimiter -1 at the end of the permutation list, and then the keyword EOF to
-http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp95.pdf.                       denote the end of the file.
-    While we do not expect your program to support every data format available             For instance, assume that we have the following file:
-in TSPlib, it should support all file formats included in the provided archive.
-Each file is composed of a specification part and a data part.                           NAME : example.tour
-                                                                                         TYPE : TOUR
+At least another method of your choice should also be implemented. More details         Lower Triangle of the Weight Matrix In this format, the data is repre-
+on the algorithms are provided in section 2.4. With the algorithm option, the           sented by the lower triangle of the graph’s weight matrix. The data section
+usage is the following:                                                                 starts with the keyword EDGE_WEIGHT_SECTION, and the specification part must
+                                                                                        include the entry EDGE_WEIGHT_FORMAT: LOWER_DIAG_ROW. All weights are inte-
+  ./build/TSPsolver <instance_path> <output_path> -m <algorithm>
+                                                                                        gers, and the triangular matrix is flattened into a list of coefficients. The matrix
+                                                                                        structure can be reconstructed using the size specified by the DIMENSION entry.
+2.1.4     Running the tests
+The following command should run all the tests:                                         2.3     Solution files
+
+  ./build/tests                                                                         The solution files are also composed of a specification part and a data part. The
+                                                                                        specification part is always as follows:
+2.2     Instance files                                                                    NAME : <name>
+We provide a set of problem instances of various sizes in the archive                     TYPE : TOUR
+TSP-instances.tar.gz. These instances are sourced from TSPlib1 , a public li-             DIMENSION : <number of cities>
+brary of sample instances for the Traveling Salesman Problem (TSP) and related
+problems. The complete specifications of the file format are available at: https:           The data part is delimited by the keyword TOUR_SECTION. The tour is de-
+//comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tsp95.pdf.                         scribed as a permutation list, representing the order in which vertices are visited
+   While we do not expect your program to support every data format available           in the tour. The index in the list corresponds to the position in the tour, and
+in TSPlib, it should support all file formats included in the provided archive.         the value at each index is the vertex to be visited at that step. We add the
+Each file is composed of a specification part and a data part.                          delimiter -1 at the end of the permutation list, and then the keyword EOF to
+                                                                                        denote the end of the file.
   1
-      http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/                             DIMENSION : 5
+      https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/                               For instance, assume that we have the following file:
 
 
-                                                                                   2
-  1                                                                                            The function c(vi , S) can be computed for any subset of vertices S ⊆ V \{v1 }
-  3                                                                                         and any vertex vi ∈ S using the following Bellman equation:
-  5
+                                                                                    2
+  NAME : example.tour                                                                          The function c(vi , S) can be computed for any subset of vertices S ⊆ V \{v1 }
+  TYPE : TOUR                                                                               and any vertex vi ∈ S using the following Bellman equation:
+  DIMENSION : 5
                                                                                                                         w(v1 , vi )                                         if |S| = 1
                                                                                                                     
-  2                                                                                                  c (vi , S) =
-  4                                                                                                                     minvj ∈S\{vi } {c (vj , S \ {vi }) + w(vj , vi )}   otherwise
-  -1
-  EOF                                                                                           This equation allows us to build up the solution incrementally, computing
-                                                                                            the shortest paths for increasingly larger subsets of vertices until we obtain the
-     The corresponding tour is 1 → 3 → 5 → 2 → 4 → 1 (returning to the start).              full tour. The resulting algorithm is as follows:
+  1                                                                                                  c (vi , S) =
+  3                                                                                                                     minvj ∈S\{vi } {c (vj , S \ {vi }) + w(vj , vi )}   otherwise
+  5
+  2                                                                                             This equation allows us to build up the solution incrementally, computing
+  4                                                                                         the shortest paths for increasingly larger subsets of vertices until we obtain the
+  -1                                                                                        full tour. The resulting algorithm is as follows:
+  EOF
+                                                                                            Algorithm 1 Held-Karp Algorithm for TSP
+     The corresponding tour is 1 → 3 → 5 → 2 → 4 → 1 (returning to the start).               1: Let n be the number of vertices
+                                                                                             2: for k = 2 to n do
+2.4     Algorithms                                                                           3:   c(k, {k}) = w(1, k)
+                                                                                             4: end for
+2.4.1    Trivial method                                                                      5: for m = 2 to n do
+The purpose of the trivial method is to test that everything is in place and                 6:   for all S ⊆ {2 . . . n}, |S| = m do
+working before implementing more complex methods. It simply returns the                      7:      for all k ∈ S do
+tour consisting of the vertices sorted by there indices.                                     8:        c(k, S) = mini∈S\{k} (c(i, S \ {k}) + d(i, k))
+   For example, for the following instance:                                                  9:      end for
+                                                                                            10:    end for
+NAME: example.tsp                                                                           11: end for
+TYPE: TSP                                                                                   12: opt = mink̸=1 {C(k, {2 . . . n}) + d(k, 1)}
+DIMENSION: 5                                                                                13: return opt
+NODE_COORD_SECTION
+1 565.0 575.0                                                                                  This algorithm has a time complexity of O(n2 2n ) and a space complexity
+2 25.0 185.0                                                                                O(n2n ), as it requires to store the value of c(k, S) for every vertex k and subset
+3 345.0 750.0                                                                               S. In order to retrieve the optimal tour, it is necessary to backtrack in the
+4 945.0 685.0                                                                               dynamic programming table.
+5 845.0 655.0
 
-2.4     Algorithms                                                                          Algorithm 1 Held-Karp Algorithm for TSP
-                                                                                             1: Let n be the number of vertices
-2.4.1    Trivial method                                                                      2: for k = 2 to n do
-The purpose of the trivial method is to test that everything is in place and                 3:   c(k, {k}) = w(1, k)
-working before implementing more complex methods. It simply returns the                      4: end for
-tour consisting of the vertices sorted by there indices.                                     5: for m = 2 to n do
-   For example, for the following instance:                                                  6:   for all S ⊆ {2 . . . n}, |S| = m do
-                                                                                             7:      for all k ∈ S do
-NAME: example.tsp                                                                            8:        c(k, S) = mini∈S\{k} (c(i, S \ {k}) + d(i, k))
-TYPE: TSP                                                                                    9:      end for
-DIMENSION: 5                                                                                10:    end for
-NODE_COORD_SECTION                                                                          11: end for
-1 565.0 575.0                                                                               12: opt = mink̸=1 {C(k, {2 . . . n}) + d(k, 1)}
-2 25.0 185.0                                                                                13: return opt
-3 345.0 750.0
-4 945.0 685.0                                                                                  This algorithm has a time complexity of O(n2 2n ) and a space complexity
-5 845.0 655.0                                                                               O(n2n ), as it requires to store the value of c(k, S) for every vertex k and subset
-                                                                                            S. In order to retrieve the optimal tour, it is necessary to backtrack in the
-     The trivial method should return the following tour: 1 → 2 → 3 → 4 → 5 →               dynamic programming table.
-1.
-                                                                                            2.4.3     Other algorithms
-2.4.2    Held-Karp algorithm
-                                                                                            You are expected to implement at least one additional algorithm beyond the
-The Held-Karp algorithm is currently the most efficient exact method for solving            required ones. You are welcome to design your own method. Your work will
-the TSP, and it is based on dynamic programming. Since a tour is symetric                   be assessed on the quality of your implementation and design choices,
-object, we can arbitrarily fix v1 as the starting vertex without loss of generality.        not on how competitive your algorithm is. Before you start coding, discuss your
-    We define the function c(vi , S) as the length of the shortest path between v1          idea with your teacher.
-and another vertex vi visiting each vertex in the subset S ⊆ V exactly once.
-    Using this function, the length of the shortest tour can be expressed as                      Alternatively, you can try to implement some state-of-the-art heuristics such
-follows:                                                                                    as:
-                                                                                              • 2-OPT : Start with an initial feasible solution, then iteratively improve it
-               OP T = minvi ∈V \{v1 } {c (vi , V \ {v1 }) + w(vi , v1 )}                        by swapping pairs of vertices until no further improvements are possible.
-    Indeed, c (v, V \ {v1 }) represents the length of the shortest path going from v1         • Metaheuristics such Ant Colony Optimization, Simulated Annealing, Ge-
-to v passing through every other vertex of the graph exactly once. To complete                  netic Algorithm . . .
-the tour, we simply return to v1 from vi .
-                                                                                            This list is non-exhaustive, This list is not exhaustive. For more ideas,
-                                                                                            see the TSP wikipedia page: https://en.wikipedia.org/wiki/Travelling_
-                                                                                            salesman_problem.
+     The trivial method should return the following tour: 1 → 2 → 3 → 4 → 5 →               2.4.3     Other algorithms
+1.                                                                                          You are expected to implement at least one additional algorithm beyond the
+                                                                                            required ones. You are welcome to design your own method. Your work will
+2.4.2    Held-Karp algorithm                                                                be assessed on the quality of your implementation and design choices,
+                                                                                            not on how competitive your algorithm is. Before you start coding, discuss your
+The Held-Karp algorithm is currently the most efficient exact method for solving            idea with your teacher.
+the TSP, and it is based on dynamic programming. Since a tour is symetric
+object, we can arbitrarily fix v1 as the starting vertex without loss of generality.              Alternatively, you can try to implement some state-of-the-art heuristics such
+    We define the function c(vi , S) as the length of the shortest path between v1          as:
+and another vertex vi visiting each vertex in the subset S ⊆ V exactly once.                  • 2-OPT : Start with an initial feasible solution, then iteratively improve it
+    Using this function, the length of the shortest tour can be expressed as                    by swapping pairs of vertices until no further improvements are possible.
+follows:
+                                                                                              • Metaheuristics such Ant Colony Optimization, Simulated Annealing, Ge-
+               OP T = minvi ∈V \{v1 } {c (vi , V \ {v1 }) + w(vi , v1 )}                        netic Algorithm . . .
+    Indeed, c (v, V \ {v1 }) represents the length of the shortest path going from v1       This list is non-exhaustive, This list is not exhaustive. For more ideas,
+to v passing through every other vertex of the graph exactly once. To complete              see the TSP wikipedia page: https://en.wikipedia.org/wiki/Travelling_
+the tour, we simply return to v1 from vi .                                                  salesman_problem.
 
 
                                                                                         3
-2.5     Performance evaluation
-You are expected to evaluate and compare the performance of the implemented
+2.5     Performance evaluation                                                               • Performance evaluation (10%): The report should include an evaluation
+                                                                                               of the implemented algorithms, including execution time, solution quality,
+You are expected to evaluate and compare the performance of the implemented                    and scalability.
 algorithms. This can take various forms, such as:
-    • Measuring the execution time of each algorithm on different instances.
+    • Measuring the execution time of each algorithm on different instances.                A program that does not compile, does not run or does not support the basic
+                                                                                         commands described in the specifications will be heavily penalized.
     • Comparing the quality of the solutions obtained by each algorithm (i.e.,
-      the length of the tour).
-    • Analyzing the scalability of each algorithm as the size of the instances
-      increases.
-    • Analyzing the behavior of the algorithms on specific instances using visu-
-      alizations tools.
-You can use the provided instances and also create your own instances to
-test the algorithms under different conditions. We provide a Python script
+      the length of the tour).                                                           3.2     Report
+    • Analyzing the scalability of each algorithm as the size of the instances           The report should be a PDF document that documents the project. It should
+      increases.                                                                         include:
+    • Analyzing the behavior of the algorithms on specific instances using visu-             • A chronological documentation of your process over the course of the
+      alizations tools.                                                                        project, including any challenges you faced and how you overcame them,
+You can use the provided instances and also create your own instances to                       your reflections on the project, your use the tools and libraries, your use of
+test the algorithms under different conditions. We provide a Python script                     AI tools, etc.
 instance_generator.py that generates random TSP instances. Feel free to
+                                                                                             • A list of the implemented features, with a more detailed description for any
 modify it to create instances that suit your testing needs.
+                                                                                               feature that is not part of the specifications.
     The results of your performance evaluation should be documented in a re-
-port or a notebook, including any relevant figures, graphs or tables to illustrate
+port or a notebook, including any relevant figures, graphs or tables to illustrate           • An explanation of your design choices and the structure of your code.
 your findings.
+                                                                                             • A performance evaluation of the implemented algorithms, including execu-
+3     Project progression and assessment method                                                tion time, solution quality, and scalability.
 
-3     Project progression and assessment method
-
-
-
-
-                                            Université Grenoble Alpes – UFR IM2AG
+                                                                                         3.3     Defense
+The project’s key milestones are summarized in the table below:
+                                                                                         The project defense will be a 15-minute discussion with your teacher, including
+                                                                                         a demonstration of your program and a question-and-answer session.
+       Milestone            Deadline        Deliverables
+       Project start      September 21st    Register your project pair on                4     Use of AI tools
+                                            Caséine
+    Mid-term checkpoint    October 18rd     Submit a working version of your             The use of AI tools is allowed under the following conditions:
+                                            code supporting the trivial method
+      Final submission    November 15th     Submit the final version of your                 • The use of AI tools is allowed as an assistance in the coding process, but
+                                            code and a report detailling the fea-              may not be used as a substitute for your own work.
+                                            tures of the project
+      Project defense     November 23rd     Present your project (15 minutes)                • It is not allowed for the generation of the report, which must be written by
+                                            to the jury and answer questions                   the students themselves.
+                                                                                             • Any use of AI tools must be clearly documented in the report.
+3.1     Project assessment
+                                                                                             • Any part of the code that is (even partially) generated by an AI tool must
+The project will be assessed based on the following criteria:                                  be clearly indicated in the code with a comment specifying the tool used
+    • Correctness and completeness of the implementation (40%): The                            and the date of generation.
+      delivered code works correctly and exactly meets the specifications listed             • We ask you to self-report your use of AI tools based on the DALIA scale :
+      in section 2.                                                                            https://daliascale.org/. D4 level and above is not acceptable.
+    • Project quality and design (50%): The project is well-structured, with
+      clear and maintainable code. The design choices are justified and docu-
+      mented in the report.                                                                                                            Université Grenoble Alpes – UFR IM2AG
 
 
 
