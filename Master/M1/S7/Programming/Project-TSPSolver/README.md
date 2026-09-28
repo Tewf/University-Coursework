@@ -12,14 +12,19 @@ no solver exists. How the distances are defined is
 
 ## What the handout provides
 
-Unpacked in place, so this folder reads as a working project rather than an
-archive beside a drop zone. Neither is redistributed here — see Source
-material below.
+Kept as downloaded in `provided-files/`, so the project root holds only our
+work. None of it is redistributed here — see Source material below.
 
-- `instance_generator.py`
-- `TSP-instances.zip`, unpacked into `solution/TSP-instances/coord/` and
-  `solution/TSP-instances/lower_diag/`, where the build and the tests reach
-  them by a path that does not climb out of the project
+- `provided-files/instance_generator.py`, for making more instances
+- `provided-files/check_tour.py`, which sends an instance and a tour to the
+  course's checker API; it answers only from the university network or VPN
+- `provided-files/TSP-instances.zip`, unpacked into
+  `solution/TSP-instances/coord/` and `solution/TSP-instances/lower_diag/`,
+  where the build and the tests reach them by a path that does not climb out
+  of the project
+
+`handout/` holds the subject and the TSPLIB 95 format specification it cites
+(`tsplib95.pdf`), each beside a `.txt` extraction that makes it greppable.
 
 ## Running it
 
@@ -51,9 +56,8 @@ Done with a partner; the folder is also a repository of its own, shared with the
 
 ## Source material
 
-The subject and `instance_generator.py` are by E. Foussard (UGA) and are **not
-redistributed here**: see [NOTICE](../../../../../NOTICE). It sits in
-`handout/`, the PDF beside the `.txt` extraction that makes it greppable, and
-`.publishignore` keeps that whole directory, `instance_generator.py`, and
-`TSP-instances/` out of this copy. The TSPLIB instances themselves belong
+The subject and the provided scripts are by E. Foussard (UGA) and are **not
+redistributed here**: see [NOTICE](../../../../../NOTICE). `.publishignore`
+keeps `handout/` (the subject and Reinelt's TSPLIB 95 specification),
+`provided-files/` and `TSP-instances/` out of this copy. The TSPLIB instances themselves belong
 to their original authors and are cited, not claimed.
