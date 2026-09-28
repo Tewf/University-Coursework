@@ -149,23 +149,25 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/*.parquet
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier
-# ajouté par le binôme reste retenu tant qu'aucune règle ne le nomme. handout/,
-# data/ et .dat sont refusés à nouveau à l'intérieur.
+# ajouté par le binôme reste retenu tant qu'aucune règle ne le nomme. Le code
+# vit sous solution/. handout/, provided-files/, data/ et .dat sont refusés à
+# nouveau à l'intérieur.
 Master/M1/S7/Programming/Project-TSPSolver/**
 !Master/M1/S7/Programming/Project-TSPSolver/**/
 !Master/M1/S7/Programming/Project-TSPSolver/README.md
-!Master/M1/S7/Programming/Project-TSPSolver/src/**
-!Master/M1/S7/Programming/Project-TSPSolver/include/**
-!Master/M1/S7/Programming/Project-TSPSolver/tests/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/src/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/apps/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/include/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/tests/**
 !Master/M1/S7/Programming/Project-TSPSolver/notebooks/**
-!Master/M1/S7/Programming/Project-TSPSolver/CMakeLists.txt
+!Master/M1/S7/Programming/Project-TSPSolver/solution/CMakeLists.txt
 !Master/M1/S7/Programming/Project-TSPSolver/environment.yml
 !Master/M1/S7/Programming/Project-TSPSolver/pyproject.toml
 !Master/M1/S7/Programming/Project-TSPSolver/*.py
 Master/M1/S7/Programming/Project-TSPSolver/**/handout/
 Master/M1/S7/Programming/Project-TSPSolver/**/data/
 Master/M1/S7/Programming/Project-TSPSolver/**/*.dat
-Master/M1/S7/Programming/Project-TSPSolver/instance_generator.py
+Master/M1/S7/Programming/Project-TSPSolver/provided-files/
 
 # Projet data mining, même règle, même dépôt en binôme (voir PRIVATE.md).
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
