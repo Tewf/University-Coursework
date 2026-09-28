@@ -14,8 +14,9 @@ somebody can read.
 | Folder | Problem | Solved with | Provided |
 |---|---|---|---|
 | [Lab1-pandas-taxi-data/](Lab1-pandas-taxi-data/) | 200 000 New York taxi trips: load the Parquet, mask out the impossible rows, derive duration and pickup hour, group and plot | pandas, NumPy, matplotlib | subject notebook, the Parquet sample |
-
-Later weeks are added as they are taught.
+| [Lab2-duckdb-sql-taxi-data/](Lab2-duckdb-sql-taxi-data/) | Build a feature table with joins on the taxi data and taxi zone lookup, check it with anti-joins, compute window functions, and sample | DuckDB, SQL | subject notebook, both datasets |
+| [Lab3-web-api-open-library/](Lab3-web-api-open-library/) | Write a network-aware client that retries with backoff, paginate Open Library, and store the dataset with an acquisition log | requests, pandas, Parquet | subject notebook, recorded fixtures for offline |
+| [Lab4-web-scraping-books/](Lab4-web-scraping-books/) | Parse listing pages into rows, follow next-page links, fetch detail pages, and store both in Parquet | BeautifulSoup, pandas, Parquet | subject notebook, recorded fixtures for offline |
 
 ## The project
 

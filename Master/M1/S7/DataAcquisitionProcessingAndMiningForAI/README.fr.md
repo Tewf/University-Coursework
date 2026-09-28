@@ -15,8 +15,9 @@ un résultat de fouille lisible par quelqu'un d'autre.
 | Dossier | Problème | Résolu avec | Fourni |
 |---|---|---|---|
 | [Lab1-pandas-taxi-data/](Lab1-pandas-taxi-data/) | 200 000 courses de taxi new-yorkais : charger le Parquet, masquer les lignes impossibles, dériver durée et heure de prise en charge, agréger et tracer | pandas, NumPy, matplotlib | notebook sujet, l'échantillon Parquet |
-
-Les semaines suivantes s'ajoutent au fur et à mesure.
+| [Lab2-duckdb-sql-taxi-data/](Lab2-duckdb-sql-taxi-data/) | Construire une table de variables avec des jointures sur les données de taxi et la table de zones, la vérifier avec des anti-jointures, calculer des fonctions fenêtre, et échantillonner | DuckDB, SQL | notebook sujet, les deux jeux de données |
+| [Lab3-web-api-open-library/](Lab3-web-api-open-library/) | Écrire un client réseau qui réessaie avec backoff, paginer Open Library, et stocker le jeu de données avec un journal d'acquisition | requests, pandas, Parquet | notebook sujet, enregistrements d'API pour mode hors ligne |
+| [Lab4-web-scraping-books/](Lab4-web-scraping-books/) | Analyser les pages de listing en lignes, suivre les liens de page suivante, récupérer les pages détail, et stocker les deux en Parquet | BeautifulSoup, pandas, Parquet | notebook sujet, enregistrements HTML pour mode hors ligne |
 
 ## Le projet
 

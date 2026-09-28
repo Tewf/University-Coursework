@@ -143,9 +143,11 @@ Master/M1/S7/OperationsResearch/**/instances/
 # Data Acquisition, Processing and Mining for AI ; voir NOTICE. Le sujet du
 # projet, le guide de mise en place, environment.yml et verify_setup.py vivent
 # dans le handout/ du cours ; chaque TP garde son notebook sujet dans le sien.
-# Les jeux de données restent ici, fournis comme collectés.
+# Les jeux de données restent ici, fournis comme collectés, et les réponses
+# enregistrées que les TP d'acquisition rejouent hors ligne (fixtures/) aussi.
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/*.parquet
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/fixtures/
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier

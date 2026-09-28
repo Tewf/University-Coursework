@@ -59,6 +59,8 @@ _site/
 # Figures and downloads the practicals produce when run
 Master/M1/**/patterns_demo.png
 Master/M1/S7/Programming/Python/TP1-environments/WeatherMapApp/france_map.png
+# The HTTP responses the acquisition labs cache on disk; running them fetches again
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/cache/
 
 # Credentials never reach a remote, private or not: a pushed secret cannot be
 # unpushed. API keys are read from the environment.
