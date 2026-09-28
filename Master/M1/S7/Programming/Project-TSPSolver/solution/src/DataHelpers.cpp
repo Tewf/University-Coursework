@@ -5,19 +5,11 @@
 
 #include "DataHelpers.h"
 
+#include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <sstream>
 #include <stdexcept>
-
-namespace {
-
-// What the specification part of a file says, as far as the reader needs it.
-struct InstanceHeader {
-    int dimension = 0;
-    std::string weightType;    // EDGE_WEIGHT_TYPE: EXPLICIT, EUC_2D, GEO or ATT
-    std::string weightFormat;  // EDGE_WEIGHT_FORMAT, given with EXPLICIT
-    std::string dataSection;   // the keyword that ends the specification part
-};
 
 // One city of a NODE_COORD_SECTION.
 struct City {
@@ -25,52 +17,12 @@ struct City {
     double y = 0;
 };
 
-// `text` without the spaces, tabs and carriage returns at either end.
-std::string trim(const std::string& text) {
-    const std::string blanks = " \t\r";
-    size_t first = text.find_first_not_of(blanks);
-    if (first == std::string::npos) {
-        return "";
-    }
-    size_t last = text.find_last_not_of(blanks);
-    return text.substr(first, last - first + 1);
-}
-
-// Reads the specification part, up to and including the line that opens the
-// data part. Keywords the reader does not need (NAME, COMMENT, ...) are skipped.
-InstanceHeader readHeader(std::ifstream& file) {
-    InstanceHeader header;
-    std::string line;
-    while (std::getline(file, line)) {
-        std::string cleanLine = trim(line);
-        if (cleanLine == "NODE_COORD_SECTION" || cleanLine == "EDGE_WEIGHT_SECTION") {
-            header.dataSection = cleanLine;
-            return header;
-        }
-
-        size_t colon = cleanLine.find(':');
-        if (colon == std::string::npos) {
-            continue;
-        }
-        std::string keyword = trim(cleanLine.substr(0, colon));
-        std::string value = trim(cleanLine.substr(colon + 1));
-        if (keyword == "DIMENSION") {
-            header.dimension = std::stoi(value);
-        } else if (keyword == "EDGE_WEIGHT_TYPE") {
-            header.weightType = value;
-        } else if (keyword == "EDGE_WEIGHT_FORMAT") {
-            header.weightFormat = value;
-        }
-    }
-    throw std::runtime_error("no NODE_COORD_SECTION or EDGE_WEIGHT_SECTION found");
-}
-
 // Reads the weights of a LOWER_DIAG_ROW section: row 0 has 1 number, row 1
 // has 2, and so on. Line breaks fall anywhere, so the numbers are read one
 // at a time with >>, which skips them, and simply placed in reading order.
-DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int dimension) {
-    DistanceMatrix matrix(dimension);
-    for (int row = 0; row < dimension; row++) {
+DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int cityCount) {
+    DistanceMatrix matrix(cityCount);
+    for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column <= row; column++) {
             int weight = 0;
             if (!(file >> weight)) {
@@ -82,15 +34,15 @@ DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int dimension) {
     return matrix;
 }
 
-// Reads the `dimension` lines of a NODE_COORD_SECTION. The index at the
+// Reads the `cityCount` lines of a NODE_COORD_SECTION. The index at the
 // start of each line is skipped: in the provided files it is always 1, 2, ...
-std::vector<City> readCities(std::ifstream& file, int dimension) {
+std::vector<City> readCities(std::ifstream& file, int cityCount) {
     std::vector<City> cities;
-    for (int i = 0; i < dimension; i++) {
+    for (int i = 0; i < cityCount; i++) {
         int index = 0;
         City city;
         if (!(file >> index >> city.x >> city.y)) {
-            throw std::runtime_error("NODE_COORD_SECTION has fewer cities than DIMENSION");
+            throw std::runtime_error("NODE_COORD_SECTION has fewer cities than DIMENSION says");
         }
         cities.push_back(city);
     }
@@ -100,9 +52,9 @@ std::vector<City> readCities(std::ifstream& file, int dimension) {
 // EUC_2D, spec section 2.1: the straight-line distance, rounded to the
 // nearest integer.
 int euclideanDistance(City a, City b) {
-    double dx = a.x - b.x;
-    double dy = a.y - b.y;
-    return static_cast<int>(std::round(std::sqrt(dx * dx + dy * dy)));
+    double xDifference = a.x - b.x;
+    double yDifference = a.y - b.y;
+    return static_cast<int>(std::round(std::sqrt(xDifference * xDifference + yDifference * yDifference)));
 }
 
 // A GEO coordinate, written DDD.MM (degrees, then minutes), in radians.
@@ -135,9 +87,9 @@ int geographicalDistance(City a, City b) {
 // ATT, spec section 2.5: a "pseudo-Euclidean" distance, the straight-line
 // distance divided by sqrt(10) and rounded up.
 int pseudoEuclideanDistance(City a, City b) {
-    double dx = a.x - b.x;
-    double dy = a.y - b.y;
-    double distance = std::sqrt((dx * dx + dy * dy) / 10.0);
+    double xDifference = a.x - b.x;
+    double yDifference = a.y - b.y;
+    double distance = std::sqrt((xDifference * xDifference + yDifference * yDifference) / 10.0);
     int rounded = static_cast<int>(std::round(distance));
     if (rounded < distance) {
         return rounded + 1;
@@ -163,9 +115,9 @@ int distanceBetweenCities(City a, City b, const std::string& weightType) {
 // hand: the GEO formula only holds for two different cities, and would
 // give 1 kilometre from a city to itself.
 DistanceMatrix computeDistances(const std::vector<City>& cities, const std::string& weightType) {
-    int dimension = static_cast<int>(cities.size());
-    DistanceMatrix matrix(dimension);
-    for (int row = 0; row < dimension; row++) {
+    int cityCount = static_cast<int>(cities.size());
+    DistanceMatrix matrix(cityCount);
+    for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column < row; column++) {
             matrix[row].push_back(distanceBetweenCities(cities[row], cities[column], weightType));
         }
@@ -174,27 +126,52 @@ DistanceMatrix computeDistances(const std::vector<City>& cities, const std::stri
     return matrix;
 }
 
-}  // namespace
-
 DistanceMatrix readDistanceMatrix(const std::string& instancePath) {
     std::ifstream file(instancePath);
     if (!file) {
         throw std::runtime_error("cannot open " + instancePath);
     }
 
-    InstanceHeader header = readHeader(file);
-    if (header.dimension <= 0) {
-        throw std::runtime_error("no positive DIMENSION in " + instancePath);
+    // The specification part: one `KEYWORD : VALUE` line each, until the line
+    // naming the data section. Keywords not needed here (NAME, COMMENT, ...)
+    // are skipped.
+    int cityCount = 0;  // the DIMENSION keyword
+    std::string weightType;
+    std::string weightFormat;
+    std::string dataSection;
+    std::string line;
+    while (dataSection.empty() && std::getline(file, line)) {
+        // "DIMENSION: 17" and "DIMENSION : 17" both occur; with the colon
+        // turned into a space, >> reads them the same way.
+        std::replace(line.begin(), line.end(), ':', ' ');
+        std::stringstream words(line);
+        std::string keyword;
+        words >> keyword;
+        if (keyword == "DIMENSION") {
+            words >> cityCount;
+        } else if (keyword == "EDGE_WEIGHT_TYPE") {
+            words >> weightType;
+        } else if (keyword == "EDGE_WEIGHT_FORMAT") {
+            words >> weightFormat;
+        } else if (keyword == "NODE_COORD_SECTION" || keyword == "EDGE_WEIGHT_SECTION") {
+            dataSection = keyword;
+        }
     }
 
-    if (header.dataSection == "EDGE_WEIGHT_SECTION") {
-        if (header.weightFormat != "LOWER_DIAG_ROW") {
-            throw std::runtime_error("unsupported EDGE_WEIGHT_FORMAT: " + header.weightFormat);
-        }
-        return readLowerDiagonalRows(file, header.dimension);
+    if (cityCount <= 0) {
+        throw std::runtime_error("no positive DIMENSION in " + instancePath);
     }
-    std::vector<City> cities = readCities(file, header.dimension);
-    return computeDistances(cities, header.weightType);
+    if (dataSection == "EDGE_WEIGHT_SECTION") {
+        if (weightFormat != "LOWER_DIAG_ROW") {
+            throw std::runtime_error("unsupported EDGE_WEIGHT_FORMAT: " + weightFormat);
+        }
+        return readLowerDiagonalRows(file, cityCount);
+    }
+    if (dataSection == "NODE_COORD_SECTION") {
+        std::vector<City> cities = readCities(file, cityCount);
+        return computeDistances(cities, weightType);
+    }
+    throw std::runtime_error("no NODE_COORD_SECTION or EDGE_WEIGHT_SECTION in " + instancePath);
 }
 
 int distanceBetween(const DistanceMatrix& matrix, int a, int b) {
