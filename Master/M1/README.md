@@ -17,6 +17,7 @@ order the semesters are taught.
 | Applied Probability and Statistics | Simulation, estimators, Gaussian vectors and kriging, in R Markdown | R | [S7/AppliedProbabilityAndStatistics/](S7/AppliedProbabilityAndStatistics/README.md) |
 | Operations Research | Linear and integer programming, duality, branch and bound, constraint programming; 37 Caseine exercises in OPL and pychoco | OPL, Python | [S7/OperationsResearch/](S7/OperationsResearch/README.md) |
 | Data Acquisition, Processing and Mining for AI | Pulling data from a live API, cleaning and exploring it, and mining it for something interpretable; weekly labs and a paired project marked out of 20 | Python | [S7/DataAcquisitionProcessingAndMiningForAI/](S7/DataAcquisitionProcessingAndMiningForAI/README.md) |
+| Logic for Artificial Intelligence | The Horn fragment and chaining, DPLL and CDCL, local search and the complexity boundary around SAT; a DPLL solver measured against Z3 | Python | [S7/Logic/](S7/Logic/README.md) |
 
 ## Semester 8
 
@@ -38,5 +39,6 @@ own (`m1ai-intro-ai`, `m1ai-applied-stats`); Algorithmic Problem Solving needs
 only `gcc` and `make`. Data Acquisition, Processing and Mining for AI runs in
 `datacq`, an environment the staff ship rather than one written here, so its
 `environment.yml` stays in that course's `handout/` with the rest of their
-material.
+material. Logic declares nothing at course level: each of its labs builds its
+own `.venv` from the staff's script.
 

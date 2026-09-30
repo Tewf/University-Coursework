@@ -149,6 +149,13 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/*.parquet
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/fixtures/
 
+# Logic for Artificial Intelligence ; voir NOTICE. Tout ce que les enseignants
+# distribuent pour une séance — notebook sujet, guide d'installation,
+# requirements.txt et les deux scripts — vit dans le handout/ de son TP, donc
+# cette seule ligne suffit ; elle nomme le cours pour qu'il ne dépende pas de
+# la règle générale.
+Master/M1/S7/Logic/**/handout/
+
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier
 # ajouté par le binôme reste retenu tant qu'aucune règle ne le nomme. Le code

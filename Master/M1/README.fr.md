@@ -17,6 +17,7 @@ donc dans l'ordre où les semestres sont enseignés.
 | Applied Probability and Statistics | Simulation, estimateurs, vecteurs gaussiens et krigeage, en R Markdown | R | [S7/AppliedProbabilityAndStatistics/](S7/AppliedProbabilityAndStatistics/README.fr.md) |
 | Operations Research | Programmation linéaire et en nombres entiers, dualité, branch and bound, programmation par contraintes ; 37 exercices Caseine en OPL et pychoco | OPL, Python | [S7/OperationsResearch/](S7/OperationsResearch/README.fr.md) |
 | Data Acquisition, Processing and Mining for AI | Récupérer des données depuis une API vivante, les nettoyer, les explorer, et en tirer un résultat interprétable ; TP hebdomadaires et un projet en binôme noté sur 20 | Python | [S7/DataAcquisitionProcessingAndMiningForAI/](S7/DataAcquisitionProcessingAndMiningForAI/README.fr.md) |
+| Logic for Artificial Intelligence | Le fragment de Horn et les chaînages, DPLL et CDCL, la recherche locale et la frontière de complexité autour de SAT ; un solveur DPLL confronté à Z3 | Python | [S7/Logic/](S7/Logic/README.fr.md) |
 
 ## Semestre 8
 

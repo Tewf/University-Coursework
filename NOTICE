@@ -140,6 +140,22 @@ Teaching staff, Data Acquisition, Processing and Mining for AI (M1 AI, UGA)
   not as original. Data collected for the project is never committed either:
   what is published is the code that pulled it.
 
+Teaching staff, Logic for Artificial Intelligence (M1 AI, UGA)
+  The session 3 lab bundle: the subject notebook logic-m1-ai-tutorial3.ipynb
+  with its provided code and exercise text, the setup guide, requirements.txt
+  and the two setup scripts setup.sh and setup.ps1.
+  The course site names no author; the attribution follows the course. Its
+  material is published under CC BY-SA 4.0
+  (https://m1ai-logic-b65219.gricad-pages.univ-grenoble-alpes.fr/), a licence
+  this repository's MIT terms cannot carry, which is a second reason not to
+  redistribute it here.
+  Referenced by: Master/M1/S7/Logic/
+  Not redistributed: the whole bundle stays with the work on the private side,
+  in its lab's handout/, withheld by .publishignore. The notebook I complete
+  from the subject is committed; it carries the staff's exercise text, so read
+  it as derived work, not as original. Lectures and the pen-and-paper tutorial
+  sheets of sessions 1 and 2 stay in the vault.
+
 Teaching staff, Mathématiques et Statistiques 3 (UGA)
   Lecture handout for the practical sessions (35 pp).
   Referenced by: Bachelor/L3/S6/MathStat3/
