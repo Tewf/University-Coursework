@@ -190,6 +190,10 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/environment.yml
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/pyproject.toml
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/*.py
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/acquisition/*.py
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/config.toml
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/.env.example
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/data_card.md
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/handout/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat

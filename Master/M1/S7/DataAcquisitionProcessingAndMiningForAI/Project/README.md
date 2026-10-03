@@ -10,21 +10,49 @@ data.
 Source TMDB, pair fixed (with Yousra Amachat). **M1's acquisition is pulled**:
 `/discover/movie`, films released 2018–2023 by popularity, 60 000 rows × 10
 columns, every response cached. M1 still needs the scope sentence in the log
-if it changes, and its submission; M2 (data card, EDA) is next.
+if it changes, and its submission. M2 is next: the data card is drafted in
+[data_card.md](data_card.md), the EDA notebook not started.
+
+## Using it
+
+```bash
+conda activate datacq                     # the course env: ../Setup/handout/environment.yml
+cp .env.example .env                      # then paste your TMDB key in it (none needed to rebuild)
+python acquisition/acquire_movies.py      # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
+```
+
+From any folder. Pages already in `data/cache/` are read from disk, so a
+rerun sends no request and needs no key; a key is used only for a page that
+is missing. Every non-empty `TMDB_API_KEY…` in `.env` is used, requests
+taking turns between them; a key refused with 401 is dropped with a warning,
+and on a 429 the retry goes out under the next key.
+
+Years, page cap, delays, columns and paths are in [config.toml](config.toml),
+not in the code.
 
 ## Layout
 
 ```
-src/acquire_movies.py    the pull: cached, retried, polite; offline once cached
-data/cache/              one JSON per API response (3 000), the pull's record
-data/raw/                movies_raw_dataset.parquet, as pulled, never edited
-acquisition_log.json     M1: what was asked, what the API reported, what came back
-shapes.txt               M1: the shape of each Parquet file
+README.md            this page
+config.toml          every tunable of the pull
+.env.example         which keys to set; copy to .env (ignored by git)
+acquisition/         M1: the pull, and what it writes for the submission
+  settings.py          config.toml and .env, read once
+  tmdb_client.py       cached, retried GET, taking turns between keys
+  acquire_movies.py    every page per year -> Parquet, shapes, log
+  acquisition_log.json what was asked, what the API reported, what came back
+  shapes.txt           the shape of each Parquet file
+data/                never submitted, never published
+  cache/               one JSON per API response, 3 000
+  raw/                 movies_raw_dataset.parquet, as pulled, never edited
+data_card.md         M2, updated at M3; drafted from the pull
+handout/             the subject and the data card template
 ```
 
-`python src/acquire_movies.py` from anywhere rebuilds the three outputs from
-the cache without a key; a key (`TMDB_API_KEY`) is asked for only when a page
-is missing.
+What each milestone submits: M1 is `acquisition/` (log, script, shapes);
+M2 is `data_card.md` and the EDA notebook; M3 the pipeline notebook, the
+report and the data card again. The notebooks go in `notebooks/` when they
+start.
 
 ## What the pull shows (2026-10-03)
 
