@@ -4,7 +4,22 @@ Attributes, constructors, destructor, copy semantics, resizing and smart pointer
 
 ## State
 
-Not started; `solution/` is the blank template.
+All fourteen questions are done, the optional `operator[]` included, and run.
+Two classes sit side by side because question 13 compares them: `RawVector`
+(raw `int*`, questions 2 to 8, kept as the specimen of a shallow copy) and
+`Vector` (`std::unique_ptr`, questions 9 to 14, the one to reuse). The debug
+build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, and the 17
+tests pass in the debug and ASan builds and under valgrind with no error.
+Valgrind found 40 bytes lost before the destructor existed and none after.
+`shallow-copy-raw-vector` ends in a double free on purpose: it is question
+13's demonstration, not a bug left in.
+
+| Program in `apps/` | Question |
+|---|---|
+| `ten-element-vector` | 7 and 8, run under valgrind |
+| `growing-vector` | 10 to 12: capacity doubling, `pop_back`, `insert`, `remove` |
+| `shallow-copy-raw-vector` | 13, the compiler's copy of `RawVector` (aborts by design) |
+| `copying-vectors` | 13 and 14: refused by the compiler until the deep copy existed |
 
 ## Layout
 
@@ -19,8 +34,9 @@ Not started; `solution/` is the blank template.
 ```bash
 cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
-ctest --preset debug                                   # once tests/ has a file
-./build/debug/main                                     # one program per file in apps/
+ctest --preset debug                                   # 17 tests
+./build/debug/growing-vector                           # one program per file in apps/
+valgrind --leak-check=full ./build/debug/ten-element-vector
 ```
 
 ## Where the explanation lives
