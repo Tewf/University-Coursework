@@ -40,22 +40,29 @@ class Birthday:
         """
         Modelling of the problem.
         """
-        # TODO: create the model
-        # self.model = ...
+        self.model = Model("Birthday")
 
-        # TODO: declare the variables with their initial domain
-        # self.thousands = ...
-        # self.hundreds = ...
-        # self.tens = ...
-        # self.ones = ...
+        # the four digits of the birth year, each in 0..9
+        self.thousands = self.model.intvar(0, 9, "thousands")
+        self.hundreds = self.model.intvar(0, 9, "hundreds")
+        self.tens = self.model.intvar(0, 9, "tens")
+        self.ones = self.model.intvar(0, 9, "ones")
+        digits = [self.thousands, self.hundreds, self.tens, self.ones]
+
+        # the birth year, written from its digits: 1000*t + 100*h + 10*te + o
+        birth = self.model.intvar(0, self.input_year, "birth")
+        self.model.scalar(digits, [1000, 100, 10, 1], "=", birth).post()
 
         # Constraint 1: "I am less than 100 years old"
-        # TODO: declare age
-        
+        # the age on the birthday in input_year, between 0 and 99
+        age = self.model.intvar(0, 99, "age")
+        # age = input_year - birth
+        self.model.arithm(birth, "+", age, "=", self.input_year).post()
+
         # Constraint 2:
         # "In 2021, my age is equal to the sum of the digits of my birth year"
-        # TODO:
-        
+        self.model.sum(digits, "=", age).post()
+
     def next_solution(self) -> Optional[List[int]]:
         """
         <b>Caution:</b> this method should not be modified.
@@ -66,8 +73,9 @@ class Birthday:
         """
         solver = self.model.get_solver()
         if solver.solve():
-            # TODO: replace 0 by the correct birth year built from thousands, hundreds, tens, ones
-            birth = 0 
+            # the birth year rebuilt from its four digits
+            birth = (1000 * self.thousands.get_value() + 100 * self.hundreds.get_value()
+                     + 10 * self.tens.get_value() + self.ones.get_value())
             return [birth]
         else:
             return None

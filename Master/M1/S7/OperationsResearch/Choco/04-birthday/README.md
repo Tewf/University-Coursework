@@ -4,7 +4,7 @@ Write a CP model in pychoco for the puzzle: in 2021 a person's age equalled the 
 
 ## State
 
-Not started. The question is pending.
+Done. The model returns 1996 first; enumerating it gives 1996 and 2014, the same pair as a direct scan of 1922–2021.
 
 ## What is provided
 
