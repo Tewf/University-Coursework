@@ -48,3 +48,5 @@ dependencies:
       # Both handouts install them with pip, so this does too.
       - pyDatalog
       - ortools
+      # Lab 2's Sudoku question generates its grids with dokusan.
+      - dokusan
