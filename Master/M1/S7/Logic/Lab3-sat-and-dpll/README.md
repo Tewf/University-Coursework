@@ -6,7 +6,13 @@ forward chaining instrumented so its derivation order can be read.
 
 ## State
 
-Not started. All four tasks and the bonus are pending.
+Done: all four tasks and the bonus, in
+[Lab3-sat-and-dpll.ipynb](Lab3-sat-and-dpll.ipynb), run top to bottom in the
+`m1ai-logic` conda env (its kernel of the same name) rather than the staff's
+`.venv`. The DPLL first typed into the handout is kept there, corrected in the
+lab-root copy: it crashed once pure literals emptied the formula, and its two
+branches shared one assignment dict. DPLL and Z3 agree on all 520 random
+formulas of the sweep, and every model DPLL returns is checked clause by clause.
 
 ## What it asks
 
