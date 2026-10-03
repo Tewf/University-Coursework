@@ -25,7 +25,8 @@ class Sujiko:
         self.circles = circles
         self.clues = clues
         self.model = None
-        # TODO: rajouter self.grid comme matrice 3x3 de variables IntVar
+        # grid[row][col]: the number placed in that cell, filled by modelling()
+        self.grid = None
         self.modelling()
 
     def get_model(self) -> Model:
@@ -38,20 +39,26 @@ class Sujiko:
         """
         Modelling of the problem.
         """
-        # TODO: create the model
-        # self.model = ...
+        self.model = Model("Sujiko")
 
-        # TODO: declare the 3x3 grid of variables
+        # the 3x3 grid, one variable per cell holding a number in 1..9
+        self.grid = [self.model.intvars(3, 1, 9) for _ in range(3)]
 
         # Constraint 1: "The numbers 1-9 must be placed in the grid"
         # implies that all values must be different
-        # TODO: flatten the grid and post all_different
+        cells = [self.grid[row][col] for row in range(3) for col in range(3)]
+        self.model.all_different(cells).post()
 
         # Constraint 2: "each quadrant which indicate the sum of the four numbers in that quadrant"
-        # TODO
+        # quadrant i (NW, NE, SW, SE) sums to its circled value
+        for i in range(4):
+            self.model.sum(self.quadrant(self.grid, i), "=", self.circles[i]).post()
 
         # Constraint 3: "the clues"
-        # TODO
+        # a non-zero clue fixes its cell (clues are listed row by row, 0 means empty)
+        for k in range(9):
+            if self.clues[k] != 0:
+                self.model.arithm(cells[k], "=", self.clues[k]).post()
 
     @staticmethod
     def quadrant(grid, i: int) -> List["IntVar"]:
@@ -75,9 +82,22 @@ class Sujiko:
         """
         solver = self.model.get_solver()
         if solver.solve():
-            # TODO: replace 0s by the actual values from self.grid
-            # and return a flat list of 9 integers.
-            flat = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            # the grid read row by row into a flat list of 9 integers
+            flat = [self.grid[row][col].get_value() for row in range(3) for col in range(3)]
             return flat
         else:
             return None
+
+
+def main() -> None:
+    puzzle = Sujiko()
+    solution = puzzle.next_solution()
+    if solution is None:
+        print("No solution found")
+        return
+    for row in range(3):
+        print(" ".join(str(value) for value in solution[3 * row:3 * row + 3]))
+
+
+if __name__ == "__main__":
+    main()

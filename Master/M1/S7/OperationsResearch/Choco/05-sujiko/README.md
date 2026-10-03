@@ -4,7 +4,7 @@ Write a CP model in pychoco that places 1 to 9 once each on a 3×3 grid so the f
 
 ## State
 
-Not started. The question is pending.
+Done. The default puzzle's single solution is 1 4 9 / 3 2 6 / 8 5 7, confirmed by a scan of all 9! grids; `python sujiko.py` prints it.
 
 ## What is provided
 
