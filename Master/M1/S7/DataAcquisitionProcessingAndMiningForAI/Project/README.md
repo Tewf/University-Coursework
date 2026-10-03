@@ -7,7 +7,40 @@ data.
 
 ## State
 
-Not started. No source registered, no pair fixed. M0 is the first thing due.
+Source TMDB, pair fixed (with Yousra Amachat). **M1's acquisition is pulled**:
+`/discover/movie`, films released 2018–2023 by popularity, 60 000 rows × 10
+columns, every response cached. M1 still needs the scope sentence in the log
+if it changes, and its submission; M2 (data card, EDA) is next.
+
+## Layout
+
+```
+src/acquire_movies.py    the pull: cached, retried, polite; offline once cached
+data/cache/              one JSON per API response (3 000), the pull's record
+data/raw/                movies_raw_dataset.parquet, as pulled, never edited
+acquisition_log.json     M1: what was asked, what the API reported, what came back
+shapes.txt               M1: the shape of each Parquet file
+```
+
+`python src/acquire_movies.py` from anywhere rebuilds the three outputs from
+the cache without a key; a key (`TMDB_API_KEY`) is asked for only when a page
+is missing.
+
+## What the pull shows (2026-10-03)
+
+| Finding | Count | What it means for cleaning or scope |
+|---|---|---|
+| each year stops at 500 pages | 10 000 of 20 001 per year | the **most popular half** of each year, not every film: say so, or split each year by month to stay under the cap |
+| `vote_count` = 0 | 26 908 (45 %) | their `vote_average` of 0 means "no votes", not a bad film: missing, not zero |
+| no genre | 8 032 (13 %) | drop from genre itemsets and clustering, or keep as their own group |
+| empty `overview` | 4 704 (8 %) | only matters if text is used |
+| duplicated `id` | 1 | a film moved pages between two requests: drop at cleaning |
+| `adult` | 0 | `include_adult=true` returned none; the column carries nothing |
+| `genre_ids` | numbers | names come from `/genre/movie/list`, one more cached call |
+| `popularity` | a snapshot | TMDB's score on the pull date, not a property of the film |
+
+No personal data beyond titles and studio-written overviews; the User-Agent
+carries a university address, which is the courtesy TMDB asks for.
 
 ## The four submissions
 
