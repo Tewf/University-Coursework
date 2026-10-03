@@ -6,18 +6,22 @@ The statement points at a diagram (`assets/exoPDP.png`) that was not included in
 
 ## State
 
-Not started. All three questions are pending.
+Done: all three questions. By hand, buying parts exactly as needed leaves two unknowns; machines B and C bind at P = 800/7, Q = 160/7 for 6514.29 € a week, and with P at 20 minutes on C the optimum falls to 6133.33 € (P = 800/9, Q = 320/9). `billmaterial.mod` holds the general program, with the bill of materials as a small table in the model.
+
+`billmaterial.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_billmaterial.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
 
 ## What is provided
 
 - `handout/10-bill-of-materials.md` — the original Caseine statement, wording untouched
-- `billmaterial.mod` — blank OPL template: data-loading section given, objective and constraints empty
+- `billmaterial.mod` — blank OPL template: data-loading section given, objective and constraints empty; completed here
 - `data1.dat` — the products, machines, processing times, prices and machine-hour caps for one instance
 - `configExe` — the Caseine grader config, names `billmaterial.mod` and `data1.dat`
 
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+To check the model without CPLEX, `check_billmaterial.py` beside it builds the same program in PuLP and solves it with HiGHS: `python check_billmaterial.py` in the `operations_research` conda env (`../../environment.yml`).
 
 ## Where the explanation lives
 
