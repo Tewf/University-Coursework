@@ -8,14 +8,16 @@ clustering noisy high-dimensional data needs dimensionality reduction first.
 All eight questions are answered in `Lab3-unsupervised-learning-solved.ipynb` at
 the root, committed with its output: 18 figures, one clean run top to bottom.
 Each question of the subject is followed by a markdown cell holding the answer,
-including the high-dimension proof, which is written out rather than sketched.
-Ran end to end in 18 s.
+including the high-dimension proof, which is written out rather than sketched and
+checked by a simulation cell beside it. Reviewed on 3 October: the Calinski-Harabasz
+reading, the perplexity band and the sample count were corrected against the run, and
+an answer was added under the first question. Ran end to end in 27 s.
 
 Three results worth the detour:
 
 - **The three cluster-quality criteria disagree, and that is the answer.** Over
-  k = 2…20, AMI peaks at 17, the silhouette at 9, and Calinski-Harabasz at 3 —
-  decreasing monotonically over the whole range. No single number picks k; what
+  k = 2…20, AMI peaks at 17, the silhouette at 9, and Calinski-Harabasz at 3, then
+  falling almost steadily to k = 20. No single number picks k; what
   picks it is knowing which criterion answers which question.
 - **k-means fails on the digits in a specific, legible way.** Purity 0.744 at
   k = 10: digits 0, 6 and 7 come back 98–99 % intact, while **3 and 9 share one
