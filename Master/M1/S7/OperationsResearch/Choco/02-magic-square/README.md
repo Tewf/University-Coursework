@@ -4,7 +4,7 @@ Write a CP model in pychoco that finds an order-n magic square in standard form 
 
 ## State
 
-Not started. The question is pending.
+Done. The model finds the single standard-form square of order 3 and enumerates 880 of order 4; each was rechecked outside the model.
 
 ## What is provided
 
