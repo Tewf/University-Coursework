@@ -8,23 +8,13 @@ The solution is then re-checked by plain arithmetic.
 
 Run: python check_flot.py [file.dat]   (instanceA.dat by default)
 """
-import ast
 import sys
 from pathlib import Path
 
 import pulp
 
-
-def read_dat(path):
-    """Read a simple OPL .dat file (`name = value;` entries of numbers, arrays and
-    sets) into a dict of Python values; sets `{...}` become lists."""
-    text = "\n".join(line.split("//")[0] for line in Path(path).read_text().splitlines())
-    entries = {}
-    for statement in text.split(";"):
-        if "=" in statement:
-            name, value = statement.split("=", 1)
-            entries[name.strip()] = ast.literal_eval(value.strip().replace("{", "[").replace("}", "]"))
-    return entries
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # OPL/: the shared .dat reader
+from opl_data import read_dat  # noqa: E402
 
 
 # Data, loaded as the .mod loads it

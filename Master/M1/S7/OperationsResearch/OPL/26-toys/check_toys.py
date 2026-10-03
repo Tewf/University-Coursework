@@ -9,30 +9,14 @@ each of the 2^nbToys sets of toy types, minus that set's machines.
 
 Run: python check_toys.py [instance.dat]
 """
-import ast
-import re
 import sys
 from itertools import combinations
 from pathlib import Path
 
 import pulp
 
-
-def read_dat(path):
-    """Read a simple OPL .dat file of `name = value;` lines into a dict.
-
-    Handles numbers and (nested) arrays written with commas or with spaces only;
-    `//` comments are dropped. Not a full OPL data reader: no sets or tuples.
-    """
-    text = re.sub(r"//[^\n]*", "", Path(path).read_text())
-    data = {}
-    for statement in text.split(";"):
-        if "=" not in statement:
-            continue
-        name, value = (part.strip() for part in statement.split("=", 1))
-        value = re.sub(r"(?<=[\d\]])\s+(?=[-\d\[])", ",", value)  # spaces between items become commas
-        data[name] = ast.literal_eval(value)
-    return data
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # OPL/: the shared .dat reader
+from opl_data import read_dat  # noqa: E402
 
 
 instance = sys.argv[1] if len(sys.argv) > 1 else Path(__file__).with_name("InstanceA.dat")

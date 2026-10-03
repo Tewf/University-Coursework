@@ -9,29 +9,13 @@ some optimal plan makes each day's production cover a run of whole demands.
 
 Run: python check_lotsizing.py [instance.dat]
 """
-import ast
-import re
 import sys
 from pathlib import Path
 
 import pulp
 
-
-def read_dat(path):
-    """Read a simple OPL .dat file of `name = value;` lines into a dict.
-
-    Handles numbers and (nested) arrays written with commas or with spaces only;
-    `//` comments are dropped. Not a full OPL data reader: no sets or tuples.
-    """
-    text = re.sub(r"//[^\n]*", "", Path(path).read_text())
-    data = {}
-    for statement in text.split(";"):
-        if "=" not in statement:
-            continue
-        name, value = (part.strip() for part in statement.split("=", 1))
-        value = re.sub(r"(?<=[\d\]])\s+(?=[-\d\[])", ",", value)  # spaces between items become commas
-        data[name] = ast.literal_eval(value)
-    return data
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # OPL/: the shared .dat reader
+from opl_data import read_dat  # noqa: E402
 
 
 def solve(data):

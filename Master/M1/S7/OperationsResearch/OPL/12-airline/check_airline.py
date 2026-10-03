@@ -10,28 +10,16 @@ lists those pairs.
 
 Run: python check_airline.py   (conda env operations_research)
 """
-import json
+import sys
 from pathlib import Path
 
 import pulp
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # OPL/: the shared .dat reader
+from opl_data import read_dat  # noqa: E402
+
 HERE = Path(__file__).parent
 TOLERANCE = 1e-6
-
-
-def read_dat(path):
-    """Read an OPL .dat file made only of `name = value;` lines.
-
-    Takes the file path; returns a dict name -> Python value. The values must
-    be numbers or bracketed arrays, which are valid JSON once the OPL text is
-    read as is (true for data1.dat; not a general .dat parser).
-    """
-    data = {}
-    for statement in Path(path).read_text().split(";"):
-        if "=" in statement:
-            name, value = statement.split("=", 1)
-            data[name.strip()] = json.loads(value)
-    return data
 
 
 def solve(data, category):
