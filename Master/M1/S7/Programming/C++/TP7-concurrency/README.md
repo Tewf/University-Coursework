@@ -4,7 +4,17 @@ Threads, shared state, mutexes, a producer-consumer buffer with condition variab
 
 ## State
 
-Not started; `solution/` is the blank template, whose library already links `Threads::Threads`. The subject's note about optimisation means every run is a `debug` build here. The `Buffer` class Q6 says to download is not on hand: nothing but the PDF was shipped.
+All ten questions are done, the optional timing part included, each with its page under
+`steps/`. Every run is a `debug` build, as the subject's note on optimisation asks, timings
+included. The library (`solution/include/`, `solution/src/`) holds the three shared counters, the
+two buffers and the producer and consumer templates; `solution/apps/` has one program per stage,
+from `hello_threads` to `timing`. The `Buffer` class Q6 says to download was never on hand, so
+`ThrowingBuffer` was written from the subject's description, with a mutex added so the run shows
+refusals rather than memory corruption; Q8's `Buffer` is the monitor version. The handout's
+workers loop forever; these make a fixed number of attempts so that `main` can join them. The 15
+tests assert totals, never orderings, and passed 50 repetitions in a row. ThreadSanitizer
+(`-fsanitize=thread`, GCC 13, run under `setarch -R` because it otherwise stops at start-up on
+this kernel) reports one race, the deliberate one in `increment_unprotected`, and nothing else.
 
 ## Layout
 
