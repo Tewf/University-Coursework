@@ -1,0 +1,619 @@
+---
+title: "Convergence and Estimation in the Exponential Model"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+date: "Lab Session 2"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width = 9, fig.height = 6)
+```
+
+Base R only. Every chunk that draws random numbers starts with its own
+`set.seed()`, so each chunk can be rerun alone and gives the numbers quoted
+below it.
+
+# Exercise 1. Law of large numbers and central limit theorem
+
+Common settings: sample size `n = 100`, number of replicated samples
+`N = 10000`, target mean `p = 0.2`.
+
+```{r settings}
+n <- 100
+N <- 10000
+p <- 0.2
+```
+
+The four models all have mean $p$; only their variance changes:
+
+| Model | Parameter | $E(X)$ | $Var(X)$ |
+|---|---|---|---|
+| Bernoulli $\mathcal B(p)$ | $p = 0.2$ | $p$ | $p(1-p) = 0.16$ |
+| Gaussian $\mathcal N(\mu,\sigma^2)$ | $\mu = p,\ \sigma^2 = p(1-p)$ | $p$ | $0.16$ |
+| Uniform $\mathcal U[0,\theta]$ | $\theta = 2p = 0.4$ | $\theta/2$ | $\theta^2/12 \approx 0.0133$ |
+| Exponential $\mathcal E(\theta)$ | $\theta = 1/p = 5$ | $1/\theta$ | $1/\theta^2 = 0.04$ |
+
+By the central limit theorem, for every model
+$\bar X_n \approx \mathcal N\!\left(E(X),\ Var(X)/n\right)$.
+
+## Helper functions
+
+The same study is run four times, so it is written once.
+
+```{r helpers}
+# running_mean(x): vector of the means of the first k values, k = 1..length(x).
+running_mean <- function(x) cumsum(x) / seq_along(x)
+
+# clt_study(draw, mu, sigma2, name, n, N, n_paths):
+#   draw(m) must return m independent draws of the model.
+#   Plots (top left) n_paths running-mean paths against mu, (top right) the
+#   histogram of N sample means with the N(mu, sigma2/n) density, (bottom left)
+#   the empirical cdf of the means against the normal cdf, (bottom right) a
+#   normal quantile-quantile plot of the means.
+#   Returns, invisibly, a named vector: the mean and sd of the N sample means,
+#   the sd the CLT predicts, the sample skewness of the means (0 for a normal
+#   law), and the Kolmogorov distance between the empirical cdf of the means
+#   and the normal cdf.
+clt_study <- function(draw, mu, sigma2, name, n = 100, N = 10000, n_paths = 5) {
+  op <- par(mfrow = c(2, 2), mar = c(4, 4, 2.5, 1))
+  on.exit(par(op))
+
+  # (a)-(d): a few independent samples, each shown as its running mean
+  paths <- replicate(n_paths, running_mean(draw(n)))
+  matplot(1:n, paths, type = "l", lty = 1, col = 1:n_paths,
+          xlab = "k", ylab = "mean of first k values",
+          main = paste(name, ": running means"))
+  abline(h = mu, lwd = 2, lty = 2)
+
+  # (e)-(f): N samples of size n, one per row, and their N means
+  samples <- matrix(draw(N * n), nrow = N, ncol = n)
+  means <- rowMeans(samples)
+  sd_clt <- sqrt(sigma2 / n)
+
+  # (g): histogram against the CLT density
+  hist(means, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+       xlab = "sample mean", main = paste(name, ": histogram of the means"))
+  curve(dnorm(x, mu, sd_clt), add = TRUE, col = "red", lwd = 2)
+
+  # (h): empirical cdf against the CLT cdf
+  plot(ecdf(means), do.points = FALSE, xlab = "sample mean",
+       main = paste(name, ": ecdf vs normal cdf"))
+  curve(pnorm(x, mu, sd_clt), add = TRUE, col = "red", lwd = 2)
+
+  # (i): quantile-quantile plot against the normal family
+  qqnorm(means, main = paste(name, ": normal QQ plot"), pch = ".")
+  qqline(means, col = "red", lwd = 2)
+
+  kolmogorov <- max(abs(ecdf(means)(sort(means)) - pnorm(sort(means), mu, sd_clt)))
+  skewness <- mean((means - mean(means))^3) / sd(means)^3
+  invisible(c(mean = mean(means), sd = sd(means), sd_clt = sd_clt,
+              skewness = skewness, kolmogorov = kolmogorov))
+}
+```
+
+## Question 1. Bernoulli model
+
+Draw Bernoulli values with `rbinom(m, 1, p)`, look at the running mean of one
+sample (and of a few reruns), then at the law of the mean over many samples.
+
+```{r bernoulli}
+set.seed(1)
+bernoulli <- clt_study(function(m) rbinom(m, 1, p), mu = p, sigma2 = p * (1 - p),
+                       name = "Bernoulli", n = n, N = N)
+round(bernoulli, 4)
+```
+
+**(d) Several runs.** The five coloured paths are five reruns of the script.
+They all start far from $p$ (the first mean is 0 or 1) and wander towards the
+dashed line, but at $k = 100$ they are still visibly apart: the law of large
+numbers says each path converges, not that it is close after 100 values.
+Their spread at $k$ is about $\sqrt{p(1-p)/k}$, i.e. $0.04$ at $k=100$.
+
+**(g)-(i) Normal approximation.** Over the `r N` samples, the means average
+`r round(bernoulli["mean"], 4)` with standard deviation
+`r round(bernoulli["sd"], 4)`, against $0.2$ and $\sqrt{0.16/100} = 0.04$ for
+the CLT. The histogram follows the red bell, but it is made of spikes: with
+$n=100$, $\bar X_n$ only takes the values $k/100$. That is why the ecdf is a
+staircase around the normal cdf and why the QQ plot is made of flat steps
+lying along the line. The largest gap between the two cdfs is
+`r round(bernoulli["kolmogorov"], 3)`, of the order of the steps themselves
+(the tallest, $P(\bar X_n = 0.2)$, is `r round(dbinom(20, 100, 0.2), 3)`).
+
+How the accuracy moves with $n$, $N$ and $p$ (largest cdf gap, smaller is
+better):
+
+```{r bernoulli-grid}
+# kolmogorov_bernoulli(n, N, p): largest gap between the ecdf of N Bernoulli
+# sample means (size n) and the N(p, p(1-p)/n) cdf.
+kolmogorov_bernoulli <- function(n, N, p) {
+  means <- rowMeans(matrix(rbinom(N * n, 1, p), nrow = N))
+  s <- sort(means)
+  max(abs(ecdf(means)(s) - pnorm(s, p, sqrt(p * (1 - p) / n))))
+}
+set.seed(2)
+grid <- expand.grid(n = c(10, 100, 1000), N = c(1000, 10000), p = c(0.2, 0.02))
+grid$kolmogorov <- round(mapply(kolmogorov_bernoulli, grid$n, grid$N, grid$p), 3)
+grid
+```
+
+The gap shrinks as $n$ grows (the lattice gets finer and the CLT takes hold),
+it does not shrink when $N$ grows (at $n = 100$, $p = 0.2$ it is 0.045 with
+$N = 1000$ and 0.066 with $N = 10000$: a larger $N$ only draws the true law
+of $\bar X_n$ more precisely, it does not make that law more normal), and it
+is much worse
+for $p = 0.02$: a rare event needs $np$ large, not just $n$ large, before the
+mean looks Gaussian.
+
+**(h) Conclusion.** For $p = 0.2$ and $n=100$ the law
+$\mathcal N(0.2,\ 0.2\cdot 0.8/n)$ is a good description of $\bar X_n$, with
+an error dominated by the discreteness of the Bernoulli mean.
+
+## Question 2. Gaussian model
+
+Same study with $\mathcal N(p,\ p(1-p))$.
+
+```{r gaussian}
+set.seed(3)
+gaussian <- clt_study(function(m) rnorm(m, p, sqrt(p * (1 - p))), mu = p,
+                      sigma2 = p * (1 - p), name = "Gaussian", n = n, N = N)
+round(gaussian, 4)
+```
+
+Here the normal law of $\bar X_n$ is exact, not approximate, for every $n$.
+The running means wander as much as the Bernoulli ones (same variance), but
+the histogram, ecdf and QQ plot match the red curves with no lattice effect:
+largest cdf gap `r round(gaussian["kolmogorov"], 3)`, which is only the
+sampling noise of an ecdf built on `r N` points (of order $1/\sqrt N = 0.01$).
+
+## Question 3. Uniform model
+
+$\mathcal U[0, \theta]$ with $\theta = 2p = 0.4$, so $E(X) = 0.2$ and
+$Var(X) = \theta^2/12$.
+
+```{r uniform}
+theta_unif <- 2 * p
+set.seed(4)
+uniform <- clt_study(function(m) runif(m, 0, theta_unif), mu = p,
+                     sigma2 = theta_unif^2 / 12, name = "Uniform", n = n, N = N)
+round(uniform, 4)
+```
+
+The variance is twelve times smaller than in the Bernoulli case, so the
+running means hug the dashed line much sooner. The uniform law is symmetric
+and bounded, so its mean is already very close to normal: largest cdf gap
+`r round(uniform["kolmogorov"], 3)`, and the sd of the means
+`r round(uniform["sd"], 4)` against $0.4/\sqrt{12 \cdot 100} \approx 0.0115$.
+
+## Question 4. Exponential model
+
+$\mathcal E(\theta)$ with $\theta = 1/p = 5$ (R's `rexp` takes the rate), so
+$E(X) = 0.2$ and $Var(X) = 0.04$.
+
+```{r exponential}
+theta_exp <- 1 / p
+set.seed(5)
+exponential <- clt_study(function(m) rexp(m, rate = theta_exp), mu = p,
+                         sigma2 = 1 / theta_exp^2, name = "Exponential", n = n, N = N)
+round(exponential, 4)
+```
+
+The exponential law is skewed to the right (skewness 2), and the mean of
+$n$ values keeps a skewness of $2/\sqrt n = 0.2$. The run measures
+`r round(exponential["skewness"], 3)` for the means, against
+`r round(gaussian["skewness"], 3)` (Gaussian) and
+`r round(uniform["skewness"], 3)` (uniform). That residual asymmetry shows in
+the upper end of the QQ plot, which lifts slightly above the line. It is too
+small to show in the cdfs: the largest gap is
+`r round(exponential["kolmogorov"], 3)`, the same size as for the uniform and
+Gaussian models, so the normal approximation is already good at $n = 100$.
+
+## Question 5. Rate of convergence
+
+**(a)** One sample of each model, same `n`, running means on one graph.
+**(b)** For the uniform model, the sequence $0.5 \max_{i \le k} x_i$ also
+targets $\theta/2 = 0.2$; it is added in black.
+
+```{r rate, fig.height = 5}
+set.seed(6)
+k <- 1:n
+x_unif <- runif(n, 0, theta_unif)
+curves <- cbind(
+  Bernoulli   = running_mean(rbinom(n, 1, p)),
+  Gaussian    = running_mean(rnorm(n, p, sqrt(p * (1 - p)))),
+  Uniform     = running_mean(x_unif),
+  Exponential = running_mean(rexp(n, theta_exp)),
+  HalfMax     = 0.5 * cummax(x_unif)
+)
+matplot(k, curves, type = "l", lty = 1, lwd = c(1, 1, 1, 1, 2),
+        col = c("blue", "darkgreen", "orange", "purple", "black"),
+        ylim = c(0, 0.5), xlab = "k", ylab = "estimate of 0.2",
+        main = "Convergence towards E(X) = 0.2")
+abline(h = p, lty = 2)
+legend("topright", legend = colnames(curves), lty = 1, lwd = c(1, 1, 1, 1, 2),
+       col = c("blue", "darkgreen", "orange", "purple", "black"), bty = "n")
+round(abs(curves[c(10, 50, 100), ] - p), 4)
+```
+
+All four running means converge to $0.2$. One run is a noisy way to rank
+them (here the exponential path happens to be closest at $k = 100$), so the
+next chunk averages the error over 2000 runs:
+
+```{r rate-average}
+set.seed(12)
+draws <- list(
+  Bernoulli   = function(m) rbinom(m, 1, p),
+  Gaussian    = function(m) rnorm(m, p, sqrt(p * (1 - p))),
+  Uniform     = function(m) runif(m, 0, theta_unif),
+  Exponential = function(m) rexp(m, theta_exp)
+)
+sizes <- c(k10 = 10, k100 = 100, k1000 = 1000)
+# each entry: mean |estimate - 0.2| over 2000 independent samples of size k
+mean_error <- t(sapply(draws, function(draw) sapply(sizes, function(m) {
+  mean(abs(rowMeans(matrix(draw(2000 * m), nrow = 2000)) - p))
+})))
+half_max_error <- sapply(sizes, function(m) {
+  mean(abs(0.5 * apply(matrix(runif(2000 * m, 0, theta_unif), nrow = 2000), 1, max) - p))
+})
+round(rbind(mean_error, HalfMax = half_max_error), 5)
+```
+
+On average the speed is ordered by the variance of the model: uniform
+($Var = 0.013$) first, exponential ($0.04$) next, Bernoulli and Gaussian
+($0.16$) last. For each of them the error is divided by about
+$\sqrt{10} \approx 3.2$ when $k$ is multiplied by 10: the rate is
+$1/\sqrt k$.
+
+The half-maximum is much faster. Its error is $(\theta - \max_{i\le k} x_i)/2$,
+and $E(\theta - \max) = \theta/(k+1)$: it shrinks like $1/k$, not $1/\sqrt k$.
+In the single run its error at $k = 100$ is
+`r round(abs(curves[100, "HalfMax"] - p), 4)`, against
+`r round(abs(curves[100, "Uniform"] - p), 4)` for the uniform running mean,
+and the averaged table shows it divided by about 10 for each tenfold $k$
+(theory: $\theta/(2(k+1)) \approx 0.002$ at $k = 100$).
+It always approaches $0.2$ from below (the max never exceeds $\theta$), and it
+only works because the model has a known bounded support.
+
+# Exercise 2. Two estimators of the exponential rate
+
+For $X_1,\dots,X_n$ i.i.d. $\mathcal E(\theta)$:
+
+$$
+\hat\theta_{1,n} = \frac{n}{\sum_i X_i} = \frac{1}{\bar X_n},
+\qquad
+\hat\theta_{2,n} = \sqrt{\frac{2n}{\sum_i X_i^2}} .
+$$
+
+The first inverts $E(X) = 1/\theta$, the second inverts $E(X^2) = 2/\theta^2$.
+
+## Question 1. Simulating both estimators
+
+```{r ex2-simulate}
+# rate_estimators(samples): samples is an N x n matrix of exponential draws,
+# one sample per row. Returns an N x 2 matrix: theta1 = n / sum(x) and
+# theta2 = sqrt(2n / sum(x^2)) for each row.
+rate_estimators <- function(samples) {
+  n <- ncol(samples)
+  cbind(theta1 = n / rowSums(samples),
+        theta2 = sqrt(2 * n / rowSums(samples^2)))
+}
+
+N2 <- 1000
+n2 <- 10
+theta <- 0.25
+set.seed(7)
+samples2 <- matrix(rexp(N2 * n2, rate = theta), nrow = N2, ncol = n2)
+estimates <- rate_estimators(samples2)
+head(round(estimates, 4))
+```
+
+## Question 2. Bias, variance and quadratic risk
+
+**Theory for $\hat\theta_1$.** $S = \sum X_i \sim \Gamma(n, \theta)$, and for
+$k < n$, $E(S^{-k}) = \theta^k\,\Gamma(n-k)/\Gamma(n)$. Hence
+
+$$
+E(\hat\theta_1) = \frac{n\theta}{n-1},\quad
+b(\hat\theta_1) = \frac{\theta}{n-1},\quad
+Var(\hat\theta_1) = \frac{n^2\theta^2}{(n-1)^2(n-2)},\quad
+R(\hat\theta_1) = Var + b^2 = \frac{(n+2)\,\theta^2}{(n-1)(n-2)} .
+$$
+
+For $n = 10$, $\theta = 0.25$: bias $0.0278$, variance $0.00965$, risk
+$0.01042$. $\hat\theta_2$ has no simple closed form; it is only measured.
+
+```{r ex2-risk}
+# empirical_risk(estimates, theta): one row per estimator (column of
+# estimates) with its empirical bias, variance and quadratic risk
+# mean((estimate - theta)^2) = variance + bias^2 (variance with divisor N).
+empirical_risk <- function(estimates, theta) {
+  bias <- colMeans(estimates) - theta
+  variance <- colMeans(sweep(estimates, 2, colMeans(estimates))^2)
+  cbind(bias = bias, variance = variance, risk = colMeans((estimates - theta)^2))
+}
+
+# exact_theta1(n, theta): the closed-form bias, variance and risk of theta1.
+exact_theta1 <- function(n, theta) {
+  c(bias = theta / (n - 1),
+    variance = n^2 * theta^2 / ((n - 1)^2 * (n - 2)),
+    risk = (n + 2) * theta^2 / ((n - 1) * (n - 2)))
+}
+
+round(rbind(empirical_risk(estimates, theta),
+            theta1_exact = exact_theta1(n2, theta)), 5)
+```
+
+Both estimators overestimate $\theta$ at $n = 10$. For $\hat\theta_1$ the
+simulation gives bias `r round(empirical_risk(estimates, theta)["theta1", "bias"], 4)`
+and risk `r round(empirical_risk(estimates, theta)["theta1", "risk"], 5)`,
+close to the exact $0.0278$ and $0.0104$ (1000 replications of a skewed
+estimator leave about ten percent of noise on a variance). $\hat\theta_2$
+has both the larger bias and the larger variance, so the larger risk
+(`r round(empirical_risk(estimates, theta)["theta2", "risk"], 5)`):
+$\hat\theta_1$ is the better estimator here.
+
+Same comparison for larger samples (`N = 1000` each time):
+
+```{r ex2-larger-n}
+set.seed(8)
+risk_by_n <- t(sapply(c(10, 100, 1000), function(m) {
+  est <- rate_estimators(matrix(rexp(N2 * m, theta), nrow = N2))
+  r <- empirical_risk(est, theta)[, "risk"]
+  c(n = m, risk_theta1 = r[["theta1"]], risk_theta2 = r[["theta2"]],
+    difference = r[["theta2"]] - r[["theta1"]], ratio = r[["theta2"]] / r[["theta1"]],
+    n_times_risk1 = m * r[["theta1"]], n_times_risk2 = m * r[["theta2"]])
+}))
+round(risk_by_n, 5)
+```
+
+As $n$ grows both risks fall like $1/n$, so their **difference** shrinks
+towards 0 in absolute terms. Their **ratio** does not go to 1: from 1.37 at
+$n = 10$ it settles near $1.25$ (1.25 at $n = 100$, 1.20 at $n = 1000$), and $n \times$ risk settles near $\theta^2 = 0.0625$ for
+$\hat\theta_1$ and $1.25\,\theta^2 \approx 0.078$ for $\hat\theta_2$. The
+next question explains these two constants. $\hat\theta_1$ keeps the smaller
+risk at every $n$.
+
+## Question 3. Limit laws
+
+$\hat\theta_1 = g(\bar X_n)$ with $g(m) = 1/m$. By the CLT
+$\sqrt n(\bar X_n - 1/\theta) \to \mathcal N(0, 1/\theta^2)$ and
+$g'(1/\theta) = -\theta^2$, so by the delta method
+
+$$
+\sqrt n\,(\hat\theta_{1,n} - \theta) \xrightarrow{\ \mathcal L\ } \mathcal N(0,\ \theta^2).
+$$
+
+$\hat\theta_2 = h(\overline{X^2}_n)$ with $h(m) = \sqrt{2/m}$. Here
+$E(X^2) = 2/\theta^2$, $E(X^4) = 24/\theta^4$, so
+$Var(X^2) = 20/\theta^4$, and $h'(2/\theta^2) = -\theta^3/4$:
+
+$$
+\sqrt n\,(\hat\theta_{2,n} - \theta) \xrightarrow{\ \mathcal L\ }
+\mathcal N\!\left(0,\ \frac{\theta^6}{16}\cdot\frac{20}{\theta^4}\right)
+= \mathcal N\!\left(0,\ \tfrac54\,\theta^2\right).
+$$
+
+Both are asymptotically unbiased and normal at rate $\sqrt n$, but
+$\hat\theta_2$'s asymptotic variance is $25\%$ larger. $\hat\theta_1$ is the
+maximum-likelihood estimator, and $\theta^2$ is the Cramér-Rao bound
+$1/I(\theta)$ for one exponential observation, so no regular estimator can
+do better; this is the ratio $1.25$ seen in Question 2.
+
+## Question 4. Checking the limit laws graphically
+
+Histograms of $\sqrt n(\hat\theta - \theta)$ against their limit densities,
+for $n = 10$ (the sample above) and $n = 100$.
+
+```{r ex2-limit, fig.height = 7}
+set.seed(9)
+estimates_100 <- rate_estimators(matrix(rexp(N2 * 100, theta), nrow = N2))
+limit_sd <- c(theta1 = theta, theta2 = sqrt(5 / 4) * theta)
+
+par(mfrow = c(2, 2), mar = c(4, 4, 2.5, 1))
+for (m in c(10, 100)) {
+  est <- if (m == 10) estimates else estimates_100
+  for (j in c("theta1", "theta2")) {
+    z <- sqrt(m) * (est[, j] - theta)
+    hist(z, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+         xlim = c(-1, 1.5), xlab = "sqrt(n) (estimate - theta)",
+         main = paste0(j, ", n = ", m))
+    curve(dnorm(x, 0, limit_sd[[j]]), add = TRUE, col = "red", lwd = 2)
+  }
+}
+
+# largest cdf gap between sqrt(n)(estimate - theta) and its limit law
+limit_gap <- function(est, m) {
+  sapply(c("theta1", "theta2"), function(j) {
+    z <- sort(sqrt(m) * (est[, j] - theta))
+    max(abs(ecdf(z)(z) - pnorm(z, 0, limit_sd[[j]])))
+  })
+}
+round(rbind(n10 = limit_gap(estimates, 10), n100 = limit_gap(estimates_100, 100)), 3)
+```
+
+At $n = 10$ both histograms are shifted right and skewed (a long right tail:
+$1/\bar X_n$ blows up when $\bar X_n$ is small), and the normal limit is
+only a rough guide. At $n = 100$ both histograms sit on their red curves and
+the largest cdf gaps shrink, as the table shows. The wider curve for
+$\hat\theta_2$ is visible in the plots.
+
+# Exercise 3. A confidence interval for any sample size
+
+For $0 < p < 1$ and $0 < \alpha < 1$, with $z^{(2n)}_q$ the $q$-quantile of
+$\chi^2(2n)$:
+
+$$
+I_n(\alpha, p) = \left[\frac{z^{(2n)}_{p\alpha}}{2n\bar X_n},\
+\frac{z^{(2n)}_{1-(1-p)\alpha}}{2n\bar X_n}\right].
+$$
+
+## Question 1. Proof of the level
+
+If $X \sim \mathcal E(\theta)$ then $\theta X \sim \mathcal E(1)$, and
+$2\theta X \sim \mathcal E(1/2) = \Gamma(1, 1/2) = \chi^2(2)$. Summing $n$
+independent copies,
+
+$$
+T = 2\theta\sum_{i=1}^n X_i = 2n\theta\bar X_n \sim \chi^2(2n),
+$$
+
+whatever $\theta$: $T$ is a pivot. Therefore
+
+$$
+P\!\left(z^{(2n)}_{p\alpha} \le 2n\theta\bar X_n \le z^{(2n)}_{1-(1-p)\alpha}\right)
+= \big(1-(1-p)\alpha\big) - p\alpha = 1 - \alpha ,
+$$
+
+and dividing the three terms by $2n\bar X_n > 0$ gives
+$P(\theta \in I_n(\alpha,p)) = 1 - \alpha$, exactly, for every $n$. The
+choice of $p$ only decides how the risk $\alpha$ is shared: $p\alpha$ that
+$\theta$ is below the interval, $(1-p)\alpha$ that it is above.
+
+## Question 2. Numerical check of the coverage
+
+```{r ex3-coverage}
+# exact_interval(samples, alpha, p): for an N x n matrix of exponential draws,
+# the N x 2 matrix of the chi-squared intervals I_n(alpha, p), one per row.
+exact_interval <- function(samples, alpha, p) {
+  n <- ncol(samples)
+  sums <- 2 * rowSums(samples)  # 2 n Xbar
+  cbind(lower = qchisq(p * alpha, 2 * n) / sums,
+        upper = qchisq(1 - (1 - p) * alpha, 2 * n) / sums)
+}
+
+# coverage(intervals, theta): share of rows whose interval contains theta.
+coverage <- function(intervals, theta) {
+  mean(intervals[, "lower"] <= theta & theta <= intervals[, "upper"])
+}
+
+alpha <- 0.10
+set.seed(10)
+samples3 <- matrix(rexp(10000 * 10, theta), nrow = 10000)
+coverage_table <- t(sapply(c(0.1, 0.3, 0.5, 0.7, 0.9), function(share) {
+  ci <- exact_interval(samples3, alpha, share)
+  c(p = share, coverage = coverage(ci, theta),
+    below = mean(theta < ci[, "lower"]), above = mean(theta > ci[, "upper"]),
+    mean_width = mean(ci[, "upper"] - ci[, "lower"]))
+}))
+round(coverage_table, 4)
+```
+
+With `10000` samples of size 10 and $\alpha = 0.10$, every choice of $p$
+covers $\theta$ about $90\%$ of the time (the Monte Carlo error is about
+$\sqrt{0.09/10000} = 0.003$). The two miss columns follow the intended split:
+about $p\alpha$ of the intervals lie entirely above $\theta$ ("below") and
+about $(1-p)\alpha$ lie below it. The widths, though, differ with $p$.
+
+## Question 3. Best split for n = 10
+
+The width is
+$\big(z^{(2n)}_{1-(1-p)\alpha} - z^{(2n)}_{p\alpha}\big)/(2n\bar X_n)$: the
+data enter only through the common factor $1/(2n\bar X_n)$, so the best $p$
+is the one that minimises the quantile gap, the same for every sample.
+
+```{r ex3-best-p}
+# quantile_gap(p, n, alpha): z_{1-(1-p)alpha} - z_{p alpha} for chi2(2n).
+quantile_gap <- function(p, n, alpha) {
+  qchisq(1 - (1 - p) * alpha, 2 * n) - qchisq(p * alpha, 2 * n)
+}
+
+best_p <- optimize(quantile_gap, interval = c(0, 1), n = 10, alpha = alpha)
+c(best_p = best_p$minimum, gap = best_p$objective,
+  gap_symmetric = quantile_gap(0.5, 10, alpha))
+
+shares <- seq(0.01, 0.99, by = 0.01)
+plot(shares, quantile_gap(shares, 10, alpha), type = "l",
+     xlab = "p (share of the risk on the lower side)",
+     ylab = "quantile gap", main = "Width factor of I_10(0.1, p)")
+abline(v = best_p$minimum, col = "red", lty = 2)
+```
+
+For $n = 10$ the narrowest interval uses $p \approx$
+`r round(best_p$minimum, 3)`: only $2.8\%$ of risk that $\theta$ falls below
+the interval and $7.2\%$ that it falls above, not the symmetric $5\% / 5\%$.
+The gain is modest: quantile gap `r round(best_p$objective, 3)` against
+`r round(quantile_gap(0.5, 10, alpha), 3)`, about $2\%$. The simulated mean
+widths of Question 2 agree: the narrowest of the five is the one at $p = 0.3$.
+
+The reason is the skewness of $\chi^2(20)$. At a minimum width the density
+must be equal at both ends (otherwise sliding the interval towards the higher
+density end keeps the probability and shortens it):
+
+```{r ex3-densities}
+ends <- function(share) qchisq(c(share * alpha, 1 - (1 - share) * alpha), 20)
+rbind(symmetric = dchisq(ends(0.5), 20), optimal = dchisq(ends(best_p$minimum), 20))
+```
+
+With equal tails the density at the lower end is about twice the density at
+the upper end, so the interval gains by moving left, which takes risk out of
+the lower tail and puts it into the long, thin upper tail. At the optimum the
+two densities are equal.
+
+## Question 4. Larger samples
+
+```{r ex3-larger-n}
+best_by_n <- t(sapply(c(10, 50, 100, 200, 1000), function(m) {
+  opt <- optimize(quantile_gap, interval = c(0, 1), n = m, alpha = alpha)
+  c(n = m, best_p = opt$minimum,
+    relative_gain = 1 - opt$objective / quantile_gap(0.5, m, alpha))
+}))
+round(best_by_n, 4)
+```
+
+No: the best $p$ depends on $n$. As $n$ grows, $\chi^2(2n)$ becomes more
+symmetric (it is close to $\mathcal N(2n, 4n)$), so the best $p$ moves
+towards $0.5$ and the width saved by optimising it becomes negligible: for
+$n > 100$ the symmetric split is practically optimal.
+
+## Question 5. Asymptotic interval
+
+From Exercise 2, $\sqrt n(\hat\theta_1 - \theta)/\theta \to \mathcal N(0,1)$,
+and replacing $\theta$ by $\hat\theta_1$ in the denominator (Slutsky):
+
+$$
+J_n(\alpha) = \left[\hat\theta_{1,n} - q_{1-\alpha/2}\frac{\hat\theta_{1,n}}{\sqrt n},\
+\hat\theta_{1,n} + q_{1-\alpha/2}\frac{\hat\theta_{1,n}}{\sqrt n}\right],
+$$
+
+with $q$ the standard normal quantile and risk $\alpha/2$ on each side.
+
+```{r ex3-asymptotic}
+# asymptotic_interval(samples, alpha): the N x 2 matrix of the plug-in
+# normal intervals for theta built on theta1 = 1 / Xbar.
+asymptotic_interval <- function(samples, alpha) {
+  est <- 1 / rowMeans(samples)
+  half <- qnorm(1 - alpha / 2) * est / sqrt(ncol(samples))
+  cbind(lower = est - half, upper = est + half)
+}
+
+set.seed(11)
+compare <- t(sapply(c(10, 100), function(m) {
+  s <- matrix(rexp(10000 * m, theta), nrow = 10000)
+  exact <- exact_interval(s, alpha, 0.5)
+  asym <- asymptotic_interval(s, alpha)
+  c(n = m,
+    coverage_exact = coverage(exact, theta), coverage_asymptotic = coverage(asym, theta),
+    width_exact = mean(exact[, 2] - exact[, 1]), width_asymptotic = mean(asym[, 2] - asym[, 1]),
+    above_asymptotic = mean(theta > asym[, "upper"]), below_asymptotic = mean(theta < asym[, "lower"]))
+}))
+round(compare, 4)
+```
+
+At $n = 10$ the asymptotic interval happens to reach about $90\%$ overall
+(`r round(compare[1, "coverage_asymptotic"], 4)`), but not in the way it
+claims: it should miss $5\%$ on each side, but it lies entirely below
+$\theta$ in `r round(100 * compare[1, "above_asymptotic"], 1)`$\%$ of the
+samples and entirely above it in
+`r round(100 * compare[1, "below_asymptotic"], 1)`$\%$. It is
+symmetric around $\hat\theta_1$ while the law of $\hat\theta_1$ is skewed
+to the right, so the two errors partly cancel. It is also a little wider on
+average than the exact symmetric interval
+(`r round(compare[1, "width_asymptotic"], 4)` against
+`r round(compare[1, "width_exact"], 4)`), and the exact interval with the
+optimised $p$ is narrower still (mean width 0.2771 at $p = 0.3$ in
+Question 2). At $n = 100$ the two intervals agree in coverage, in width
+(`r round(compare[2, "width_exact"], 4)` against
+`r round(compare[2, "width_asymptotic"], 4)`) and almost in the split of the
+misses: the asymptotic interval is an acceptable shortcut once $n$ is large,
+the chi-squared one is the right tool for small samples.
