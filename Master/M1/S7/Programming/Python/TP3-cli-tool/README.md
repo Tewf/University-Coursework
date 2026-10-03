@@ -4,12 +4,43 @@ A click command-line tool: walking a directory, hashing files, handling duplicat
 
 ## State
 
-Not started.
+All ten questions are done and run. The course's image dataset was not shipped
+with the subject, so its expected 639 files and 191 duplicates are not
+reproduced. Every run uses a small tree that `sample_tree.py` generates instead:
+18 `.jpg` files, 4 of them copies, 2 broken. On it the command reports
+18 found and 4 duplicates, skips the 2 broken files with an error, and writes 12
+padded images and `mapping.json`. The 16 pytest tests pass.
+
+Two choices differ from the subject's wording. Images are copied, not moved, so
+the source survives a run. Numbering starts at `image_00001.jpg`, as the
+question says, although the JSON example starts at zero.
+
+## Layout
+
+Everything is in `solution/`. Nothing was provided besides the handout.
+
+| Path | Role |
+|------|------|
+| `image_dataset/finding.py` | find `.jpg` files, group them by content hash (Q2–Q4) |
+| `image_dataset/checking.py` | tell whether an image decodes (Q5) |
+| `image_dataset/target.py` | prepare the target directory, name the files (Q6–Q7) |
+| `image_dataset/resizing.py` | copy, then pad to size (Q7–Q8) |
+| `image_dataset/mapping.py` | write the renaming as JSON (Q10) |
+| `main.py` | the click command, with the tqdm bar (Q1, Q4, Q7, Q9) |
+| `sample_tree.py` | build the test tree of images |
+| `tests/` | pytest, on trees built in a temporary folder |
+
+The library prints nothing; only `main.py` talks to the user, so TP4 reuses the
+package as it is. Runs write into `solution/build/`, which git ignores.
 
 ## Running it
 
 ```bash
 conda activate m1ai-programming
+cd solution
+python -m pytest -q
+python sample_tree.py build/sample-images
+python main.py build/sample-images build/dataset
 ```
 
 ## Where the explanation lives
