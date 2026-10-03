@@ -4,7 +4,7 @@ Model, as a linear program, how much of three vegetables a farm should grow from
 
 ## State
 
-Not started. The question is pending.
+Done: `legumes.mod` completed with three variables and three constraints. Its PuLP twin `check_legumes.py` finds 436 hours at (82, 6, 32) kg, the optimum of the course's own correction of this exercise. The `.mod` itself was not run here (no CPLEX); its result is confirmed through the twin only, and the grade is Caseine's.
 
 ## What is provided
 
@@ -15,6 +15,13 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+CPLEX is not installed here, so `legumes.mod` has not been run on this machine. `check_legumes.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+
+```bash
+conda activate operations_research
+python check_legumes.py
+```
 
 ## Where the explanation lives
 
