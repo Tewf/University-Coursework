@@ -15,18 +15,24 @@ int shiftdef[timeslots][shifts] = ...; // shiftdef[i][j] = 1 iff the j-th shift 
 
 
 //Decision variables.
-
+// x[j]: number of agents assigned to shift j each day
+// (int+ for Question 2; with float+ instead, the same plan comes out, see README)
+dvar int+ x[shifts];
 
 //Objective function.
-minimize ;
+// total daily personnel cost
+minimize sum(j in shifts) c[j] * x[j];
 
 //Constraints
 subject to {
-
+  // in every timeslot, the shifts covering it bring at least the agents needed
+  forall(i in timeslots)
+    coverage: sum(j in shifts) shiftdef[i][j] * x[j] >= demand[i];
 }
 
 // Display
 execute {
   writeln("Post treatment: ");
   writeln("The objectif's value is  "+cplex.getObjValue());
+  writeln("x = "+x);
 } 
