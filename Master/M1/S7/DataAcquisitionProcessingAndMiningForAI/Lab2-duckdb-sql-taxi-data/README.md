@@ -6,7 +6,9 @@ audited for gaps, ranked with window functions, then sampled.
 
 ## State
 
-Not started. Exercises 0–6 are pending; Exercise 7 is optional.
+Done: all eight exercises, the optional seventh included, in
+[Lab2-duckdb-sql-taxi-data.ipynb](Lab2-duckdb-sql-taxi-data.ipynb), run top to
+bottom in the `datacq` kernel.
 
 ## What the handout provides
 
