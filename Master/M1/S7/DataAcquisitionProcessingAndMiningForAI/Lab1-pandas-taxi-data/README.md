@@ -5,7 +5,9 @@ first load to a bar chart of demand by hour.
 
 ## State
 
-Not started. All nine exercises are pending.
+Done: all nine exercises, the optional eighth included, in
+[Lab1-pandas-taxi-data.ipynb](Lab1-pandas-taxi-data.ipynb), run top to bottom
+in the `datacq` kernel.
 
 ## What the handout provides
 
