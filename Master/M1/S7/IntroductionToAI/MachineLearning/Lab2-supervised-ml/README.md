@@ -8,15 +8,17 @@ weather and snow data with SVMs, decision trees and random forests.
 All fourteen questions are answered in `Lab2-supervised-ml-solved.ipynb` at the
 root, committed with its output: 8 figures, one clean run top to bottom, no
 warnings left. Each question of the subject is followed by a markdown cell
-holding the answer. Ran end to end in 6 s.
+holding the answer. Ran end to end in 10 s, kernel start included. Reviewed on
+2026-10-03: the reading of the tree in question 10 was reversed and is corrected,
+and three answers now quote checks printed by the notebook (see `steps/`).
 
 Three results worth the detour:
 
-- **The three-leaf tree rediscovers the thaw.** Its splits are on standardised
-  columns, so they have to be read back through the scaler — and the root split
-  lands on `16pm_temp <= 276.15 K`, which is **exactly 3.00 °C**. Nothing in the
-  fitting knew about the freezing point. The second split asks whether there was
-  any snow at all.
+- **The three-leaf tree flags cold afternoons, not the thaw.** Its splits are on
+  standardised columns, so they have to be read back through the scaler: the root
+  split lands on `16pm_temp <= 276.15 K`, which is **3.0 °C**, and the second asks
+  whether there was any snow at all. Cold afternoons on a snowpack are 86 %
+  avalanches; warm afternoons only 21 %, and half of them have no snow at all.
 - **Specifying `gamma` badly is worse than not specifying it.** The subject's
   `gamma=0.001` scores 0.7737; sklearn's default `gamma="scale"` scores 0.8603 on
   the same split, and a small grid reaches 0.8758.
