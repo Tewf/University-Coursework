@@ -8,6 +8,6 @@ dependencies:
       - pychoco
       # Not the course's: CPLEX is not free, so each OPL model's optimum is
       # checked here by solving the same model with PuLP on the HiGHS solver.
-      # PuLP 4 rewrote its API; 2.x is the one every tutorial and example uses.
+      # PuLP 4 rewrote its API; up to 3.x it keeps the classic one examples use.
       - pulp<4
       - highspy
