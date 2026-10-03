@@ -5,7 +5,25 @@ RNN and LSTM, one step ahead and then several.
 
 ## State
 
-Not started. All five questions are pending.
+All five questions are answered in `Lab7-recurrent-networks-solved.ipynb` at
+the root and committed with its output. Each question has its own answer cell,
+which quotes the run's numbers. The notebook runs top to bottom in about 13
+minutes on the CPU build of PyTorch: six models, each trained for the 20 epochs
+the subject sets, seeded with 42. No model file is written.
+
+Three things the run settles:
+
+- **One minute ahead, the networks copy their input.** The RNN reaches 0.283
+  %RH of test MAE and the LSTM 0.314. Repeating the last observed minute, the
+  no-learning baseline the notebook adds, scores 0.257.
+- **The LSTM brings nothing at these window lengths.** It has four times the
+  parameters (4 513 against 1 153) and ties with the RNN or trails it in every
+  setting.
+- **Ten minutes ahead costs about 0.75 %RH.** Thirty input minutes beat ten
+  (RNN 0.719 against 0.791), but repeating the last value still wins at 0.575.
+  The error is flat across the ten predicted minutes, because reading the last
+  ten hidden states makes each output a ten-minute forecast. A head on the
+  last hidden state alone is the untested next step.
 
 ## What the handout provides
 
@@ -22,12 +40,18 @@ conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
+The answered notebook is at the root, under the `-solved` suffix that tells it
+apart from the subject it was filled from:
 
 ```bash
-cp handout/Lab7-recurrent-networks.ipynb .
-jupyter lab Lab7-recurrent-networks.ipynb
+jupyter lab Lab7-recurrent-networks-solved.ipynb
+```
+
+To start over from the blank subject, copy it out under that same suffix. The
+copy is what gets committed; `handout/` never changes:
+
+```bash
+cp handout/Lab7-recurrent-networks.ipynb Lab7-recurrent-networks-solved.ipynb
 ```
 
 ## Where the explanation lives
