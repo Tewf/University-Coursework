@@ -20,4 +20,4 @@ def test_extended_toy_meeting() -> None:
     
 if __name__ == "__main__":
     test_toy_meeting()
-    #test_extended_toy_meeting() # Décommentez pour tester l'étendu
+    test_extended_toy_meeting()

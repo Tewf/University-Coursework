@@ -1,4 +1,4 @@
-from pychoco import Model
+from pychoco import Model, backend
 from typing import List, Optional
 import sys
 
@@ -94,8 +94,8 @@ class ExtToyMeetingChoco:
             return False
         if len(set(self.solution)) != len(self.solution):
             return False  # all_different
-        if self.solution[3] - self.solution[1] < 2:
-            return False  # x1 + pause - x3 = -1 avec pause>=1
+        if self.solution[3] - self.solution[1] not in [2, 3]:
+            return False  # x3 = x1 + pause + 1 avec pause dans {1, 2} : écart de 2 ou 3 créneaux
         if self.solution[2] >= self.solution[1]:
             return False  # x2 < x1
         
@@ -103,8 +103,11 @@ class ExtToyMeetingChoco:
 
     def print_statistics(self) -> None:
         """Statistiques complètes."""
-        print("Temps (ms)              :", self.solver.get_time_count())
-        print("Nœuds explorés          :", int(self.solver.get_node_count()))
+        # get_time_count() renvoie des secondes (Solver.getTimeCount de Choco)
+        print("Temps (s)               :", self.solver.get_time_count())
+        # pychoco 0.3.0 redéfinit get_node_count() plus bas dans solver.py et la copie
+        # renvoie le temps : on lit le compteur de nœuds directement dans le backend
+        print("Nœuds explorés          :", backend.get_node_count(self.solver._handle))
         print("Backtracks              :", int(self.solver.get_backtrack_count()))
         print("Fails                   :", int(self.solver.get_fail_count()))
         print("Restarts                :", int(self.solver.get_restart_count()))

@@ -6,7 +6,7 @@ This is a worked introductory example to run and read, not a model to write from
 
 ## State
 
-Not started. The question is pending.
+Done. `main.py` runs both classes: the model has two schedules (A and C in the first two hours, B at 10h, D at 12h), matching a scan of start hours. The extended checker now bounds the gap between B and D, and its statistics read the node count from the backend, since pychoco 0.3.0's `get_node_count` returns the time.
 
 ## What is provided
 
