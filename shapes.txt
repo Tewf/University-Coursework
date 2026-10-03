@@ -1,0 +1,1 @@
+data/raw/movies_raw_dataset.parquet: 60000 rows x 10 columns
