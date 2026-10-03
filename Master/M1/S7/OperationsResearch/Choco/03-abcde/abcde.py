@@ -35,12 +35,11 @@ class ABCDE:
 
         # declare the variables with their initial domain
         self.A = self.model.intvar(0, 9, "A")
-        # TODO:
-        # declare the other variables by copying and pasting the code for A
-        # self.B = ...
-        # self.C = ...
-        # self.D = ...
-        # self.E = ...
+        # one digit variable per letter, each in 0..9
+        self.B = self.model.intvar(0, 9, "B")
+        self.C = self.model.intvar(0, 9, "C")
+        self.D = self.model.intvar(0, 9, "D")
+        self.E = self.model.intvar(0, 9, "E")
 
         # Constraint 1:
         # "each letter is a different digit from 0 to 9"
@@ -48,14 +47,16 @@ class ABCDE:
         # by the domain of each variable
         # REMARK:
         # Calling the `.post()` method is required to activate the constraint
-        # TODO:
-        
+        self.model.all_different([self.A, self.B, self.C, self.D, self.E]).post()
+
         # Constraint 2:
         # "ABCDE times 4 equals EDCBA"
-        # declare the 2nd constraint using the `scalar` constraint
+        # 4 * (10000A + 1000B + 100C + 10D + E) - (10000E + 1000D + 100C + 10B + A) = 0,
+        # expanded into one coefficient per letter
         # https://choco-solver.org/docs/modeling/intconstraints/#sum-and-scalar
-        # Don't forget to post it
-        
+        self.model.scalar([self.A, self.B, self.C, self.D, self.E],
+                          [39999, 3990, 300, -960, -9996], "=", 0).post()
+
     def next_solution(self) -> Optional[List[int]]:
         """
         Return the next solution found as a list of int.

@@ -4,7 +4,7 @@ Write a CP model in pychoco for the digit puzzle ABCDE×4=EDCBA: five different 
 
 ## State
 
-Not started. The question is pending.
+Done. The model gives 21978 × 4 = 87912, the only solution, as a scan of all five-digit numbers confirms.
 
 ## What is provided
 
