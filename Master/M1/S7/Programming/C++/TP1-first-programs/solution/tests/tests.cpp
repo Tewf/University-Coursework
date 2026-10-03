@@ -14,5 +14,38 @@ TEST(GcdTest, PrimeNumbers) {
     EXPECT_EQ(gcd(17, 13), 1);
 }
 
-// TODO : add more tests e.g. negative numbers, edge cases such as 1, same numbers etc.
-// TODO : add tests for the other utility functions you will implement 
+// Q7: the cases the provided file left as TODOs
+TEST(GcdTest, NegativeNumbersGiveAPositiveGcd) {
+    EXPECT_EQ(gcd(-4, 6), 2);
+    EXPECT_EQ(gcd(4, -6), 2);
+    EXPECT_EQ(gcd(-4, -6), 2);
+    EXPECT_EQ(gcd(0, -5), 5);
+}
+
+TEST(GcdTest, OneAndEqualNumbers) {
+    EXPECT_EQ(gcd(1, 99), 1);
+    EXPECT_EQ(gcd(99, 1), 1);
+    EXPECT_EQ(gcd(7, 7), 7);
+    EXPECT_EQ(gcd(12, 36), 12);  // one divides the other
+}
+
+TEST(LcmTest, BasicCases) {
+    EXPECT_EQ(lcm(4, 6), 12);
+    EXPECT_EQ(lcm(21, 6), 42);
+    EXPECT_EQ(lcm(13, 17), 221);
+    EXPECT_EQ(lcm(7, 7), 7);
+    EXPECT_EQ(lcm(1, 9), 9);
+}
+
+TEST(LcmTest, ZeroAndNegativeNumbers) {
+    EXPECT_EQ(lcm(0, 5), 0);
+    EXPECT_EQ(lcm(5, 0), 0);
+    EXPECT_EQ(lcm(0, 0), 0);
+    EXPECT_EQ(lcm(-4, 6), 12);
+    EXPECT_EQ(lcm(-4, -6), 12);
+}
+
+TEST(LcmTest, LargeValuesThatStillFit) {
+    // 40000 * 30000 overflows an int, but the lcm, 120000, does not
+    EXPECT_EQ(lcm(40000, 30000), 120000);
+}

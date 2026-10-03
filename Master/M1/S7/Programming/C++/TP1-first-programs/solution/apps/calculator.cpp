@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
     po::options_description desc("Allowed options");
     desc.add_options()
         ("help,h", "produce help message")
-        ("method", po::value<std::string>(), "method to use (e.g. gcd)")
+        ("method", po::value<std::string>(), "method to use: gcd or lcm")
         ("first,f", po::value<float>(), "first number")
         ("second,s", po::value<float>(), "second number");
 
@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
     }
     catch (const po::error &ex) {
         // Prints errors message if command line parsing fails
-        std::cerr << "Argument error" << ex.what() << '\n';
+        std::cerr << "Argument error: " << ex.what() << '\n';
         std::cout << desc << "\n";
         return EXIT_FAILURE;
     }
@@ -49,6 +49,13 @@ int main(int argc, char* argv[]) {
     }
     std::string method = vm["method"].as<std::string>();
 
+    // Both numbers are needed by every method; without this check, as<float>() throws an
+    // exception that nothing catches when one of them is missing.
+    if (!vm.count("first") || !vm.count("second")) {
+        std::cerr << "Two numbers are needed. Use --help to see usage." << std::endl;
+        return EXIT_FAILURE;
+    }
+
     // We fetch the two numbers 
     float fa = vm["first"].as<float>();
     float fb = vm["second"].as<float>();
@@ -58,6 +65,11 @@ int main(int argc, char* argv[]) {
         int a = static_cast<int>(fa);
         int b = static_cast<int>(fb);
         std::cout << "The gcd of " << a << " and " << b << " is " << gcd(a, b) << std::endl;
+    } else if (method == "lcm") {
+        // lcm, like gcd, is defined on integers (Q9)
+        int a = static_cast<int>(fa);
+        int b = static_cast<int>(fb);
+        std::cout << "The lcm of " << a << " and " << b << " is " << lcm(a, b) << std::endl;
     } else {
         std::cerr << "Unknown method: " << method << ". Use --help to see usage." << std::endl;
         return EXIT_FAILURE;

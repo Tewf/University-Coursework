@@ -4,7 +4,7 @@ Compiling and running with CMake, the course's warning flags, Boost, and Google 
 
 ## State
 
-Not started. The build stops on `compute-circle.cpp`, whose unused `argc` and `argv` are errors under `-Werror` until Q2 is written, and `calculator` needs `libboost-program-options-dev` on the machine; until it is installed, CMake warns and leaves that one program out of the build.
+All nine questions are answered. A clean debug build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, and the 10 tests pass. The `gcd` Mohamed had written was kept and corrected for negative numbers. One gap is on the machine, not in the code: `libboost-program-options-dev` is not installed, so CMake leaves `calculator` out of the build. It was compiled by hand against the installed Boost 1.83 runtime under the same flags and runs; once the package is installed, the preset builds it with no edit.
 
 ## Layout
 
@@ -27,10 +27,12 @@ Not started. The build stops on `compute-circle.cpp`, whose unused `argc` and `a
 ```bash
 cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
-ctest --preset debug                                   # once tests/ has a file
-./build/debug/main                                     # one program per file in apps/
+ctest --preset debug
 ./build/debug/hello-world
-./build/debug/calculator gcd 12 18
+./build/debug/compute-circle 1.5
+echo "12 18" | ./build/debug/main                       # gcd
+echo "4 6" | ./build/debug/compute-lcm
+./build/debug/calculator lcm 4 6                        # needs libboost-program-options-dev
 ```
 
 ## Where the explanation lives

@@ -33,11 +33,21 @@ Three CMake files came with TP1: `hello-world/` (three lines), `compute-circle/`
 
 ## What changed in the sources
 
-Two files differ from `provided-files/`: `src/utils.cpp` has `gcd` written (Q5, done before the move), and `apps/main.cpp` was reformatted by the editor, braces on their own lines. Every other file is byte for byte the provided one.
+`apps/hello-world.cpp` is still byte for byte the provided file. Every other provided file was completed:
+
+| File | Change |
+|---|---|
+| `apps/compute-circle.cpp` | written (Q2 to Q4); the formulas moved to `src/circle.cpp` |
+| `src/utils.cpp`, `include/utils.hpp` | Mohamed's `gcd` kept, made non-negative with `std::abs` (Q5); `lcm` added (Q6) |
+| `apps/main.cpp` | written (Q5) |
+| `apps/calculator.cpp` | the `lcm` method (Q9), a check that both numbers were given, `": "` in the parse error |
+| `tests/tests.cpp` | the provided cases kept, gcd and lcm cases added (Q7) |
+
+New files, not from the handout: `apps/compute-lcm.cpp` (Q6), `include/circle.hpp`, `src/circle.cpp`, `tests/test_circle.cpp`.
 
 To recheck, from this folder:
 
 ```bash
-diff ../provided-files/calculator/src/utils.cpp src/utils.cpp
-diff ../provided-files/other-files/calculator.cpp apps/calculator.cpp   # no output: identical
+diff ../provided-files/hello-world/hello-world.cpp apps/hello-world.cpp   # no output: identical
+diff ../provided-files/other-files/calculator.cpp apps/calculator.cpp
 ```
