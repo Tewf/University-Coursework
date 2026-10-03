@@ -4,17 +4,21 @@ Model, as a linear program, how much of six foods a family should buy to meet it
 
 ## State
 
-Not started. The question is pending.
+Done. The cheapest diet costs 179 €: 5 kg of food 5 and 2 kg of food 6; the duals of the two vitamin rows are 3 and 8 € per unit.
+
+`vitamins.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_vitamins.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
 
 ## What is provided
 
 - `handout/15-vitamins.md` — the original Caseine statement, wording untouched
-- `vitamins.mod` — blank OPL template: objective and constraints empty
+- `vitamins.mod` — blank OPL template: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `vitamins.mod`
 
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+To check the model without CPLEX, `check_vitamins.py` beside it builds the same program in PuLP and solves it with HiGHS: `python check_vitamins.py` in the `operations_research` conda env (`../../environment.yml`).
 
 ## Where the explanation lives
 
