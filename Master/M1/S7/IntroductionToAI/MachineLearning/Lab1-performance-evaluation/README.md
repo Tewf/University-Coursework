@@ -8,15 +8,19 @@ All eleven questions are answered in `Lab1-performance-evaluation-solved.ipynb`
 at the root, committed with its output: nine figures, and one `UndefinedMetricWarning`
 left in place rather than silenced, because question 5 is about it. Each question
 of the subject is followed by a markdown cell holding the answer, so the reasoning
-sits beside the number it came from. Ran end to end in 7 s.
+sits beside the number it came from. Ran end to end in 13 s, kernel start
+included. The 70/30 split is left unseeded on purpose (question 9 measures that
+spread), so the scores below are those of the stored run and move on a rerun;
+reviewed on 2026-10-03, when the answers were brought in line with that run and
+four of them corrected (see `steps/`).
 
-Logistic regression wins, which is the answer to question 8: AUC 0.991 against
-0.954 for 3-NN and 0.922 for an unpruned tree. Two findings are worth the detour:
+Logistic regression wins, which is the answer to question 8: AUC 0.996 against
+0.954 for 3-NN and 0.913 for an unpruned tree. Two findings are worth the detour:
 
 - **The two constant baselines draw the same ROC curve** — two points, the
   diagonal, AUC exactly 0.5 — although accuracy, precision and recall call them
   opposites. A constant score induces no ranking, and a ROC curve sees nothing
-  else. Meanwhile "always cancer" scores F1 0.747, which is the case for always
+  else. Meanwhile "always cancer" scores F1 0.714, which is the case for always
   quoting a baseline next to a metric.
 - **Stratifying the folds cuts the imbalance roughly five-fold.** Over ten folds
   at the same seed, the largest train-test gap in positive ratio falls from 0.083
