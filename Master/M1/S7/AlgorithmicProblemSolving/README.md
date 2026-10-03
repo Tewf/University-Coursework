@@ -55,11 +55,13 @@ AlgorithmicProblemSolving/
 |   |-- handout/               <- the subject PDF beside its .txt extraction
 |   |-- README.md              <- the ask in my words
 |   |-- report/                <- the deliverable, one LaTeX folder per section
-|   |-- implementation/        <- my C: generation, both solvers, tests, benchmark
+|   |-- implementation/        <- generation, both solvers, tests, benchmark: c/, cpp/, python/
 |   |-- animation/             <- the Manim film, five chapters in the report's order
 |   |-- main.c maze.h svg.c/.h Makefile   <- the provided C skeleton, unbuilt
 |   |-- code-as-downloaded.tar.gz
-|-- APP2-candy-crush/ ... APP4-hole-drilling/
+|-- APP2-candy-crush/
+|   |-- report/                <- the deliverable, one LaTeX folder per section
+|-- APP3-scheduling/ APP4-hole-drilling/
 ```
 
 ## Where the explanations live

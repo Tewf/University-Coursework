@@ -14,8 +14,9 @@ graph representation and A* measured against the tree, and the conclusion. A
 film in five chapters, following that order, is in [animation/](animation/).
 
 Implementing it was optional; it is done anyway, in
-[implementation/](implementation/), C11 with no dependency outside the standard
-library.
+[implementation/](implementation/), three times over: C11, C++20 and Python,
+none with a dependency outside its standard library. The three give the same
+maze from the same seed and print the same numbers.
 
 ## What the handout provides
 
@@ -26,7 +27,7 @@ not implemented into.
 ## Running it
 
 ```bash
-cd implementation && make
+cd implementation/c && make     # or cpp/ the same way; python/ needs no build
 ./maze 24 16 7 maze.svg   # width height seed output
 ./benchmark 200           # the report's measurements
 make test                 # 1121 assertions

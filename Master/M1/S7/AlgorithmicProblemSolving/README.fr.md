@@ -58,10 +58,12 @@ AlgorithmicProblemSolving/
 |   |-- handout/               <- le PDF du sujet à côté de son extraction .txt
 |   |-- README.md               <- la demande avec mes mots
 |   |-- report/                <- le livrable, un dossier LaTeX par section
-|   |-- implementation/        <- mon C : generation, les deux solveurs, tests, mesures
+|   |-- implementation/        <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
 |   |-- main.c maze.h svg.c/.h Makefile   <- le squelette fourni, et mon maze.c
 |   |-- code-as-downloaded.tar.gz
-|-- APP2-candy-crush/ ... APP4-hole-drilling/
+|-- APP2-candy-crush/
+|   |-- report/                <- le livrable, un dossier LaTeX par section
+|-- APP3-scheduling/ APP4-hole-drilling/
 ```
 
 ## Où sont les explications
