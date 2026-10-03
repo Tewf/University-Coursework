@@ -7,9 +7,12 @@ abundances, where descriptors outnumber patients roughly five to one.
 
 All nine graded questions are answered in `Lab4-regularization-solved.ipynb` at
 the root, committed with its output, plus a short optional tenth on other
-classifier families. Each prose question of the subject is answered in a sentence
-inside its own markdown cell, the way the staff's Lab 2 solution answers them.
-Ran end to end in 5 s.
+classifier families. Each question of the subject is answered in a short markdown cell
+under its code, the way the staff's Lab 2 solution answers them. Reviewed on
+3 October: the L1 models now ask for their penalty with `l1_ratio=1`, since
+`penalty="l1"` is deprecated in scikit-learn 1.9 and filled the output with
+warnings (same coefficients, checked), and the answers missing under questions
+1, 2, 3, 5, 8 and the optional tenth were added. Ran end to end in 9 s.
 
 `handout/Lab4-regularization-solution.ipynb` answers the same questions in the
 staff's idiom, carrying their authoring markers — `#!remove_last!` where the
