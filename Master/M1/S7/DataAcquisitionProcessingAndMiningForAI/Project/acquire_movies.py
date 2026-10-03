@@ -1,12 +1,20 @@
 """M1 acquisition: films released 2018-2023, from TMDB's /discover/movie.
 
-Lab 3's three functions -- http_get (retries), cached_get (disk cache) and one
-paginating loop -- then the Parquet, its shape, and the acquisition log.
-Pages already in data/cache are read from disk: a rerun sends no request and
-asks for no key.
+Follows Lab 3: three functions -- `http_get` (retries with backoff),
+`cached_get` (one JSON file per response on disk) and one paginating loop,
+`movies_extraction` -- then the raw Parquet, a round-trip check, its shape
+and the acquisition log.
 
-    set -a; source .env; set +a     # TMDB_API_KEY, see .env.example
+Usage, from any folder:
+
     python acquire_movies.py
+
+The key is read from the TMDB_API_KEY environment variable, else from the
+project's .env file (see .env.example), else typed in once. It is needed only
+for a page missing from data/cache: a rerun on a full cache sends no request
+and asks for no key.
+
+Outputs: data/raw/movies_raw_dataset.parquet, shapes.txt, acquisition_log.json.
 """
 
 import getpass
@@ -43,6 +51,7 @@ SCOPE = ("The 10,000 most popular films of each primary release year from 2018 "
          "requested and none were returned.")
 
 PROJECT = Path(__file__).resolve().parent
+ENV_FILE = PROJECT / ".env"
 CACHE = PROJECT / "data" / "cache"
 OUTPUT_FILE = PROJECT / "data" / "raw" / "movies_raw_dataset.parquet"
 SHAPES_FILE = PROJECT / "shapes.txt"
@@ -52,35 +61,65 @@ requests_made = 0
 _api_key = None
 
 
+def read_env_file(path=ENV_FILE):
+    """Return the NAME=value pairs of a .env file as a dict.
+
+    Blank lines and lines starting with # are skipped, and quotes around a
+    value are removed. Returns {} if the file does not exist.
+    """
+    values = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                name, value = line.split("=", 1)
+                values[name.strip()] = value.strip().strip("'\"")
+    return values
+
+
 def api_key():
-    """From the environment, else typed in -- asked once, only when a request
-    has to go out. Never printed, never written to a file."""
+    """Return the TMDB API key, looked up once and only when first needed.
+
+    Looked for in this order: the TMDB_API_KEY environment variable, the
+    project's .env file, then typed in without echo (as in the labs). The key
+    is never printed and never written to any file.
+    """
     global _api_key
     if _api_key is None:
-        _api_key = os.environ.get("TMDB_API_KEY") or getpass.getpass("TMDB API key: ")
+        _api_key = (os.environ.get("TMDB_API_KEY")
+                    or read_env_file().get("TMDB_API_KEY")
+                    or getpass.getpass("TMDB API key: "))
     return _api_key
 
 
 def cache_key(url, params=None):
-    """A short, stable name for one (url, params) pair. The key is not in
-    params, so the cache does not depend on whose key fetched it."""
+    """Return a short, stable file name for one (url, params) pair.
+
+    The API key is not part of params, so a page fetched with one partner's
+    key is found in the cache by the other.
+    """
     payload = url + "|" + json.dumps(params or {}, sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
 def http_get(url, params, attempts=5):
+    """GET url with params and the API key; return the parsed JSON body.
+
+    Retries on network errors, 429 and 5xx: it waits Retry-After seconds when
+    the server gives it, otherwise a random time up to 2**k seconds. Any other
+    status raises at once. Raises RuntimeError after `attempts` failures.
+    Messages never contain the URL, because the URL contains the key.
+    """
     for k in range(attempts):
         try:
             r = requests.get(url, params={**params, "api_key": api_key()},
                              headers=HEADERS, timeout=10)
         except requests.RequestException as exc:
-            # The type only: the full message holds the URL, and so the key.
             status, retry_after = type(exc).__name__, 0
         else:
             if r.status_code == 200:
                 return r.json()
             if r.status_code not in (429, 500, 502, 503, 504):
-                # Not raise_for_status(): its message holds the URL, and so the key.
                 raise RuntimeError(f"TMDB answered {r.status_code} {r.reason}")
             status = r.status_code
             try:
@@ -92,10 +131,15 @@ def http_get(url, params, attempts=5):
             wait = retry_after if retry_after > 0 else random.uniform(0.5, 2 ** k)
             print(f"  {status} on attempt {k + 1}, sleeping {wait:.1f}s")
             time.sleep(wait)
-    raise RuntimeError(f"gave up after {attempts} attempts: {url}")
+    raise RuntimeError(f"gave up after {attempts} attempts on {url}")
 
 
 def cached_get(url, params=None):
+    """Return the JSON body for (url, params), from data/cache if it is there.
+
+    Otherwise fetches it with http_get, saves it to the cache, counts it in
+    requests_made, and waits POLITE_DELAY seconds -- only after a real request.
+    """
     global requests_made
     path = CACHE / f"{cache_key(url, params)}.json"
     if path.exists():
@@ -109,8 +153,12 @@ def cached_get(url, params=None):
 
 
 def movies_extraction():
-    """Every page of every year. Returns the films, and per year what the API
-    reported and what was read."""
+    """Page through every year in YEARS; return (films, per_year).
+
+    films is the list of every result, in page order. per_year maps each year
+    to the pages read, the films kept, and the totals TMDB reported. A year
+    stops at an empty page, at its last page, or at MAX_PAGES.
+    """
     all_movies, per_year = [], {}
 
     for year in YEARS:
@@ -136,15 +184,19 @@ def movies_extraction():
 
 
 def retrieved_at():
-    """When the data was fetched: now if this run sent requests, else the
-    date already in the log, since the cache is what was fetched then."""
+    """Return when the data was fetched, as an ISO timestamp.
+
+    Now, if this run sent requests. Otherwise the data is the cache's, so the
+    date already in the log is kept (None if there is no log yet).
+    """
     if requests_made > 0 or not LOG_FILE.exists():
         return datetime.now(timezone.utc).isoformat(timespec="seconds")
     return json.loads(LOG_FILE.read_text()).get("retrieved_at")
 
 
 def check_round_trip(df):
-    """Lab 3, exercise 7: what was written is what comes back."""
+    """Read OUTPUT_FILE back and assert it matches df (Lab 3, exercise 7):
+    same shape, the genre_ids lists intact, the same missing counts."""
     back = pd.read_parquet(OUTPUT_FILE)
     same_shape = back.shape == df.shape
     same_lists = all(list(a) == list(b) for a, b in zip(df["genre_ids"], back["genre_ids"]))
@@ -155,18 +207,9 @@ def check_round_trip(df):
     assert same_shape and same_lists and same_missing
 
 
-if __name__ == "__main__":
-    CACHE.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    movies, per_year = movies_extraction()
-    df = pd.json_normalize(movies)[COLUMNS]
-    df.to_parquet(OUTPUT_FILE, index=False, compression="zstd")
-    check_round_trip(df)
-
-    shape = f"{OUTPUT_FILE.relative_to(PROJECT)}: {df.shape[0]} rows x {df.shape[1]} columns"
-    SHAPES_FILE.write_text(shape + "\n")
-
+def write_log(df, per_year):
+    """Write acquisition_log.json: what was asked, when, which API version,
+    what came back, and the scope it amounts to."""
     log = {
         "source": BASE_URL,
         "api_version": API_VERSION,
@@ -182,4 +225,23 @@ if __name__ == "__main__":
         "scope": SCOPE,
     }
     LOG_FILE.write_text(json.dumps(log, indent=2) + "\n")
+
+
+def main():
+    """Pull (or reread) every page, then write the Parquet, its shape and the log."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    movies, per_year = movies_extraction()
+    df = pd.json_normalize(movies)[COLUMNS]
+    df.to_parquet(OUTPUT_FILE, index=False, compression="zstd")
+    check_round_trip(df)
+
+    shape = f"{OUTPUT_FILE.relative_to(PROJECT)}: {df.shape[0]} rows x {df.shape[1]} columns"
+    SHAPES_FILE.write_text(shape + "\n")
+    write_log(df, per_year)
     print(shape, f"({requests_made} requests made)")
+
+
+if __name__ == "__main__":
+    main()

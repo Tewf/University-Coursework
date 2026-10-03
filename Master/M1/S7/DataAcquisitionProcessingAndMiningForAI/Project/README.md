@@ -18,13 +18,13 @@ if it changes, and its submission. M2 is next: the data card is drafted in
 ```bash
 conda activate datacq               # the course env: ../Setup/handout/environment.yml
 cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
-set -a; source .env; set +a         # loads the key into this shell
 python acquire_movies.py            # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
 ```
 
 From any folder. Pages already in `data/cache/` are read from disk, so a
 rerun sends no request and needs no key; the key is asked for only when a page
-is missing. Without `.env` the script asks for it once, as in the labs.
+is missing. It is read from the `TMDB_API_KEY` environment variable, else
+from `.env`, else typed in once, as in the labs.
 
 The script follows Lab 3: `http_get` retries, `cached_get` keeps every
 response on disk, one loop pages through each year, then the Parquet is
