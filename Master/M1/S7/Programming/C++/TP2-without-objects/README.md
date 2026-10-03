@@ -4,7 +4,7 @@ A 2D vector written as free functions: parameters, references, const, operator o
 
 ## State
 
-Not started. The build stops on the stubs in `src/vector2D.cpp`, whose unused parameters are errors under `-Werror` until they are written; Q1 allows relaxing that meanwhile, which here is `-Wno-error=unused-parameter` added in `cmake/compiler-options.cmake` and removed at the end.
+Thirteen of fourteen questions are answered; the build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, with no flag relaxed at any point, and the 26 tests pass. Mohamed's first four functions were kept; one was corrected (`print_vector` lacked `const`, so it did not link from other files). Q9, the Doxygen documentation, is not done: `doxygen` is not installed on this machine. The file functions of the second part sit beside the vectors as `src/file_tools.cpp` and the program `file-tools`.
 
 ## Layout
 
@@ -24,8 +24,9 @@ Not started. The build stops on the stubs in `src/vector2D.cpp`, whose unused pa
 ```bash
 cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
-ctest --preset debug                                   # once tests/ has a file
-./build/debug/main                                     # one program per file in apps/
+ctest --preset debug
+./build/debug/main                                     # the vector operations
+./build/debug/file-tools <file> <word> [text-to-append]
 ```
 
 ## Where the explanation lives

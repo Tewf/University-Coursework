@@ -24,15 +24,22 @@ The provided `CMakeLists.txt` is the course skeleton, line for line. Each of its
 | `add_library(${PROJECT_NAME} STATIC ...)` and `add_executable(main src/main.cpp)` | the library target is `project_library` (archive `lib<project>.a`); one executable per file in `apps/` |
 | `option(BUILD_TESTS)`, `FetchContent` of googletest v1.17.0, `add_test(NAME tests ...)` | `cmake/googletest.cmake`: the system package first, the same release fetched otherwise; `gtest_discover_tests` registers each test; the presets set `BUILD_TESTS=ON` |
 | `.vscode/settings.json` passing `-DBUILD_TESTS=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` | `CMakePresets.json`, read by the command line and by VS Code alike; `compile_commands.json` is always exported |
-| nothing about `-Werror` being relaxed, which Q1 allows while the stubs are empty | add `-Wno-error=unused-parameter` to the flag line in `cmake/compiler-options.cmake`, and take it out at the end |
+| nothing about `-Werror` being relaxed, which Q1 allows while the stubs are empty | not needed: the stubs' unused parameter names were commented out instead, so `cmake/compiler-options.cmake` was never changed |
 
 ## What changed in the sources
 
-One file differs from `provided-files/`: `include/vector2D.hpp` no longer carries the lecturer's email in its header comment. Every other file is byte for byte the provided one.
+`include/vector2D.hpp` differs from the provided file only by the lecturer's email, removed from its header comment; `tests/tests_vector2D.cpp` is byte for byte the provided one. The rest was completed:
+
+| File | Change |
+|---|---|
+| `src/vector2D.cpp` | Mohamed wrote `create_vector2D`, `print_vector`, `add`, `add_to` (Q1 to Q4); `print_vector`'s parameter corrected to `const` (Q2); `const` on `create_vector2D`'s floats (Q6); the rest written (Q7, Q8) |
+| `apps/main.cpp` | a demonstration of the vector functions and operators |
+
+New files, not from the handout: `include/file_tools.hpp`, `src/file_tools.cpp` and `apps/file-tools.cpp` (Q10 to Q14), `tests/test_vector2D_more.cpp`, `tests/test_file_tools.cpp`.
 
 To recheck, from this folder:
 
 ```bash
 diff ../provided-files/include/vector2D.hpp include/vector2D.hpp
-diff ../provided-files/src/vector2D.cpp src/vector2D.cpp                    # no output: identical
+diff ../provided-files/tests/tests_vector2D.cpp tests/tests_vector2D.cpp   # no output: identical
 ```
