@@ -4,18 +4,22 @@ Model, as a mathematical program with the incompatibility data loaded from `Inst
 
 ## State
 
-Not started. The question is pending.
+Answered in `entrepot.mod` as graph colouring. Instance A needs 4 warehouses, and products 1–4, pairwise incompatible, show no plan can use fewer.
+
+CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_entrepot.py`, the same model in PuLP solved with HiGHS (`~/miniforge3/envs/operations_research/bin/python check_entrepot.py`), which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
 
 ## What is provided
 
 - `handout/25-toxic-warehouse.md` — the original Caseine statement, wording untouched
-- `entrepot.mod` — OPL template with the data-loading section given; variables, objective and constraints are empty
+- `entrepot.mod` — OPL template, completed here: variables, objective and constraints added below the untouched data-loading lines
 - `InstanceA.dat` — the product count and the pairwise incompatibility matrix for one instance
 - `configExe` — the Caseine grader config, names `entrepot.mod` and `InstanceA.dat`
 
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+Here, without CPLEX, `check_entrepot.py` solves the same model in PuLP on HiGHS and re-checks the solution; it is not part of the Caseine submission.
 
 ## Where the explanation lives
 
