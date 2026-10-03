@@ -76,3 +76,5 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/acquisition_log.json
 *.qcow2
 .DS_Store
 Thumbs.db
+# The HTML that knitting a statistics lab writes beside its .Rmd; knitting writes it again
+Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
