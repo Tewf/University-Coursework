@@ -6,8 +6,13 @@ queried for machine-learning books from 2018 to 2024, 478 works.
 
 ## State
 
-Not started. Exercises 2, 4 and 7 are pending; 1, 3 and 5 come solved in the
-handout; Exercise 6 (GitHub) and the Twitch extension are optional.
+Done: all seven exercises and the extension, in
+[Lab3-web-api-open-library.ipynb](Lab3-web-api-open-library.ipynb), run top to
+bottom in the `datacq` kernel against the live APIs on 3 October 2026, not from
+the fixtures: Open Library returned 477 works (the fixtures hold 478). Without a
+`GITHUB_TOKEN`, Exercise 6 ran only its unauthenticated half; the Twitch
+extension is written but was not run, for want of credentials. The run writes
+`data/works.parquet`, `data/subjects.parquet` and `acquisition_log.json`.
 
 ## What the handout provides
 
