@@ -14,7 +14,10 @@ Fraction::Fraction(int num, int den) : _num(num), _den(den)
 
 float Fraction::as_float() const
 {
-    return _num/_den;
+    // Corrected from the provided `return _num/_den;`: dividing two ints drops
+    // the decimals, so 2/3 came out as 0. Converting one of them to float first
+    // makes the division a float division.
+    return static_cast<float>(_num) / _den;
 }
 
 bool Fraction::is_integer() const

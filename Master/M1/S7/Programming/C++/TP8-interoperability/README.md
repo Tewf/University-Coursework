@@ -4,7 +4,13 @@ pybind11: exposing constants, functions, a class with operator overloads, and an
 
 ## State
 
-Not started. The C++ side builds and its one test passes; `my_math` builds and imports; `fractions_lib` builds but cannot be imported until its `PYBIND11_MODULE` is written, which is Q7. Started from `cpp-python`.
+All eleven questions are answered. Three modules build under `-Werror` with the
+course environment's pybind11 3.1.0 and import from Python 3.11: `my_math`
+(Q1 to Q3), `fractions_lib` (Q4 to Q7) and `subset_iterator_binder` (Q8 to Q11,
+on a copy of TP5's library). 5 Google Test cases and 16 pytest cases pass. The
+provided `as_float` was corrected (it divided two ints). The handout's
+`pybind11` clone was not made: the environment's copy is used, as the template
+decided.
 
 ## Layout
 
@@ -26,10 +32,11 @@ Not started. The C++ side builds and its one test passes; `my_math` builds and i
 ```bash
 cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
-ctest --preset debug                                   # once tests/ has a file
-./build/debug/main                                     # one program per file in apps/
+ctest --preset debug                                   # the C++ tests
+./build/debug/main                                     # the provided fractions demo
 conda activate m1ai-programming
 cmake --preset python && cmake --build --preset python
+PYTHONPATH=build/python python -m pytest tests -q      # the Python side of all three modules
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'
 ```
 

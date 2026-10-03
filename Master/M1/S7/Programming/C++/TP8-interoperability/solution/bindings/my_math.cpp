@@ -22,10 +22,14 @@ int lcm(int a, int b)
 }
 
 
-// TODO : Add the missing variables and functions to the module
-
+// Python module my_math, named after this file: the three constants as floats
+// and the two functions on ints. gcd and lcm are meant for positive numbers:
+// gcd(-4, 6) returns 6, and lcm(0, 0) divides 0 by 0, undefined in C++.
 PYBIND11_MODULE(my_math, m, py::mod_gil_not_used()){
     m.doc() = "A small arithmetics library";
     m.attr("pi") = pi;
+    m.attr("e") = e;
+    m.attr("golden_ratio") = golden_ratio;
     m.def("gcd", &gcd, "A function that computes the gcd between two numbers");
+    m.def("lcm", &lcm, "A function that computes the lcm between two numbers");
 }
