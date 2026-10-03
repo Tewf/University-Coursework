@@ -4,7 +4,7 @@ Model, as a linear program, how much of three cheeses a dairy co-operative shoul
 
 ## State
 
-Not started. The question is pending.
+Done: `laiterieQ1.mod` completed with one variable per cheese and one per kind of unused milk. Its PuLP twin `check_laiterieQ1.py` finds 20 119.05 euros (422 500 / 21). The `.mod` itself was not run here (no CPLEX); its result is confirmed through the twin only.
 
 ## What is provided
 
@@ -15,6 +15,13 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+CPLEX is not installed here, so `laiterieQ1.mod` has not been run on this machine. `check_laiterieQ1.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+
+```bash
+conda activate operations_research
+python check_laiterieQ1.py
+```
 
 ## Where the explanation lives
 
