@@ -5,7 +5,20 @@ of Thrones family tree to shortest train journeys across France.
 
 ## State
 
-Not started.
+Done: all eighteen questions, answered in five scripts at the lab root and run
+with pyDatalog 0.22.4 in `m1ai-intro-ai`, each without error. Question 1 is
+reading only. The rule sheet's three slips (two misspelt predicate names and a
+missing parenthesis) are corrected in `loan_decision.py` and named in its header.
+
+| File | Questions | What it is |
+|---|---|---|
+| `family_toy.py` | 2 | an invented family, `parent` and `grandParent` |
+| `test-pyDatalog.py` | 3 | the staff's starter, run unchanged |
+| `loan_decision.py` | 4 | a copy of `test-pyDatalog.py`, completed with p2 and rules R4-R45 |
+| `loan_decision_explained.py` | 5 | the same rules with an explanation argument; imports the facts above |
+| `familyTree.py` | 6-7 | the staff's `Character` class and loader, imported unchanged |
+| `got_queries.py` | 8-11 | parents, siblings, cousins and ancestors over `got.csv` |
+| `trains_queries.py` | 12-18 | `Journey`, its loader, and the routing rules over `trains.csv` |
 
 ## What the handout provides
 
@@ -22,7 +35,18 @@ file itself.
 conda activate m1ai-intro-ai
 ```
 
-`pyDatalog` is already declared in the course's `environment.yml`.
+`pyDatalog` is already declared in the course's `environment.yml`. Each script
+prints its answers; run them from this folder, since `familyTree.py` opens
+`got.csv` by a relative path:
+
+```bash
+python family_toy.py
+python test-pyDatalog.py
+python loan_decision.py
+python loan_decision_explained.py
+python got_queries.py
+python trains_queries.py
+```
 
 ## Where the explanation lives
 
