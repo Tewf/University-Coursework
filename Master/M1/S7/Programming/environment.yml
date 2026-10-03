@@ -23,6 +23,10 @@ dependencies:
   - numpy
   - scipy
 
+  # TP3 builds its command-line tool with click and shows progress with tqdm.
+  - click
+  - tqdm
+
   # TP4 and the TSP project tabulate their results.
   - pandas
 
