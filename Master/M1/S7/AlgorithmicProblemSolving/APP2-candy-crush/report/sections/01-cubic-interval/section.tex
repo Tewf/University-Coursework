@@ -1,0 +1,121 @@
+% ---------------------------------------------------------------
+% section.tex -- Method 1: interval DP on (l, r), Theta(N^3)
+% Looks for the indices of the sold substrings by splitting on unsold zeros.
+% ---------------------------------------------------------------
+\section{Method 1 -- Interval DP on the indices of the substrings, $\Theta(N^3)$}
+
+\subsection{Idea}
+Solve every sub-stick $\seg{l}{r}$. If it is sellable as a whole, sell it.
+Otherwise some \texttt0 inside it stays unsold (Lemma~\ref{lem:split}); no block
+crosses that \texttt0, so the sub-stick splits into two independent halves.
+Try every \texttt0 as the split point.
+
+\subsection{Bellman equation}
+For $1\le l\le r\le N$, with $F(l,r)=0$ whenever $l>r$:
+\[
+F(l,r)=
+\begin{cases}
+r-l+1 & \text{if } P[r]>P[l-1] \quad\text{(the whole block sells)},\\[4pt]
+\displaystyle\max_{\substack{l\le k\le r\\ A[k]=0}}
+\Big(F(l,k-1)+F(k+1,r)\Big) & \text{otherwise},
+\end{cases}
+\]
+and the answer is $F(1,N)$.
+
+\Legend
+\begin{itemize}
+\item $l,r$: first and last index of the sub-stick under study.
+\item $F(l,r)$: maximum sellable length using only segments $l..r$.
+\item $k$: the index of an unsold \texttt0 where the sub-stick is split; the
+  blocks of the solution lie entirely in $l..k-1$ or in $k+1..r$.
+\item $P[r]>P[l-1]$: the block $\seg{l}{r}$ is sellable (Lemma~\ref{lem:test}).
+\item $\mathit{split}[l][r]$ (pseudocode): the chosen $k$, or \textsc{whole};
+  it lets us output the \emph{indices} of the sold substrings.
+\end{itemize}
+If the block is not sellable it contains a \texttt0 (a block of \texttt1's
+only is sellable), so the max is over a non-empty set.
+
+\subsection{Pseudocode}
+\begin{algorithm}[H]
+\caption{Interval DP and reconstruction of the sold blocks}
+\begin{algorithmic}[1]
+\Function{SolveCubic}{$A[1..N]$}
+  \State compute $P[0..N]$ \Comment{Lemma~\ref{lem:test}}
+  \State $F[l][r]\gets 0$ for all $l>r$ \Comment{empty sub-sticks}
+  \For{$\ell = 1$ \textbf{to} $N$} \Comment{length, increasing}
+    \For{$l = 1$ \textbf{to} $N-\ell+1$}
+      \State $r \gets l+\ell-1$
+      \If{$P[r] > P[l-1]$}
+        \State $F[l][r]\gets \ell$;\quad $\mathit{split}[l][r]\gets\textsc{whole}$
+      \Else
+        \State $F[l][r]\gets 0$;\quad $\mathit{split}[l][r]\gets\textsc{none}$
+        \For{$k = l$ \textbf{to} $r$}
+          \If{$A[k]=0$ \textbf{and} $F[l][k-1]+F[k+1][r] > F[l][r]$}
+            \State $F[l][r]\gets F[l][k-1]+F[k+1][r]$;\quad $\mathit{split}[l][r]\gets k$
+          \EndIf
+        \EndFor
+      \EndIf
+    \EndFor
+  \EndFor
+  \State \Return $F[1][N]$
+\EndFunction
+\Statex
+\Procedure{Pieces}{$l,r$} \Comment{prints the sold blocks of an optimal solution}
+  \If{$l>r$ \textbf{or} $\mathit{split}[l][r]=\textsc{none}$} \Return \EndIf
+  \If{$\mathit{split}[l][r]=\textsc{whole}$} \State \textbf{output} $(l,r)$; \Return \EndIf
+  \State $k\gets \mathit{split}[l][r]$
+  \State \Call{Pieces}{$l,k-1$};\quad \Call{Pieces}{$k+1,r$}
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Example.} On \texttt{1001100011001}: $F(1,13)=10$, first split at
+$k=6$; \textsc{Pieces}$(1,13)$ outputs $(1,5)$ and $(9,13)$, i.e.\
+\texttt{10011} and \texttt{11001}.
+
+\subsection{Proof of optimality}
+\begin{theorem}
+For all $l\le r+1$, $F(l,r)=\OPT(\seg{l}{r})$.
+\end{theorem}
+\begin{proof}
+Induction on the length $r-l+1$. Length $0$: both sides are $0$.
+Let $r-l+1\ge1$.
+
+\emph{Case $P[r]>P[l-1]$.} The whole block is a solution of value $r-l+1$, and
+no solution can exceed the number of segments, so $F(l,r)=r-l+1=\OPT$.
+
+\emph{Case $P[r]\le P[l-1]$.}
+($\le$) For any \texttt0 at $k$, the union of an optimal solution of
+$\seg{l}{k-1}$ and one of $\seg{k+1}{r}$ is a solution of $\seg{l}{r}$ (the
+blocks are disjoint, separated by $k$); by induction its value is
+$F(l,k-1)+F(k+1,r)$. Hence $F(l,r)\le\OPT$.
+($\ge$) Take an optimal solution $\mathcal S$ of $\seg{l}{r}$. By
+Lemma~\ref{lem:split} some $k$ with $A[k]=0$ is unsold. No block of
+$\mathcal S$ contains $k$, so $\mathcal S$ splits into a solution of
+$\seg{l}{k-1}$ and one of $\seg{k+1}{r}$, of values at most $F(l,k-1)$ and
+$F(k+1,r)$ by induction. So $\OPT\le F(l,k-1)+F(k+1,r)\le F(l,r)$.
+\end{proof}
+This is \emph{optimal substructure}; the sub-sticks $\seg{l}{r}$ are shared by
+many split orders (\emph{overlapping subproblems}), hence the table.
+
+\subsection{Time and space complexity}
+\begin{itemize}
+\item \textbf{States:} one per pair $l\le r$: $\frac{N(N+1)}{2}=\Theta(N^2)$.
+\item \textbf{Work per state:} $O(1)$ for the test, at most $r-l+1$ iterations
+  of the inner loop, each $O(1)$.
+\item \textbf{Total:}
+  $\displaystyle\sum_{\ell=1}^{N}(N-\ell+1)\,\ell=\frac{N(N+1)(N+2)}{6}=\Theta(N^3)$
+  in the worst case, reached by the all-sour stick \texttt{00\dots0} where no block is sellable; about
+  $1.35\cdot10^{6}$ steps for $N=200$.
+\item \textbf{Fill order:} by increasing length, since $F(l,r)$ only reads
+  strictly shorter sub-sticks.
+\item \textbf{Space:} $\Theta(N^2)$ for $F$ and $\mathit{split}$;
+  \textsc{Pieces} runs in $O(N)$.
+\end{itemize}
+\begin{remark}
+Without the table (plain recursion), the same sub-stick is reached through
+every order of split points: the running time becomes exponential. Keying a
+memo on the \emph{counts} $(\#1,\#0)$ instead of $(l,r)$ is wrong: two
+different sub-sticks with the same counts can have different optima
+(\texttt{0110} gives $3$, \texttt{1001} gives $2$).
+\end{remark}

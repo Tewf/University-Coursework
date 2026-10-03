@@ -6,7 +6,10 @@ programming.
 
 ## State
 
-Not started.
+Written: [report/](report/), twelve pages, one LaTeX folder per section — the
+problem and its lemmas, then five exact methods from Θ(N³) down to Θ(N), each
+with its Bellman equation, pseudocode, proof and complexity, and a summary
+table.
 
 ## What the handout provides
 
@@ -15,8 +18,8 @@ practical.
 
 ## Running it
 
-Nothing to run yet: the deliverable is worked out algorithmically on paper,
-not implemented in code.
+The deliverable is worked out on paper; the report builds with
+`cd report && make`.
 
 ## Where the explanation lives
 

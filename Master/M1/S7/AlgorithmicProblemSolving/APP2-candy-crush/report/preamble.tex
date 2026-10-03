@@ -1,0 +1,37 @@
+% ---------------------------------------------------------------
+% preamble.tex -- shared packages and macros (APP2 Candy Crush)
+% ---------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{import}   % \subimport: one folder per section
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=*}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% notation
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ones}{\mathit{ones}}
+\newcommand{\zeros}{\mathit{zeros}}
+\newcommand{\best}{\mathit{best}}
+\newcommand{\Iv}[1]{[\,#1\,]}            % Iverson bracket
+\newcommand{\seg}[2]{A[#1..#2]}          % block of segments
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\newcommand{\Legend}{\paragraph{Legend of the variables.}}

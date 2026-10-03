@@ -1,0 +1,22 @@
+% APP2 deliverable -- Algorithmic Problem Solving, M1 AI, UGA.
+% Skeleton only: each section lives in its own folder under sections/.
+\documentclass[11pt]{article}
+\input{preamble.tex}
+
+\title{APP2 -- Candy Crush\\[2pt]\large Five exact algorithms: Bellman equations, pseudocode, proofs}
+\author{M1 AI -- Algorithmic Problem Solving}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\subimport{sections/00-problem/}{section.tex}         % common: problem, notation, lemmas
+\subimport{sections/01-cubic-interval/}{section.tex}  % Theta(N^3): interval DP on the indices of the substrings
+\subimport{sections/02-prefix-dp/}{section.tex}       % Theta(N^2): last sold piece
+\subimport{sections/03-bellman-counter/}{section.tex} % Theta(N^2): state graph, table V[i][c]
+\subimport{sections/04-linear-prefix/}{section.tex}   % Theta(N):   method 2 + running maximum on the walk P
+\subimport{sections/05-linear-bellman/}{section.tex}  % Theta(N):   method 3 collapsed on column 0 + running maximum
+\subimport{sections/06-summary/}{section.tex}
+
+\end{document}

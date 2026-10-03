@@ -1,0 +1,147 @@
+% ---------------------------------------------------------------
+% section.tex -- Method 5: Method 3 in Theta(N)
+% (collapse the table on column c = 0, then running max on the walk P)
+% ---------------------------------------------------------------
+\section{Method 5 -- Method 3 in linear time, $\Theta(N)$}
+
+\subsection{Idea}
+In the table of Method~3, \emph{take} moves along a diagonal
+$V[i][c]\to V[i+1][c+1]$, and every \emph{break} lands in column $c=0$. A
+diagonal run starting from $V[i][0]$ is one block; so only column $0$ carries
+information. Collapsing the table on it gives a 1D recurrence; the same
+running-maximum trick as Method~4 (mirrored: ``above'' instead of ``below'',
+right to left) makes it linear.
+
+\paragraph{Sentinel.} Append $A[N+1]=0$ and set $G(N+2)=0$. ``Reach the end with
+$S>0$ and get paid'' becomes an ordinary break at $k=N+1$.
+
+\subsection{Bellman equation}
+Let $G(i)=V[i][0]$ (best from segment $i$ on, nothing open). For $1\le i\le N$:
+\[
+G(i)=\max\Big(\underbrace{\Iv{A[i]=0}\cdot G(i+1)}_{\text{skip this } \texttt0},\
+\max_{\substack{i<k\le N+1\\ A[k]=0,\ P[k-1]>P[i-1]}}
+\underbrace{(k-i)+G(k+1)}_{\text{block }\seg{i}{k-1},\ \text{break at } k}\Big),
+\]
+with $G(N+1)=G(N+2)=0$,
+where the skip term is $-\infty$ when $A[i]=1$. Answer: $G(1)$.
+Separating what depends on $i$:
+\[
+G(i)=\max\Big(\Iv{A[i]=0}\cdot G(i+1),\ -i+R\big(P[i-1]\big)\Big),\qquad
+R(v)=\max_{\substack{k>i,\ A[k]=0\\ P[k-1]>v}}\big(k+G(k+1)\big),
+\]
+implemented with arrays indexed by heights:
+$\best[v]=\max\{k+G(k+1): k \text{ inserted},\ P[k-1]=v\}$ and
+$R[v]=\max_{u>v}\best[u]$.
+
+\Legend
+\begin{itemize}
+\item $G(i)$: Method~3's $V[i][0]$, maximum length sellable from segment $i$ on
+  when no block is open.
+\item $k$: the \texttt0 where the block $\seg{i}{k-1}$ is broken off (its length
+  is $k-i$); $k=N+1$ is the sentinel (block reaching the end).
+\item $P[k-1]>P[i-1]$: the block $\seg{i}{k-1}$ is sellable
+  (Method~3's $S>0$).
+\item $k+G(k+1)$: contribution of break point $k$; then
+  $(k-i)+G(k+1)=-i+(k+G(k+1))$.
+\item $h$: current height; $h=P[i-1]$ when $G(i)$ is computed.
+\item $\best[v]$, $R[v]$: best contribution at height exactly $v$ /
+  strictly above $v$.
+\end{itemize}
+
+\subsection{Pseudocode}
+\begin{algorithm}[H]
+\caption{Linear-time Bellman recursion, right to left}
+\begin{algorithmic}[1]
+\Function{SolveBellmanLinear}{$A[1..N]$}
+  \State $A[N+1]\gets 0$ \Comment{sentinel}
+  \State compute $P[0..N]$
+  \State $\best[-N..N]\gets-\infty$;\quad $R[-N..N]\gets-\infty$
+  \State $G[N+1]\gets 0$;\quad $G[N+2]\gets 0$;\quad $h\gets P[N]$
+  \For{$i = N$ \textbf{down to} $1$}
+    \State $k\gets i+1$ \Comment{new break point, at height $P[k-1]=P[i]=h$}
+    \If{$A[k]=0$}
+      \State $\best[h]\gets\max\big(\best[h],\ k+G[k+1]\big)$
+    \EndIf
+    \If{$P[i-1]=h-1$} \Comment{going down: refresh}
+      \State $R[h-1]\gets\max\big(R[h],\ \best[h]\big)$
+    \EndIf
+    \State $h\gets P[i-1]$ \Comment{going up: $R[h]$ already correct}
+    \State $G[i]\gets -i+R[h]$ \Comment{open a block at $i$}
+    \If{$A[i]=0$}
+      \State $G[i]\gets\max\big(G[i],\ G[i+1]\big)$ \Comment{or skip this \texttt0}
+    \EndIf
+  \EndFor
+  \State \Return $G[1]$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\needspace{10\baselineskip}
+\paragraph{Trace on \texttt{1001}} ($P=0,1,0,-1,0$, sentinel $k=5$; expected 2):
+\begin{center}
+\begin{tabular}{cclccc}
+\toprule
+$i$ & $A[i]$ & insertion & move to $h=P[i-1]$ & $-i+R[h]$ & $G(i)$\\
+\midrule
+4 & 1 & $k{=}5$ at height $0$: $5$ & down to $-1$, $R[-1]{=}5$ & $1$ & 1\\
+3 & 0 & -- ($A[4]=1$) & up to $0$ & $-\infty$ & 1 (skip)\\
+2 & 0 & $k{=}3$ at height $0$: $4$ & up to $1$ & $-\infty$ & 1 (skip)\\
+1 & 1 & $k{=}2$ at height $1$: $3$ & down to $0$, $R[0]{=}3$ & $2$ & \textbf{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Proof of optimality}
+\begin{lemma}[Collapse]\label{lem:collapse}
+$G(i)=V[i][0]$ for all $1\le i\le N+1$; in particular $G(1)=\OPT(A)$.
+\end{lemma}
+\begin{proof}
+From state $(i,0)$ of Method~3, the first move is either a break with $c=0$,
+allowed only if $A[i]=0$, leading to $(i+1,0)$ with reward $0$: value $G(i+1)$;
+or a take. After a take, the path follows the diagonal
+$(i+1,1),(i+2,2),\dots$ until its first break, at some $k$ with $A[k]=0$ and
+$S=P[k-1]-P[i-1]>0$, reward $k-i$, landing in $(k+1,0)$; or until the end,
+paid $N+1-i$ iff $P[N]>P[i-1]$, which is the sentinel break $k=N+1$ with
+$G(N+2)=0$. Taking the best of these alternatives is exactly the recurrence of
+$G$; by induction on $N+1-i$, $G(i)=V[i][0]$. Then $G(1)=V[1][0]=\OPT$ by
+Method~3.
+\end{proof}
+
+\begin{lemma}[Invariant]
+At the start of iteration $i$ (height $h=P[i]$, break points
+$k\in\{i+2,\dots,N+1\}$ inserted), $R[w]=\max_{u>w}\best[u]$ for every $w\ge h$.
+\end{lemma}
+\begin{proof}
+\emph{Initially} ($i=N$): nothing is inserted and $R\equiv-\infty$: correct.
+
+\emph{Maintenance.} Inserting $k=i+1$ at height $h$ changes $\best[h]$, which
+enters $R[w]$ only for $w<h$: the invariant on $w\ge h$ is kept. Then:
+\begin{itemize}
+\item \emph{Down} ($A[i]=1$, $P[i-1]=h-1$): $R[h-1]=\max(R[h],\best[h])=\max_{u>h-1}\best[u]$.
+\item \emph{Up} ($A[i]=0$, $P[i-1]=h+1$): the range $w\ge h+1$ is contained in
+  the old one.
+\end{itemize}
+So $R[P[i-1]]=R(P[i-1])$ over $k\in\{i+1,\dots,N+1\}$: $G(i)$ is computed by
+its recurrence. Iteration $i-1$ starts at height $P[i-1]$ with
+$k\in\{i+1,\dots,N+1\}$ inserted.
+\end{proof}
+\begin{theorem}
+\textsc{SolveBellmanLinear} returns $\OPT(A)$.
+\end{theorem}
+\begin{proof}
+By the invariant, each $G(i)$ follows the collapsed recurrence; by
+Lemma~\ref{lem:collapse}, $G(1)=\OPT(A)$.
+\end{proof}
+
+\subsection{Time and space complexity}
+\begin{itemize}
+\item $O(1)$ work per iteration: \textbf{time} $\Theta(N)$, optimal since the
+  input has to be read.
+\item Arrays over heights $[-N,N]$ plus $G$: \textbf{space} $\Theta(N)$.
+\end{itemize}
+\begin{remark}
+$G$ is the mirror image of Method~2's $f$: $f$ asks where the \emph{last}
+block starts, $G$ where the \emph{next} block ends. Accordingly Method~4 keeps
+the best cut \emph{below} the current height, Method~5 the best break point
+\emph{above} it.
+\end{remark}
