@@ -1,0 +1,580 @@
+---
+title: "Real Random Variables"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+  pdf_document:
+    toc: true
+date: "Lab Session 1"
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width=8, fig.height=4)
+```
+
+-- --
+
+## Objectives
+
+The objectives of this session are to apply definitions related to probability distributions, cumulative distribution function, probability density, expectation calculation, the transfer theorem, and the moment generating function.
+
+Every chunk that draws random numbers calls `set.seed()` first, so the figures
+quoted in the answers are the ones this file reproduces when it is knitted.
+
+
+## Exercise 1. Exponential Distribution
+
+Let $\lambda > 0$. We consider the cumulative distribution function of the exponential distribution $\mathcal E(\lambda)$ defined as follows
+
+
+$$
+F(t) = \left\{
+\begin{array}{ll}
+1 - e^{-\lambda t}  & \text{si } t > 0 \, , \\
+0  & \text{sinon.} \\
+\end{array}
+\right.
+$$
+The exponential distribution models the waiting time for an event occurring randomly with rate $\lambda$.
+
+### Question 1
+
+- Verify that $F$ has the properties of a cumulative distribution function of a continuous law. Calculate the probability density function associated with this distribution.
+
+**Solution.** $F$ is $0$ on $(-\infty, 0]$ and $1 - e^{-\lambda t}$ afterwards.
+It is non-decreasing (its derivative $\lambda e^{-\lambda t}$ is positive for
+$t > 0$), it tends to $0$ at $-\infty$ and to $1$ at $+\infty$, and it is
+continuous everywhere, including at $0$ where both pieces equal $0$. So it is
+the distribution function of a law with no atom. It is differentiable except at
+$0$, and its derivative gives the density
+$$
+f(t) = \lambda e^{-\lambda t} \, 1_{(t > 0)}.
+$$
+
+- Perform $n = 1000$ independent draws from the exponential distribution with parameter $\lambda = 3$. Plot a histogram for the corresponding sample. Overlay the probability density curve of the exponential distribution with parameter $\lambda = 3$ on this histogram.
+
+**Solution.** Complete the following code
+
+
+```{r}
+set.seed(1)
+
+# Sample size
+n = 1000
+lambda = 3
+
+# Simulation: 1000 draws from Exp(3)
+x = rexp(n, rate = lambda)
+
+# Histogram on the density scale, so it is comparable with dexp
+hist(x, col = "white", nclass = 20, las = 1, prob = TRUE)
+curve(dexp(x, rate = lambda), 0, 2, col = "green4", add = TRUE)
+```
+
+The histogram follows the green curve $3e^{-3t}$: tallest bar near $0$, then a
+steady decay. The sample mean is `r round(mean(x), 4)` against the theoretical
+$1/\lambda = 0.3333$, and the largest draw is `r round(max(x), 3)`.
+
+
+### Question 2
+
+Let $X$ be a random variable with an exponential distribution $\mathcal E(\lambda)$. Calculate the median of $X$, that is, the number $m$ such that $\text{P}(X \leq m) = \frac12$.
+
+Verify the result using the sample simulated in the previous question.
+
+**Solution.** Solving $1 - e^{-\lambda m} = 1/2$ gives $e^{-\lambda m} = 1/2$,
+so $m = \ln 2 / \lambda$. For $\lambda = 3$, $m = 0.2310$.
+
+```{r}
+# Theoretical median against the median of the Question 1 sample
+c(theoretical = log(2) / lambda, empirical = median(x))
+```
+
+The sample median is `r round(median(x), 4)`, within
+`r round(abs(median(x) - log(2)/lambda), 4)` of $\ln 2 / 3$. The median sits
+below the mean $1/3$ because the law is skewed to the right.
+
+
+### Question 3
+
+Let $U$ be a random variable with a uniform distribution on (0,1). Show that
+$X = F^{-1}(U) = -\ln(1-U)/\lambda$ follows an exponential distribution with parameter $\lambda$. Conversely, let $X$ be a random variable with an exponential distribution with parameter $\lambda$. Show that $U = F(X)$ follows a uniform distribution on (0,1).
+
+**Solution.** On $(0, +\infty)$, $F$ is continuous and strictly increasing, so
+it has an inverse $F^{-1}(u) = -\ln(1-u)/\lambda$ on $(0,1)$.
+
+- For $t > 0$: $P(X \le t) = P(-\ln(1-U)/\lambda \le t) = P(1 - U \ge e^{-\lambda t}) = P(U \le 1 - e^{-\lambda t}) = 1 - e^{-\lambda t}$, since $P(U \le u) = u$ on $[0,1]$. For $t \le 0$ the probability is $0$ because $X > 0$. So $X \sim \mathcal E(\lambda)$.
+- Conversely, $F(X)$ takes values in $(0,1)$ and for $u \in (0,1)$: $P(F(X) \le u) = P(X \le F^{-1}(u)) = F(F^{-1}(u)) = u$. So $F(X) \sim \mathcal U(0,1)$.
+
+### Question 4
+
+- Deduce from the previous question a method to simulate an exponential distribution with parameter $\lambda = 1$ from a uniform random variable (simulated using `runif`).
+
+**Solution.** Draw $U \sim \mathcal U(0,1)$ and return $-\ln(1-U)$. Since
+$1 - U$ is also uniform, $-\ln(U)$ works as well; the code keeps the form of
+Question 3.
+
+
+- For a uniform sample of size $n = 1000$, verify that the method seems correct using a graphical test.
+
+**Solution.** Complete the code and their comments below.
+
+Three lines of the given plotting code had to change. `empiricalcdf(x)` with a
+whole vector `x` compares `y <= x` element by element with recycling and
+returns a single number, so it is applied point by point with `sapply`. The
+second curve called `ecdf` (R's own function, which builds an ECDF object)
+where the theoretical `cdf` was meant. And the legend had the two labels the
+wrong way round. The overlay uses `lines()` rather than `par(new = TRUE)`,
+which would draw a second set of axes with its own scale; the grid stops at 8
+rather than 40, because $P(X > 8) = e^{-8} \approx 0.0003$ and the rest of the
+axis would be flat.
+
+```{r}
+set.seed(2)
+
+n = 1000
+# Generate 1000 uniform draws
+u = runif(n)
+
+# Cumulative distribution function of Exp(1)
+cdf <- function(x){
+  # 1 - exp(-x) for x > 0, and 0 otherwise
+  ifelse(x > 0, 1 - exp(-x), 0)
+}
+
+# Transformation: inverse of the Exp(1) CDF applied to the uniforms
+y = -log(1 - u)
+
+# Empirical cumulative distribution function: share of the sample at or below x
+empiricalcdf <- function(x){
+ mean(y <= x)
+}
+
+# Regular grid on which both curves are evaluated
+x = seq(from = 0, to = 8, by = 0.05)
+
+# Plot check: empirical CDF (solid blue) over the theoretical one (dashed red)
+plot(x, sapply(x, empiricalcdf), type = "l", col = "blue", lty = 1,
+     xlab = "x", ylab = "F(x)", main = "Empirical vs Theoretical CDF")
+lines(x, cdf(x), lty = 2, col = "red")
+legend(x = "bottomright", col = c("blue", "red"), lty = c(1, 2),
+       legend = c("empirical CDF", "theoretical CDF"))
+
+# Largest vertical gap between the two curves on the grid
+max_gap = max(abs(sapply(x, empiricalcdf) - cdf(x)))
+max_gap
+```
+
+The two curves lie on top of each other. On the grid, the largest vertical gap
+between them is `r round(max_gap, 4)`, the same order as $1/\sqrt{1000}
+\approx 0.032$, the scale at which an empirical CDF fluctuates around the true
+one. The sample mean of `y` is `r round(mean(y), 4)` against the theoretical
+$1$.
+
+## Exercice 2
+
+Let us consider the following random variable
+$$
+X = 1_{(U\leq 1/3)} V + 1_{(U>2/3)} (1+V),
+$$
+For $U, V$, two independent random variables with uniform distribution $\mathcal{U}(0,1)$.
+
+### Question 1
+
+Determine the cumulative distribution function of $X$.
+
+**Solution.** Condition on $U$, which falls in each third with probability
+$1/3$ independently of $V$: on $U \le 1/3$, $X = V$; on
+$1/3 < U \le 2/3$, $X = 0$; on $U > 2/3$, $X = 1 + V$. So
+$F_X(x) = \frac13 P(V \le x) + \frac13 1_{(x \ge 0)} + \frac13 P(1 + V \le x)$,
+which gives
+$$
+F_X(x) = \left\{
+\begin{array}{ll}
+0 & x < 0, \\
+\frac13 + \frac{x}{3} & 0 \le x < 2, \\
+1 & x \ge 2.
+\end{array}
+\right.
+$$
+(On $[0,1)$ it is $\frac13 x + \frac13$, on $[1,2)$ it is
+$\frac13 + \frac13 + \frac13(x-1)$, the same line.)
+
+### Question 2
+
+Plot graphically the cumulative distribution function obtained in Question 1. Does the distribution of the variable $X$ have a probability density function?
+
+**Solution.** You can use the `curve` function or the `plot` function.
+
+```{r}
+# CDF of X from Question 1: an atom of mass 1/3 at 0, then uniform on [0, 2)
+F_X <- function(x) {
+  (1/3 + x/3) * (0 <= x & x < 2) + (x >= 2)
+}
+
+curve(F_X(x), from = -1, to = 3, n = 1001, lwd = 2, col = "blue",
+      ylab = expression(F[X](x)), main = "CDF of X")
+```
+
+The curve jumps from $0$ to $1/3$ at $x = 0$: $P(X = 0) = 1/3$. A law with a
+density has a continuous CDF, so $X$ has no density. It is a mixture of an
+atom at $0$ (weight $1/3$) and a uniform law on $[0,2]$ (weight $2/3$, density
+$1/3$ there).
+
+### Question 3
+
+We study the following algorithm:
+
+- Draw $N$ from $E=\{1,2,3\}$ uniformly at random,
+- Draw $U$ from a uniform distribution $\mathcal U(0,1)$,
+- Return $Y = 1_{(N=3)} + 1_{(N \neq 1)} U$.
+
+In R, the algorithm is implemented (vectorized) as
+
+
+```{r}
+set.seed(3)
+
+n <- 1000
+N <- sample(1:3, n, replace = TRUE)
+y <- (N == 3) + (N != 1)*runif(n)
+```
+
+Calculate the cumulative distribution function of the random variable $Y$ obtained from this algorithm.
+
+**Solution.** By the law of total probability over $N$:
+$N = 1$ gives $Y = 0$, $N = 2$ gives $Y = U$, $N = 3$ gives $Y = 1 + U$, each
+with probability $1/3$. So
+$F_Y(y) = \frac13 1_{(y \ge 0)} + \frac13 P(U \le y) + \frac13 P(1 + U \le y)$,
+which is exactly $F_X$ from Question 1: $\frac13 + \frac{y}{3}$ on $[0,2)$,
+$0$ before, $1$ after. The algorithm simulates the law of $X$.
+
+The atom checks out on the sample: the share of exact zeros is
+`r mean(y == 0)` against the theoretical $P(Y = 0) = 1/3$.
+
+
+### Question 4
+
+Verify the algorithm empirically by comparing the theoretical and empirical cumulative distribution functions.
+
+**Solution.** Comment on the following code
+
+
+```{r}
+# comment 1: the theoretical CDF of Y (the same function as F_X above)
+FX <- function(x){
+  return((1/3+x/3)*(0 <= x & x < 2) + (x >= 2)) }
+
+# comment 2: the empirical CDF of the 1000 simulated values, as a step function
+plot(ecdf(y), do.points=TRUE,
+     main = "Fonction de répartition",
+     ylab = expression(F(x)), ylim = c(0,1))
+
+# comment 3: the theoretical CDF drawn over it, with a legend for the two curves
+curve(FX(x), add=TRUE, col="blue", n = 201, lwd=1.5)
+legend("bottomright", lty=1,
+       col=c("black", "blue"),
+       c("empirique", "théorique"), lwd=1.5)
+```
+
+The step function follows the blue line, including the jump of height about
+$1/3$ at $0$.
+
+### Question 5
+
+Verify empirically the validity of the algorithm by creating a probability plot: theoretical cumulative distribution function values versus empirical cumulative distribution function values.
+
+**Solution.** Complete the following code. `ecdf` computes the empirical cumulative distribution function of a sample; note that it returns a function.
+
+
+```{r}
+# ecdf(y) is a function; evaluate it at the sample points themselves
+empirical_cdf_of_y <- ecdf(y)
+
+plot(empirical_cdf_of_y(y),
+     FX(y),
+     main="Graphe de probabilité",
+     xlab="proba. empirique",
+     ylab="proba. théorique")
+
+abline(0, 1, col="grey")
+
+# Largest distance from the diagonal
+max(abs(empirical_cdf_of_y(y) - FX(y)))
+```
+
+The points lie along the diagonal, which is what a correct algorithm gives.
+Nothing appears below about $0.33$ on either axis: every value of $Y$ is at
+least $0$, where both CDFs already equal about $1/3$. The largest gap to the
+diagonal is `r round(max(abs(empirical_cdf_of_y(y) - FX(y))), 4)`.
+
+
+# Expectation, transfer formula, variance, sum of random variables
+
+## Exercise 3. Exponential Distribution
+
+### Question 1
+
+Let $X$ be a random variable with an exponential distribution with parameter $\lambda > 0$. Calculate the expectation of the random variable $X$.
+
+**Solution.** By parts,
+$E(X) = \int_0^{\infty} t \lambda e^{-\lambda t} dt = \frac{1}{\lambda}$.
+
+
+### Question 2
+
+Calculate the variance of the random variable $X$.
+
+**Solution.** $E(X^2) = \int_0^{\infty} t^2 \lambda e^{-\lambda t} dt = \frac{2}{\lambda^2}$
+(by parts twice), so $\text{Var}(X) = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}$.
+
+
+### Question 3
+
+Suppose the exponential distribution represents the waiting time for an event with rate $\lambda = 1/10$, i.e., one event every 10 seconds. Verify empirically the results obtained for the expectation and variance using a numerical simulation.
+
+**Solution.** Perform 10,000 random draws. Complete and comment on the following code
+
+```{r}
+set.seed(4)
+
+n <- 10000
+lambda <- .1
+
+# comment 1: 10000 waiting times drawn from Exp(0.1)
+x <- rexp(n, lambda)
+
+# comment 2: sample mean next to the theoretical mean 1/lambda = 10
+c(mean(x), 1/lambda)
+
+# comment 3: sample variance next to the theoretical variance 1/lambda^2 = 100
+c(var(x), 1/lambda^2)
+```
+
+The sample mean is `r round(mean(x), 3)` seconds against $10$, and the sample
+variance `r round(var(x), 2)` against $100$. The variance estimate is the
+noisier of the two: its own spread involves the fourth moment, which is large
+for this skewed law.
+
+
+### Question 4
+
+Suppose $X$ and $Y$ are two independent random variables with exponential distribution with parameter $\lambda = 1/10$. Determine the probability density function of the variable $Z = X + Y$. Verify the result empirically using a numerical simulation.
+
+**Solution.** By convolution, for $z > 0$:
+$f_Z(z) = \int_0^z \lambda e^{-\lambda s} \lambda e^{-\lambda (z-s)} ds = \lambda^2 z e^{-\lambda z}$,
+the density of the Gamma law with shape $2$ and rate $\lambda = 0.1$.
+
+```{r}
+set.seed(5)
+
+n <- 10000
+
+# comment 1: two independent Exp(0.1) samples and their sum
+lambda <- .1
+x <- rexp(n, lambda)
+y <- rexp(n, lambda)
+z <- x + y
+
+# comment 2: histogram of the sums on the density scale
+hist(z, prob = TRUE, col = "lightblue", ylim = c(0, 0.04))
+
+# comment 3 : la densité de z est celle d'une loi gamma, shape 2 and rate lambda
+curve(dgamma(x, shape = 2, rate = lambda),
+      add=TRUE,
+      col="blue", lwd=2)
+
+legend("topright", lty=1, col=c("black", "blue"),
+       lwd=2, c("empirique", "théorique"))
+```
+
+The histogram follows the Gamma$(2, 0.1)$ curve, which peaks at $z = 1/\lambda
+= 10$ with height $0.1 e^{-1} \approx 0.0368$. The sample mean of $Z$ is
+`r round(mean(z), 3)` against $2/\lambda = 20$, and its variance
+`r round(var(z), 1)` against $2/\lambda^2 = 200$.
+
+
+### Question 5
+
+Calculate the moment generating function of the exponential distribution with parameter $\lambda$.
+Recover the previous results regarding the expectation and variance using this function.
+
+**Solution.** For $t < \lambda$:
+$M_X(t) = E(e^{tX}) = \int_0^\infty \lambda e^{-(\lambda - t)x} dx = \frac{\lambda}{\lambda - t}$
+(it is infinite for $t \ge \lambda$). Then
+$M_X'(t) = \frac{\lambda}{(\lambda - t)^2}$ and
+$M_X''(t) = \frac{2\lambda}{(\lambda - t)^3}$, so $E(X) = M_X'(0) = 1/\lambda$,
+$E(X^2) = M_X''(0) = 2/\lambda^2$ and $\text{Var}(X) = 1/\lambda^2$, as in
+Questions 1 and 2.
+
+### Question 6
+
+Let $X_1, \dots, X_n$ be independent random variables with exponential distribution $\mathcal E(\lambda)$.
+Calculate the moment generating function of the random variable $S_n = X_1 + \dots + X_n$. Show that the distribution of $S_n$ is the Gamma$(n, \lambda)$ distribution with density
+
+
+$$
+f_{S_n}(s) = \frac{\lambda^n}{(n-1)!} s^{n-1} e^{-\lambda s} \,  1_{\mathbb{R}_+} (s) \, \quad s \in \mathbb{R}.
+$$
+
+
+**Solution.** By independence the MGF of a sum is the product of the MGFs:
+$M_{S_n}(t) = \left(\frac{\lambda}{\lambda - t}\right)^n$ for $t < \lambda$.
+For the stated density,
+$\int_0^\infty e^{ts} \frac{\lambda^n}{(n-1)!} s^{n-1} e^{-\lambda s} ds
+= \frac{\lambda^n}{(\lambda - t)^n} \int_0^\infty \frac{(\lambda - t)^n}{(n-1)!} s^{n-1} e^{-(\lambda - t)s} ds
+= \left(\frac{\lambda}{\lambda - t}\right)^n$,
+since the last integrand is the Gamma$(n, \lambda - t)$ density and integrates
+to $1$. The two MGFs agree on a neighbourhood of $0$, so the laws are equal:
+$S_n \sim$ Gamma$(n, \lambda)$. For $n = 2$ this is the density found in
+Question 4.
+
+
+### Question 7
+
+Deduce from the previous question the distribution of the random variable $\overline X_n = S_n / n$. Recover a known distribution.
+
+**Solution.** $M_{\overline X_n}(t) = M_{S_n}(t/n) = \left(\frac{n\lambda}{n\lambda - t}\right)^n$,
+so $\overline X_n \sim$ Gamma$(n, n\lambda)$, with mean $1/\lambda$ and
+variance $1/(n\lambda^2)$. For $n = 1$ it is the exponential law
+$\mathcal E(\lambda)$ itself.
+
+
+### Question 8
+
+Plot graphically the densities of the distributions of the variables $\overline X_5$, $\overline X_{10}$, $\dots$, $\overline X_{25}$.
+
+**Solution.** Comment on the following code. What do you observe?
+
+The given legend labelled the curves "Gamma (1, 5 lambda)" to "Gamma (5, 25
+lambda)", while the curves drawn have shapes $5, 10, \dots, 25$; and it showed
+the first curve as solid black although it is drawn dashed grey. Both are
+corrected below so the legend matches what is plotted. The top of the y-axis
+is raised from $0.2$ to $0.21$: the tallest density, $\overline X_{25}$, peaks
+just above $0.2$ and was clipped.
+
+```{r}
+lwd <- 2
+lambda <- 0.1
+
+# comment: density of the mean of 5 Exp(0.1) variables, Gamma(5, 5 lambda)
+curve(dgamma(x, 5, 5*lambda), from=0, to= 3/lambda, ylim=c(0, 0.21), lwd=lwd,
+      ylab=expression(f[X](x)), lty = 1, col = 1)
+
+# comment: means of 10, 15, 20 and 25 variables, Gamma(5i, 5i lambda) for i = 2..5
+for(i in 2:5)
+  curve(dgamma(x, 5*i, 5*i*lambda), lty=i, col=i, add=TRUE, lwd=lwd)
+
+# comment: vertical line at the common expectation 1/lambda = 10
+abline(v=1/lambda, col=6, lwd=lwd)
+legend("topright", lty=c(1:5, 1), col=1:6,
+       c(paste0("Gamma(", 5*(1:5), ", ", 5*(1:5), " lambda)"), "1/lambda"),
+       lwd=lwd)
+
+# Peak heights of the five densities, at their modes (k - 1) / (k lambda)
+k <- 5 * (1:5)
+round(dgamma((k - 1) / (k * lambda), k, k * lambda), 4)
+```
+
+All five densities are centred near $1/\lambda = 10$, and they narrow as $n$
+grows: the standard deviation $1/(\sqrt n \lambda)$ goes from $4.47$ at
+$n = 5$ to $2$ at $n = 25$, and the peak height rises accordingly (the printed
+values above). The skew to the right fades as well and the curves look more
+and more like a bell. The empirical mean concentrates around the expectation,
+which is the law of large numbers, and its shape tends to a normal one, which
+is the central limit theorem.
+
+
+## Exercise 4. Normal Distribution
+
+### Question 1
+
+Calculate the moment generating function of the $\mathcal N(0,1)$ distribution. Recall that the density of this distribution is given by the Gaussian curve
+
+
+$$
+f(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2} \, , \quad x \in \mathbb{R}
+$$
+Hint: Use the algebraic identity $x^2 - 2xt = (x-t)^2 - t^2$.
+
+**Solution.** $M(t) = \int \frac{1}{\sqrt{2\pi}} e^{-(x^2 - 2tx)/2} dx
+= e^{t^2/2} \int \frac{1}{\sqrt{2\pi}} e^{-(x-t)^2/2} dx = e^{t^2/2}$
+for every real $t$, since the last integrand is the $\mathcal N(t, 1)$ density.
+
+
+### Question 2
+
+Deduce from the previous question the first four moments of the $\mathcal N(0,1)$ distribution.
+
+**Solution.** Expanding,
+$e^{t^2/2} = 1 + \frac{t^2}{2} + \frac{t^4}{8} + \dots$, and the coefficient
+of $t^k$ is $E(Z^k)/k!$. So $E(Z) = 0$, $E(Z^2) = 1$, $E(Z^3) = 0$ and
+$E(Z^4) = 4! / 8 = 3$.
+
+### Question 3
+
+Let $m \in \mathbb{R}$, $\sigma^2 \in \mathbb{R}_+$, and $Z$ a random variable with distribution $\mathcal N(0,1)$. The distribution $\mathcal N(m,\sigma^2)$ is defined as the distribution of the random variable $X = m + \sigma Z$ for $\sigma>0$. Calculate the moment generating function of the $\mathcal N(m,\sigma^2)$ distribution, then determine its density.
+
+**Solution.** $M_X(t) = E(e^{t(m + \sigma Z)}) = e^{mt} M_Z(\sigma t) = e^{mt + \sigma^2 t^2 / 2}$.
+For the density, $P(X \le x) = P(Z \le (x - m)/\sigma)$; differentiating,
+$$
+f_X(x) = \frac{1}{\sigma} f\!\left(\frac{x - m}{\sigma}\right) = \frac{1}{\sigma \sqrt{2\pi}} e^{-(x-m)^2 / (2\sigma^2)}.
+$$
+
+
+### Question 4
+
+Let $X$ and $Y$ be two independent random variables with normal distributions $\mathcal N(m_X, \sigma^2_X)$ and $\mathcal N(m_Y, \sigma^2_Y)$ respectively, and let $a_1, a_2$ be scalars. Show that $a_1 X + a_2 Y$ is a normal random variable with mean $a_1 m_X + a_2 m_Y$ and variance $a_1^2 \sigma^2_X + a_2^2 \sigma^2_Y$.
+
+**Solution.** By independence,
+$M_{a_1 X + a_2 Y}(t) = M_X(a_1 t) M_Y(a_2 t)
+= e^{a_1 m_X t + a_1^2 \sigma_X^2 t^2/2} e^{a_2 m_Y t + a_2^2 \sigma_Y^2 t^2/2}
+= e^{(a_1 m_X + a_2 m_Y) t + (a_1^2 \sigma_X^2 + a_2^2 \sigma_Y^2) t^2 / 2}$.
+This is the MGF of $\mathcal N(a_1 m_X + a_2 m_Y, a_1^2 \sigma_X^2 + a_2^2 \sigma_Y^2)$,
+finite for all $t$, and the MGF determines the law.
+
+### Question 5
+
+Let $X$ and $Y$ be two independent random variables with normal distributions $\mathcal N(-2, 1)$ and $\mathcal N(1, 4)$ respectively. Determine the distribution of the variable $X + 2Y$. Verify the result empirically using a numerical experiment with 10,000 draws from the standard normal distribution (`rnorm`).
+
+**Solution.** With $a_1 = 1$, $a_2 = 2$: the mean is $-2 + 2 \times 1 = 0$ and
+the variance $1 + 4 \times 4 = 17$, so $X + 2Y \sim \mathcal N(0, 17)$, with
+standard deviation $\sqrt{17} \approx 4.123$.
+
+The question asks for draws from the standard normal, so `x` and `y` are built
+as $m + \sigma Z$ (Question 3) from `rnorm(n)`. `dnorm` takes the standard
+deviation, not the variance.
+
+```{r}
+set.seed(6)
+
+n <- 10000
+
+# comment 1: X = -2 + 1 Z1 and Y = 1 + 2 Z2 from standard normal draws, then Z = X + 2Y
+x <- -2 + 1 * rnorm(n)
+y <-  1 + 2 * rnorm(n)
+z <- x + 2*y
+
+# comment 2: histogram of Z on the density scale
+hist(z, prob = TRUE, col = "pink",
+     ylim = c(0, .11),
+     xlim = c(-10, 10))
+
+# comment 3: the density of $Z$ is that of a normal distribution, N(0, 17)
+curve(dnorm(x, mean = 0, sd = sqrt(17)),
+      add=TRUE, col="blue", lwd=2)
+
+legend("topright", lty=1,
+       col=c("black", "blue"),
+       lwd=2, c("empirique", "théorique"))
+
+c(mean = mean(z), variance = var(z))
+```
+
+The histogram matches the $\mathcal N(0, 17)$ curve. The sample mean is
+`r round(mean(z), 3)` against $0$ and the sample variance `r round(var(z), 2)`
+against $17$. The `xlim` of $\pm 10$ hides part of the sample: $P(|Z| > 10) \approx$
+`r signif(2 * pnorm(-10 / sqrt(17)), 2)` in theory, and
+`r sum(abs(z) > 10)` of the 10,000 sums fall outside the window.
