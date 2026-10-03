@@ -1,0 +1,491 @@
+---
+title: "Lab 3: Gaussian vectors and kriging"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include = FALSE}
+# Every chunk runs from the lab folder, where the three .Rdata files sit.
+knitr::opts_chunk$set(comment = "#>")
+```
+
+Practical session 3, on meteorological forecast using kriging.
+
+The PDF subject opens with five pen-and-paper questions that the `.Rmd`
+handout leaves out; they come first, answered in prose, because the code
+below relies on their results (the square root for `mvrgauss`, the
+conditional mean for kriging, the log-likelihood for fitting the range).
+
+# 0) Preliminary questions
+
+**Q1. The eigen square root.** $\Sigma$ is symmetric, so the spectral
+theorem gives $\Sigma = P D P^T$ with $P$ orthogonal (its columns are the
+unit eigenvectors) and $D = \mathrm{diag}(\lambda_1,\dots,\lambda_d)$.
+Positive-definite means every $\lambda_i > 0$, so $D^{1/2}$ is real. Then
+$S S^T = P D^{1/2} (D^{1/2})^T P^T = P D^{1/2} D^{1/2} P^T = P D P^T = \Sigma$,
+since a diagonal matrix is its own transpose.
+
+**Q2. Laws of $SZ$, $X$ and $X_1$.**
+(a) A linear map of a Gaussian vector is Gaussian, with mean $S\,0 = 0$ and
+covariance $S I_d S^T = \Sigma$: $SZ \sim \mathcal N(0, \Sigma)$.
+(b) Adding a constant shifts the mean only: $X = \mu + SZ \sim \mathcal N(\mu, \Sigma)$.
+(c) $X_1 = e_1^T X$ is again a linear map, so $X_1 \sim \mathcal N(\mu_1, \Sigma_{1,1})$.
+
+**Q3. Conditioning, $d = 2$.** Set $W = X_2 - \Sigma_{2,1}\Sigma_{1,1}^{-1} X_1$.
+$(W, X_1)$ is a linear map of $X$, so it is a Gaussian vector, and
+$\mathrm{Cov}(W, X_1) = \Sigma_{2,1} - \Sigma_{2,1}\Sigma_{1,1}^{-1}\Sigma_{1,1} = 0$.
+For a Gaussian vector, zero covariance means independence, so conditioning
+on $X_1 = x_1$ leaves the law of $W$ unchanged. Writing
+$X_2 = W + \Sigma_{2,1}\Sigma_{1,1}^{-1} x_1$ on that event, $X_2$ given
+$X_1 = x_1$ is Gaussian with
+
+* mean $E[W] + \Sigma_{2,1}\Sigma_{1,1}^{-1} x_1 = \mu_2 + \Sigma_{2,1}\Sigma_{1,1}^{-1}(x_1 - \mu_1)$;
+* variance $\mathrm{Var}(W) = \Sigma_{2,2} - 2\Sigma_{2,1}^2\Sigma_{1,1}^{-1} + \Sigma_{2,1}^2\Sigma_{1,1}^{-1} = \Sigma_{2,2} - \Sigma_{2,1}\Sigma_{1,1}^{-1}\Sigma_{1,2}$.
+
+The same argument with blocks, $W = X_2 - \Sigma_{X_2,X_1}\Sigma_{X_1,X_1}^{-1} X_1$,
+gives the block formulas, where $\Sigma_{X_1,X_2}^T = \Sigma_{X_2,X_1}$.
+The variance never depends on the observed $x_1$; that is the kriging
+variance computed in 2.b.
+
+**Q4. Density and log-likelihood.** $T = (T(z_1),\dots,T(z_n))$ is a Gaussian
+vector with mean $m$ and covariance $\Gamma_{ij} = C(z_i, z_j)$, so, when
+$\Gamma$ is invertible,
+$$f_T(t) = (2\pi)^{-n/2} \det(\Gamma)^{-1/2} \exp\!\left(-\tfrac12 (t-m)^T \Gamma^{-1} (t-m)\right).$$
+Centred, with the exponential covariance, $m = 0$ and $\Gamma = C_0 R_\lambda$
+with $(R_\lambda)_{ij} = \exp(-\lambda\, d(z_i, z_j))$, hence
+$$LL(C_0, \lambda) = -\tfrac n2 \ln(2\pi) - \tfrac n2 \ln C_0 - \tfrac12 \ln\det R_\lambda - \tfrac{1}{2C_0}\, t^T R_\lambda^{-1} t .$$
+Setting $\partial LL / \partial C_0 = 0$ gives $\hat C_0(\lambda) = t^T R_\lambda^{-1} t / n$,
+so only $\lambda$ needs a numerical search. In the code below, $C_0$ is
+fixed at 16.2 and the range is written $1/\lambda$ in kilometres (`par`).
+
+**Q5. Why maximise it.** The maximiser is the parameter under which the
+data actually seen are the most probable. For independent samples the
+maximum-likelihood estimator is consistent and asymptotically efficient.
+Here there is a single realisation of a dependent process, so those
+guarantees need an asymptotic regime: they hold when the stations spread
+over a growing domain (Mardia and Marshall, 1984), but with more and more
+stations in a fixed region only the product $C_0\lambda$ is estimated
+consistently (Zhang, 2004). Even then, predictions made with that
+estimate are asymptotically as good as with the true parameters, which is
+what a forecast needs.
+
+# 1) Simulation of a Gaussian vector
+
+Write a function ${\tt mvrgauss}$ to simulate $n$ independent
+realizations of a $d$-dimensional random vector with mean vector $\mu$
+and covariance matrix $\Sigma$.
+
+``` {r}
+# mvrgauss(n, mu, Sigma): n independent draws of N(mu, Sigma).
+# Takes a mean vector of length d and a d x d symmetric positive-definite
+# matrix; returns a d x n matrix, one draw per column.
+mvrgauss <- function(n, mu, Sigma) {
+  d = length(mu)
+  Z = matrix(rnorm(d * n), d, n)       # d x n independent N(0, 1)
+  E = eigen(Sigma, symmetric = TRUE)
+  P = E$vectors                        # eigen vectors, one per column
+  D = E$values                         # eigen values
+  # nrow = d keeps diag() a matrix when d = 1 (diag(x) of a scalar x
+  # would build an identity of size x instead).
+  X = mu + P %*% diag(sqrt(D), nrow = d) %*% Z   # mu is recycled down each column
+  return(X)
+}
+```
+
+Simulate $n=1000$ independent realizations for a random vector with
+$$\mu= \left( \begin{array}{l}
+1\\
+0\\
+-1
+\end{array}\right)$$
+
+$$\Sigma=\left(
+    \begin{array}{lll}
+    1 & 0.7 & -0.3\\
+    0.7 & 2 & 0\\
+    -0.3 & 0 & 3
+    \end{array}\right)$$
+
+``` {r}
+set.seed(2003)
+mu = c(1, 0, -1)
+Sigma = matrix(c(1, 0.7, -0.3,
+                 0.7, 2, 0,
+                 -0.3, 0, 3), 3, 3, byrow = TRUE)
+Sim = mvrgauss(1000, mu, Sigma)
+dim(Sim)
+round(rowMeans(Sim), 3)        # should be close to mu
+round(cov(t(Sim)), 3)          # should be close to Sigma
+```
+
+Plot the histogram for each coordinate.
+
+``` {r, fig.width = 9, fig.height = 3}
+par(mfrow = c(1, 3))
+for (k in 1:3) {
+  hist(Sim[k, ], breaks = 30, freq = FALSE,
+       main = paste0("X", k), xlab = paste0("X", k))
+  # Overlay the N(mu_k, Sigma_kk) density from question 2(c).
+  curve(dnorm(x, mu[k], sqrt(Sigma[k, k])), add = TRUE, col = "red", lwd = 2)
+}
+par(mfrow = c(1, 1))
+```
+
+Plot a scatter plot using ${\tt pairs }(...)$.
+
+``` {r}
+pairs(t(Sim), pch = 20, col = rgb(0, 0, 0, 0.3), labels = c("X1", "X2", "X3"))
+```
+
+```{r, include = FALSE}
+mean.sim = rowMeans(Sim)
+cov.sim = cov(t(Sim))
+```
+
+**Answer.** With `set.seed(2003)` the 1000 draws have empirical mean
+(`r round(mean.sim, 2)`) against $\mu = (1, 0, -1)$, and empirical
+covariances `r round(cov.sim[1, 2], 2)` for $(X_1, X_2)$,
+`r round(cov.sim[1, 3], 2)` for $(X_1, X_3)$ and `r round(cov.sim[2, 3], 2)`
+for $(X_2, X_3)$, against 0.7, -0.3 and 0. Each histogram follows the
+$\mathcal N(\mu_k, \Sigma_{k,k})$ curve of question 2(c), and the widths grow
+with the variances 1, 2 and 3. In the pairs plot, the $(X_1, X_2)$ cloud is a
+tilted ellipse (correlation $0.7/\sqrt 2 \approx 0.49$), the $(X_1, X_3)$ one
+is barely tilted the other way, and $(X_2, X_3)$ shows no tilt. The official
+solution builds $X$ the same way; the only change here is `nrow = d` in
+`diag()`, which does not alter the result for $d = 3$: run with the same
+seed, the official function returns the same three means to the last digit.
+
+# 2) Kriging and forecast
+
+## 2.a) Data
+
+``` {r}
+load("data_temperatures.Rdata")
+```
+
+``` {r}
+load("frontieres_france.Rdata")
+```
+
+``` {r}
+load("grille_france.Rdata")
+c(stations = nrow(D), grid.points = nrow(G))
+summary(D$data)
+```
+
+``` {r}
+plot3 = function(x,y,z,C = NULL,add=F,col.scale=NULL){
+L <- 64
+c <- rainbow(L) # créer un vecteur correspondant à des couleurs
+c <- c[length(c):1] # inverse le sens du vecteur c
+ind = z
+w = which(!is.na(z))
+if (is.null(col.scale)) {
+min.z = min(z[w])
+max.z = max(z[w])
+} else {
+min.z = col.scale[1]
+max.z = col.scale[2]
+}
+ind[w] <- round( (z[w]-min.z)/(max.z-min.z)*(L-20))+20 # pour déterminer
+#la couleur des lignes de D
+ind[ind<20] = 20
+ind[ind>64] = 64
+if (add==F) {
+plot(x,y,col=c[ind],pch=19)
+if (!is.null(C)) {lines(C$x,C$y)}
+}
+}
+```
+
+``` {r}
+plot3(D$lon,D$lat,D$data,C=C)
+```
+
+UGA is about here:
+
+``` {r}
+plot4 = function(x,y,z,C = NULL,add=F,col.scale=NULL){
+L <- 64
+c <- rainbow(L) # créer un vecteur correspondant à des couleurs
+c <- c[length(c):1] # inverse le sens du vecteur c
+ind = z
+w = which(!is.na(z))
+if (is.null(col.scale)) {
+min.z = min(z[w])
+max.z = max(z[w])
+} else {
+min.z = col.scale[1]
+max.z = col.scale[2]
+}
+ind[w] <- round( (z[w]-min.z)/(max.z-min.z)*(L-20))+20 # pour déterminer
+#la couleur des lignes de D
+ind[ind<20] = 20
+ind[ind>64] = 64
+if (add==F) {
+plot(x,y,col=c[ind],pch=19)
+if (!is.null(C)) {lines(C$x,C$y)}
+}
+    points(5.6,45,pch=8)
+}
+```
+
+``` {r}
+plot4(D$lon,D$lat,D$data,C=C)
+```
+
+**Answer.** `r nrow(D)` stations report a mean August 2003 temperature
+between `r round(min(D$data), 1)` and `r round(max(D$data), 1)` °C. The
+colour scale runs from blue (cool) to red (hot): Brittany and the Channel
+coast hold the coolest stations (the lowest, `r round(min(D$data), 1)` °C,
+is at longitude `r D$lon[which.min(D$data)]`), the south-west and the centre
+the hottest, and the coasts in general are cooler than inland.
+The star at longitude 5.6, latitude 45 marks the campus.
+
+## 2.b) Covariance function
+
+We assume that the observed process is stationary. Compute the empirical
+mean for each component. We define mz, the mean vector of the
+process, as the vector with components the empirical means.
+
+Below is a function for the isotropic exponential convariance of the
+observation vector.
+
+``` {r}
+cov.th.e <- function(d,par) { # covariance exponentielle
+eps = 10
+cov.max = 16.2 # covariance maximum = variance
+cov = cov.max*exp(-(d/par))
+wd = which(d<eps)
+cov[wd] = 16.2
+return(cov)
+}
+```
+
+``` {r}
+m_lldist_p <- function(long,lat,long0,lat0){
+# M_LLDIST Spherical earth distance between points in long/lat coordinates.
+#   RANGE<-M_LLDIST_P(LONG,LAT,LONG0,LAT0) gives the distance in kilometers between
+#   points in the vectors LONG and LAT and the point with coordinates LONG0 and LAT0,computed
+#   using the Haversine formula on a spherical earth of radius
+#   6378.137km. Distances are probably good to better than 1# of the
+#   "true" distance on the ellipsoidal earth
+#
+
+
+# Rich Pawlowicz (rich@ocgy.ubc.ca) 6/Nov/00
+# This software is provided "as is" without warranty of any kind. But
+# it's mine, so you can't sell it.
+#
+# 30/Dec/2005 - added n-point geodesic computations, based on an algorithm
+#               coded by Jeff Barton at Johns Hopkins APL in an m-file
+#               I looked at at mathworks.com.
+
+
+pi180 <- pi/180;
+earth_radius<-6378.137;
+
+m<-length(long);
+
+long1<-long*pi180;
+long2<-matrix(long0,m,1)*pi180;
+lat1<- lat*pi180;
+lat2<- matrix(lat0,m,1)*pi180;
+
+dlon <- long2 - long1;
+dlat <- lat2 - lat1;
+a <- (sin(dlat/2))^2 + cos(lat1) * cos(lat2) * (sin(dlon/2))^2;
+angles <- 2 * atan2( sqrt(a), sqrt(1-a) );
+dist <- earth_radius * angles;
+dist
+}
+```
+
+Complete the function for the log-likelihood.
+
+``` {r}
+# Stationarity: every station shares one mean, so the "vector of
+# empirical means" has the same value, the average over stations, in
+# every component. (One reading per station: a per-station mean would
+# just be the data itself.)
+mz = mean(D$data)
+mz
+var(D$data)    # compare with cov.max = 16.2 in cov.th.e
+
+# ll_gauss_mult(par, x, y, z): minus the Gaussian log-likelihood of the
+# readings z at longitudes x and latitudes y, under mean mz and the
+# exponential covariance cov.th.e with range par (km). Returns a number
+# to be minimised.
+ll_gauss_mult = function(par,x,y,z) {
+n = length(z)
+C = matrix(0,n,n)
+for (i in 1:n) {
+d = m_lldist_p(x,y,x[i],y[i])
+C[i,] = cov.th.e(d,par)
+}
+z = matrix(z,n,1)
+    a=z-rep(mz,n)
+    b=det(C)
+# determinant() returns log|det C| directly; log(b) would give -Inf or Inf
+# if det(C) under- or overflowed a double, which a larger network could do.
+log.det = as.numeric(determinant(C, logarithm = TRUE)$modulus)
+# solve(C, a) solves C u = a without forming the inverse of C.
+ll = -(n/2)*log(2*pi) - (1/2)*log.det - (1/2)*as.numeric(t(a) %*% solve(C, a)) # log-likelihood
+return(-ll) # -, pour l’optimisation numérique
+}
+```
+
+We now estimate parameters $\lambda$ from the data.
+
+``` {r}
+lambda.tab = seq(40,400,by=10)
+ll = matrix(0,1,length(lambda.tab))
+for (j in 1:length(lambda.tab)) {
+ll[j] = ll_gauss_mult(lambda.tab[j],D$lon,D$lat,D$data)
+}
+plot(lambda.tab,ll,pch=20)
+```
+
+``` {r}
+j0=which(ll==min(ll))
+j0
+lambda0=lambda.tab[j0]
+lambda0
+```
+
+The official solution writes the same formula with `log(det(C))` and
+`solve(C) %*% a`. Both versions on the same grid:
+
+``` {r}
+ll_official = function(par,x,y,z) {
+n = length(z)
+C = matrix(0,n,n)
+for (i in 1:n) {
+d = m_lldist_p(x,y,x[i],y[i])
+C[i,] = cov.th.e(d,par)
+}
+z = matrix(z,n,1)
+a=z-rep(mz,n)
+b=det(C)
+ll = -(n/2)*log(2*pi)-(1/2)*log(b)-(1/2)*t(a) %*% solve(C) %*% a
+return(-ll)
+}
+ll.off = sapply(lambda.tab, ll_official, x = D$lon, y = D$lat, z = D$data)
+max(abs(ll.off - ll))                       # largest gap over the grid
+lambda.tab[which.min(ll.off)] == lambda0    # same range selected?
+range(sapply(lambda.tab, function(p) {      # det(C) over the grid: finite?
+  n = nrow(D); C = matrix(0, n, n)
+  for (i in 1:n) C[i, ] = cov.th.e(m_lldist_p(D$lon, D$lat, D$lon[i], D$lat[i]), p)
+  det(C)
+}))
+```
+
+```{r, include = FALSE}
+gap.ll = max(abs(ll.off - ll))
+```
+
+**Answer.** The empirical mean is $m_z$ = `r round(mz, 2)` °C, and the
+empirical variance `r round(var(D$data), 2)` is close to the 16.2 that
+`cov.th.e` fixes as $C_0$. Scanning the range from 40 to 400 km, minus the
+log-likelihood is smallest at `par` = `r lambda0` km, that is
+$\lambda = 1/`r lambda0`$ per km in the notation of question 4; the minimum
+value is `r round(min(ll), 2)`. The official solution gives the same curve,
+with a largest gap of `r format(gap.ll, digits = 2)` over the grid, and the same
+`r lambda0` km. `log(det(C))` is safe here because $\det C$ stays between
+about $10^{65}$ and $10^{171}$; `determinant()` is kept because it would
+still work if that range left what a double can hold.
+
+Compute the covariance between the point
+$(lon.campus,lat.campus)=(45,5.6)$ corresponding to UGA and any
+observation point $(lon.y,lat.y)$.
+
+What is the expected temperature at UGA given the observed temperatures?
+
+``` {r}
+# The subject writes the pair as (45, 5.6), but Grenoble lies at longitude
+# 5.6 E and latitude 45 N, which is also where plot4 draws its star.
+lon.campus = 5.6
+lat.campus = 45
+
+# Covariance between the campus and each station.
+dst.campus = m_lldist_p(D$lon, D$lat, lon.campus, lat.campus)
+C.campus = cov.th.e(dst.campus, lambda0)
+
+# Covariance matrix of the stations, built as the grid chunk below expects.
+n.data = length(D$lon)
+pts.data = seq(1, n.data, 1)
+C.DD = matrix(0, n.data, n.data)
+cnt = 0
+for (i in pts.data) {
+  dst = m_lldist_p(D$lon[pts.data], D$lat[pts.data], D$lon[i], D$lat[i])
+  cnt = cnt + 1
+  C.DD[cnt, ] = cov.th.e(dst, lambda0)
+}
+
+# Question 3 with X1 = the stations and X2 = the campus.
+expTemp.campus = mz + t(C.campus) %*% solve(C.DD, D$data - rep(mz, n.data))
+expTemp.campus
+# Its conditional variance (kriging variance), from the same question.
+varTemp.campus = 16.2 - t(C.campus) %*% solve(C.DD, C.campus)
+sqrt(varTemp.campus)
+
+# A sanity check: the nearest stations and their readings.
+near = order(dst.campus)[1:3]
+data.frame(km = round(dst.campus[near], 1), temp = round(D$data[near], 2))
+```
+
+**Answer.** Conditioning on the `r n.data` stations gives an expected
+temperature of `r round(expTemp.campus, 2)` °C at the campus, with a
+conditional standard deviation of `r round(sqrt(varTemp.campus), 2)` °C, well
+below the `r round(sqrt(16.2), 2)` °C of the unconditioned process. The
+forecast sits near the readings of the closest stations
+(`r round(D$data[near[1]], 1)` °C at `r round(dst.campus[near[1]])` km and
+`r round(D$data[near[2]], 1)` °C at `r round(dst.campus[near[2]])` km), and
+above the national mean `r round(mz, 1)` °C. The official solution computes
+the same quantity with `solve(C.DD) %*%`, and the same campus coordinates;
+the subject's $(45, 5.6)$ has longitude and latitude swapped.
+
+Compute the expected temperature given observed data at all grid points.
+
+``` {r}
+n.grid=length(G$lon)
+pts.grid=seq(1,n.grid,1)
+C.GD <- matrix(0,n.grid,n.data )
+cnt = 0
+for (i in pts.grid){
+dst <- m_lldist_p(D$lon[pts.data],D$lat[pts.data],G$lon[i],G$lat[i])
+cnt = cnt+1
+C.GD[cnt,] <- cov.th.e(dst,lambda0)
+}
+```
+
+``` {r}
+expTemp.grid=rep(mz,n.grid)+C.GD %*% solve(C.DD) %*% (D$data-rep(mz,n.data))
+summary(as.numeric(expTemp.grid))
+```
+
+``` {r}
+plot4(G$lon,G$lat,expTemp.grid,C=C)
+```
+
+**Answer.** The same conditional mean, applied to the `r n.grid` grid
+points at once, gives forecasts between
+`r round(min(expTemp.grid), 1)` and `r round(max(expTemp.grid), 1)` °C,
+slightly beyond the stations' own range: `r sum(expTemp.grid < min(D$data))`
+grid points fall below the coolest reading and
+`r sum(expTemp.grid > max(D$data))` above the hottest. Kriging weights can be
+negative (`r sum(solve(C.DD, C.campus) < 0)` of the `r n.data` campus weights
+are), so a forecast is not bound between the readings. The map smooths the
+station plot: cool over Brittany and the Channel, hot over the south-west
+and the centre, with a cool spot around the one low station inland near
+longitude 3.6, latitude 44.1. Over the sea and outside France, far from every
+station, the forecast drifts back to $m_z$ = `r round(mz, 1)` °C, the green
+and yellow of the margins. The chunks given here match the
+official solution line for line, so there was nothing to reconcile.
+
+**References.** K. V. Mardia and R. J. Marshall, "Maximum likelihood
+estimation of models for residual covariance in spatial regression",
+*Biometrika*, 1984. H. Zhang, "Inconsistent estimation and asymptotically
+equal interpolations in model-based geostatistics", *Journal of the
+American Statistical Association*, 2004.

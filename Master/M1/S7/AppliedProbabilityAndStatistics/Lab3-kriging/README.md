@@ -6,7 +6,10 @@ weather stations.
 
 ## State
 
-Not started.
+Done: the five preliminary questions and the five practical ones, in
+[Lab3-kriging.Rmd](Lab3-kriging.Rmd), rendered top to bottom without error
+and compared with the staff's solution (same range, 160 km, and the same
+campus forecast, 37.25 °C).
 
 ## What the handout provides
 
@@ -20,7 +23,6 @@ rather than in `handout/`, since the code loads them directly by that path.
 
 ```bash
 conda activate m1ai-applied-stats
-cp handout/Lab3-kriging.Rmd .
 Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
 ```
 
