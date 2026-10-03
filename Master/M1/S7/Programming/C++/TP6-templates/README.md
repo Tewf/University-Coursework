@@ -4,7 +4,13 @@ Function templates, specialisation, class templates with non-type parameters, an
 
 ## State
 
-Not started; `solution/` is the blank template. The `max` Q1 starts from is printed in the handout, not shipped as a file; templates live in headers, so `src/` may stay empty and the library header-only.
+All ten questions are done, the two optional ones included, and each has its page under
+`steps/`. The library is header-only (`solution/include/`, one header per topic, all in the
+namespace `generic`), `apps/main.cpp` runs every question once, and 26 Google Test cases pass in
+the `debug` and `asan` builds with no warning under `-Werror`. The `max` question 1 starts from is
+printed in the handout, not shipped, so it was typed into `include/maximum.hpp`. Question 7 asks
+for TP3's vector, whose `solution/` was still empty: it was rebuilt from TP3's questions as
+`Vector<T>` rather than imported.
 
 ## Layout
 
