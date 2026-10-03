@@ -4,7 +4,7 @@ Write a CP model in pychoco that finds order-3 heterosquares in standard form â€
 
 ## State
 
-Not started. The question is pending.
+Done. The model counts 3120 standard-form heterosquares of order 3, which confirms the claimed figure (a scan of all 9! squares agrees), and none of order 2.
 
 ## What is provided
 

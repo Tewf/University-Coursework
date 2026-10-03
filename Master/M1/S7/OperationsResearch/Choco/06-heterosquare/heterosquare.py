@@ -1,5 +1,5 @@
 from typing import List, Optional
-from pychoco import Model
+from pychoco import Model, backend
 
 
 # Let's define a solution, a square as a List[List[int]].
@@ -9,7 +9,6 @@ Solution = List[List[int]]
 class HeteroSquarePychoco:
     def __init__(self, n: int) -> None:
         """Construct an instance of the heterosquare problem."""
-        #TODO:
         # - keep the size (n)
         # - keep the current solution as None
         # - if you want, keep self.model, self.val, self.sum_lcd as None
@@ -21,17 +20,40 @@ class HeteroSquarePychoco:
 
     def create_model(self) -> Model:
         """Create the model of the problem instance."""
-        #TODO:
-        # 1. Create a Model
-        # 2. Create variables:
-        #    - val: a n x n matrix of IntVar, domain 1..n*n
-        #    - sum_lcd: a list of 2*n+2 IntVar for:
-        #      - sums of each row
-        #      - sums of each column
-        #      - sum of main diagonal
-        #      - sum of anti-diagonal
-        # 3. Post the constraints:
-        pass  
+        n = self.size
+        self.model = Model("Heterosquare")
+
+        # val[i][j]: the integer placed in row i, column j, in 1..n²
+        self.val = [self.model.intvars(n, 1, n * n) for _ in range(n)]
+        # sum_lcd: the n row sums, then the n column sums, then the two diagonal sums
+        self.sum_lcd = self.model.intvars(2 * n + 2, n, n * n * n)
+
+        # each integer of 1..n² is used exactly once
+        cells = [self.val[i][j] for i in range(n) for j in range(n)]
+        self.model.all_different(cells).post()
+
+        # sum_lcd[i] is the sum of row i
+        for i in range(n):
+            self.model.sum(self.val[i], "=", self.sum_lcd[i]).post()
+        # sum_lcd[n + j] is the sum of column j
+        for j in range(n):
+            self.model.sum([self.val[i][j] for i in range(n)], "=", self.sum_lcd[n + j]).post()
+        # the last two are the main diagonal and the anti-diagonal
+        self.model.sum([self.val[i][i] for i in range(n)], "=", self.sum_lcd[2 * n]).post()
+        self.model.sum([self.val[i][n - 1 - i] for i in range(n)], "=", self.sum_lcd[2 * n + 1]).post()
+
+        # heterosquare: all 2n+2 line sums are different
+        self.model.all_different(self.sum_lcd).post()
+
+        # standard form, part 1: the top-left corner is the smallest corner
+        top_left = self.val[0][0]
+        self.model.arithm(top_left, "<", self.val[0][n - 1]).post()
+        self.model.arithm(top_left, "<", self.val[n - 1][0]).post()
+        self.model.arithm(top_left, "<", self.val[n - 1][n - 1]).post()
+        # standard form, part 2: cell [0,1] is smaller than its mirror [1,0]
+        self.model.arithm(self.val[0][1], "<", self.val[1][0]).post()
+
+        return self.model
 
     def solve(self) -> None:
         """Solve the instance of heterosquare."""
@@ -56,33 +78,40 @@ class HeteroSquarePychoco:
         else:
             print("No solution found\n")
             self.solution = None
+        self.print_solver_info(solver)
 
     def sol_enumeration(self) -> List[Solution]:
         """Enumerate and return all solutions.
         The method returns a list of Solution, i.e. a List[List[List[int]]]."""
-        #TODO:
-        # 1. create the model via self.create_model()
-        # 2. get the solver
-        # 3. set a time limit (optional, but recommended: 60 s)
-        # 4. loop while solver.solve() and store each solution
-        # 5. keep the last solution in self.solution
-        # 6. return the list of solutions
-        pass  # code à remplacer
+        solver = self.create_model().get_solver()
+        solver.limit_time("60s")
+        n = self.size
+        solutions = []
+        # each call to solve() resumes the search and returns the next solution
+        while solver.solve():
+            solutions.append([[self.val[i][j].get_value() for j in range(n)] for i in range(n)])
+        # keep the last solution found, or None when there is none
+        self.solution = solutions[-1] if solutions else None
+        return solutions
 
     def print_solution(self) -> None:
         """Print the solution of the problem."""
-        #TODO:
-        # - if self.solution is not None, print the square as a matrix
-        #   print each row on a separate line
-        pass  # code à remplacer
+        if self.solution is None:
+            print("No solution")
+            return
+        for row in self.solution:
+            print(" ".join(f"{value:3d}" for value in row))
 
     # Call this function in the solve method, after solving the model
     def print_solver_info(self, solver) -> None:
         """Print solver information: time, number of nodes, backtracks, fails, restarts.
         (Note: pychoco does not expose the number of variables and constraints directly.)"""
         print("Statistics:")
-        print("Time (ms):        ", solver.get_time_count())
-        print("Nodes:            ", solver.get_node_count())
+        # get_time_count() is in seconds (Choco's Solver.getTimeCount)
+        print("Time (s):         ", solver.get_time_count())
+        # pychoco 0.3.0 redefines get_node_count() further down solver.py and the
+        # copy returns the time, so the node counter is read from the backend
+        print("Nodes:            ", backend.get_node_count(solver._handle))
         print("Backtracks:       ", solver.get_backtrack_count())
         print("Fails:            ", solver.get_fail_count())
         print("Restarts:         ", solver.get_restart_count())
