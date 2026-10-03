@@ -63,6 +63,7 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/cache/
 # What the acquisition labs write when run; the staff's data/raw/ stays tracked
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/data/*
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/data/raw/
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/acquisition_log.json
 
 # Credentials never reach a remote, private or not: a pushed secret cannot be
 # unpushed. API keys are read from the environment.
