@@ -5,15 +5,30 @@ training loop, first on FashionMNIST and then on CIFAR-10.
 
 ## State
 
-Not started. All six questions are pending.
+All six questions are answered in `Lab5-deep-learning-solved.ipynb` at the
+root, committed with its output, each in a markdown cell under the question it
+answers. Ran top to bottom on the CPU build of PyTorch in 12 minutes,
+nearly all of it the two CNN trainings (242 s and 466 s); every seed is fixed,
+so a rerun prints the same numbers.
+
+- **Regression.** On 53 held-out players the scaled Lasso misses by 206.0
+  (thousand dollars) against 209.6 for plain least squares, zeroing 3 of 19
+  coefficients. Two given lines needed help: `X` must be a NumPy array for the
+  later `torch.tensor` call, and the subject never creates the train/test split.
+- **The training loop.** Small cells show the three answers instead of only
+  stating them: dropout makes two train-mode passes disagree, the test error
+  bottoms out at epoch 11 and then drifts up, and `no_grad` removes the graph.
+- **FashionMNIST.** The given network reaches 91.80% test accuracy.
+- **CIFAR-10.** A three-block CNN with batch normalisation reaches 78.61%.
 
 ## What the handout provides
 
 `handout/` holds the subject notebook only. The lab root also carries a
 training-and-plotting helper module, a `data/` folder with the Hitters salary
 table, and the archive it was unpacked from; the notebook downloads
-FashionMNIST and CIFAR-10 into `data/` on first run, which is why that whole
-directory is gitignored.
+FashionMNIST and CIFAR-10 into `data/` on first run (about 250 MB). Those
+downloads are **not** covered by `.gitignore` yet; only `data/hitters.csv` is
+meant to be tracked.
 
 ## Running it
 
@@ -24,12 +39,18 @@ conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
+The answered notebook is at the root, under the `-solved` suffix that tells it
+apart from the subject it was filled from:
 
 ```bash
-cp handout/Lab5-deep-learning.ipynb .
-jupyter lab Lab5-deep-learning.ipynb
+jupyter lab Lab5-deep-learning-solved.ipynb
+```
+
+To start over from the blank subject, copy it out under that same suffix — the
+copy is what gets committed, `handout/` never changes:
+
+```bash
+cp handout/Lab5-deep-learning.ipynb Lab5-deep-learning-solved.ipynb
 ```
 
 ## Where the explanation lives
