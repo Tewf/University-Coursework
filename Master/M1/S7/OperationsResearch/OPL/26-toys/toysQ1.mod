@@ -18,18 +18,26 @@ float times[workshops][toys] = ...; // the production time for each toy and each
 float setupCost[toys]        = ...; // the setup cost of each toy (only used in question 2)
 
 // Variables
-// TODO
+dvar int+ x[toys];          // number of toys of each type to produce
 
 // Objective
-maximize ;
+// sales revenue
+maximize sum(t in toys) prices[t] * x[t];
 
 // Constraints
 subject to {
-
+  // every workshop stays within its capacity in minutes
+  forall(w in workshops)
+    sum(t in toys) times[w][t] * x[t] <= capa[w];
+  // the shared component is available for at most `demand` toys in total
+  sum(t in toys) x[t] <= demand;
 }
 
 /* Affichage de la solution */
 execute {
   writeln("Post-treatment: ");
   writeln("The value of the objective is "+cplex.getObjValue());
+  for (var t in toys) {
+    writeln("toy " + t + " : " + x[t]);
+  }
 } 
