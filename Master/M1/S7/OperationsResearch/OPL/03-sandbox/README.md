@@ -4,7 +4,7 @@ Pose and solve any model of your own, up to 30 model/data files; `configExe` nam
 
 ## State
 
-Not started. The question is pending.
+Done: the sandbox holds a model of my choosing, the Pomme transport network with Arras's overtime tiers (TD1, exercise 2, the last question), written with its data apart in `data1.dat`, the file `configExe` already named. The PuLP twin `check_mymodel.py` reads the same `.dat` and finds 237 621 euros a day. `data1.dat` is my own file, not a provided one. The `.mod` itself was not run here (no CPLEX).
 
 ## What is provided
 
@@ -15,6 +15,13 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+CPLEX is not installed here, so `mymodel.mod` has not been run on this machine. `check_mymodel.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+
+```bash
+conda activate operations_research
+python check_mymodel.py
+```
 
 ## Where the explanation lives
 
