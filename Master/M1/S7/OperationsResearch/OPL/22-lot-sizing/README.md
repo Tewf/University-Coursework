@@ -4,7 +4,9 @@ Confirm the lot-sizing example model runs and evaluates as given, with its data 
 
 ## State
 
-Not started. The question is pending.
+Done: the provided model needs no change. On `data1.dat` its optimum is 132 500 (all 5000 units made on day 1), matched by a Wagner–Whitin dynamic programme.
+
+CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_lotsizing.py`, the same model in PuLP solved with HiGHS (`~/miniforge3/envs/operations_research/bin/python check_lotsizing.py`), which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
 
 ## What is provided
 
@@ -16,6 +18,8 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+Here, without CPLEX, `check_lotsizing.py` solves the same model in PuLP on HiGHS and re-checks the solution; it is not part of the Caseine submission.
 
 ## Where the explanation lives
 
