@@ -4,17 +4,21 @@ Model, as a linear program building on the wine model, the lowest price per grap
 
 ## State
 
-Not started. The question is pending.
+Done. The EU's cheapest offer for the whole stock is 50 000 €, the cooperative's own best profit; the prices per grape are not unique (HiGHS returns 4.29, 28.57 and 0 €/l, the production program's duals give 0, 50 and 0). The proportions and profits come from TD1's wine table, the same as `06-wines/InstanceA.dat`.
+
+`wines.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_wines.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
 
 ## What is provided
 
 - `handout/14-wines-q2.md` — the original Caseine statement, wording untouched
-- `wines.mod` — blank OPL template for this question: objective and constraints empty
+- `wines.mod` — blank OPL template for this question: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `wines.mod`
 
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+To check the model without CPLEX, `check_wines.py` beside it builds the same program in PuLP and solves it with HiGHS: `python check_wines.py` in the `operations_research` conda env (`../../environment.yml`).
 
 ## Where the explanation lives
 
