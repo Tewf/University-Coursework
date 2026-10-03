@@ -28,8 +28,8 @@ Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/tests
 Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/benchmark
 # The mazes the APP1 program draws; running it draws them again
 Master/M1/S7/AlgorithmicProblemSolving/**/*.svg
-# The APP1 film Manim renders; `manim -qh scenes.py` renders it again
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/animation/media/
+# The APP films Manim renders; each animation/render.sh renders its own again
+Master/M1/S7/AlgorithmicProblemSolving/*/animation/media/
 
 # Render caches and output that `quarto render` rewrites
 .quarto/

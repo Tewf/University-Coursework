@@ -63,6 +63,7 @@ AlgorithmicProblemSolving/
 |   |-- code-as-downloaded.tar.gz
 |-- APP2-candy-crush/
 |   |-- report/                <- le livrable, un dossier LaTeX par section
+|   |-- animation/             <- le film Manim, les cinq méthodes sur un même bâton
 |-- APP3-scheduling/ APP4-hole-drilling/
 ```
 
