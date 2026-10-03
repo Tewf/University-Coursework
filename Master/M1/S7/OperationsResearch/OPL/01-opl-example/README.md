@@ -4,7 +4,7 @@ Save, run and evaluate the example model exactly as given, to confirm the Casein
 
 ## State
 
-Not started. The question is pending.
+Done as far as this machine allows: `example.mod` is unchanged, as the exercise wants, and `check_example.py` solves the same model in PuLP with HiGHS: optimum 114 at x = 23, y = -32, w = -42, every constraint rechecked from the values. The `.mod` itself was not run here (no CPLEX); Save, Run and Evaluate remain to be done on Caseine.
 
 ## What is provided
 
@@ -15,6 +15,13 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+CPLEX is not installed here, so `example.mod` has not been run on this machine. `check_example.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+
+```bash
+conda activate operations_research
+python check_example.py
+```
 
 ## Where the explanation lives
 
