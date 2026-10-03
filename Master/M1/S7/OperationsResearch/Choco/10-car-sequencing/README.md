@@ -6,7 +6,7 @@ The statement points at the course's CP exercise sheet for the problem descripti
 
 ## State
 
-Not started. The question is pending.
+Done: both channelings in [car_seq_solver.py](car_seq_solver.py) (`get_name()` added, the driver calls it). Five instances solved and checked, ford25_5_5 proved infeasible, ford100_19_5 unsolved within 30 s and 60 s. `executable.py` reads Caseine's `lib/car_sequencing/` paths, which this folder keeps as `instances/`.
 
 ## What is provided
 

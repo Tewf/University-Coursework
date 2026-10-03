@@ -31,9 +31,8 @@ class CarSeqSolver:
         self.model: Optional[Model] = None
 
         # Variables of the model
-        # TODO: declare slot and x variables
-        self.slot = None
-        self.x = None
+        self.slot = None    # slot[i]: class of the car at position i
+        self.x = None       # x[i][o]: 1 iff the car at position i needs option o
 
         # Store solution
         self.sol: Optional[list[int]] = None
@@ -66,6 +65,12 @@ class CarSeqSolver:
         """
         return self.isSat
 
+    def get_name(self) -> str:
+        """
+        :return: a short name of the formulation, printed by executable.py
+        """
+        return "M2-Element" if self.elementCt else "M1-IfThen"
+
     def getChocoSolver(self):
         """
         :return: the choco solver so automatic tests can be performed on it
@@ -83,25 +88,48 @@ class CarSeqSolver:
         """
         d = self.data
 
-        # TODO
-        # 1. Create a model
-        # self.model = Model("CarSeq_...")
+        n = d.getNbCars()
+        nb_classes = d.getNbClasses()
+        nb_options = d.getNbOptions()
+        self.model = Model("CarSeq_" + self.get_name())
 
-        # 2. Create variables
-        #    slot[i] = class of car at position i
-        #    x[i][o] = 1 iff option o is present at position i
+        # slot[i]: class of the car placed at position i
+        self.slot = self.model.intvars(n, 0, nb_classes - 1)
+        # x[i][o]: 1 iff the car at position i needs option o
+        self.x = [[self.model.boolvar(name=f"x_{i}_{o}") for o in range(nb_options)]
+                  for i in range(n)]
 
-        # 3. Post constraints
-        #    - demand constraints on classes
-        #    - window constraints on options
-        #    - channeling
+        # demand: exactly getDemand(k) cars of class k in the sequence
+        for k in range(nb_classes):
+            self.model.count(k, self.slot, self.model.intvar(d.getDemand(k))).post()
+
+        for o in range(nb_options):
+            q = d.getBlockSize(o)
+            column = [self.x[i][o] for i in range(n)]
+            # every window of q consecutive positions holds between min and max cars needing option o
+            for start in range(n - q + 1):
+                window = column[start:start + q]
+                self.model.sum(window, "<=", d.getMaxOccurrence(o)).post()
+                self.model.sum(window, ">=", d.getMinOccurrence(o)).post()
+            # redundant: the demand fixes how many cars in total need option o
+            self.model.sum(column, "=", d.getDemandOfOption(o)).post()
+
+        # needs[o][k] = 1 if class k needs option o (a constant table read by Element)
+        needs = [[1 if d.isOptionOInClassk(o, k) else 0 for k in range(nb_classes)]
+                 for o in range(nb_options)]
 
         if self.elementCt:   # Channeling based on Element constraints
-            # TODO: channel slot <-> x with Element
-            pass
+            # x[i][o] = needs[o][slot[i]]: one Element per position and option
+            for i in range(n):
+                for o in range(nb_options):
+                    self.model.element(self.x[i][o], needs[o], self.slot[i]).post()
         else:                # Channeling based on IfThen constraints
-            # TODO: channel slot <-> x with reified IfThen constraints
-            pass
+            # slot[i] = k  =>  x[i][o] = needs[o][k]: one implication per position, option and class
+            for i in range(n):
+                for o in range(nb_options):
+                    for k in range(nb_classes):
+                        self.model.if_then(self.model.arithm(self.slot[i], "=", k),
+                                           self.model.arithm(self.x[i][o], "=", needs[o][k]))
 
     # ------------------------------------------------------------------
     # Solving
@@ -120,14 +148,12 @@ class CarSeqSolver:
         :return: the sequence of cars found or None if no solution has been found
         """
         solver = self.model.get_solver()
-        # solver.show_short_statistics()
-        # if time_limit_s is not None:
-        #     solver.limit_time(f"{time_limit_s}s")
+        if time_limit_s is not None:
+            solver.limit_time(f"{time_limit_s}s")
 
         sol = None
         if solver.solve():
-            # TODO: fill the solution array from slot variables
-            # sol = [...]
+            sol = [v.get_value() for v in self.slot]
             self.sol = sol
             self.isSat = True
         else:
@@ -135,6 +161,7 @@ class CarSeqSolver:
             self.isSat = False
 
         # Statistics
-        # self.nbFail = int(solver.get_backtrack_count())
-        # self.cpu_in_s = float(solver.get_time_count())
+        self.nbFail = int(solver.get_fail_count())
+        # pychoco 0.3.0's get_time_count() is already in seconds
+        self.cpu_in_s = float(solver.get_time_count())
         return sol
