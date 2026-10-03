@@ -4,7 +4,7 @@ Model, as a linear program with its data loaded from `InstanceA.dat`, how much o
 
 ## State
 
-Not started. The question is pending.
+Done: `wines.mod` completed under the given data-loading lines, which are unchanged. Its PuLP twin `check_wines.py` reads the same `InstanceA.dat` and finds 48 000 euros. The `.mod` itself was not run here (no CPLEX); its result is confirmed through the twin only.
 
 ## What is provided
 
@@ -16,6 +16,13 @@ Not started. The question is pending.
 ## Running it
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+
+CPLEX is not installed here, so `wines.mod` has not been run on this machine. `check_wines.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+
+```bash
+conda activate operations_research
+python check_wines.py
+```
 
 ## Where the explanation lives
 

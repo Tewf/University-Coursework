@@ -17,7 +17,8 @@ float d[wines] = ...; // load d_j the minimum demand of wine j
 float v = ...; //price of resell of one liter of blend (any type of grape)
 
 //Variables
-//TODO
+dvar float+ x[wines];    // litres of wine j produced
+dvar float+ r[grapes];   // litres of grape i left over and resold at v
 
 //Pre-processing
 execute INITIALIZE {
@@ -25,15 +26,23 @@ execute INITIALIZE {
 }  
 
 //Objective
-maximize ;
+// profit of the wines plus the resale of the leftover grape juice
+maximize sum(j in wines) c[j] * x[j] + v * sum(i in grapes) r[i];
 
 //Constraints
 subject to {
-
+  // grape i used by the blends (p in percent) plus grape i resold stays within its stock
+  forall(i in grapes)
+    sum(j in wines) 0.01 * p[i][j] * x[j] + r[i] <= s[i];
+  // each wine meets its minimum demand
+  forall(j in wines)
+    x[j] >= d[j];
 }
 
 /* Affichage de la solution */
 execute {
   writeln("Post-traitement: ");
   writeln("La valeur de l'objectif est de "+cplex.getObjValue());
-} 
+  for (var j in wines) writeln("wine " + j + " : " + x[j] + " l");
+  for (var i in grapes) writeln("grape " + i + " resold : " + r[i] + " l");
+}
