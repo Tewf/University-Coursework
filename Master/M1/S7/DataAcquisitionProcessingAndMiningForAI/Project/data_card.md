@@ -13,20 +13,20 @@ names will come from `GET /3/genre/movie/list`.
 
 ## Collection method & dates
 
-[`acquisition/acquire_movies.py`](acquisition/acquire_movies.py) with
+[`acquire_movies.py`](acquire_movies.py) with
 `requests`: one query per release year, sorted by popularity, paginated
 page by page up to TMDB's limit of 500 pages, every response cached in
-`data/cache/`, retried with backoff on 429 and 5xx. Pulled on 2026-10-03;
+`data/cache/`, retried with backoff on 429 and 5xx. API v3. Pulled on
+2026-10-03, finished by 12:17;
 the counts and what the API reported per year are in
-[`acquisition/acquisition_log.json`](acquisition/acquisition_log.json).
+[`acquisition_log.json`](acquisition_log.json).
 
 ## Scope & size
 
 Films with a primary release year from 2018 to 2023, adult content
-included in the query. 60 000 records × 10 columns: 10 000 per year, which is
-the page cap, not the number of films — the API reports 20 001 for each
-year. *Say here whether this matches the M0 scope, or record the revision in
-the log.*
+requested. 60 000 records × 10 columns: the 10 000 most popular films of each
+year, which is the page cap, not the number of films — the API reports
+20 001 for each year. The scope sentence in the log says exactly this.
 
 ## Schema
 

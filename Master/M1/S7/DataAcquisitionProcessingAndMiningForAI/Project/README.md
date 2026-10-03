@@ -16,43 +16,39 @@ if it changes, and its submission. M2 is next: the data card is drafted in
 ## Using it
 
 ```bash
-conda activate datacq                     # the course env: ../Setup/handout/environment.yml
-cp .env.example .env                      # then paste your TMDB key in it (none needed to rebuild)
-python acquisition/acquire_movies.py      # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
+conda activate datacq               # the course env: ../Setup/handout/environment.yml
+cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
+set -a; source .env; set +a         # loads the key into this shell
+python acquire_movies.py            # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
 ```
 
 From any folder. Pages already in `data/cache/` are read from disk, so a
-rerun sends no request and needs no key; a key is used only for a page that
-is missing. Every non-empty `TMDB_API_KEY…` in `.env` is used, requests
-taking turns between them; a key refused with 401 is dropped with a warning,
-and on a 429 the retry goes out under the next key.
+rerun sends no request and needs no key; the key is asked for only when a page
+is missing. Without `.env` the script asks for it once, as in the labs.
 
-Years, page cap, delays, columns and paths are in [config.toml](config.toml),
-not in the code.
+The script follows Lab 3: `http_get` retries, `cached_get` keeps every
+response on disk, one loop pages through each year, then the Parquet is
+checked by a round trip and the log written. What is asked (years, sort,
+page cap) is in the constants at its top.
 
 ## Layout
 
 ```
-README.md            this page
-config.toml          every tunable of the pull
-.env.example         which keys to set; copy to .env (ignored by git)
-acquisition/         M1: the pull, and what it writes for the submission
-  settings.py          config.toml and .env, read once
-  tmdb_client.py       cached, retried GET, taking turns between keys
-  acquire_movies.py    every page per year -> Parquet, shapes, log
-  acquisition_log.json what was asked, what the API reported, what came back
-  shapes.txt           the shape of each Parquet file
-data/                never submitted, never published
+acquire_movies.py      the pull: Lab 3's three functions, the Parquet, the log
+acquisition_log.json   M1: what was asked, when, API version, what came back, the scope
+shapes.txt             M1: the shape of each Parquet file
+.env.example           which key to set; copy to .env (ignored by git)
+data/                  never submitted, never published
   cache/               one JSON per API response, 3 000
   raw/                 movies_raw_dataset.parquet, as pulled, never edited
-data_card.md         M2, updated at M3; drafted from the pull
-handout/             the subject and the data card template
+data_card.md           M2, updated at M3; drafted from the pull
+handout/               the subject and the data card template
 ```
 
-What each milestone submits: M1 is `acquisition/` (log, script, shapes);
-M2 is `data_card.md` and the EDA notebook; M3 the pipeline notebook, the
-report and the data card again. The notebooks go in `notebooks/` when they
-start.
+**What to hand in for M1**: `acquire_movies.py`, `acquisition_log.json` and
+`shapes.txt`. Never `.env`, and never the data. M2 is `data_card.md` and the
+EDA notebook; M3 the pipeline notebook, the report and the data card again.
+The notebooks go in `notebooks/` when they start.
 
 ## What the pull shows (2026-10-03)
 
