@@ -4,7 +4,26 @@ Abstract base classes, inheritance, weighted and complete graphs, multiple inher
 
 ## State
 
-Not started; `solution/` is the blank template.
+All sixteen questions are done and run. The library is seven headers: the
+abstract `Graph`, `WeightedGraph` and `CompleteGraph`, the two matrix
+storages, `CoordinatesGraph` (both parents, through virtual inheritance), and
+`Point` with its two distances. Every class uses `std::invalid_argument` for a
+vertex that does not exist. The debug build is warning-free under `-Wall
+-Wextra -Wpedantic -Werror`, and the 22 tests pass in the debug and ASan
+builds. The tests and the four programs run under valgrind with no error and
+no leak. The questions that ask "what happens" (10, the diamond without
+`virtual`) were answered by compiling that state and quoting the compiler,
+on the step pages.
+
+| Program in `apps/` | Question |
+|---|---|
+| `social-network` | 3: who follows whom, and each user's followers |
+| `tram-network` | 8: travel times on a made-up line of Grenoble stop names |
+| `geographic-map` | 12 and 13: distances and a route, Euclidean then Manhattan |
+| `find-paths` | 16: `find_path` and `path_weight` on all three graphs |
+
+The example data in `apps/` are invented for the demonstrations, as each
+program's comment says.
 
 ## Layout
 
@@ -19,8 +38,8 @@ Not started; `solution/` is the blank template.
 ```bash
 cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
-ctest --preset debug                                   # once tests/ has a file
-./build/debug/main                                     # one program per file in apps/
+ctest --preset debug                                   # 22 tests
+./build/debug/find-paths                               # one program per file in apps/
 ```
 
 ## Where the explanation lives
