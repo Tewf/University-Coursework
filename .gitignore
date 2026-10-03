@@ -78,3 +78,5 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/acquisition_log.json
 Thumbs.db
 # The HTML that knitting a statistics lab writes beside its .Rmd; knitting writes it again
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
+# The filtered images Programming's Python TP2 demo writes; running demo.py writes them again
+Master/M1/S7/Programming/Python/TP2-image-processing/output/
