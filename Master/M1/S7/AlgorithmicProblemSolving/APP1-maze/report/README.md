@@ -34,7 +34,7 @@ sections/01-problem/        the problem, its model as a graph and as a tree, the
 
 ## Where the numbers come from
 
-Every measurement is produced by [../implementation/](../implementation/) —
+Every measurement is produced by the C in [../implementation/c/](../implementation/c/) —
 `make benchmark && ./benchmark 200` — and every claim it makes about
 correctness by `make test`.
 

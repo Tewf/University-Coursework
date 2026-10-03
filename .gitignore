@@ -23,10 +23,9 @@ bin/
 bin_backup*/
 *.class
 *.o
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/maze
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/tests
-!Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/tests/
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/benchmark
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/maze
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/tests
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/benchmark
 # The mazes the APP1 program draws; running it draws them again
 Master/M1/S7/AlgorithmicProblemSolving/**/*.svg
 # The APP1 film Manim renders; `manim -qh scenes.py` renders it again
