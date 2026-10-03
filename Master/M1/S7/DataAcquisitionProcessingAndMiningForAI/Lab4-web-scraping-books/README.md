@@ -6,8 +6,11 @@ books.toscrape.com, a bookshop built to be scraped.
 
 ## State
 
-Not started. Exercises 3, 4 and 7 are pending; 1 and 2 come solved in the
-handout; 5, 6 and 8 are optional.
+Done: all eight exercises, the optional fifth, sixth and eighth included, in
+[Lab4-web-scraping-books.ipynb](Lab4-web-scraping-books.ipynb), run top to
+bottom in the `datacq` kernel against the live site, not the fixtures. Three
+listing pages and ten detail pages were fetched; the tables and the acquisition
+log it writes land in `data/`.
 
 ## What the handout provides
 
