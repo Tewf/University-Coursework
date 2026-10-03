@@ -24,18 +24,41 @@ int capa[points][points] = ...;     // capacites du reseau : definie pour toute 
 
 
 //Variables
-
+dvar float+ x[points][points];      // litres flowing through the pipe from i to j
+dvar float+ qIn[sources];           // litres drawn from source s
+dvar float+ qOut[destinations];     // litres delivered to destination d
 
 //Objectif
-minimize ;
+// the total drawn from all the sources
+minimize sum(s in sources) qIn[s];
 
 //Contraintes
 subject to {
-
+  // a station releases only pRest[k] % of what it receives
+  forall(k in stations)
+    sum(j in deltaPlus[k]) x[k][j] == 0.01 * pRest[k] * sum(i in deltaMoins[k]) x[i][k];
+  // what leaves a source is what is drawn from it
+  forall(s in sources)
+    qIn[s] == sum(j in deltaPlus[s]) x[s][j];
+  // a source cannot give more than its maximum
+  forall(s in sources)
+    qIn[s] <= O[s];
+  // what reaches a destination is what is delivered to it
+  forall(d in destinations)
+    qOut[d] == sum(i in deltaMoins[d]) x[i][d];
+  // a destination receives at least its demand
+  forall(d in destinations)
+    qOut[d] >= R[d];
+  // no pipe carries more than its capacity (0 where there is no pipe)
+  forall(i in points, j in points)
+    x[i][j] <= capa[i][j];
 }
 
 /* Affichage de la solution */
 execute {
     writeln("Post-traitement: ");
     writeln("La valeur de l'objectif est de "+cplex.getObjValue());
-} 
+    for (var i in points)
+      for (var j in points)
+        if (x[i][j] > 0) writeln("x[" + i + "][" + j + "] = " + x[i][j]);
+}
