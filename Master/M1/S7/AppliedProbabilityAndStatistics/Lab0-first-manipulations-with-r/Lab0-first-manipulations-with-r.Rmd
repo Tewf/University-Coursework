@@ -1,0 +1,723 @@
+---
+title: "First manipulations with R"
+output:
+  pdf_document:
+    toc: true
+  html_document:
+    toc: true
+    toc_float: true
+date: "Lab Session 0"
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+## Preliminary Notes on Using RStudio (and R)
+
+**References**: you can have a look at https://education.rstudio.com/learn/beginner/
+
+**Important**: RStudio allows you to associate a project with a specific working directory, making it easier to organize and manage your work. We will therefore start the lab session as follows:
+
+1. Create a directory called "TP0",
+2. Place this working file in that directory, restarting the application if necessary,
+3. Associate a project with this directory via the **File** tab:
+   - Select **File > New Project**
+   - Follow the interface instructions.
+
+The working directory in R is the folder where the software will look for files or data. The workspace environment is saved in the local file named **.RData**. You can ensure that you are working in the "TP0" directory as follows
+
+
+
+```{r}
+# check the path to my local directory
+getwd()
+```
+
+By quitting and restarting the software, you will recover the session in the state it was left. The objects contained in the **.RData** file are visible in the "Environment" tab of RStudio.
+
+```{r}
+# view the contents of my environment
+ls()
+```
+
+When using commands in interactive mode, the sequence of commands is saved in the *.Rhistory* file. It can be retrieved using the R command `history()` and in the "History" tab of RStudio.
+
+
+```{r, eval = interactive()}
+# history() only works in an interactive session: when the file is knitted
+# there is no history, and R stops with "no history available to save".
+# eval = interactive() runs it in the RStudio console and skips it when knitting.
+history()
+```
+
+
+# Exercise 0
+
+- Complete the code below.
+
+**Solution.**
+
+
+```{r}
+# Comment: This chunk was created using the "+C" icon
+# Calculate the logarithm of 3
+# Expected result: 1.098612
+log(3)
+
+# Calculate the sum 1 + 1
+# Expected result: 2
+1 + 1
+```
+
+`log()` is the natural logarithm, so `log(3)` gives 1.098612, and `1 + 1` gives 2: both match the expected results.
+
+- Calculate the mean of a vector of 100 random numbers drawn uniformly between 0 and 1.
+
+
+**Solution.**
+
+```{r}
+# x contains 100 random variables uniformly distributed between 0 and 1
+set.seed(1)
+x <- runif(100)
+
+# the mean() function calculates the mean of the vector
+# help(mean) opens the help page; it is commented out so the knitted report
+# does not print the whole page.
+# help(mean)
+mean(x)
+# Expected result: approximately 0.518
+```
+
+The mean of the 100 draws is 0.5178, close to 0.5, the expectation of a uniform variable on (0, 1). Because of `set.seed(1)` the draws are the same each time, so the result is exactly the expected 0.518.
+
+
+
+
+# Random draws according to a discrete probability distribution
+
+We want to perform random draws from a finite set of four numbered values (think of rolling a die that is not necessarily fair) according to a given probability distribution, defined as follows
+
+
+```{r}
+# Definition of probabilities
+# Replace these values with the probabilities of your choice
+probabilites <- c(0.2, 0.3, 0.1, 0.4)
+```
+
+## Exercise 1
+
+- Use the `sample()` function to perform 100 independent random draws according to the probability distribution defined above. The draws will take the values 1, 2, 3, 4.
+
+The arguments `size` (sample size), `replace` (indicating whether sampling is with replacement), and `prob` (the corresponding probabilities) must be specified.
+
+
+**Solution.**
+
+```{r}
+# Generate a random sample using the given probabilities
+# replace = TRUE: each draw is independent, a value can come out again
+echantillon <- sample(1:length(probabilites),
+                      size = 100,
+                      replace = TRUE,
+                      prob = probabilites)
+```
+
+The draws must be independent, so the sampling is with replacement (`replace = TRUE`); without it, `sample()` could not draw 100 values out of only 4.
+
+- Display a table of the sample values
+
+
+**Solution.**
+
+```{r}
+# Display a table of the sample values using `table()`
+table(echantillon)
+```
+
+The 100 draws give 21 ones, 34 twos, 9 threes and 36 fours. The frequencies 0.21, 0.34, 0.09 and 0.36 are close to the chosen probabilities 0.2, 0.3, 0.1 and 0.4, but not equal: with only 100 draws there is still random variation.
+
+- Display the first 10 values of the sample. For this, you can use the following code
+
+
+**Solution.**
+
+```{r}
+# First 10 values of the sample.
+echantillon[1:10]
+```
+
+The first ten draws are 2 4 4 3 2 4 4 2 3 2. No 1 appears in them, even though 1 has probability 0.2: ten draws are too few to see the distribution.
+
+- Finish with some plots. For example, we can represent the sample of simulated values using a pie chart or a bar chart.
+
+**Solution.**
+
+```{r}
+# The given code used `sample`, which is the name of R's sampling function,
+# not of our draws: table(sample) stops with "unique() applies only to vectors". The draws are stored
+# in `echantillon`, so we use that name.
+
+# divide the plotting window into one row and two columns
+par(mfrow = c(1,2))
+
+# A "camembert" is a "pie" in English
+pie(table(echantillon),
+    col = c("red3", "darkblue", "green4", "gold"),
+    main = "Empirical probabilities")
+
+# Bar chart
+barplot(table(echantillon),
+        col = c("red3", "darkblue", "green4", "gold"),
+        main = "Empirical counts", las = 1)
+```
+
+Both charts show the same counts. The bar chart is easier to read: the heights 36 and 34 can be compared directly, while two pie slices of similar size are hard to tell apart.
+
+
+
+# Main Classes of Objects in R
+
+In the R language, any form of data is called an *object*. Variables, functions, operators, and even the symbol representing the name of an object are all objects. Objects have at least a mode (or class) and a length. The main classes of objects are as follows:
+
+- `numeric`: a vector containing numeric values,
+- `character`: a vector containing characters or strings,
+- `logical`: a vector containing logical or binary values,
+- `matrix`: a vector containing numeric values, recoded as a matrix with $n$ rows and $p$ columns,
+- `list`: a list of potentially heterogeneous objects, containing, for example, vectors, matrices, or characters,
+- `data.frame`: a list of objects of the same length organized as a table,
+- `function`: a function.
+
+
+## Exercise 2
+
+In this exercise the subject writes `sample` for the sample, but `sample` is R's function; our sample is the object `echantillon`, so the code below uses that name.
+
+### Question 1
+
+Check that the object `sample` is of type "numeric" (and of class "integer").
+
+**Solution.**
+
+```{r}
+# help : is.numeric, mode, class
+is.numeric(echantillon)
+mode(echantillon)
+class(echantillon)
+```
+
+`is.numeric()` returns `TRUE` and the mode is `"numeric"`. The class is `"integer"` because `1:length(probabilites)` is a vector of integers, and `sample()` only picks values from it.
+
+### Question 2
+
+Calculate the length (`length`) of the object `sample`, extract the first value, remove the first value, and recalculate the length of the modified object.
+
+**Solution.**
+
+```{r}
+# Length
+length(echantillon)
+
+# First value
+echantillon[1]
+
+# New vector (remove elements using the "-" sign)
+echantillon_sans_premier <- echantillon[-1]
+
+# Length of the modified vector
+length(echantillon_sans_premier)
+```
+
+The sample has 100 values and the first one is 2. A negative index removes an element, so `echantillon[-1]` has 99 values. We store it in a new object, so `echantillon` itself still has 100 values for the next questions.
+
+### Question 3
+
+Evaluate the following logical condition
+
+```{r}
+## Logical condition
+condition = (echantillon > 2)
+
+## Evaluation (display the object)
+condition
+
+```
+What is the class of the object `condition`? What is its length? Count the number of times the condition is satisfied. Calculate the sum of the values in the sample that satisfy the logical condition.
+
+**Solution.**
+
+```{r}
+# Class of the object condition
+class(condition)
+
+# Length of the object condition
+length(condition)
+
+# Number of times the condition is satisfied (sum)
+sum(condition)
+
+# Sum of the values in the sample that satisfy the logical condition
+sum(echantillon[condition])
+```
+
+`condition` is a `"logical"` vector of length 100, one `TRUE` or `FALSE` per draw. `sum()` counts `TRUE` as 1 and `FALSE` as 0, so 45 draws are greater than 2 (the 9 threes and the 36 fours). Their sum is 9 × 3 + 36 × 4 = 171.
+
+### Question 4: What to Avoid (Iterative Structures)
+
+Verify that the previous code based on vectors
+
+```{r}
+# somme des valeurs de l'échantillon vérifiant la condition logique
+sum(echantillon[condition])
+```
+
+is equivalent to the following code.
+
+**Solution.**
+
+```{r}
+# Initialize the sum
+nb <- 0
+n <- length(echantillon)
+
+# Iterative calculation of the sum
+for (i in 1:n){   # 1:n is a vector of values from 1 to n
+    if (echantillon[i] > 2){
+      nb <- nb + echantillon[i]
+    }
+}
+print(nb) # we could simply write "nb"
+```
+
+The loop also gives 171, so the two codes are equivalent. The vector version is one line and has no index to get wrong, which is why loops like this one are to be avoided in R.
+
+
+# Object of class `list` or `data.frame`
+
+Here is an object of class `list` containing the health record of my pets
+
+```{r}
+mes_betes <- list(animal = c("chat", "chien"),
+                  sex = c("M", "F"),
+                  age = c(2, 8),
+                  vaccine = c(TRUE, TRUE))
+```
+
+The attributes of the list `my_pets`, such as age or gender, are accessible using the dollar sign.
+
+
+```{r}
+mes_betes
+```
+
+```{r}
+## my pets
+mes_betes$animal
+
+# the first of my pets
+mes_betes$animal[1]
+```
+
+## Exercise 3
+
+### Question 1
+
+The second animal is actually a raccoon. Modify the `$animal` argument of the list to correct this error (without re-running the previous code). Check the contents of the list.
+
+**Solution.**
+
+```{r}
+# Replace "dog" with "raccoon"
+# (the values are in French, so "chien" becomes "raton laveur")
+mes_betes$animal[2] <- "raton laveur"
+
+# Verification
+mes_betes
+```
+
+Assigning to `mes_betes$animal[2]` changes only the second animal; the other entries of the list are unchanged.
+
+### Question 2
+
+Note that all the attributes of the list have the same length (equal to 2). Rather than using a list, we can organize the data as a table (`data.frame`). An object of type `data.frame` is a special list organized in columns.
+
+Create an object of class `data.frame` from the previous data (use `data.frame` or `as.data.frame`). Note that names are assigned to the columns of the data table.
+
+**Solution.**
+
+```{r}
+# Create or convert the object `my_pets`: as.data.frame
+mes_betes <- as.data.frame(mes_betes)
+
+# Check the format: is.data.frame
+is.data.frame(mes_betes)
+
+# The attribute names are assigned to the columns of the data table
+mes_betes
+
+# column names: colnames
+colnames(mes_betes)
+```
+
+`is.data.frame()` returns `TRUE`. The table has one row per animal and one column per element of the list, and the names of the list became the column names: `animal`, `sex`, `age` and `vaccine`.
+
+
+
+## Exercise 4
+
+In the following, we will, for example, work with data tables containing football statistics and investigate the existence of probability distributions describing match scores.
+
+Download the file `saison_2022.csv` from Chamilo and place it in the working directory. These data, obtained using the `worldfootballR` package, correspond to the matches of the 2021-2022 French men's championship season.
+
+
+```{r}
+saison_2022 <- read.csv("saison_2022.csv")
+head(saison_2022)
+```
+
+
+### Question 1
+
+- Check the class of the object `saison_2022` once it is loaded into memory.
+
+
+**Solution.**
+
+```{r}
+# Class of the object saison_2022
+class(saison_2022)
+```
+
+`read.csv()` returns a `data.frame`.
+
+- Extract the column names of the data table
+
+
+**Solution.**
+
+```{r}
+# Column names appearing in the table: colnames
+colnames(saison_2022)
+
+# the 382 rows: which competition rounds do they come from?
+table(saison_2022$Round)
+```
+
+The table has 20 columns. The ones we use are `HomeGoals` and `AwayGoals`, the goals scored by each team. 380 rows are Ligue 1 matches (20 teams, each one hosting the 19 others), and the last 2 are the two legs of the Ligue 1 / Ligue 2 play-off; they stay in the data, so n = 382 below.
+
+### Question 2
+
+We want to retrieve the home score, that is, the number of goals scored by the home team. The home goals correspond to the "HomeGoals" column of the data table. Verify that they can be extracted in several ways.
+
+
+**Solution.**
+
+```{r}
+# We can obtain the "HomeGoals" column as follows
+but_a_domicile  <- saison_2022$HomeGoals
+
+# Alternative method
+but_a_domicile_2 <- saison_2022[,"HomeGoals"]
+
+# Both methods give the same vector
+identical(but_a_domicile, but_a_domicile_2)
+```
+
+We keep the two results in two objects so we can compare them: `identical()` returns `TRUE`, so `$` and `[, "name"]` extract the same column.
+
+### Question 3
+
+- How many matches had more than four home goals?
+
+
+**Solution.**
+
+```{r}
+# Number of matches with more than four home goals
+sum(but_a_domicile > 4)
+```
+
+15 of the 382 matches had more than four home goals ("more than four" means 5 or more, so we use `> 4`): 10 matches with 5 goals and 5 with 6.
+
+- Using the `table` function, create a histogram (bar chart) of the number of home goals scored.
+
+
+**Solution.**
+
+```{r}
+ # help(table)
+ table(but_a_domicile)
+
+ # Use plot() to create a bar chart from the object created by table()
+ plot(table(but_a_domicile))
+```
+
+The most frequent score at home is 1 goal (128 matches), then 2 goals (92) and 0 goals (84). No home team scored more than 6.
+
+### Question 4
+
+Use the `barplot` function to represent this result graphically. It is important to be able to interpret the figure independently of the written context.
+
+**Solution.** Here is what to avoid doing (just using the default values of the function)!
+
+```{r}
+# easy method
+barplot(table(but_a_domicile))
+```
+
+By specifying the axis names and adding labels, the figure becomes more readable. It is important to describe the data as clearly as possible. For example, the number of observations should be clearly indicated.
+
+
+
+```{r}
+# help(barplot)
+barplot(table(but_a_domicile), col = "blue3",
+       xlab = "Number of home goals",
+       ylab = "Count",
+       las = 1)
+# the number of matches is computed rather than typed, so the legend stays right
+legend(x = "topright", col = "blue3", pch =19,
+       legend = paste0("Season 2022 (n = ", length(but_a_domicile), ")"))
+```
+
+The first chart has no axis titles: we cannot tell what is counted. The second one names both axes and gives the number of matches, n = 382, so it can be read on its own.
+
+
+### Question 5
+
+
+We want to compare the histogram obtained above with that of a Poisson distribution with parameter $\lambda$.
+
+- What value of $\lambda$ seems reasonable to choose to describe the observations?
+
+**Solution.**
+
+```{r}
+# Value of the Poisson distribution parameter
+# We know that lambda is the expectation of the distribution
+lambda <- mean(but_a_domicile)
+lambda
+```
+
+The expectation of a Poisson distribution is $\lambda$, so a reasonable value is the mean number of home goals: $\lambda = 1.58$ goals per match.
+
+- Using the `barplot` function (option `beside = TRUE`), juxtapose the histogram of the number of home goals scored with that of a Poisson distribution for the observed values (use `rbind` to create a height matrix). For the Poisson distribution, consider the same total count as in the observations. Comment on the result.
+
+
+**Solution.**
+
+```{r}
+# We reuse the commands from the previous question
+#  help : dpois, rbind, barplot
+
+# Observed counts for every score from 0 to the maximum: using a factor with
+# all levels keeps a score that never happened as a 0 instead of dropping it.
+scores <- 0:max(but_a_domicile)
+effectifs_observes <- table(factor(but_a_domicile, levels = scores))
+
+# Predicted counts: Poisson probability of each score times the number of matches
+effectifs_predits <- dpois(scores, lambda) * length(but_a_domicile)
+
+round(rbind(effectifs_observes, effectifs_predits), 1)
+
+ barplot(rbind(effectifs_observes,
+               effectifs_predits),
+        beside = TRUE,
+        col = c("blue3", "red4"),
+        xlab = "Nombre de buts à domicile",
+        ylab = "Effectif",
+        las = 1)
+legend(x = "topright", col = c("blue3", "red4"), pch =19,
+       legend = c(paste0("Saison 2022 (n = ", length(but_a_domicile), ")"),
+                  "Loi de Poisson"))
+
+```
+
+The two sets of bars have the same shape. For 0, 1 and 2 goals the predictions are close: 78.8 against 84 observed, 124.4 against 128, 98.2 against 92. The largest gap is at 3 goals, 51.7 predicted against 41 observed. In the tail the season has more big scores than the model: 10 matches with 5 goals against 6.4, and 5 with 6 goals against 1.7. With a single parameter, the Poisson distribution gives a reasonable first description of the home score, a little too light for the large scores.
+
+
+# Implementation of Some Principles
+
+## Problem 1
+
+The **BreastCancer** data represent measurements taken on breast tumors in 699 patients. These measurements are associated with the diagnoses "benign" or "malignant".
+
+We read the **BreastCancer** data from the `mlbench` library (install it if necessary) and convert it into a matrix by running the following code.
+
+
+```{r}
+#install.packages("mlbench")
+library('mlbench')
+# help(BreastCancer)
+
+# Load the data into memory and view the first rows
+data(BreastCancer)
+head(BreastCancer)
+
+# Create a matrix from the data table "BreastCancer"
+breast_cancer <- data.matrix(BreastCancer)
+```
+
+`data.matrix()` replaces each factor by its level number. The measurements have levels "1" to "10" in order, so the number is the measurement itself. For `Class`, benign becomes 1 and malignant becomes 2.
+
+### Question 1
+
+- Using the commands `anyNA` or `is.na`, test for the existence of missing values in the `breast_cancer` matrix. How many patients have missing values for at least one measurement?
+
+
+**Solution.**
+
+```{r}
+# Test for the existence of missing values in "breast_cancer"
+# help(anyNA)
+anyNA(breast_cancer)
+
+# number of missing values
+# help(is.na)
+sum(is.na(breast_cancer))
+
+# number of patients (rows) with at least one missing value
+sum(rowSums(is.na(breast_cancer)) > 0)
+
+# which measurements are missing
+colSums(is.na(breast_cancer))
+```
+
+`anyNA()` returns `TRUE`: there are missing values. There are 16 of them, all in the `Bare.nuclei` column, so 16 patients have at least one missing measurement.
+
+### Question 2
+
+- Calculate the mean value of the variable **Cell.size** for the patients. How many patients have a value strictly greater than 5? How many of these patients have a "malignant" diagnosis?
+
+
+**Solution.**
+
+```{r}
+# Comment 1: Mean of the variable "Cell.Size"
+mean(breast_cancer[,"Cell.size"])
+
+# Comment 2: How many patients have a value > 5
+condition <- breast_cancer[,"Cell.size"] > 5
+sum(condition)
+```
+
+
+```{r}
+# Comment 3: Proportion of such patients with a "malignant" diagnosis?
+# in the matrix, Class = 2 means malignant
+mean(breast_cancer[condition, "Class"] == 2)
+
+# the same as a count
+sum(breast_cancer[condition, "Class"] == 2)
+```
+
+The mean cell size is 3.13. 148 patients have a cell size strictly greater than 5, and 143 of them have a malignant diagnosis, a proportion of 0.966: a large cell size almost always goes with a malignant tumour.
+
+
+- Visualize the previous result
+
+
+**Solution.**
+
+```{r}
+plot(BreastCancer$Class[condition],
+     col = c("orange", "black"),
+     las = 1,
+     ylab = "Number of patients")
+```
+
+`plot()` on a factor draws a bar chart of its levels: 5 benign patients against 143 malignant ones.
+
+
+
+## Question 3
+
+Display the empirical distribution (histogram) of the variable "Cell.size".
+
+**Solution.** You can use `plot` or `barplot`
+
+
+```{r}
+# the frequencies themselves, rounded, to quote them in the answer
+round(table(breast_cancer[,"Cell.size"])/nrow(breast_cancer), 3)
+
+plot(table(breast_cancer[,"Cell.size"])/nrow(breast_cancer), lwd = 4, col = "green4", ylab = "frequency")
+```
+
+Dividing the table by the number of patients (699) gives frequencies instead of counts. More than half of the patients have a cell size of 1 (frequency 0.549). Every other value has a frequency below 0.1; the second highest is 10 (0.096), a small peak at the top of the scale.
+
+## Question 4
+
+We want to establish a test based on the variable "Cell.size" to automatically assign a `malignant` diagnosis. For a given threshold, a test is considered **positive** if **"Cell.size" > threshold**. A positive test is a **false positive** if the actual diagnosis is `benign`.
+
+Describe the probability that a test is a **false positive** and the probability that a test is a **true positive** as conditional probabilities. Calculate these probabilities for a threshold equal to 5, and then for a threshold equal to 4.
+
+**Solution.**
+
+The false positive rate is the probability that the test is positive given that the tumour is benign, $P(\text{Cell.size} > s \mid \text{benign})$. The true positive rate is the probability that the test is positive given that the tumour is malignant, $P(\text{Cell.size} > s \mid \text{malignant})$. We estimate each one by the proportion of positive tests among the benign patients, and among the malignant patients.
+
+```{r}
+# Diagnosis of each patient (Class = 2 means malignant)
+malignant <- breast_cancer[,"Class"] == 2
+
+# Comment 1: Define the test for a threshold of 5
+positive = breast_cancer[,"Cell.size"] > 5
+
+# Comment 2: Calculate the probabilities
+# conditioning = keeping only the patients with the given diagnosis
+false_positive_rate = mean(positive[!malignant])
+cat("False positive rate: ", false_positive_rate, "\n")
+
+true_positive_rate = mean(positive[malignant])
+cat("True positive rate: ", true_positive_rate, "\n")
+```
+
+```{r}
+# Same test with a threshold of 4
+positive = breast_cancer[,"Cell.size"] > 4
+
+false_positive_rate = mean(positive[!malignant])
+cat("False positive rate: ", false_positive_rate, "\n")
+
+true_positive_rate = mean(positive[malignant])
+cat("True positive rate: ", true_positive_rate, "\n")
+```
+
+With a threshold of 5, the false positive rate is 0.0109 (5 of the 458 benign patients) and the true positive rate is 0.593 (143 of the 241 malignant patients): the test rarely gives a false alarm, but it misses about 40% of the malignant tumours. With a threshold of 4 the true positive rate rises to 0.718 (173 of 241) and the false positive rate stays at 0.0109, because no benign patient has a cell size of exactly 5. So the threshold 4 is better than 5 on both counts.
+
+## Question 6
+
+Plot the true positive rate as a function of the false positive rate, for all threshold values between 0 and 11. This plot is called the *ROC curve*.
+
+
+```{r}
+theta = seq(0, 11)
+
+pchap <- function(threshold)
+{
+   positive = breast_cancer[,"Cell.size"] > threshold
+  c(mean(positive[!malignant]),
+    mean(positive[malignant]))
+}
+
+res <- t(sapply(theta, pchap))
+
+# one row per threshold: FPR then TPR
+round(cbind(threshold = theta, FPR = res[,1], TPR = res[,2]), 3)
+
+plot(res,
+     lwd = 4, type = "l",
+     col = "darkblue",
+     xlab = "FPR", ylab = "TPR", main = "ROC")
+points(res,
+       pch = 19,
+       col = "darkblue")
+abline(0,1)
+```
+
+According to this curve, which threshold values seem reasonable for performing a test? Justify your answer.
+
+**Answer.** A threshold of 0 makes every test positive (FPR = TPR = 1) and a threshold of 10 or 11 makes every test negative (FPR = TPR = 0), so neither is useful. A good threshold puts the point close to the top-left corner, where TPR is high and FPR is low. The thresholds 2 and 3 do this best: with a threshold of 2 the test finds 95.0% of the malignant tumours for 9.0% of false positives on benign ones, and with a threshold of 3 it finds 84.6% for 3.1%. With a threshold of 1, TPR only rises to 0.983 but FPR almost doubles to 0.170, and from a threshold of 4 on the test misses more than a quarter of the malignant tumours (TPR 0.718 or less). Since missing a malignant tumour is the more serious error, a threshold of 2 seems the most reasonable choice; 3 is the choice if false alarms must stay rare.

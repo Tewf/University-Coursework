@@ -6,7 +6,11 @@ results and a tumour-measurement dataset.
 
 ## State
 
-Not started.
+Done. `Lab0-first-manipulations-with-r.Rmd` at the lab root completes every
+exercise, with a short answer under each one quoting the run, and renders with
+0 errors. Two lines of the subject were corrected so it runs: `history()` is
+skipped when knitting, and the draws are called `echantillon` throughout
+rather than `sample`, which is R's sampling function.
 
 ## What the handout provides
 
