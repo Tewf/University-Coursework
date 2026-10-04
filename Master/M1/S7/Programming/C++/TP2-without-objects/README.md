@@ -4,7 +4,7 @@ A 2D vector written as free functions: parameters, references, const, operator o
 
 ## State
 
-Thirteen of fourteen questions are answered; the build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, with no flag relaxed at any point, and the 26 tests pass. Mohamed's first four functions were kept; one was corrected (`print_vector` lacked `const`, so it did not link from other files). Q9, the Doxygen documentation, is not done: `doxygen` is not installed on this machine. The file functions of the second part sit beside the vectors as `src/file_tools.cpp` and the program `file-tools`.
+All fourteen questions are answered; the build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, with no flag relaxed at any point, and the 26 tests pass. Mohamed's first four functions were kept; one was corrected (`print_vector` lacked `const`, so it did not link from other files). Q9 is `solution/Doxyfile`: running `doxygen` in `solution/` writes the pages to `solution/docs/` (git-ignored), where every function of `vector2D.hpp` appears with its description; Graphviz is not installed, so the include graphs are switched off. The file functions of the second part sit beside the vectors as `src/file_tools.cpp` and the program `file-tools`.
 
 ## Layout
 
@@ -27,6 +27,7 @@ cmake --preset debug && cmake --build --preset debug   # release, asan: same wor
 ctest --preset debug
 ./build/debug/main                                     # the vector operations
 ./build/debug/file-tools <file> <word> [text-to-append]
+doxygen                                                # the documentation, in docs/html/index.html
 ```
 
 ## Where the explanation lives
