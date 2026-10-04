@@ -8,8 +8,8 @@ training loop, first on FashionMNIST and then on CIFAR-10.
 All six questions are answered in `Lab5-deep-learning-solved.ipynb` at the
 root, committed with its output, each in a markdown cell under the question it
 answers. Ran top to bottom on the CPU build of PyTorch in 12 minutes,
-nearly all of it the two CNN trainings (242 s and 466 s); every seed is fixed,
-so a rerun prints the same numbers.
+nearly all of it the two CNN trainings (242 s and 466 s); every seed is the
+shared `SEED` of `../seed.py`, so a rerun prints the same numbers.
 
 - **Regression.** On 53 held-out players the scaled Lasso misses by 206.0
   (thousand dollars) against 209.6 for plain least squares, zeroing 3 of 19
