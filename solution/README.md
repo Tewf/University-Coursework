@@ -20,7 +20,7 @@ weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
 | `CMakePresets.json` | includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
 | `cmake/` | the targets, the compiler flags and each optional dependency |
 | `include/` | public headers, a contract comment on every declaration |
-| `src/` | the library: reading an instance, and the distance matrix |
+| `src/` | the library: reading an instance into a `DistanceMatrix` struct |
 | `apps/` | one `.cpp` per program — `apps/TSPsolver.cpp` will build `TSPsolver` |
 | `tests/` | Google Test, one file per unit under test |
 | `TSP-instances/` | the provided instances, `coord/` and `lower_diag/` |

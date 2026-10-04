@@ -25,7 +25,7 @@ DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int cityCount) {
                 throw std::runtime_error(
                     "EDGE_WEIGHT_SECTION has fewer weights than DIMENSION needs");
             }
-            matrix[row].push_back(weight);
+            matrix.setDistance(row, column, weight);
         }
     }
     return matrix;
@@ -54,9 +54,9 @@ DistanceMatrix computeDistances(const std::vector<City>& cities, const std::stri
     DistanceMatrix matrix(cityCount);
     for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column < row; column++) {
-            matrix[row].push_back(distanceForWeightType(cities[row], cities[column], weightType));
+            matrix.setDistance(row, column, distanceForWeightType(cities[row], cities[column], weightType));
         }
-        matrix[row].push_back(0);
+        matrix.setDistance(row, row, 0);
     }
     return matrix;
 }
