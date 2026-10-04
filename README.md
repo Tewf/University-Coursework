@@ -27,15 +27,16 @@ work. None of it is redistributed here — see Source material below.
 
 ## Running it
 
-Not yet runnable: the build script is not written and no program has a
-`main`. Once it is, a single `bash build-TSPsolver.sh` at the project root is
+Not yet a solver: `TSPsolver` only reads an instance and prints its city
+count, and the build script is not written. Once it is, a single `bash build-TSPsolver.sh` at the project root is
 meant to produce `build/TSPsolver` — taking an instance path, an output path,
 and an optional method flag — and `build/tests`.
 
-Meanwhile the library alone builds from [`solution/`](solution/):
+Meanwhile the library and `TSPsolver` build from [`solution/`](solution/):
 
 ```bash
 cd solution && cmake --preset debug && cmake --build --preset debug
+./build/debug/TSPsolver TSP-instances/coord/burma14.tsp   # 14 cities
 ```
 
 ## The record of how it was built
