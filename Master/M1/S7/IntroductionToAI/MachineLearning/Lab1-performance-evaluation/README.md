@@ -9,23 +9,25 @@ at the root, committed with its output: nine figures, and one `UndefinedMetricWa
 left in place rather than silenced, because question 5 is about it. Each question
 of the subject is followed by a markdown cell holding the answer, so the reasoning
 sits beside the number it came from. Every random draw (the 70/30 split, the
-tree, the coin-flip baseline) is seeded from one `SEED = 0`, so a rerun prints the
+tree, the coin-flip baseline, both cross-validation splitters) is seeded from the
+Machine Learning labs' one shared `SEED = 2024` in `../seed.py`, so a rerun prints the
 same numbers; two full runs gave identical outputs. Question 9 still measures what
-the split is worth, over ten seeded splits: the logistic AUC moves by 0.0096.
+the split is worth, over ten seeded splits: the logistic AUC moves by 0.0189.
 Reviewed on 2026-10-03, when four answers were corrected (see `steps/`), then
-brought in line with the seeded run on 2026-10-04.
+brought in line with the seeded run on 2026-10-04, and rerun on the shared seed the
+same day.
 
-Logistic regression wins, which is the answer to question 8: AUC 0.996 against
-0.950 for 3-NN and 0.917 for an unpruned tree. Two findings are worth the detour:
+Logistic regression wins, which is the answer to question 8: AUC 0.988 against
+0.941 for 3-NN and 0.922 for an unpruned tree. Two findings are worth the detour:
 
 - **The two constant baselines draw the same ROC curve** — two points, the
   diagonal, AUC exactly 0.5 — although accuracy, precision and recall call them
   opposites. A constant score induces no ranking, and a ROC curve sees nothing
-  else. Meanwhile "always cancer" scores F1 0.774, which is the case for always
+  else. Meanwhile "always cancer" scores F1 0.756, which is the case for always
   quoting a baseline next to a metric.
-- **Stratifying the folds cuts the imbalance roughly five-fold.** Over ten folds
-  at the same seed, the largest train-test gap in positive ratio falls from 0.083
-  to 0.015, and the fold test ratios tighten from 0.579-0.702 onto 0.614-0.632.
+- **Stratifying the folds cuts the imbalance roughly seven-fold.** Over ten folds
+  at the same seed, the largest train-test gap in positive ratio falls from 0.112
+  to 0.015, and the fold test ratios tighten from 0.526-0.702 onto 0.614-0.632.
 
 One correction to the subject, recorded in the notebook: `dataset.target_names` is
 `['malignant' 'benign']`, so class 1 is the *benign* one, and the 62.7 % are benign
