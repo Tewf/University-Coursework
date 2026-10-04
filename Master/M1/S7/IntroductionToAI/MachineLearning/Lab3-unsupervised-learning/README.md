@@ -11,20 +11,22 @@ Each question of the subject is followed by a markdown cell holding the answer,
 including the high-dimension proof, which is written out rather than sketched and
 checked by a simulation cell beside it. Reviewed on 3 October: the Calinski-Harabasz
 reading, the perplexity band and the sample count were corrected against the run, and
-an answer was added under the first question. Ran end to end in 27 s.
+an answer was added under the first question. Re-seeded on 4 October with the
+`SEED` shared by every Machine Learning lab (`../seed.py`), rerun twice with identical
+output, and every answer rechecked against the new numbers. Ran end to end in 27 s.
 
 Three results worth the detour:
 
 - **The three cluster-quality criteria disagree, and that is the answer.** Over
-  k = 2…20, AMI peaks at 17, the silhouette at 9, and Calinski-Harabasz at 3, then
+  k = 2…20, AMI peaks at 11, the silhouette at 9, and Calinski-Harabasz at 3, then
   falling almost steadily to k = 20. No single number picks k; what
   picks it is knowing which criterion answers which question.
-- **k-means fails on the digits in a specific, legible way.** Purity 0.744 at
-  k = 10: digits 0, 6 and 7 come back 98–99 % intact, while **3 and 9 share one
-  cluster** and **1 and 8 share another**. At 8×8 those pairs differ by about one
+- **k-means fails on the digits in a specific, legible way.** Purity 0.794 at
+  k = 10: digits 0, 6 and 7 come back 97–99 % intact, while **3 and 9 share one
+  cluster** and the 1s are split across three. At 8×8 a 3 and a 9 differ by about one
   stroke, so the clustering has found a real property of the data.
-- **PCA before k-means on noisy data has an interior optimum.** AMI goes 0.1327
-  with no reduction, 0.1843 at 4 components, back to 0.1603 at 10. That shape is
+- **PCA before k-means on noisy data has an interior optimum.** AMI goes 0.1454
+  with no reduction, 0.1949 at 4 components, back to 0.1666 at 10. That shape is
   question 6's proof made visible: too few components cut into the class
   separation, too many let the noise back in.
 
