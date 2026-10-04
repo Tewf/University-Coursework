@@ -4,7 +4,7 @@ Compiling and running with CMake, the course's warning flags, Boost, and Google 
 
 ## State
 
-All nine questions are answered. A clean debug build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, and the 10 tests pass. The `gcd` Mohamed had written was kept and corrected for negative numbers. One gap is on the machine, not in the code: `libboost-program-options-dev` is not installed, so CMake leaves `calculator` out of the build. It was compiled by hand against the installed Boost 1.83 runtime under the same flags and runs; once the package is installed, the preset builds it with no edit.
+All nine questions are answered. A clean debug build is warning-free under `-Wall -Wextra -Wpedantic -Werror`, and the 10 tests pass. The `gcd` Mohamed had written was kept and corrected for negative numbers. The calculator of Q8 and Q9 is built by the preset like every other program, now that `libboost-program-options-dev` (Boost 1.83) is installed; before that, CMake left it out and it had been compiled by hand to check the code.
 
 ## Layout
 
@@ -32,7 +32,7 @@ ctest --preset debug
 ./build/debug/compute-circle 1.5
 echo "12 18" | ./build/debug/main                       # gcd
 echo "4 6" | ./build/debug/compute-lcm
-./build/debug/calculator lcm 4 6                        # needs libboost-program-options-dev
+./build/debug/calculator lcm 4 6
 ```
 
 ## Where the explanation lives
