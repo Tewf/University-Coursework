@@ -9,8 +9,10 @@ under `-Wall -Wextra -Wpedantic -Werror`. Started from the course's
 
 The reader compiles and handles every instance in the archive: explicit
 weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
-([issue #1](https://github.com/Tewf/TSP/issues/1)). Nothing in `apps/` or
-`tests/` exists yet, so there is no `TSPsolver` and no `tests` program.
+([issue #1](https://github.com/Tewf/TSP/issues/1)). `apps/TSPsolver.cpp`
+builds `TSPsolver`, which reads one instance and prints its city count; no
+solving method exists yet. Nothing in `tests/` exists, so there is no `tests`
+program.
 
 ## Layout
 
