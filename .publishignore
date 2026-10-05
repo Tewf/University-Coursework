@@ -97,11 +97,11 @@ Master/M1/S7/Programming/C++/TP8-interoperability/solution/tests/tests.cpp
 # l'APP1 ; voir NOTICE. Seul mon travail est publié.
 Master/M1/S7/AlgorithmicProblemSolving/**/handout/
 Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/code-as-downloaded.tar.gz
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/Makefile
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/main.c
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/maze.h
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/svg.c
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/svg.h
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/Makefile
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/main.c
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/maze.h
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/svg.c
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/svg.h
 
 # Sujets, corrections officielles, modules fournis et jeux de données des TP
 # d'Introduction to AI ; voir NOTICE. data/ et runs/ reçoivent aussi les
@@ -114,22 +114,22 @@ Master/M1/S7/IntroductionToAI/**/handout/
 Master/M1/S7/IntroductionToAI/**/as-downloaded.zip
 Master/M1/S7/IntroductionToAI/**/data/
 Master/M1/S7/IntroductionToAI/**/runs/
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab4-regularization/gut_abundances.tsv
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab4-regularization/ibd_status.lst
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/utilsDL.py
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab7-recurrent-networks/utils.py
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab7-recurrent-networks/data.csv
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab4-regularization/solution/gut_abundances.tsv
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab4-regularization/solution/ibd_status.lst
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/utilsDL.py
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab7-recurrent-networks/solution/utils.py
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab7-recurrent-networks/solution/data.csv
 Master/M1/S7/IntroductionToAI/SymbolicAI/**/got.csv
-Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/trains.csv
-Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/familyTree.py
-Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/test-pyDatalog.py
+Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/solution/trains.csv
+Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/solution/familyTree.py
+Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/solution/test-pyDatalog.py
 
 # Sujets, solution officielle et jeux de données des TP d'Applied Probability
 # and Statistics ; voir NOTICE. Les .Rdata s'écrivent en minuscules.
 Master/M1/S7/AppliedProbabilityAndStatistics/**/handout/
 Master/M1/S7/AppliedProbabilityAndStatistics/**/*.Rdata
-Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/saison_2022.csv
-Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/BreastCancer.csv
+Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/saison_2022.csv
+Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/BreastCancer.csv
 
 # Recherche opérationnelle (Caseine) ; voir NOTICE. Chaque énoncé VPL reste dans le
 # handout/ de son exercice ; la config du correcteur, les fichiers .dat requis et

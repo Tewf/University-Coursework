@@ -4,7 +4,7 @@ Write a CP model in pychoco that finds a magic series of a given length n — a 
 
 ## State
 
-Done: `MagicSeriesPychoco` in [magic_series.py](magic_series.py), one `count` per value plus the two redundant sums. Its solutions match a brute force for n = 1 to 8, and n = 200 is enumerated in 0.11 s.
+Done: `MagicSeriesPychoco` in [magic_series.py](solution/magic_series.py), one `count` per value plus the two redundant sums. Its solutions match a brute force for n = 1 to 8, and n = 200 is enumerated in 0.11 s.
 
 ## What is provided
 

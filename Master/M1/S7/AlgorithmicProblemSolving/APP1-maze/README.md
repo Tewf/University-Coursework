@@ -6,15 +6,15 @@ optional.
 
 ## State
 
-Written, as the group deliverable, five authors. It is [report/](report/),
+Written, as the group deliverable, five authors. It is [report/](solution/report),
 nine pages with figures and under eight of text, one LaTeX folder per section:
 the problem and its model, the binary approach (recursive division, the tree of
 divisions, the route by lowest common ancestor, worst and average case), the
 graph representation and A* measured against the tree, and the conclusion. A
-film in five chapters, following that order, is in [animation/](animation/).
+film in five chapters, following that order, is in [animation/](solution/animation).
 
 Implementing it was optional; it is done anyway, in
-[implementation/](implementation/), three times over: C11, C++20 and Python,
+[implementation/](solution/implementation), three times over: C11, C++20 and Python,
 none with a dependency outside its standard library. The three give the same
 maze from the same seed and print the same numbers.
 

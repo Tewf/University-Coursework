@@ -8,7 +8,7 @@ a confidence interval whose tail split is tuned numerically.
 ## State
 
 Done: all three exercises, fourteen questions, written from scratch in
-[Lab2-estimators-exponential-model.Rmd](Lab2-estimators-exponential-model.Rmd)
+[Lab2-estimators-exponential-model.Rmd](solution/Lab2-estimators-exponential-model.Rmd)
 in base R, every random chunk seeded, rendered to HTML top to bottom with no
 error.
 

@@ -23,9 +23,9 @@ bin/
 bin_backup*/
 *.class
 *.o
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/maze
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/tests
-Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/implementation/*/benchmark
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/implementation/*/maze
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/implementation/*/tests
+Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/implementation/*/benchmark
 # The mazes the APP1 program draws; running it draws them again
 Master/M1/S7/AlgorithmicProblemSolving/**/*.svg
 # The APP films Manim renders; each animation/render.sh renders its own again
@@ -57,7 +57,7 @@ _site/
 
 # Figures and downloads the practicals produce when run
 Master/M1/**/patterns_demo.png
-Master/M1/S7/Programming/Python/TP1-environments/WeatherMapApp/france_map.png
+Master/M1/S7/Programming/Python/TP1-environments/solution/WeatherMapApp/france_map.png
 # The HTTP responses the acquisition labs cache on disk; running them fetches again
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/cache/
 # What the acquisition labs write when run; the staff's data/raw/ stays tracked
@@ -79,7 +79,7 @@ Thumbs.db
 # The HTML that knitting a statistics lab writes beside its .Rmd; knitting writes it again
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
 # The filtered images Programming's Python TP2 demo writes; running demo.py writes them again
-Master/M1/S7/Programming/Python/TP2-image-processing/output/
+Master/M1/S7/Programming/Python/TP2-image-processing/solution/output/
 # The datasets ML Lab 5 downloads into data/ (about 420 MB); the notebook downloads them again
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/*
-!Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/hitters.csv
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
+!Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/hitters.csv

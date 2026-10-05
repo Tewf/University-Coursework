@@ -6,11 +6,11 @@ programming.
 
 ## State
 
-Written: [report/](report/), twelve pages, one LaTeX folder per section — the
+Written: [report/](solution/report), twelve pages, one LaTeX folder per section — the
 problem and its lemmas, then five exact methods from Θ(N³) down to Θ(N), each
 with its Bellman equation, pseudocode, proof and complexity, and a summary
 table. A film in seven chapters, following that order on one stick, is in
-[animation/](animation/).
+[animation/](solution/animation).
 
 ## What the handout provides
 

@@ -7,7 +7,7 @@ audited for gaps, ranked with window functions, then sampled.
 ## State
 
 Done: all eight exercises, the optional seventh included, in
-[Lab2-duckdb-sql-taxi-data.ipynb](Lab2-duckdb-sql-taxi-data.ipynb), run top to
+[Lab2-duckdb-sql-taxi-data.ipynb](solution/Lab2-duckdb-sql-taxi-data.ipynb), run top to
 bottom in the `datacq` kernel.
 
 ## What the handout provides

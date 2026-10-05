@@ -7,7 +7,7 @@ weather stations.
 ## State
 
 Done: the five preliminary questions and the five practical ones, in
-[Lab3-kriging.Rmd](Lab3-kriging.Rmd), rendered top to bottom without error
+[Lab3-kriging.Rmd](solution/Lab3-kriging.Rmd), rendered top to bottom without error
 and compared with the staff's solution (same range, 160 km, and the same
 campus forecast, 37.25 °C).
 

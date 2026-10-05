@@ -36,9 +36,9 @@ From `sample_images.zip`:
 
 | File | Role | Questions |
 |------|------|-----------|
-| [`image_io.py`](image_io.py) | Image file to Numpy array and back, through Pillow | 1, 2 |
-| [`filters.py`](filters.py) | Filters from one image array to another: greyscale, convolution, box and Gaussian blur, Sobel edges | 3, 5 to 8 |
-| [`demo.py`](demo.py) | Runs every question over a folder of images and saves the results | all |
+| [`image_io.py`](solution/image_io.py) | Image file to Numpy array and back, through Pillow | 1, 2 |
+| [`filters.py`](solution/filters.py) | Filters from one image array to another: greyscale, convolution, box and Gaussian blur, Sobel edges | 3, 5 to 8 |
+| [`demo.py`](solution/demo.py) | Runs every question over a folder of images and saves the results | all |
 | `test_image_io.py`, `test_filters.py` | The docstrings' promises, one test each | |
 
 The library takes paths as arguments and never names a folder; only the demo

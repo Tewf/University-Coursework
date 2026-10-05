@@ -6,7 +6,7 @@ The statement points at the course's CP exercise sheet for the problem descripti
 
 ## State
 
-Done: model M2 in [steel_prod_solver_m2.py](steel_prod_solver_m2.py), with first-fit-decreasing branching behind `withDedicatedSearch`. Loss 0 proven on steel10_7_3, A, B and C. On the 111-order instances the solutions are feasible but not proven optimal; with the default search two of them get no solution within 5 s or 60 s. `executable.py` reads Caseine's `lib/steel_production/` paths, which this folder keeps as `instances/`.
+Done: model M2 in [steel_prod_solver_m2.py](solution/steel_prod_solver_m2.py), with first-fit-decreasing branching behind `withDedicatedSearch`. Loss 0 proven on steel10_7_3, A, B and C. On the 111-order instances the solutions are feasible but not proven optimal; with the default search two of them get no solution within 5 s or 60 s. `executable.py` reads Caseine's `lib/steel_production/` paths, which this folder keeps as `instances/`.
 
 ## What is provided
 

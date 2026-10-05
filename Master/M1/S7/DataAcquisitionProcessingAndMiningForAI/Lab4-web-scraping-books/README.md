@@ -7,7 +7,7 @@ books.toscrape.com, a bookshop built to be scraped.
 ## State
 
 Done: all eight exercises, the optional fifth, sixth and eighth included, in
-[Lab4-web-scraping-books.ipynb](Lab4-web-scraping-books.ipynb), run top to
+[Lab4-web-scraping-books.ipynb](solution/Lab4-web-scraping-books.ipynb), run top to
 bottom in the `datacq` kernel against the live site, not the fixtures. Three
 listing pages and ten detail pages were fetched; the tables and the acquisition
 log it writes land in `data/`.

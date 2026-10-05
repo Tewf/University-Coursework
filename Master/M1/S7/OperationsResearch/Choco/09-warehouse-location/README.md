@@ -4,7 +4,7 @@ Write a CP model in pychoco for the CSPLib warehouse-location problem: which can
 
 ## State
 
-Done: `WarehouseLocation` in [warehouse_location.py](warehouse_location.py). On the provided data the optimum is 383, proven by the solver and recomputed by an independent dynamic program.
+Done: `WarehouseLocation` in [warehouse_location.py](solution/warehouse_location.py). On the provided data the optimum is 383, proven by the solver and recomputed by an independent dynamic program.
 
 ## What is provided
 

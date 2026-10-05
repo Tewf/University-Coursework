@@ -26,7 +26,7 @@ def uses_1_to_n2(sq):
     return sorted(v for r in sq for v in r) == list(range(1, n*n+1))
 
 # 02 magic square
-sys.path.insert(0, C + "/02-magic-square"); from magic_square import MagicSquarePychoco
+sys.path.insert(0, C + "/02-magic-square/solution"); from magic_square import MagicSquarePychoco
 for n in (3, 4):
     sols = MagicSquarePychoco(n).sol_enumeration()
     ok = all(uses_1_to_n2(s) and standard(s) and len(set(lines(s))) == 1 and lines(s)[0] == n*(n*n+1)//2 for s in sols)
@@ -36,7 +36,7 @@ bf = [p for p in permutations(range(1, 10)) if (lambda s: len(set(lines(s))) == 
 print("02 order 3 brute force:", len(bf), bf)
 
 # 03 ABCDE
-sys.path.insert(0, C + "/03-abcde"); from abcde import ABCDE
+sys.path.insert(0, C + "/03-abcde/solution"); from abcde import ABCDE
 pb = ABCDE(); found = []
 while (s := pb.next_solution()) is not None: found.append(s)
 for A, B, Cc, D, E in found:
@@ -47,7 +47,7 @@ bf = [x for x in range(0, 100000) if len(set(f"{x:05d}")) == 5 and 4 * x == int(
 print("03 brute force over 00000..99999:", bf)
 
 # 05 Sujiko
-sys.path.insert(0, C + "/05-sujiko"); from sujiko import Sujiko
+sys.path.insert(0, C + "/05-sujiko/solution"); from sujiko import Sujiko
 pz = Sujiko(); sols = []
 while (s := pz.next_solution()) is not None: sols.append(s)
 g = [sols[0][0:3], sols[0][3:6], sols[0][6:9]]
@@ -60,7 +60,7 @@ for p in permutations(range(1, 10)):
 print("05 brute force:", bf)
 
 # 06 heterosquare
-sys.path.insert(0, C + "/06-heterosquare"); from heterosquare import HeteroSquarePychoco
+sys.path.insert(0, C + "/06-heterosquare/solution"); from heterosquare import HeteroSquarePychoco
 sols = HeteroSquarePychoco(3).sol_enumeration()
 ok = all(uses_1_to_n2(s) and standard(s) and len(set(lines(s))) == 8 for s in sols)
 print(f"06 order 3: {len(sols)} squares, distinct: {len({str(s) for s in sols})}, all pass check: {ok}")

@@ -27,8 +27,8 @@ worked example.
 
 | Folder | Exercise | Environment |
 |--------|----------|-------------|
-| [`venv-and-pip/`](venv-and-pip/) | Past temperatures, plotted (Q1–Q3, Q8) | `venv` + `pip`, frozen to `requirements.txt` |
-| [`WeatherMapApp/`](WeatherMapApp/) | Live weather on a map of France (Q4–Q7) | `uv`, declared in `pyproject.toml` + `uv.lock` |
+| [`venv-and-pip/`](solution/venv-and-pip) | Past temperatures, plotted (Q1–Q3, Q8) | `venv` + `pip`, frozen to `requirements.txt` |
+| [`WeatherMapApp/`](solution/WeatherMapApp) | Live weather on a map of France (Q4–Q7) | `uv`, declared in `pyproject.toml` + `uv.lock` |
 
 Neither `.venv/` is committed: both rebuild from the files above, which is the
 claim the practical asks you to verify, and it was verified by deleting one.

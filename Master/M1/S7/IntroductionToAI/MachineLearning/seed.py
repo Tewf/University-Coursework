@@ -6,7 +6,7 @@ the value here changes every lab at once: each must then be rerun and its
 answers checked again.
 
     import sys; from pathlib import Path
-    sys.path.insert(0, str(Path.cwd().parent))   # this folder
+    sys.path.insert(0, str(Path.cwd().parents[1]))   # this folder, from <Lab>/solution/
     from seed import SEED, seed_everything
     seed_everything()
 

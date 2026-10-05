@@ -6,7 +6,7 @@ first load to a bar chart of demand by hour.
 ## State
 
 Done: all nine exercises, the optional eighth included, in
-[Lab1-pandas-taxi-data.ipynb](Lab1-pandas-taxi-data.ipynb), run top to bottom
+[Lab1-pandas-taxi-data.ipynb](solution/Lab1-pandas-taxi-data.ipynb), run top to bottom
 in the `datacq` kernel.
 
 ## What the handout provides
