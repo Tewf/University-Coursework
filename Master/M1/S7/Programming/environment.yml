@@ -37,6 +37,11 @@ dependencies:
   - jupyterlab
   - ipykernel
 
+  # The C++ TPs' explained notebooks run real C++20 cells on xeus-cpp (the
+  # clang-repl kernel; xeus-cling is unmaintained). It registers the
+  # "C++20" kernel, and compiles against the system's libstdc++ 13, like g++.
+  - xeus-cpp=0.10
+
   # The Python-side counterpart to Google Test on the C++ side.
   - pytest
 
