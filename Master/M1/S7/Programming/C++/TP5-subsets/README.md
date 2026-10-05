@@ -16,11 +16,17 @@ TP8's last questions reuse this library: `include/subset.hpp` and
 
 ## Layout
 
+Two folders hold the work:
+
+- `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the one unit `subset.hpp` / `subset.cpp` in `include/` and `src/`, the demo in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
+- `solution-explained/` holds the step-by-step notebook, [`TP5-subsets-explained.ipynb`](solution-explained/TP5-subsets-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells use the classes directly; the two traps (the shift by 64, Gosper's hack at the 64-bit edge) are reproduced in the cells.
+
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
-| `steps.json`, `steps/` | the walkthrough, one page per question |
+| `solution/include/subset.hpp`, `solution/src/subset.cpp` | `Subset` (Q1 to Q5), `ElementsIterator` (Q6 to Q10), `SubsetIterator` (Q11 to Q14) |
+| `solution/apps/main.cpp` | a tour: {0,3}, then every 3-subset of {0..4}, then C(20,10) through `std::for_each` |
+| `solution/tests/` | 24 cases, one file per class |
 
 ## Running it
 
@@ -30,6 +36,8 @@ cmake --preset debug && cmake --build --preset debug   # release, asan: same wor
 ctest --preset debug                                   # the 24 tests
 ./build/debug/main                                     # a tour: {0,3}, then every 3-subset of {0..4}
 ```
+
+The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP5-subsets-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 
