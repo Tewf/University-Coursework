@@ -4,11 +4,15 @@ Virtual environments with venv and pip, then uv, then notebooks running against 
 
 ## State
 
-All eight questions are done and verified. Both exercises pass the checkers the
-handout recommends — `pylint` 10.00/10, `mypy` clean — and carry 17 tests
-between them that run offline, so the contracts hold without asking the API what
-today's weather is. Both notebooks are committed with their output, since
-"verify that you can import" is answered by the output and not by the code.
+All eight questions are done and verified. The work is in `solution/`; the
+step-by-step explanation is one notebook,
+[`solution-explained/TP1-environments-explained.ipynb`](solution-explained/TP1-environments-explained.ipynb),
+executed and committed with its output. Both exercises passed the checkers the
+handout recommends (`pylint` 10.00/10, `mypy` clean; recorded in the notebook)
+and carry 17 tests between them that run offline (in the projects and in the notebook), so the
+contracts hold without asking the API what today's weather is. The `uv` and
+network steps are shown as recorded output, since `uv` is not part of the
+course environment.
 
 ## What the handout provides
 
@@ -20,38 +24,46 @@ does not.
 
 ## Layout
 
-One folder per exercise, because the practical is a comparison: the same weather
-API reached through two environment tools, kept side by side so the difference is
-visible rather than described. Each folder has its own README, contents and
-worked example.
+Two folders hold the practical. `solution/` holds what the handout asks for: the
+two projects, with their code, tests and environment files. `solution-explained/`
+holds the step-by-step notebook, which imports that code and shows it, and keeps
+no second copy of it.
 
-| Folder | Exercise | Environment |
-|--------|----------|-------------|
-| [`venv-and-pip/`](solution/venv-and-pip) | Past temperatures, plotted (Q1–Q3, Q8) | `venv` + `pip`, frozen to `requirements.txt` |
-| [`WeatherMapApp/`](solution/WeatherMapApp) | Live weather on a map of France (Q4–Q7) | `uv`, declared in `pyproject.toml` + `uv.lock` |
+Inside `solution/`, one folder per exercise, because the practical is a comparison: the same weather
+API reached through two environment tools, kept side by side so the difference is
+visible rather than described. Each folder has its own README and an
+`environment_check.ipynb` that checks the packages import inside that environment.
+
+| Folder | Exercise | Environment | Kept as files |
+|--------|----------|-------------|---------------|
+| [`venv-and-pip/`](solution/venv-and-pip) | Past temperatures, plotted (Q1–Q3, Q8) | `venv` + `pip`, frozen to `requirements.txt` | `requirements.txt` |
+| [`WeatherMapApp/`](solution/WeatherMapApp) | Live weather on a map of France (Q4–Q7) | `uv`, declared in `pyproject.toml` + `uv.lock` | `pyproject.toml`, `uv.lock`, `.python-version` |
 
 Neither `.venv/` is committed: both rebuild from the files above, which is the
 claim the practical asks you to verify, and it was verified by deleting one.
 
 ## Running it
 
-Exercise 1 uses `venv` and `pip` as the handout sets out, not the course's conda
+Open the notebook with the kernel "Python (m1ai-programming)" and run it top to
+bottom from `solution-explained/`; it needs no network. To work on the projects themselves,
+exercise 1 uses `venv` and `pip` as the handout sets out, not the course's conda
 environment, since the tooling is the subject here. Exercise 2 uses `uv`, which
 needs no activation step.
 
 ```bash
-cd venv-and-pip && python3 -m venv .venv && source .venv/bin/activate
+cd solution/venv-and-pip && python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && python -m pytest -q && python meteo.py
 
 cd ../WeatherMapApp && uv run pytest -q && uv run python main.py
 ```
 
-The map needs an image that is downloaded rather than committed. The first run
-fetches it from Wikimedia Commons and caches it; every run after that is offline.
+The map needs an image
+that is downloaded rather than committed. The first run fetches it from
+Wikimedia Commons and caches it; every run after that is offline.
 
 ## References used
 
-Beyond the handout. Each is cited with its trail on the step page that used it.
+Beyond the handout. Each is cited with its trail in the notebook step that used it.
 
 | Reference | What it settled | Step |
 |---|---|---|

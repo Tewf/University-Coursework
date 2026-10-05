@@ -15,36 +15,35 @@ output out of 68. Setting the level on the program's logger left the 18 lines
 that are its own.
 
 The logged version of the TP3 command is a new driver here, importing TP3's
-`image_dataset` package unchanged, so TP3 stays its own answer.
+`image_dataset` package from `../TP3-cli-tool/solution` unchanged, so TP3 stays
+its own answer.
 
 ## Layout
 
-Everything is in `solution/`.
+Two folders:
 
-| Path | Role |
-|------|------|
-| `own_logger/levels.py` | the `LogLevel` enumeration, 10 to 50 (Q5) |
-| `own_logger/writing.py` | format a line, send it to files or the console (Q3, Q6) |
-| `own_logger/calls.py` | the wrapper that logs a call (Q8–Q9) |
-| `own_logger/logger.py` | the `Logger` class (Q3–Q6, Q8–Q9) |
-| `own_logger/static_logger.py` | `StaticLogger`, which cannot be instantiated (Q10) |
-| `own_logger/singleton.py` | a class-decorator singleton and a `__new__` singleton (Q11) |
-| `organise_images_logged.py` | TP3's command with standard or own logging (Q1–Q2, Q7–Q8) |
-| `tests/` | pytest |
-
-`pytest.ini` puts TP3's `solution/` on the import path; the command needs the
-same through `PYTHONPATH`. Runs write into `solution/build/`, which git ignores.
+- `solution/` holds what the handout asks for: the package `own_logger/`
+  (`levels`, `writing`, `calls`, `logger`, `static_logger`, `singleton`), the
+  driver `organise_images_logged.py` (TP3's command with standard or own logging)
+  and the tests in `tests/`. `pytest.ini` puts TP3's solution folder on the path,
+  because the driver imports `image_dataset` from there.
+- `solution-explained/` holds the step-by-step notebook
+  `TP4-logger-explained.ipynb`: each question's explanation, the code it explains
+  (shown from `../solution/`, never copied) and its output. Its runs write into
+  `solution-explained/build/`, which git ignores.
 
 ## Running it
 
+Open the notebook with the kernel "Python (m1ai-programming)" and run it top to
+bottom from `solution-explained/`; or from a shell:
+
 ```bash
 conda activate m1ai-programming
-cd solution
+cd solution-explained
+jupyter nbconvert --to notebook --execute --inplace TP4-logger-explained.ipynb
+cd ../solution
+PYTHONPATH=../../TP3-cli-tool/solution python organise_images_logged.py SOURCE_DIR TARGET_DIR --log-level DEBUG
 python -m pytest -q
-export PYTHONPATH=../../TP3-cli-tool/solution
-python ../../TP3-cli-tool/solution/sample_tree.py build/sample-images
-python organise_images_logged.py build/sample-images build/dataset --log-level DEBUG
-python organise_images_logged.py build/sample-images build/dataset2 --own-logger --log-file build/run.log
 ```
 
 ## Where the explanation lives

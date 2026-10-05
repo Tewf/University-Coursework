@@ -9,7 +9,7 @@ with the subject, so its expected 639 files and 191 duplicates are not
 reproduced. Every run uses a small tree that `sample_tree.py` generates instead:
 18 `.jpg` files, 4 of them copies, 2 broken. On it the command reports
 18 found and 4 duplicates, skips the 2 broken files with an error, and writes 12
-padded images and `mapping.json`. The 16 pytest tests pass.
+padded images and `mapping.json`. The 16 pytest tests pass (the notebook runs them).
 
 Two choices differ from the subject's wording. Images are copied, not moved, so
 the source survives a run. Numbering starts at `image_00001.jpg`, as the
@@ -17,9 +17,16 @@ question says, although the JSON example starts at zero.
 
 ## Layout
 
-Everything is in `solution/`. Nothing was provided besides the handout.
+Two folders:
 
-| Path | Role |
+- `solution/` holds what the handout asks for: the click command `main.py`, the
+  package `image_dataset/`, `sample_tree.py` and the pytest tests. Nothing was
+  provided besides the handout.
+- `solution-explained/` holds the step-by-step notebook,
+  `TP3-cli-tool-explained.ipynb`: the explanation of each question, the code of
+  `solution/` shown where it answers it, and what the real files print when run.
+
+| Path in `solution/` | Role |
 |------|------|
 | `image_dataset/finding.py` | find `.jpg` files, group them by content hash (Q2–Q4) |
 | `image_dataset/checking.py` | tell whether an image decodes (Q5) |
@@ -28,20 +35,25 @@ Everything is in `solution/`. Nothing was provided besides the handout.
 | `image_dataset/mapping.py` | write the renaming as JSON (Q10) |
 | `main.py` | the click command, with the tqdm bar (Q1, Q4, Q7, Q9) |
 | `sample_tree.py` | build the test tree of images |
-| `tests/` | pytest, on trees built in a temporary folder |
+| `tests/`, `pytest.ini` | pytest, on trees built in a temporary folder |
 
 The library prints nothing; only `main.py` talks to the user, so TP4 reuses the
 package as it is. Runs write into `solution/build/`, which git ignores.
 
 ## Running it
 
+From `solution/`, with the environment active:
+
 ```bash
 conda activate m1ai-programming
-cd solution
-python -m pytest -q
 python sample_tree.py build/sample-images
 python main.py build/sample-images build/dataset
+python -m pytest -q
 ```
+
+The notebook runs the same commands: open it with the kernel
+"Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook
+--execute --inplace TP3-cli-tool-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 

@@ -4,13 +4,13 @@ Images as Numpy arrays: loading, greyscale, padding, convolution, blurring and e
 
 ## State
 
-All eight questions are answered and run on the ten sample images. The
-library is two modules, the demo writes every filter's output, and 36 pytest
-tests pass, the convolution among them checked against
-`scipy.signal.convolve2d`. The written answer to question 4 is below.
+All eight questions are answered and run on the ten sample images. The code is
+in `solution/` (library, demo and 36 passing tests, the convolution
+cross-checked against `scipy.signal.convolve2d`); `solution-explained/` holds
+the notebook that explains it step by step. The written answer to question 4 is
+its own step there.
 
-The `output/` folder the demo writes is not git-ignored yet; it is generated
-(13 MB) and should not be committed.
+The `solution/output/` folder the demo writes is generated and git-ignored.
 
 ## What the handout provides
 
@@ -34,31 +34,29 @@ From `sample_images.zip`:
 
 ## Layout
 
-| File | Role | Questions |
-|------|------|-----------|
-| [`image_io.py`](solution/image_io.py) | Image file to Numpy array and back, through Pillow | 1, 2 |
-| [`filters.py`](solution/filters.py) | Filters from one image array to another: greyscale, convolution, box and Gaussian blur, Sobel edges | 3, 5 to 8 |
-| [`demo.py`](solution/demo.py) | Runs every question over a folder of images and saves the results | all |
-| `test_image_io.py`, `test_filters.py` | The docstrings' promises, one test each | |
+`solution/` holds what the handout asks for; `solution-explained/` holds the
+step-by-step notebook, which imports `solution/` and shows its code.
 
-The library takes paths as arguments and never names a folder; only the demo
-has defaults (`sample_images/` in, `output/` out).
+| File | Role |
+|------|------|
+| [`solution/image_io.py`](solution/image_io.py) | Loading and saving images as arrays (questions 1, 2) |
+| [`solution/filters.py`](solution/filters.py) | Greyscale, padding, convolution, box and Gaussian blur, Sobel edges (3, 5 to 8) |
+| [`solution/demo.py`](solution/demo.py) | Runs every filter over a folder of images |
+| `solution/test_*.py` | The checks, including the scipy cross-check of the convolution |
+| [`solution-explained/TP2-image-processing-explained.ipynb`](solution-explained/TP2-image-processing-explained.ipynb) | Each question: what is asked, what is done and why, the code, its run; the written answer to question 4 |
+| `solution/sample_images/`, `sample_images.zip` | The handout's pictures |
 
-## Question 4
-
-For a kernel of m rows and n columns, the image needs m &minus; 1 extra rows and
-n &minus; 1 extra columns of zeros in total to keep its size: (m &minus; 1)/2 on
-each side for an odd kernel. For an even size one side gets one more, on the
-top or left. `filters.padding_for_kernel` returns exactly that, in the form
-`np.pad` takes.
+The library functions take paths as arguments and never name a folder; only
+the demo has defaults (`sample_images/` in, `output/` out).
 
 ## Running it
 
 ```bash
 conda activate m1ai-programming
-python -m pytest -q          # 36 passed
-python demo.py               # sample_images/ -> output/<filter>/, about 13 s
-python demo.py --images my_photos --output out --blur-sizes 3 5
+cd solution
+python -m pytest -q
+python demo.py
+jupyter lab ../solution-explained/TP2-image-processing-explained.ipynb   # kernel "Python (m1ai-programming)"
 ```
 
 ## Where the explanation lives
