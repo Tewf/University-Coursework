@@ -21,16 +21,19 @@
 
 #include "DataStructures/Graph.h"
 
+#include <memory>
 #include <string>
 
 // Reads the instance at `instancePath` and returns its graph: one vertex per
-// city, the distance as the weight of every edge.
+// city, the distance as the weight of every edge, in the cheapest storage
+// for the file. Owned by the caller through the pointer, since the concrete
+// class is only known once the file is read.
 //   open the file (std::runtime_error if it cannot be)
 //   read lines until a data section keyword, keeping DIMENSION,
 //     EDGE_WEIGHT_TYPE and EDGE_WEIGHT_FORMAT ("KEY: V" and "KEY : V" alike)
 //   EDGE_WEIGHT_SECTION with LOWER_DIAG_ROW: read n(n+1)/2 ints row by row
-//     into the graph's weights
-//   NODE_COORD_SECTION: read n "index x y" lines, then weight(i, j) =
-//     distanceForWeightType(city i, city j) for every pair
+//     into a MatrixGraph (the weights are given, nothing can recompute them)
+//   NODE_COORD_SECTION: read n "index x y" lines into a CoordinatesGraph with
+//     the function EDGE_WEIGHT_TYPE names (O(n) space; distances on demand)
 //   anything else, or fewer numbers than DIMENSION needs: std::runtime_error
-Graph readGraph(const std::string& instancePath);
+std::unique_ptr<Graph> readGraph(const std::string& instancePath);

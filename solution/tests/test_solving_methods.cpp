@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include "SolvingMethods.h"
+#include "DataStructures/Graph/MatrixGraph.h"
 
 #include <stdexcept>
 
@@ -26,18 +27,18 @@ TEST(SolvingMethods, EveryNamedMethodResolves) {
 }
 
 TEST(Trivial, VisitsCitiesInIndexOrder) {
-    const Graph graph(5);
+    const MatrixGraph graph(5);
     const Tour tour = solveTrivial(graph);
     EXPECT_EQ(tour.order(), (std::vector<int>{0, 1, 2, 3, 4}));
     EXPECT_TRUE(tour.visitsEveryCityOnce(5));
 }
 
 TEST(Trivial, HandlesAnEmptyInstance) {
-    EXPECT_TRUE(solveTrivial(Graph(0)).order().empty());
+    EXPECT_TRUE(solveTrivial(MatrixGraph(0)).order().empty());
 }
 
 TEST(UnimplementedMethods, SayTheyAreNotImplemented) {
-    const Graph graph(3);
+    const MatrixGraph graph(3);
     EXPECT_THROW(solveHeldKarp(graph), std::logic_error);
     EXPECT_THROW(solveNearestNeighbour(graph), std::logic_error);
     EXPECT_THROW(solveTwoOpt(graph), std::logic_error);

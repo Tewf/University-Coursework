@@ -1,71 +1,61 @@
 // The graph of an instance: the cities are the vertices, the distances the
-// edge weights. Complete and undirected, as the subject assumes, and stored
-// as an adjacency matrix (Graph/AdjacencyMatrix.h). The method set follows
-// our TP4 graphs (C++/TP4-oop-graphs/solution, AdjacenceMatrixWeightedGraph),
-// without the abstract base class: this project has one kind of graph.
+// edge weights. Complete and undirected, as the subject assumes, so the edge
+// questions are answered here once for every storage (our TP4's Graph and
+// CompleteGraph, C++/TP4-oop-graphs/solution, merged into one class since
+// this project has no other kind of graph). What varies is where the weights
+// come from, and that is left to the derived classes in Graph/:
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from the
-// placeholder notes of 2026-10-05 and TP4.
+//   MatrixGraph       explicit weights, n(n+1)/2 ints      O(n^2) space, 1 read
+//   CoordinatesGraph  one City per vertex, distance        O(n) space, 1 formula
+//                     computed on demand                   per read
+//   SubgraphView      a subset of another graph's          O(k) space, 1 read
+//                     vertices, renumbered 0 .. k-1        of the parent
+//
+// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from TP4.
 
 #pragma once
 
-#include "DataStructures/Graph/AdjacencyMatrix.h"
 #include "DataStructures/Subset.h"
 
 #include <vector>
 
+class SubgraphView;
+
 class Graph {
 public:
-    // A graph of `vertexCount` vertices and no edge: every weight 0.
-    explicit Graph(int vertexCount);
+    // Virtual so that a derived graph destroyed through a Graph pointer runs
+    // its own destructor.
+    virtual ~Graph() = default;
 
-    // The number of vertices.
-    int size() const;
+    // The number of vertices, n.
+    virtual int size() const = 0;
 
-    // The number of edges: pairs {i, j}, i < j, with a weight > 0.
-    //   count = 0; for i < j: if weight(i, j) > 0: count++
+    // The weight of the edge {i, j}; 0 when i == j. Throws std::invalid_argument
+    // when i or j is not a vertex. Each storage answers it its own way.
+    virtual int weight(int i, int j) const = 0;
+
+    // The number of edges of a complete graph: n (n - 1) / 2.
     int edgeCount() const;
 
-    // Whether vertex `i` is one of 0 .. size()-1.
+    // Whether i is one of 0 .. n-1.
     bool hasVertex(int i) const;
 
-    // True if i and j are joined: different, and of positive weight.
-    //   check both vertices (std::invalid_argument otherwise)
-    //   return i != j and weight(i, j) > 0
+    // True if i and j are joined: in a complete graph, when they differ.
+    //   check both vertices; return i != j
     bool edgeExists(int i, int j) const;
 
-    // The vertices joined to i, in increasing order.
-    //   for j in 0 .. n-1: if edgeExists(i, j): append j
+    // Every vertex but i, in increasing order.
+    //   check i; for j in 0 .. n-1: if j != i: append j
     std::vector<int> neighbours(int i) const;
 
-    // The weight of the edge {i, j}, 0 when there is none or i == j.
-    //   check both vertices, then read the matrix
-    int weight(int i, int j) const;
+    // The subgraph on the vertices of `vertices`, renumbered 0, 1, ... in
+    // increasing order of the original numbers. A view: it reads this graph
+    // and copies no weight, so it must not outlive this graph.
+    //   return SubgraphView(*this, vertices)
+    SubgraphView inducedSubgraph(const subset::Subset& vertices) const;
 
-    // Sets the weight of {i, j} in both directions; 0 removes the edge.
-    //   check both vertices and weight >= 0 (std::invalid_argument otherwise)
-    //   write the matrix
-    void setWeight(int i, int j, int weight);
-
-    // True when every pair of distinct vertices is joined, which every
-    // instance of the subject satisfies and the solvers rely on.
-    //   return edgeCount() == n (n - 1) / 2
-    bool isComplete() const;
-
-    // The subgraph on the vertices of `vertices`, renumbered 0, 1, ... in the
-    // increasing order of the original numbers. Used by the heuristic that
-    //   kept = the elements of `vertices`, increasing (its iterator gives them so)
-    //   sub = Graph(kept.size())
-    //   for a < b in 0 .. kept.size()-1: sub.setWeight(a, b, weight(kept[a], kept[b]))
-    //   return sub
-    Graph inducedSubgraph(const subset::Subset& vertices) const;
-
-    // The storage, for code that wants the whole matrix at once.
-    const AdjacencyMatrix& adjacencyMatrix() const;
-
-private:
+protected:
     // Throws std::invalid_argument naming `where` when i is not a vertex.
+    // Shared so every storage refuses bad vertices alike.
     void checkVertex(int i, const char* where) const;
-
-    AdjacencyMatrix weights;
 };
