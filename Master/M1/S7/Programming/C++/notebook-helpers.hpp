@@ -86,6 +86,25 @@ void show(const std::string& path, const std::string& first = "", const std::str
     xcpp::display(Source{language_of(path), selected});
 }
 
+// Declared below; load_solution_library() runs the build through it.
+void run(const std::string& command);
+
+// Compile ../solution/src/*.cpp into one shared library and load it into the
+// kernel, so the cells can #include the headers of ../solution/include/ and
+// call the real code. Prints "library loaded", or the compiler's errors.
+//
+// A small unit without virtual methods can also be loaded by including its
+// source, `#include "../solution/src/x.cpp"`. A class with virtual methods
+// cannot: the kernel re-emits its vtable and typeinfo in every cell that uses
+// the class and stops on "duplicate definition of symbol _ZTV...". With the
+// definitions in a library, the cells only refer to them.
+void load_solution_library() {
+    run("mkdir -p ../solution/build/notebook && g++ -std=c++20 -g -fPIC -shared"
+        " -I../solution/include ../solution/src/*.cpp -o ../solution/build/notebook/libsolution.so");
+    bool loaded = Cpp::LoadLibrary("../solution/build/notebook/libsolution.so", false);
+    std::cout << (loaded ? "library loaded" : "the library could not be loaded") << std::endl;
+}
+
 // Run a shell command and print what it writes, standard error included, as
 // the "!" magic does in a Python notebook. A non-zero exit status is printed
 // on its own line, so a failing build or test is visible in the output. The
