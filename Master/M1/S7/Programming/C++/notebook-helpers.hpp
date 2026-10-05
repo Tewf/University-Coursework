@@ -56,10 +56,12 @@ size_t indentation(const std::string& line) {
 
 // Display a file of ../solution/, or only the lines of it from the first one
 // containing `first` to the one containing `last` (to the end of the file
-// when `last` is empty or never found). Among the lines containing `last`,
-// the first one indented no deeper than the `first` line wins, so
-// show("x.cpp", "int f(", "}") ends at f's own closing brace and not at the
-// brace of an `if` inside it; when no such line exists, the first one
+// when `last` is empty or never found). `last` is looked for from the line
+// after the first one, so a comment holding a brace does not end the display
+// it opens; show(path, marker, marker) shows that one line. Among the lines
+// containing `last`, the first one indented no deeper than the `first` line
+// wins, so show("x.cpp", "int f(", "}") ends at f's own closing brace and not
+// at the brace of an `if` inside it; when no such line exists, the first one
 // containing `last` is taken, so a marker inside the block works too. The
 // notebook never holds a copy of the code: this reads it from the solution
 // as it is.
@@ -84,7 +86,11 @@ void show(const std::string& path, const std::string& first = "", const std::str
             continue;
         }
         lines.push_back(line);
-        bool holds_last = !last.empty() && line.find(last) != std::string::npos;
+        if (lines.size() == 1 && last == first) {
+            end_at_same_depth = 0;  // the one line asked for
+            break;
+        }
+        bool holds_last = !last.empty() && line.find(last) != std::string::npos && lines.size() > 1;
         if (holds_last && end_anywhere == std::string::npos) {
             end_anywhere = lines.size() - 1;
         }
