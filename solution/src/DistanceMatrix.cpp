@@ -3,7 +3,7 @@
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
 // first draft of the reader; flat storage added on 2026-10-04.
 
-#include "DistanceMatrix.h"
+#include "DataStructures/Graph/DistanceMatrix.h"
 
 DistanceMatrix::DistanceMatrix(int cityCount) {
     numberOfCities = cityCount;
