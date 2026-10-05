@@ -7,11 +7,16 @@
 // and then shows the code of ../solution/ with show(), includes its headers and
 // sources to call them, and runs the built programs with run().
 //
-// Two things the kernel settles, found by trial on xeus-cpp 0.10:
+// What the kernel settles, found by trial on xeus-cpp 0.10:
 // - the value of a trailing expression (a cell ending in `x`) is not shown, so
 //   every result goes through std::cout;
 // - Cpp::AddIncludePath takes effect only for the cells after the one that
-//   calls it, so it gets a cell of its own.
+//   calls it, so it gets a cell of its own;
+// - a variable defined in a cell is a global: a lambda uses it directly and
+//   must not capture it;
+// - a cell meant to fail (a call the compiler must refuse) stays simple: a
+//   cell that fails after instantiating new templates leaves them
+//   half-emitted, and every later cell that needs them fails too.
 #pragma once
 
 #include <cstdio>
