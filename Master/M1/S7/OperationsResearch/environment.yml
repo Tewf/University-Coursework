@@ -3,6 +3,8 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
+  # The explained notebooks run on this env's kernel.
+  - ipykernel
   - pip
   - pip:
       - pychoco
