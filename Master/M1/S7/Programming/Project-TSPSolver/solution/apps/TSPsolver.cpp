@@ -1,33 +1,72 @@
-// The TSPsolver program: reads one instance and reports what it read.
+// The TSPsolver program, as the subject specifies it (section 2.1):
 //
-//     TSPsolver INSTANCE.tsp
+//     TSPsolver <instance_path> <output_path> [-m <method>]
 //
-// No solving method exists yet, so for now it only proves the reader runs on
-// a real file: it prints the number of cities and the distance from the first
-// city to the second. The output path and the method flag the subject asks
-// for come with the first solver.
+// Reads the instance, solves it with the method named by -m (or the default,
+// SolvingMethods.h), writes the tour to the output file in TOUR format, and
+// prints the method and the tour length. Exit status 1, with the reason on
+// stderr, when the arguments, the instance or the method are not usable.
 //
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-10-04.
+// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from the
+// reader-only main of 2026-10-04.
 
 #include "InstanceReaderWriter/InstanceReader.h"
+#include "InstanceReaderWriter/TourWriter.h"
+#include "SolvingMethods.h"
 
 #include <exception>
+#include <filesystem>
 #include <iostream>
+#include <string>
+#include <vector>
 
-int main(int argumentCount, char* arguments[]) {
-    if (argumentCount != 2) {
-        std::cerr << "usage: " << arguments[0] << " INSTANCE.tsp\n";
-        return 1;
-    }
+namespace {
 
-    try {
-        DistanceMatrix matrix = readDistanceMatrix(arguments[1]);
-        std::cout << arguments[1] << ": " << matrix.cityCount() << " cities\n";
-        if (matrix.cityCount() >= 2) {
-            std::cout << "distance(0, 1) = " << matrix.distance(0, 1) << "\n";
+// What the command line asked for.
+struct Arguments {
+    std::string instancePath;
+    std::string outputPath;
+    std::string methodName = defaultSolvingMethodName;
+};
+
+// Parses the two positional arguments and the optional -m, in any order.
+// Throws std::invalid_argument with the usage line on anything else.
+Arguments parseArguments(const std::vector<std::string>& words) {
+    const std::string usage = "usage: TSPsolver <instance_path> <output_path> [-m <method>]";
+    Arguments arguments;
+    std::vector<std::string> positional;
+    for (std::size_t i = 0; i < words.size(); i++) {
+        if (words[i] == "-m") {
+            if (i + 1 >= words.size()) {
+                throw std::invalid_argument("-m needs a method name\n" + usage);
+            }
+            arguments.methodName = words[++i];
+        } else {
+            positional.push_back(words[i]);
         }
+    }
+    if (positional.size() != 2) {
+        throw std::invalid_argument(usage);
+    }
+    arguments.instancePath = positional[0];
+    arguments.outputPath = positional[1];
+    return arguments;
+}
+
+} // namespace
+
+int main(int argumentCount, char* argumentValues[]) {
+    try {
+        Arguments arguments =
+            parseArguments(std::vector<std::string>(argumentValues + 1, argumentValues + argumentCount));
+        SolvingMethod solve = solvingMethodNamed(arguments.methodName);
+        DistanceMatrix distances = readDistanceMatrix(arguments.instancePath);
+        Tour tour = solve(distances);
+        writeTour(tour, arguments.outputPath, std::filesystem::path(arguments.outputPath).filename().string());
+        std::cout << arguments.methodName << ": " << distances.cityCount() << " cities, tour length "
+                  << tourLength(tour, distances) << ", written to " << arguments.outputPath << "\n";
     } catch (const std::exception& error) {
-        std::cerr << arguments[1] << ": " << error.what() << "\n";
+        std::cerr << "TSPsolver: " << error.what() << "\n";
         return 1;
     }
     return 0;
