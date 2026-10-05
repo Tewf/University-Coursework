@@ -15,7 +15,7 @@ library(IRdisplay)
 # chunk, its header line, and the lines of code between the fences.
 read_rmd <- function(path) {
     lines <- readLines(path, warn = FALSE)
-    opens <- grep("^```\\{r", lines)
+    opens <- grep("^``` ?\\{r", lines)  # the handouts write both ```{r} and ``` {r}
     chunks <- lapply(opens, function(open) {
         close <- open + which(lines[(open + 1):length(lines)] == "```")[1]
         list(header = lines[open], code = lines[(open + 1):(close - 1)], open = open, close = close)
