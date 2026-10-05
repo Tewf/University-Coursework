@@ -9,7 +9,7 @@
 //
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-10-04.
 
-#include "InstanceReader.h"
+#include "InstanceReaderWriter/InstanceReader.h"
 
 #include <exception>
 #include <iostream>

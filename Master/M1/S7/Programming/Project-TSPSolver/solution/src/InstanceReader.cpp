@@ -3,7 +3,7 @@
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
 // first draft of the reader.
 
-#include "InstanceReader.h"
+#include "InstanceReaderWriter/InstanceReader.h"
 
 #include "DistanceFunctions.h"
 
