@@ -1,4 +1,4 @@
-// Reading a TSPLIB instance (.tsp) into a Graph.
+// Reading a TSPLIB instance (.tsp) into a DistanceMatrix.
 //
 // The format is TSPLIB 95 (handout/tsplib95.pdf, section 1). A file is a
 // specification part of `KEYWORD : VALUE` lines, the space before the colon
@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include "DataStructures/Graph.h"
+#include "DataStructures/DistanceMatrix.h"
 
 #include <string>
 
@@ -27,4 +27,4 @@
 // Throws std::runtime_error when the file cannot be opened, when its format
 // is not one of the two above, or when its data part is shorter than
 // DIMENSION says.
-Graph ReadGraph(const std::string& instancePath);
+DistanceMatrix readDistanceMatrix(const std::string& instancePath);
