@@ -13,15 +13,29 @@
 
 #pragma once
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
 // `tour` after 2-opt: a tour no longer than `tour`, over the same cities, in
 // which no two edges can be exchanged for a shorter pair. `tour` must visit
-// every city of `distances` once. Terminates because every exchange strictly
-// shortens the tour and lengths are integers.
-Tour improveWithTwoOpt(Tour tour, const DistanceMatrix& distances);
+// every city of `graph` once. Terminates: every exchange shortens an integer
+// length by at least 1.
+//   order = tour.order() as a vector; n = its size; city(i) = order[i mod n]
+//   improved = true
+//   while improved:
+//     improved = false
+//     for i in 0 .. n-3, for j in i+2 .. n-1, skipping j == n-1 when i == 0
+//     (those two edges share city 0; the exchange would be void):
+//       a = city(i), b = city(i+1), c = city(j), d = city(j+1)
+//       delta = w(a,c) + w(b,d) - w(a,b) - w(c,d)
+//       if delta < 0: std::reverse(order, from i+1 to j inclusive);
+//                     improved = true      // edges (a,b),(c,d) -> (a,c),(b,d)
+//   return Tour(order)
+// First improvement rather than best improvement: simpler, and Johnson and
+// McGeoch report no quality difference worth the extra scan.
+Tour improveWithTwoOpt(Tour tour, const Graph& graph);
 
 // 2-opt applied to the nearest-neighbour tour from city 0: the SolvingMethod
-// signature, and the method meant to run on the instances Held-Karp cannot.
-Tour solveTwoOpt(const DistanceMatrix& distances);
+// signature, and the method meant to run where Held-Karp cannot.
+//   return improveWithTwoOpt(solveNearestNeighbourFrom(graph, 0), graph)
+Tour solveTwoOpt(const Graph& graph);

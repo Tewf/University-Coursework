@@ -27,11 +27,11 @@ TEST(InstanceReader, ReadsALowerDiagonalRowMatrix) {
                                                             "0 5 0\n"
                                                             "8 4 0\n"
                                                             "EOF\n");
-    const DistanceMatrix matrix = readDistanceMatrix(path);
-    EXPECT_EQ(matrix.cityCount(), 3);
-    EXPECT_EQ(matrix.distance(0, 1), 5);
-    EXPECT_EQ(matrix.distance(2, 0), 8);
-    EXPECT_EQ(matrix.distance(1, 2), 4);
+    const Graph graph = readGraph(path);
+    EXPECT_EQ(graph.size(), 3);
+    EXPECT_EQ(graph.weight(0, 1), 5);
+    EXPECT_EQ(graph.weight(2, 0), 8);
+    EXPECT_EQ(graph.weight(1, 2), 4);
 }
 
 TEST(InstanceReader, ComputesEuclideanDistancesFromCoordinates) {
@@ -44,19 +44,19 @@ TEST(InstanceReader, ComputesEuclideanDistancesFromCoordinates) {
                                                             "2 3 4\n"
                                                             "3 0 4\n"
                                                             "EOF\n");
-    const DistanceMatrix matrix = readDistanceMatrix(path);
-    EXPECT_EQ(matrix.distance(0, 1), 5);
-    EXPECT_EQ(matrix.distance(0, 2), 4);
-    EXPECT_EQ(matrix.distance(1, 2), 3);
-    EXPECT_EQ(matrix.distance(2, 2), 0);
+    const Graph graph = readGraph(path);
+    EXPECT_EQ(graph.weight(0, 1), 5);
+    EXPECT_EQ(graph.weight(0, 2), 4);
+    EXPECT_EQ(graph.weight(1, 2), 3);
+    EXPECT_EQ(graph.weight(2, 2), 0);
 }
 
 TEST(InstanceReader, RejectsMissingFilesAndShortData) {
-    EXPECT_THROW(readDistanceMatrix("/nonexistent/instance.tsp"), std::runtime_error);
+    EXPECT_THROW(readGraph("/nonexistent/instance.tsp"), std::runtime_error);
     const std::string path = temporaryInstance("short.tsp", "DIMENSION: 3\n"
                                                             "EDGE_WEIGHT_FORMAT: LOWER_DIAG_ROW\n"
                                                             "EDGE_WEIGHT_SECTION\n"
                                                             "0 5 0\n"
                                                             "EOF\n");
-    EXPECT_THROW(readDistanceMatrix(path), std::runtime_error);
+    EXPECT_THROW(readGraph(path), std::runtime_error);
 }

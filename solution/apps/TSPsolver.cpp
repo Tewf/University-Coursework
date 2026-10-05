@@ -60,11 +60,11 @@ int main(int argumentCount, char* argumentValues[]) {
         Arguments arguments =
             parseArguments(std::vector<std::string>(argumentValues + 1, argumentValues + argumentCount));
         SolvingMethod solve = solvingMethodNamed(arguments.methodName);
-        DistanceMatrix distances = readDistanceMatrix(arguments.instancePath);
-        Tour tour = solve(distances);
+        Graph graph = readGraph(arguments.instancePath);
+        Tour tour = solve(graph);
         writeTour(tour, arguments.outputPath, std::filesystem::path(arguments.outputPath).filename().string());
-        std::cout << arguments.methodName << ": " << distances.cityCount() << " cities, tour length "
-                  << tourLength(tour, distances) << ", written to " << arguments.outputPath << "\n";
+        std::cout << arguments.methodName << ": " << graph.size() << " cities, tour length "
+                  << tour.length(graph) << ", written to " << arguments.outputPath << "\n";
     } catch (const std::exception& error) {
         std::cerr << "TSPsolver: " << error.what() << "\n";
         return 1;

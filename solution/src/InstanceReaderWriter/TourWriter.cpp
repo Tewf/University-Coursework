@@ -14,9 +14,9 @@ void writeTour(const Tour& tour, const std::string& outputPath, const std::strin
     }
     file << "NAME : " << name << "\n";
     file << "TYPE : TOUR\n";
-    file << "DIMENSION : " << tour.order.size() << "\n";
+    file << "DIMENSION : " << tour.order().size() << "\n";
     file << "TOUR_SECTION\n";
-    for (int city : tour.order) {
+    for (int city : tour.order()) {
         file << city + 1 << "\n";
     }
     file << "-1\n";

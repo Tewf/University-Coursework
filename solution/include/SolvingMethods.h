@@ -12,7 +12,7 @@
 
 #pragma once
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 #include "SolvingMethods/Exact/HeldKarp.h"
 #include "SolvingMethods/Heuristics/NearestNeighbour.h"
@@ -22,11 +22,11 @@
 #include <string>
 #include <vector>
 
-// Every solving method takes the distances of an instance and returns a tour
-// that visits each of its cities exactly once (visitsEveryCityOnce). A method
-// that cannot handle the instance throws std::invalid_argument saying why;
-// one not implemented yet throws std::logic_error.
-using SolvingMethod = Tour (*)(const DistanceMatrix& distances);
+// Every solving method takes the graph of an instance and returns a tour
+// that visits each of its cities exactly once (Tour::visitsEveryCityOnce). A
+// method that cannot handle the instance throws std::invalid_argument saying
+// why; one not implemented yet throws std::logic_error.
+using SolvingMethod = Tour (*)(const Graph& graph);
 
 // The method TSPsolver runs when -m is not given. PROVISIONAL: "trivial" until
 // a heuristic that scales to the largest instances is in place.
@@ -34,8 +34,10 @@ inline const std::string defaultSolvingMethodName = "trivial";
 
 // The names -m accepts, in the order of the table in src/SolvingMethods.cpp;
 // "trivial" and "held-karp" are the two the subject requires.
+//   for each row of the table: append its name
 std::vector<std::string> solvingMethodNames();
 
-// The method called `name`. Throws std::invalid_argument, listing the known
-// names, when `name` is not one of solvingMethodNames().
+// The method called `name`.
+//   for each row of the table: if its name == name: return its function
+//   otherwise: std::invalid_argument listing solvingMethodNames()
 SolvingMethod solvingMethodNamed(const std::string& name);
