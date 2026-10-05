@@ -5,11 +5,14 @@
 // first draft of the reader.
 
 #include "InstanceReaderWriter/InstanceReader.h"
+#include "DataStructures/Graph/CoordinatesGraph.h"
+#include "DataStructures/Graph/MatrixGraph.h"
 
 #include "DistanceFunctions.h"
 
 #include <algorithm>
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <vector>
@@ -17,8 +20,8 @@
 // Reads the weights of a LOWER_DIAG_ROW section: row 0 has 1 number, row 1
 // has 2, and so on. Line breaks fall anywhere, so the numbers are read one
 // at a time with >>, which skips them, and simply placed in reading order.
-Graph readLowerDiagonalRows(std::ifstream& file, int cityCount) {
-    Graph graph(cityCount);
+std::unique_ptr<MatrixGraph> readLowerDiagonalRows(std::ifstream& file, int cityCount) {
+    auto graph = std::make_unique<MatrixGraph>(cityCount);
     for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column <= row; column++) {
             int weight = 0;
@@ -26,7 +29,7 @@ Graph readLowerDiagonalRows(std::ifstream& file, int cityCount) {
                 throw std::runtime_error(
                     "EDGE_WEIGHT_SECTION has fewer weights than DIMENSION needs");
             }
-            graph.setWeight(row, column, weight);
+            graph->setWeight(row, column, weight);
         }
     }
     return graph;
@@ -47,20 +50,7 @@ std::vector<City> readCities(std::ifstream& file, int cityCount) {
     return cities;
 }
 
-// Fills the weights from coordinates, pairs of distinct cities only: the GEO
-// formula would give 1 kilometre from a city to itself, and Graph keeps 0.
-Graph computeDistances(const std::vector<City>& cities, const std::string& weightType) {
-    int cityCount = static_cast<int>(cities.size());
-    Graph graph(cityCount);
-    for (int row = 0; row < cityCount; row++) {
-        for (int column = 0; column < row; column++) {
-            graph.setWeight(row, column, distanceForWeightType(cities[row], cities[column], weightType));
-        }
-    }
-    return graph;
-}
-
-Graph readGraph(const std::string& instancePath) {
+std::unique_ptr<Graph> readGraph(const std::string& instancePath) {
     std::ifstream file(instancePath);
     if (!file) {
         throw std::runtime_error("cannot open " + instancePath);
@@ -102,8 +92,8 @@ Graph readGraph(const std::string& instancePath) {
         return readLowerDiagonalRows(file, cityCount);
     }
     if (dataSection == "NODE_COORD_SECTION") {
-        std::vector<City> cities = readCities(file, cityCount);
-        return computeDistances(cities, weightType);
+        return std::make_unique<CoordinatesGraph>(readCities(file, cityCount),
+                                                  distanceFunctionForWeightType(weightType));
     }
     throw std::runtime_error("no NODE_COORD_SECTION or EDGE_WEIGHT_SECTION in " + instancePath);
 }
