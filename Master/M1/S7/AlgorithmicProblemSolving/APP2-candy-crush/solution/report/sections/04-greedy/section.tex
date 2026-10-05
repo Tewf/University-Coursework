@@ -1,17 +1,18 @@
 % Section 4: the first attempt, a greedy rule -- why it fails, how often, and a
 % proof that it never sells less than half the optimum, which is tight.
-\section{The first attempt: greedy}
+\section{A greedy heuristic}
 \label{sec:greedy}
 
-Scan left to right, drop leading \texttt0s, and sell the current piece as soon
-as the next segment would make it unsellable:
+Our initial approach was a single left-to-right scan that discards leading sour
+segments and closes the current piece as soon as the next segment would make it
+unsellable.
 
 \begin{algorithm}[H]
-\caption{Greedy.}
+\caption{Greedy heuristic.}
 \label{alg:greedy}
 $\mathit{total}\leftarrow0$;\ $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
 \For{$i\leftarrow1$ \KwTo $N$}{
-  \lIf(\tcp*[f]{drop a leading \texttt0}){$\stick[i]=0$ \textbf{and} $\ones=0$}{%
+  \lIf(\tcp*[f]{discard a leading \texttt0}){$\stick[i]=0$ \textbf{and} $\ones=0$}{%
     $\zeros\leftarrow0$; \textbf{continue}}
   \lIf{$\stick[i]=1$}{$\ones\leftarrow\ones+1$}
   \lElse{$\zeros\leftarrow\zeros+1$}
@@ -23,16 +24,17 @@ $\mathit{total}\leftarrow0$;\ $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
 \Return $\mathit{total}$\;
 \end{algorithm}
 
-It is $\Theta(N)$ time, $O(1)$ space, and wrong: a cut is final and it only
-looks one segment ahead, so the problem has no \keyterm{greedy-choice
-property}. On \texttt{101} it sells $2$ instead of $3$; on the samples $7$ and
-$12$ instead of $9$ and $13$; on the running example $8$ instead of $10$
-(Figure~\ref{fig:greedy}).
+The heuristic runs in $\Theta(N)$ time and $O(1)$ space but is not optimal:
+its decisions are irrevocable and based on a one-segment look-ahead, so the
+problem lacks the \keyterm{greedy-choice property}. Counter-examples include
+\texttt{101} (value $2$ instead of $3$), the two reference instances ($7$ and
+$12$ instead of $9$ and $13$), and the running example ($8$ instead of $10$,
+Figure~\ref{fig:greedy}).
 
 \input{figure-greedy-against-optimum.tex}
 
-Against the dynamic program, on every stick of a given length and on $10\,000$
-random sticks of length $200$:
+We compared the heuristic with the exact algorithm on all instances of each
+length up to $16$ and on $10\,000$ uniformly random instances of length $200$:
 
 \begin{center}
 \small
@@ -40,23 +42,25 @@ random sticks of length $200$:
   \toprule
   $N$ & $4$ & $8$ & $12$ & $16$ & $200$ (random) \\
   \midrule
-  greedy wrong & $31\%$ & $62\%$ & $75\%$ & $82\%$ & $97\%$ \\
-  worst greedy\,/\,optimum & $2/3$ & $4/7$ & $6/11$ & $8/15$ & $0.77$ (mean $0.93$) \\
+  suboptimal instances & $31\%$ & $62\%$ & $75\%$ & $82\%$ & $97\%$ \\
+  worst ratio greedy\,/\,optimum & $2/3$ & $4/7$ & $6/11$ & $8/15$ & $0.77$ (mean $0.93$) \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{proposition}[Greedy is a tight $\tfrac12$-approximation]
+\begin{proposition}[Approximation ratio]
 \label{prop:half}
-$\OPT\le2\cdot\mathit{greedy}$ on every stick, and the factor $2$ is reached
-in the limit.
+For every instance, $\OPT\le2\cdot\mathit{greedy}$, and the ratio $\tfrac12$ is
+asymptotically tight.
 \end{proposition}
 
 \begin{proof}
-Within a greedy piece the balance never drops below $1$ (a \texttt0 at balance
-$1$ closes the piece first), so greedy sells every one of the $k$ sweet
-segments: $\mathit{greedy}\ge k$. A sold piece of length $L$ with $s$ sweet
-segments has $L\le2s-1$, so $\OPT\le2k$. On $\texttt1(\texttt{01})^m$,
-$\OPT=2m+1$ (the whole stick) and greedy sells each \texttt1 alone, $m+1$: the
-ratio tends to $\tfrac12$, exactly the worst cases measured.
+Within a greedy piece the balance never falls below $1$, since a \texttt0
+encountered at balance $1$ closes the piece beforehand; hence every one of the
+$k$ sweet segments is sold and $\mathit{greedy}\ge k$. A sellable piece of
+length $L$ containing $s$ sweet segments satisfies $L\le2s-1$, so
+$\OPT\le2k$. For tightness, on $\texttt1(\texttt{01})^m$ the whole stick is
+sellable, so $\OPT=2m+1$, whereas the heuristic sells each \texttt1 separately,
+so $\mathit{greedy}=m+1$; the ratio $(m+1)/(2m+1)$ tends to $\tfrac12$ and
+coincides with the worst cases observed above.
 \end{proof}

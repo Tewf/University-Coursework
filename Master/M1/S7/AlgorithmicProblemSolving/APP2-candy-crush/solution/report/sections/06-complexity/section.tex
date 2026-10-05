@@ -1,48 +1,54 @@
 % Section 6: the proofs of the complexities claimed in the comparison, and the
 % lower bound that every exact algorithm must meet.
-\section{Proof of the complexities}
+\section{Complexity analysis}
 \label{sec:complexity}
 
-In the RAM model, where arithmetic, comparisons and array accesses cost $O(1)$:
+We work in the RAM model, in which arithmetic operations, comparisons and array
+accesses take constant time.
 
 \begin{proposition}
 \label{prop:quadratic}
 Algorithm~\ref{alg:bottom-up} runs in $\Theta(N^2)$ time and $\Theta(N)$
-space on every stick.
+space on every instance of length $N$.
 \end{proposition}
 
 \begin{proof}
-For each $i$ the inner loop runs $i$ times with $O(1)$ work, so exactly
-$\sum_{i=1}^{N}i=N(N+1)/2$ iterations whatever the segments: best, worst and
-average case coincide. \textsc{RecoverCuts} is $O(N)$ since $\mathit{cut}[i]<i$.
-Memory is $\dpv$ and $\mathit{cut}$, $N+1$ integers each.
+For each $i$, the inner loop performs $i$ iterations of constant cost, giving
+exactly $\sum_{i=1}^{N}i=N(N+1)/2$ iterations independently of the input; the
+best, worst and average cases therefore coincide. \textsc{RecoverCuts} runs in
+$O(N)$ because $\mathit{cut}[i]<i$. The arrays $\dpv$ and $\mathit{cut}$ hold
+$N+1$ integers each.
 \end{proof}
 
-The benchmark counts exactly $20\,100$ iterations at $N=200$, and doubling $N$
-from $400$ to $800$ to $1600$ multiplies the time by $5.0$ then $4.1$, the
-slope $2$ of Figure~\ref{fig:growth}. The memoized version evaluates each
-$\dpv[i]$ once with $i$ sub-calls: $1+N(N+1)/2$ calls, also $\Theta(N^2)$ time
-and $\Theta(N)$ space including the stack.
+Empirically, the iteration count equals $20\,100$ for $N=200$, and doubling $N$
+from $400$ to $800$ and then to $1600$ multiplies the running time by $5.0$ and
+$4.1$, consistent with the slope of $2$ in Figure~\ref{fig:growth}. The
+memoized variant evaluates each $\dpv[i]$ once with $i$ recursive calls, hence
+$1+N(N+1)/2$ calls, also in $\Theta(N^2)$ time and $\Theta(N)$ space including
+the call stack.
 
-\paragraph{The exponential methods.} The plain recursion makes $2^N$ calls
-(Proposition~\ref{prop:explode}), and \textsc{Solve}$(j)$ runs $2^{N-1-j}$
-times with $j$ loop steps each, so its total work is
-$N+\sum_{j<N}j\,2^{N-1-j}\le N+2^N$: $\Theta(2^N)$. Exhaustive search spends
-$\Theta(N)$ on each of $2^{N-1}$ cuttings: $\Theta(N\,2^N)$. Measured from
-$N=20$ to $22$: $\times4.1$ and $\times4.5$, against $4$ and $4.4$ predicted.
+\paragraph{Exponential methods.} The naive recursion performs $2^N$ calls
+(Proposition~\ref{prop:explode}), and \textsc{Solve}$(j)$, executed
+$2^{N-1-j}$ times, performs $j$ loop iterations each time. The total work is
+therefore $N+\sum_{j<N}j\,2^{N-1-j}\le N+2^N$, that is $\Theta(2^N)$, using
+$\sum_{j\ge0}j/2^j=2$. Exhaustive enumeration spends $\Theta(N)$ on each of
+the $2^{N-1}$ partitions, hence $\Theta(N\,2^N)$. From $N=20$ to $N=22$ the
+measured times grow by factors of $4.1$ and $4.5$, against $4$ and $4.4$
+predicted.
 
-\begin{proposition}
+\begin{proposition}[Lower bound]
 \label{prop:lower}
-Every exact algorithm takes $\Omega(N)$ time.
+Every exact algorithm requires $\Omega(N)$ time.
 \end{proposition}
 
 \begin{proof}
-If segment $k$ of $\texttt0^N$ is never read, the answer cannot tell that stick
-(worth $0$) from the one where only segment $k$ is \texttt1 (worth $1$).
+If an algorithm does not read segment $k$ of the instance $\texttt0^N$, it
+cannot distinguish it from the instance in which only segment $k$ is
+\texttt1; the optimal values, $0$ and $1$, differ.
 \end{proof}
 
 \begin{keypoint}
-The table is $\Theta(N^2)$, at most $M\cdot20\,100$ steps for $M$ sticks,
-against a lower bound of $\Omega(N)$, which Section~\ref{sec:conclusion}
-reaches.
+The bottom-up algorithm runs in $\Theta(N^2)$ time, that is at most
+$M\cdot20\,100$ iterations for $M$ sticks, against a lower bound of
+$\Omega(N)$; Section~\ref{sec:conclusion} closes this gap.
 \end{keypoint}

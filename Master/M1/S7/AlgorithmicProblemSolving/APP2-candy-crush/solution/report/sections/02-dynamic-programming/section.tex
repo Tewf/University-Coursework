@@ -1,14 +1,18 @@
 % Section 2: the solution -- the Bellman equation on prefixes, filled
 % iteratively, proved optimal, and the cuts read back from the table.
-\section{The iterative solution: dynamic programming}
+\section{Dynamic programming: the iterative solution}
 \label{sec:dp}
 
-Let $\dpv[i]$ be the greatest length sellable from the prefix $\piece{1}{i}$,
-a stick of the same nature; the answer is $\dpv[N]$. By Bellman's principle of
-optimality, condition on the \emph{last piece} $\piece{j+1}{i}$ of an optimal
-cutting: it is unsold, or it sells ($P[i]>P[j]$) and adds $i-j$; either way
-the rest is an optimal cutting of $\piece{1}{j}$. This is the
-\keyterm{Bellman equation}:
+\paragraph{Sub-problems.} For $0\le i\le N$, let $\dpv[i]$ denote the maximum
+sellable length of the prefix $\piece{1}{i}$. Each prefix is an instance of the
+same problem, and the quantity sought is $\dpv[N]$.
+
+\paragraph{Recurrence.} By Bellman's principle of optimality, we condition on
+the \emph{last piece} $\piece{j+1}{i}$ of an optimal partition of
+$\piece{1}{i}$. Either this piece is not sold, or it is sold, which requires
+$P[i]>P[j]$ and contributes $i-j$; in both cases the remaining pieces must form
+an optimal partition of $\piece{1}{j}$. This yields the \keyterm{Bellman
+equation}:
 
 \begin{keypoint}
 \vspace{-6pt}
@@ -20,15 +24,17 @@ the rest is an optimal cutting of $\piece{1}{j}$. This is the
 \]
 \end{keypoint}
 
-It is a longest path in the acyclic graph on the borders $0..N$, with an arc
-$j\to i$ of weight $i-j$ per sellable piece and of weight $0$ from $i-1$ to
-$i$; the borders are already in topological order, so one left-to-right pass
-fills the table (Algorithm~\ref{alg:bottom-up}). Walking $j$ downwards grows
-the last piece one segment at a time, so its counts update in $O(1)$. An
-unsold piece contributes $\dpv[j]\le\dpv[i-1]$, which covers the first term.
+Equivalently, $\dpv[i]$ is the weight of a longest path from $0$ to $i$ in the
+directed acyclic graph whose vertices are the borders $0,\dots,N$, with an arc
+$j\to i$ of weight $i-j$ for every sellable piece and an arc $i-1\to i$ of
+weight $0$. As the vertices are indexed in topological order, a single
+left-to-right pass suffices (Algorithm~\ref{alg:bottom-up}). Iterating $j$ in
+decreasing order extends the candidate piece by one segment per step, so its
+counts are maintained in $O(1)$. An unsold candidate contributes
+$\dpv[j]\le\dpv[i-1]$, which subsumes the first term of the maximum.
 
 \begin{algorithm}[H]
-\caption{Iterative (bottom-up) dynamic programming, and the cuts.}
+\caption{Bottom-up dynamic programming and reconstruction of the partition.}
 \label{alg:bottom-up}
 \SetKwFunction{Recover}{RecoverCuts}
 $\dpv[0..N]\leftarrow0$;\ $\mathit{cut}[0..N]\leftarrow0$\;
@@ -54,7 +60,7 @@ $\dpv[0..N]\leftarrow0$;\ $\mathit{cut}[0..N]\leftarrow0$\;
 }
 \end{algorithm}
 
-On the running example:
+\paragraph{Example.} On the instance of Figure~\ref{fig:walk}:
 
 \begin{center}
 \small
@@ -70,25 +76,28 @@ On the running example:
 \end{tabular}
 \end{center}
 
-At $i=10$ the best last piece is \texttt{1100011} ($j=3$); at $i=13$ the
-optimum abandons it for $\dpv[8]+5=10$. That revision is what greedy cannot do
-(Section~\ref{sec:greedy}). The cuts read back are $13\to8\to5\to0$:
-\texttt{10011\,|\,000\,|\,11001}.
+For $i=10$ the optimal last piece is \texttt{1100011} ($j=3$), whereas for
+$i=13$ the optimum discards it in favour of $\dpv[8]+5=10$. Such a revision of
+an earlier decision is precisely what a greedy strategy cannot perform
+(Section~\ref{sec:greedy}). The reconstruction follows $13\to8\to5\to0$ and
+yields the partition \texttt{10011\,|\,000\,|\,11001}.
 
-\begin{proposition}
+\begin{proposition}[Correctness]
 \label{prop:dp-correct}
-$\dpv[i]=\OPT(\piece{1}{i})$ for every $0\le i\le N$.
+For every $0\le i\le N$, $\dpv[i]=\OPT(\piece{1}{i})$.
 \end{proposition}
 
 \begin{proof}
-Strong induction on $i$; $\dpv[0]=0$ is right. ($\le$) Let $\piece{j+1}{i}$
-end an optimal cutting of $\piece{1}{i}$. The rest is a cutting of
-$\piece{1}{j}$, worth at most $\dpv[j]$ by induction. Unsold, the total is at
-most $\dpv[j]\le\dpv[i-1]$ ($\dpv$ is non-decreasing); sold, at most
-$\dpv[j]+i-j$ with $P[i]>P[j]$. Both are terms of the maximum. ($\ge$) Each
-term is the value of a real cutting: an optimal one of the prefix, then the
-last piece.
+By strong induction on $i$; the base case $\dpv[0]=0$ holds. ($\le$) Let
+$\piece{j+1}{i}$ be the last piece of an optimal partition of $\piece{1}{i}$.
+The remaining pieces partition $\piece{1}{j}$, hence are worth at most
+$\dpv[j]$ by the induction hypothesis. If the last piece is unsold, the value is
+at most $\dpv[j]\le\dpv[i-1]$, since $\dpv$ is non-decreasing; if it is sold,
+then $P[i]>P[j]$ and the value is at most $\dpv[j]+i-j$. Both bounds are terms
+of the maximum. ($\ge$) Every term of the maximum is the value of a feasible
+partition, namely an optimal partition of the prefix followed by the last
+piece.
 \end{proof}
 
-Each $\dpv[i]$ reads only $\dpv[j]$, $j<i$, already computed; and
-$\mathit{cut}[i]<i$, so \textsc{RecoverCuts} terminates.
+Each $\dpv[i]$ depends only on values $\dpv[j]$ with $j<i$, which are already
+computed; moreover $\mathit{cut}[i]<i$, so the reconstruction terminates.

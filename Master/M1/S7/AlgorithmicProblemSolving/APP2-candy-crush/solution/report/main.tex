@@ -3,8 +3,8 @@
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{Selling BerLim sticks:\\
-       from a greedy guess to the Bellman equation}
+\title{Maximum Sellable Length of a Candy Stick:\\
+       Greedy, Exhaustive and Dynamic Programming Approaches}
 \author{Siwar Daghar \qquad Riyyan Ahmed \qquad Amine\\
         Mohamed Ali Tewfik Hamlil \qquad Helena Dardha\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
@@ -15,12 +15,15 @@
 \maketitle
 
 \begin{abstract}
-A piece of the stick sells exactly when the prefix balance $P$ ends higher than
-it starts. Conditioning on the last piece gives a Bellman equation on the $N+1$
-prefixes: as a table it is exact, $\Theta(N^2)$ time and $\Theta(N)$ space,
-about a millisecond for $N=200$; as a plain recursion it makes exactly $2^N$
-calls. Greedy is linear, provably within half the optimum, and wrong on $97\%$
-of long random sticks. Every number is measured by \texttt{implementation/}.
+We study the partition of a binary sequence into contiguous segments so as to
+maximise the total length of the segments containing a strict majority of
+ones. Using the prefix balance $P$, a segment is admissible if and only if $P$
+strictly increases across it. Applying the principle of optimality to the last
+segment yields a Bellman equation over the $N+1$ prefixes, whose bottom-up
+evaluation is exact in $\Theta(N^2)$ time and $\Theta(N)$ space, whereas its
+naive recursive evaluation requires exactly $2^N$ calls. We prove that the
+natural greedy heuristic is a $\tfrac12$-approximation and that this ratio is
+tight, and we support every claim with empirical measurements.
 \end{abstract}
 
 \subimport{sections/01-problem/}{section.tex}

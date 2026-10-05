@@ -1,30 +1,40 @@
 % Section 1: the problem, the prefix balance that models it, and the size of
 % the search space.
-\section{The problem}
+\section{Problem statement and modelling}
 \label{sec:problem}
 
-A BerLim stick is a row of $N\le200$ one-centimetre segments, each sweet
-(\texttt1) or sour (\texttt0). We may break it at any border, and a piece sells
-only if it holds \keyterm{strictly more sweet than sour segments}. For each
-stick $\stick[1..N]$ we print the greatest total length that can be sold. The
-samples give $9$ for \texttt{100110001010001} and $13$ for
-\texttt{0010111101100000}.
+A BerLim stick is a sequence $\stick[1..N]\in\{0,1\}^N$, $N\le200$, of
+one-centimetre segments, where \texttt1 denotes a sweet segment and \texttt0 a
+sour one. The stick may be broken at any border between consecutive segments,
+and a piece is \keyterm{sellable} if it contains strictly more sweet than sour
+segments. The objective is to compute the maximum total length of sellable
+pieces over all partitions of the stick. On the two reference instances,
+\texttt{100110001010001} and \texttt{0010111101100000}, the optimal values are
+$9$ and $13$ respectively.
 
 \begin{definition}[Prefix balance]
-$P[0]=0$ and $P[i]=P[i-1]\pm1$ as $\stick[i]$ is \texttt1 or \texttt0: sweet
-minus sour among the first $i$ segments.
+Let $P[0]=0$ and $P[i]=P[i-1]+1$ if $\stick[i]=1$, $P[i]=P[i-1]-1$ otherwise.
+$P[i]$ is the number of sweet minus the number of sour segments in
+$\piece{1}{i}$.
 \end{definition}
 
-The balance of the piece $\piece{j+1}{i}$ is $P[i]-P[j]$, hence:
+Since $\piece{1}{i}$ is the concatenation of $\piece{1}{j}$ and
+$\piece{j+1}{i}$, the balance of the piece $\piece{j+1}{i}$ equals
+$P[i]-P[j]$.
 
 \begin{keypoint}
-$\piece{j+1}{i}$ \keyterm{sells if and only if $P[i]>P[j]$}: after
-$\Theta(N)$ to build $P$, each test is $O(1)$. A sold piece is a stretch of the
-walk $P$ that ends higher than it starts (Figure~\ref{fig:walk}).
+\begin{lemma}
+\label{lem:sellable}
+The piece $\piece{j+1}{i}$ is sellable if and only if $P[i]>P[j]$.
+\end{lemma}
+After a $\Theta(N)$ preprocessing step, sellability is therefore decided in
+$O(1)$. Geometrically, a sellable piece is an interval over which the walk $P$
+ends strictly higher than it starts (Figure~\ref{fig:walk}).
 \end{keypoint}
 
 \input{figure-stick-and-walk.tex}
 
-The $N-1$ borders are each cut or not: $2^{N-1}$ cuttings, $8\times10^{59}$
-for $N=200$. Trying them all costs $\Theta(N\,2^N)$; we keep it only as a test
-oracle on short sticks.
+\paragraph{Size of the search space.} Each of the $N-1$ inner borders is either
+cut or not, so there are $2^{N-1}$ partitions, approximately $8\times10^{59}$
+for $N=200$. Exhaustive enumeration evaluates each in $\Theta(N)$, for a total
+of $\Theta(N\,2^N)$; it serves only as a reference oracle on small instances.

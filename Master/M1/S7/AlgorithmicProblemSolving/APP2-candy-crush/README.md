@@ -6,7 +6,7 @@ programming.
 
 ## State
 
-Written: [report/](solution/report), five pages, one LaTeX folder per section —
+Written: [report/](solution/report), six pages, one LaTeX folder per section —
 the problem and its prefix-balance walk, the dynamic program on prefixes with
 its Bellman equation and proof, the plain recursion that explodes into exactly
 2^N calls and memoization, the greedy first attempt and a proof that it sells at

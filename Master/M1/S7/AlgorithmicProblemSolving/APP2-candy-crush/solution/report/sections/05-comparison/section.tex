@@ -1,27 +1,30 @@
 % Section 5: the approaches side by side, on correctness, counted work and
 % measured time.
-\section{Comparison}
+\section{Experimental comparison}
 \label{sec:comparison}
 
-Every number comes from \texttt{implementation/}, whose tests check each exact
-method against exhaustive search on all $8\,190$ sticks of length up to $12$.
+All methods were implemented in Python. Correctness was verified by comparing
+every exact method with exhaustive enumeration on all $8\,190$ instances of
+length at most $12$. Running times are medians over repeated executions on
+uniformly random instances; the exponential times at $N=200$ are extrapolated
+from the measured cost per call or per partition.
 
 \begin{center}
 \small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lccrrr@{}}
   \toprule
-  Approach & Exact & Time & Work at $N=200$ & $N=20$ & $N=200$ \\
+  Method & Exact & Time complexity & Work at $N=200$ & $N=20$ & $N=200$ \\
   \midrule
-  Greedy                 & no  & $\Theta(N)$      & $200$ steps
+  Greedy heuristic       & no  & $\Theta(N)$      & $200$ steps
     & $1.6\,\mu$s & $15\,\mu$s \\
-  Exhaustive search      & yes & $\Theta(N\,2^N)$ & $2^{199}$ cuttings
+  Exhaustive enumeration & yes & $\Theta(N\,2^N)$ & $2^{199}$ partitions
     & $0.40$\,s & ${\approx}\,2\times10^{47}$ years \\
-  Plain recursion        & yes & $\Theta(2^N)$    & $2^{200}$ calls
+  Naive recursion        & yes & $\Theta(2^N)$    & $2^{200}$ calls
     & $0.15$\,s & ${\approx}\,8\times10^{45}$ years \\
   Memoized recursion     & yes & $\Theta(N^2)$    & $20\,101$ calls
     & $31\,\mu$s & $3.1$\,ms \\
-  \textbf{Iterative table} & yes & $\Theta(N^2)$  & $20\,100$ steps
+  \textbf{Bottom-up DP}  & yes & $\Theta(N^2)$    & $20\,100$ steps
     & $14\,\mu$s & $\mathbf{1.1}$\,\textbf{ms} \\
   \bottomrule
 \end{tabular}
@@ -29,7 +32,10 @@ method against exhaustive search on all $8\,190$ sticks of length up to $12$.
 
 \input{figure-cost-growth.tex}
 
-Greedy is $70$ times faster than the table but wrong on $97\%$ of long sticks.
-The exponential methods are exact but double with each segment, so no faster
-machine closes the gap: $10^9$ times faster buys $30$ segments. The table beats
-its memoized twin by a constant factor, having no call overhead.
+The greedy heuristic is approximately $70$ times faster than the bottom-up
+algorithm but suboptimal on $97\%$ of random instances of length $200$. The
+exponential methods are exact, but since their cost doubles with each segment,
+a constant-factor hardware speed-up is ineffective: a $10^9$-fold faster
+machine would extend the tractable length by only about $30$ segments. The
+bottom-up and memoized versions share the same asymptotic complexity; the
+former is faster by a constant factor owing to the absence of call overhead.

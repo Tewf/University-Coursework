@@ -38,7 +38,7 @@
     \draw[tree edge] (c0) -- (c13);
     \draw[tree edge] (c0) -- (c15);
     \end{tikzpicture}
-    \caption{Plain recursion on $N=4$: $2^4=16$ calls.}
+    \caption{Naive recursion for $N=4$: $2^4=16$ calls.}
     \label{fig:call-tree}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.4\textwidth}
@@ -51,9 +51,9 @@
         \draw[dag edge] (d\j) to[bend left=\b] (d\i);
       \node at (2.5,-2.6) {};
     \end{tikzpicture}
-    \caption{With a table: $5$ values, $10$ arcs.}
+    \caption{Memoized: $5$ sub-problems, $10$ dependencies.}
     \label{fig:dag}
   \end{subfigure}
-  \caption{The same equation with and without stored sub-problems.}
+  \caption{Call tree and dependency graph of the same recurrence.}
   \label{fig:recursion}
 \end{figure}

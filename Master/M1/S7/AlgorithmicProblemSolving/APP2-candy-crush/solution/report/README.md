@@ -4,7 +4,7 @@ Selling the most of a candy stick, in the order the group worked it out: the
 problem and its prefix balance, the Bellman equation filled as a Θ(N²) table,
 the same equation as a recursion that makes exactly 2^N calls, the greedy rule
 (wrong, but a proven ½-approximation), a measured comparison, and the
-complexity proofs. Five pages, five authors.
+complexity proofs. Six pages, five authors, written to be read on its own.
 
 ## Building it
 

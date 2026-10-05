@@ -1,12 +1,13 @@
 % Section 3: the same Bellman equation as a plain recursion -- exactly 2^N
 % calls, measured -- and memoization, which brings it back to the table.
-\section{The recursion that explodes}
+\section{Naive recursion and its exponential cost}
 \label{sec:recursion}
 
-Written as it reads, the equation is a recursion with no table:
+A direct transcription of the Bellman equation, without storage of
+intermediate results, gives the following recursive procedure.
 
 \begin{algorithm}[H]
-\caption{Plain recursion on the Bellman equation.}
+\caption{Naive recursive evaluation of the Bellman equation.}
 \label{alg:plain}
 \SetKwFunction{Solve}{Solve}
 \Fn{\Solve{$i$}}{
@@ -14,33 +15,39 @@ Written as it reads, the equation is a recursion with no table:
 }
 \end{algorithm}
 
-\begin{proposition}[Exactly $2^N$ calls]
+\begin{proposition}[Number of calls]
 \label{prop:explode}
-\textup{\textsc{Solve}}$(N)$ makes exactly $2^N$ calls, whatever the stick.
+For every instance of length $N$, \textup{\textsc{Solve}}$(N)$ performs exactly
+$2^N$ calls.
 \end{proposition}
 
 \begin{proof}
-The calls $C(i)$ made by \textsc{Solve}$(i)$ satisfy $C(0)=1$ and
-$C(i)=1+\sum_{j<i}C(j)$, so $C(i)=1+(2^i-1)=2^i$ by induction.
+Let $C(i)$ be the number of calls issued by \textsc{Solve}$(i)$, including
+itself. Then $C(0)=1$ and $C(i)=1+\sum_{j<i}C(j)$, whence
+$C(i)=1+(2^i-1)=2^i$ by strong induction.
 \end{proof}
 
-Each segment doubles the work, and \textsc{Solve}$(j)$ is recomputed
-$2^{N-1-j}$ times (Figure~\ref{fig:call-tree}). Measured: exactly $2^N$ calls,
-$0.153$\,s at $N=20$, $0.624$\,s at $N=22$, about $150$\,ns per call. At
-$N=200$ that is $2^{200}\times1.5\times10^{-7}\,\text{s}\approx
-\mathbf{7.6\times10^{45}}$ \textbf{years}, against about a millisecond for the
-table.
+The cost thus doubles with each additional segment, and \textsc{Solve}$(j)$ is
+re-evaluated $2^{N-1-j}$ times although its value never changes
+(Figure~\ref{fig:call-tree}). Empirically, the call count equals $2^N$ exactly
+and the running time is $0.153$\,s for $N=20$ and $0.624$\,s for $N=22$, i.e.\
+approximately $150$\,ns per call. Extrapolating to $N=200$ gives
+$2^{200}\times1.5\times10^{-7}\,\text{s}\approx\mathbf{7.6\times10^{45}}$
+\textbf{years}, whereas the bottom-up algorithm terminates in about one
+millisecond.
 
 \input{figure-call-tree.tex}
 
 \begin{keypoint}
-Dynamic programming applies because both conditions hold: \keyterm{optimal
-sub-structure} (Proposition~\ref{prop:dp-correct}) and \keyterm{overlapping
-sub-problems} ($2^N$ calls for $N+1$ distinct values). The same equation costs
-$2^N$ calls without a table and $N(N+1)/2$ steps with one.
+Dynamic programming is applicable because both of its conditions are
+satisfied: \keyterm{optimal substructure} (Proposition~\ref{prop:dp-correct})
+and \keyterm{overlapping sub-problems} ($2^N$ calls for only $N+1$ distinct
+values). The same recurrence requires $2^N$ calls without memoization and
+$N(N+1)/2$ steps with it.
 \end{keypoint}
 
-\paragraph{Memoization.} Storing each $\dpv[i]$ the first time it is computed
-keeps the recursive form: it is Algorithm~\ref{alg:bottom-up} with
-\textsc{Solve}$(j)$ in place of $\dpv[j]$ and a table lookup at entry. It makes
-exactly $1+N(N+1)/2$ calls ($20\,101$ at $N=200$), at most $N+1$ deep.
+\paragraph{Memoization.} Storing each $\dpv[i]$ upon its first evaluation
+preserves the top-down structure: the procedure coincides with
+Algorithm~\ref{alg:bottom-up}, with \textsc{Solve}$(j)$ in place of $\dpv[j]$
+and a table lookup on entry. It performs exactly $1+N(N+1)/2$ calls
+($20\,101$ for $N=200$) with a recursion depth of at most $N+1$.

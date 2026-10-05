@@ -3,25 +3,30 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Conditioning on the last piece gives a Bellman equation on the $N+1$
-prefixes. As a table it is exact, $N(N+1)/2$ steps and $\Theta(N)$ memory,
-about a millisecond at $N=200$; as a plain recursion it makes $2^N$ calls.
-Greedy is linear and sells at least half the optimum, but is almost always
-wrong on long sticks.
+Applying the principle of optimality to the last piece yields a Bellman
+equation over the $N+1$ prefixes. Its bottom-up evaluation is exact, requires
+$N(N+1)/2$ iterations and $\Theta(N)$ memory, and runs in about one
+millisecond for $N=200$, whereas its naive recursive evaluation requires $2^N$
+calls. The greedy heuristic runs in linear time and is guaranteed to achieve at
+least half of the optimum, but it is suboptimal on almost every long instance.
 
-\paragraph{Improvement: linear time.} Rewrite the equation as
+\paragraph{Improvement to linear time.} The recurrence can be rewritten as
 \[
-  \dpv[i]=\max\Bigl(\dpv[i-1],\ i+\max_{j<i,\ P[j]<P[i]}\bigl(\dpv[j]-j\bigr)\Bigr)
+  \dpv[i]=\max\Bigl(\dpv[i-1],\ i+\max_{j<i,\ P[j]<P[i]}\bigl(\dpv[j]-j\bigr)\Bigr).
 \]
-and keep, for each height $h$ of the walk, the best $\dpv[j]-j$ over heights below
-$h$. Since $P$ moves by $\pm1$, this running maximum is extended in $O(1)$ when
-the walk climbs: $\Theta(N)$ time, meeting Proposition~\ref{prop:lower}.
-Implemented as \texttt{solve\_linear}, it agrees with the table on every tested
-stick ($33\,\mu$s against $1.1$\,ms at $N=200$). For $N\le200$ we kept the
-quadratic table, simpler to prove.
+Maintaining, for each height $h$ of the walk $P$, the maximum of $\dpv[j]-j$
+over all heights below $h$, and noting that $P$ changes by $\pm1$ at each
+step, this running maximum can be updated in $O(1)$ per segment. The resulting
+algorithm runs in $\Theta(N)$ time and therefore matches the lower bound of
+Proposition~\ref{prop:lower}. Our implementation agrees with the quadratic
+algorithm on every tested instance and runs in $33\,\mu$s instead of
+$1.1$\,ms for $N=200$. For $N\le200$, however, we retain the quadratic
+algorithm, whose correctness proof is simpler.
 
-\paragraph{What did not work.} Greedy, which never revises a cut. Exhaustive
-search, unusable beyond $N\approx25$ and kept as the test oracle. And our first
-recurrence, on the last \emph{segment}: $\dpv[k]=\dpv[k-1]+[\stick[k]=1]$
-never sells a \texttt0, so it gives $4$ on \texttt{11110} (answer $5$) and $2$
-on \texttt{101} (answer $3$). Reasoning on the last \emph{piece} fixed it.
+\paragraph{Unsuccessful approaches.} Besides the greedy heuristic, whose
+decisions are irrevocable, and exhaustive enumeration, which becomes
+intractable beyond $N\approx25$, our first recurrence was defined on the last
+\emph{segment}: $\dpv[k]=\dpv[k-1]+[\stick[k]=1]$. Since it never sells a sour
+segment, it fails on \texttt{11110} (value $4$ instead of $5$) and on
+\texttt{101} ($2$ instead of $3$). Conditioning on the last \emph{piece}
+resolved this.

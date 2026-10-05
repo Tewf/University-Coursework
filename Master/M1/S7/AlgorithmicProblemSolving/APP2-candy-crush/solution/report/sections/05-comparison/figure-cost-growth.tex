@@ -20,11 +20,11 @@
       \addplot[mark=o, wastered!60, thick] coordinates
         {(4,5.275e-06) (6,1.088e-05) (8,3.564e-05) (10,0.0001396) (12,0.0005653)
          (14,0.002434) (16,0.009751) (18,0.0378) (20,0.153) (22,0.6242)};
-      \addlegendentry{plain recursion, $2^N$}
+      \addlegendentry{naive recursion, $2^N$}
       \addplot[mark=triangle*, soldgreen, thick] coordinates
         {(4,1.489e-06) (6,1.987e-06) (8,2.786e-06) (10,4.189e-06) (12,5.383e-06)
          (14,7.468e-06) (16,9.319e-06) (18,1.04e-05) (20,1.357e-05) (22,1.656e-05)};
-      \addlegendentry{table, $N^2$}
+      \addlegendentry{bottom-up DP, $N^2$}
     \end{semilogyaxis}
     \begin{loglogaxis}[
       at={(left.east)}, anchor=west, xshift=1.4cm,
@@ -39,11 +39,11 @@
       \addplot[mark=triangle*, soldgreen, thick] coordinates
         {(25,1.986e-05) (50,7.832e-05) (100,0.0002477) (200,0.001096)
          (400,0.004003) (800,0.01988) (1600,0.08212)};
-      \addlegendentry{table, measured}
+      \addlegendentry{bottom-up DP}
       \addplot[black!50, dashed, domain=25:1600, samples=2] {3.2e-8*x^2};
       \addlegendentry{$c\,N^2$}
     \end{loglogaxis}
   \end{tikzpicture}
-  \caption{Measured times. Left: the exponential methods are straight lines on a log scale. Right: the table follows $N^2$ up to $N=1600$.}
+  \caption{Measured running times. Left, semi-logarithmic scale: both exponential methods appear as straight lines. Right, log--log scale: the bottom-up algorithm follows $N^2$ up to $N=1600$.}
   \label{fig:growth}
 \end{figure}
