@@ -81,5 +81,6 @@ class StaticLogger:
     def log_calls_at(level):
         """Return a decorator like log_calls that logs at `level` instead."""
         def decorator(function):
+            """Wrap `function` so each call is logged at `level` by StaticLogger."""
             return log_each_call(function, StaticLogger.log, level)
         return decorator

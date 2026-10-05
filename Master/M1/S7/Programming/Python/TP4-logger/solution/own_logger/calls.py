@@ -14,6 +14,7 @@ def log_each_call(function, log, level):
     # wrapper, so the log, help() and error messages still show the real name.
     @functools.wraps(function)
     def wrapper(*args, **kwargs):
+        """Log the call, then run `function` with the same arguments."""
         log(level, f"call {function.__name__}(args={args!r}, kwargs={kwargs!r})")
         return function(*args, **kwargs)
     return wrapper

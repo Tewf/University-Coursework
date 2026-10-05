@@ -78,5 +78,6 @@ class Logger:
         level runs first and gives back the decorator that is then applied.
         """
         def decorator(function):
+            """Wrap `function` so each call is logged at `level` by this logger."""
             return log_each_call(function, self.log, level)
         return decorator

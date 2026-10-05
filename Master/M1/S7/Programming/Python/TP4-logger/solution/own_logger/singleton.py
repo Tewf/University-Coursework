@@ -20,6 +20,7 @@ def singleton(cls):
     so isinstance(x, DecoratedName) no longer works.
     """
     def get_instance(*args, **kwargs):
+        """Build the one instance on the first call, and return it ever after."""
         if cls not in _instances:
             _instances[cls] = cls(*args, **kwargs)
         return _instances[cls]
