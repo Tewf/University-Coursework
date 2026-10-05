@@ -48,10 +48,17 @@ std::string language_of(const std::string& path) {
     return "cpp";
 }
 
+// The number of leading spaces of a line.
+size_t indentation(const std::string& line) {
+    return line.find_first_not_of(' ');
+}
+
 // Display a file of ../solution/, or only the lines of it from the first one
 // containing `first` to the first one after it containing `last` (to the end
-// of the file when `last` is empty). The notebook never holds a copy of the
-// code: this reads it from the solution as it is.
+// of the file when `last` is empty). `last` only counts on a line indented no
+// deeper than the `first` line, so show("x.cpp", "int f(", "}") ends at f's
+// own closing brace, not at the brace of an `if` inside it. The notebook never
+// holds a copy of the code: this reads it from the solution as it is.
 void show(const std::string& path, const std::string& first = "", const std::string& last = "") {
     std::ifstream file("../solution/" + path);
     if (!file) {
@@ -61,13 +68,17 @@ void show(const std::string& path, const std::string& first = "", const std::str
     std::string line;
     std::string selected;
     bool inside = first.empty();
+    size_t start_indentation = 0;
     while (std::getline(file, line)) {
         if (!inside && line.find(first) != std::string::npos) {
             inside = true;
+            start_indentation = indentation(line);
         }
         if (inside) {
             selected += line + "\n";
-            if (!last.empty() && line.find(last) != std::string::npos) {
+            bool ends_here = !last.empty() && line.find(last) != std::string::npos
+                             && indentation(line) <= start_indentation;
+            if (ends_here) {
                 break;
             }
         }
