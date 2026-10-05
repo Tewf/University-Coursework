@@ -24,8 +24,8 @@ Two things to know before opening one:
 - **Lab 0's `BreastCancer.csv` is read by no code.** The notebook takes that
   dataset from the `mlbench` package. The file shipped with the lab anyway and
   is kept beside it for that reason alone.
-- **`Lab-Solutions.r` runs from the lab root.** It `load()`s the three `.Rdata`
-  files by bare name, so run it from `Lab3-kriging/`, not from `handout/`.
+- **`Lab-Solutions.r` runs from `Lab3-kriging/solution/`.** It `load()`s the
+  three `.Rdata` files by bare name, and that is where they sit, not `handout/`.
 
 ## Setting up
 
@@ -36,12 +36,12 @@ conda env create -f environment.yml
 conda activate m1ai-applied-stats
 ```
 
-Start a lab by copying its notebook out of `handout/` and knitting the copy:
+Start a lab by copying its notebook out of `handout/` into `solution/` and knitting the copy:
 
 ```bash
 cd Lab3-kriging
-cp handout/Lab3-kriging.Rmd .
-Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
+cp handout/Lab3-kriging.Rmd solution/
+cd solution && Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
 ```
 
 That copy is the file that gets committed. The one in `handout/` never changes.
@@ -58,16 +58,18 @@ notebook once there is one.
 ```
 AppliedProbabilityAndStatistics/
 |-- environment.yml              <- the one conda environment
+|-- notebook-helpers.R           <- what the explained notebooks share
 |-- Lab0-first-manipulations-with-r/
 |   |-- handout/                 <- the .Rmd subject
 |   |-- README.md                <- the ask in my words
-|   |-- saison_2022.csv BreastCancer.csv
+|   |-- solution/                <- the completed .Rmd, saison_2022.csv, BreastCancer.csv
+|   |-- solution-explained/      <- the notebook that walks through it
 |-- Lab1-real-random-variables/
 |-- Lab2-estimators-exponential-model/
 |   |-- handout/                 <- the PDF subject and its .txt
 |-- Lab3-kriging/
 |   |-- handout/                 <- PDF + .txt, the .Rmd, Lab-Solutions.r
-|   |-- data_temperatures.Rdata frontieres_france.Rdata grille_france.Rdata
+|   |-- solution/                <- the completed .Rmd and the three .Rdata
 ```
 
 ## Where the explanations live

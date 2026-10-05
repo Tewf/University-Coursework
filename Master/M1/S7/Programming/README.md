@@ -97,10 +97,11 @@ setup.
 ## Folder Structure
 
 Every practical has the same shape: the subject in `handout/`, the handout's
-archive beside its pristine unpacking in `provided-files/`, the walkthrough in
-`steps/`, and the work in `solution/`, a project on the template into which the
-provided files were copied. The README of each TP lists what came out of the
-archive and where it went.
+archive beside its pristine unpacking in `provided-files/`, the work in
+`solution/`, a project on the template into which the provided files were
+copied, and the explained notebook in `solution-explained/`, which shows and
+runs the code of `solution/` question by question. The README of each TP lists
+what came out of the archive and where it went.
 
 ```
 Programming/
@@ -118,7 +119,7 @@ Programming/
 |   |   |-- handout/         <- the subject
 |   |   |-- provided-files/  <- the handout's code, untouched, beside its zip
 |   |   |-- solution/        <- the work, on the template
-|   |   |-- steps/           <- the walkthrough
+|   |   |-- solution-explained/  <- the notebook that walks through it
 |   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- the project, and the TSPLIB instances
 ```
