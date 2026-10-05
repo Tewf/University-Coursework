@@ -17,6 +17,7 @@
 #include <exception>
 #include <filesystem>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -60,11 +61,11 @@ int main(int argumentCount, char* argumentValues[]) {
         Arguments arguments =
             parseArguments(std::vector<std::string>(argumentValues + 1, argumentValues + argumentCount));
         SolvingMethod solve = solvingMethodNamed(arguments.methodName);
-        Graph graph = readGraph(arguments.instancePath);
-        Tour tour = solve(graph);
+        std::unique_ptr<Graph> graph = readGraph(arguments.instancePath);
+        Tour tour = solve(*graph);
         writeTour(tour, arguments.outputPath, std::filesystem::path(arguments.outputPath).filename().string());
-        std::cout << arguments.methodName << ": " << graph.size() << " cities, tour length "
-                  << tour.length(graph) << ", written to " << arguments.outputPath << "\n";
+        std::cout << arguments.methodName << ": " << graph->size() << " cities, tour length "
+                  << tour.length(*graph) << ", written to " << arguments.outputPath << "\n";
     } catch (const std::exception& error) {
         std::cerr << "TSPsolver: " << error.what() << "\n";
         return 1;

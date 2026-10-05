@@ -1,9 +1,12 @@
 #include <gtest/gtest.h>
 
 #include "InstanceReaderWriter/InstanceReader.h"
+#include "DataStructures/Graph/CoordinatesGraph.h"
+#include "DataStructures/Graph/MatrixGraph.h"
 
 #include <filesystem>
 #include <fstream>
+#include <memory>
 #include <stdexcept>
 
 namespace {
@@ -27,11 +30,12 @@ TEST(InstanceReader, ReadsALowerDiagonalRowMatrix) {
                                                             "0 5 0\n"
                                                             "8 4 0\n"
                                                             "EOF\n");
-    const Graph graph = readGraph(path);
-    EXPECT_EQ(graph.size(), 3);
-    EXPECT_EQ(graph.weight(0, 1), 5);
-    EXPECT_EQ(graph.weight(2, 0), 8);
-    EXPECT_EQ(graph.weight(1, 2), 4);
+    const std::unique_ptr<Graph> graph = readGraph(path);
+    EXPECT_NE(dynamic_cast<MatrixGraph*>(graph.get()), nullptr);
+    EXPECT_EQ(graph->size(), 3);
+    EXPECT_EQ(graph->weight(0, 1), 5);
+    EXPECT_EQ(graph->weight(2, 0), 8);
+    EXPECT_EQ(graph->weight(1, 2), 4);
 }
 
 TEST(InstanceReader, ComputesEuclideanDistancesFromCoordinates) {
@@ -44,11 +48,12 @@ TEST(InstanceReader, ComputesEuclideanDistancesFromCoordinates) {
                                                             "2 3 4\n"
                                                             "3 0 4\n"
                                                             "EOF\n");
-    const Graph graph = readGraph(path);
-    EXPECT_EQ(graph.weight(0, 1), 5);
-    EXPECT_EQ(graph.weight(0, 2), 4);
-    EXPECT_EQ(graph.weight(1, 2), 3);
-    EXPECT_EQ(graph.weight(2, 2), 0);
+    const std::unique_ptr<Graph> graph = readGraph(path);
+    EXPECT_NE(dynamic_cast<CoordinatesGraph*>(graph.get()), nullptr);
+    EXPECT_EQ(graph->weight(0, 1), 5);
+    EXPECT_EQ(graph->weight(0, 2), 4);
+    EXPECT_EQ(graph->weight(1, 2), 3);
+    EXPECT_EQ(graph->weight(2, 2), 0);
 }
 
 TEST(InstanceReader, RejectsMissingFilesAndShortData) {

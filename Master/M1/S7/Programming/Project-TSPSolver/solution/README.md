@@ -25,7 +25,8 @@ method table.
 | `CMakePresets.json` | includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
 | `cmake/` | the targets, the compiler flags and each optional dependency |
 | `include/` | public headers; every function's comment says what it returns and, as pseudocode, how; `src/` mirrors its folders |
-| `include/DataStructures/` | `Graph`, the instance, stored as `Graph/AdjacencyMatrix`; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
+| `include/DataStructures/` | `Graph`, the instance, abstract; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
+| `include/DataStructures/Graph/` | the storages: `MatrixGraph` (explicit weights, n²), `CoordinatesGraph` (cities, distances on demand, n), `SubgraphView` (a subset of another graph, k) |
 | `include/InstanceReaderWriter/` | `.tsp` in, `.tour` out |
 | `include/SolvingMethods.h` | the method table behind `-m`, and the signature every method shares |
 | `include/SolvingMethods/` | one header per method, `Exact/` or `Heuristics/` by what it guarantees |
@@ -42,8 +43,10 @@ build finds it. A header sits beside the folder it introduces
 
 A method is added in three places: its header under `SolvingMethods/`, its
 `.cpp` under `src/SolvingMethods/`, and one row of the table in
-`src/SolvingMethods.cpp`. `Graph` takes its method set from our TP4 graphs
-and `Subset` is TP5's class copied in; the C++ practicals are the toolbox.
+`src/SolvingMethods.cpp`. `Graph` is TP4's complete graph with two storages
+behind it, and `Subset` is TP5's class copied in; the C++ practicals are the
+toolbox. The reader returns the cheapest storage for the file, and a solver
+that will read every weight many times copies it into a `MatrixGraph` first.
 
 ## Build, run, test
 
