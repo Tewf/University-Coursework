@@ -8,12 +8,18 @@ All nine questions are answered. A clean debug build is warning-free under `-Wal
 
 ## Layout
 
+Two folders hold the work:
+
+- `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, one program per file in `apps/`, and Google Test in `tests/`. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
+- `solution-explained/` holds the step-by-step notebook, [`TP1-first-programs-explained.ipynb`](solution-explained/TP1-first-programs-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and what the real programs print when run. Its C++ cells call the library's own functions.
+
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
 | `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
-| `steps.json`, `steps/` | the walkthrough, one page per question |
+| `solution/include/`, `solution/src/` | `gcd` and `lcm` (Q5, Q6), the circle formulas (Q2 to Q4) |
+| `solution/apps/` | `hello-world` (Q1), `compute-circle` (Q2 to Q4), `main` (Q5), `compute-lcm` (Q6), `calculator` (Q8, Q9) |
+| `solution/tests/` | the Google Test cases (Q7) |
 
 ## What the handout provides
 
@@ -34,6 +40,8 @@ echo "12 18" | ./build/debug/main                       # gcd
 echo "4 6" | ./build/debug/compute-lcm
 ./build/debug/calculator lcm 4 6
 ```
+
+The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP1-first-programs-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 

@@ -1,3 +1,6 @@
+// A command-line calculator: `calculator <method> <first> <second>`, where the
+// method is gcd or lcm (Q8, Q9). Boost.Program_options parses the arguments;
+// a missing method or number is an error message and EXIT_FAILURE, not a crash.
 #include <iostream>
 #include <string>
 #include <boost/program_options.hpp>
