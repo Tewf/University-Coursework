@@ -22,9 +22,6 @@
       \draw[sold brace] (\a+0.05,-2.85) -- node[below=3pt, font=\scriptsize] {$\l$} (\b-0.05,-2.85);
     \node[font=\small, soldgreen, anchor=west] at (13.4,-2.3) {$10$ cm};
   \end{tikzpicture}
-  \caption{Greedy against the optimum on \texttt{1001100011001}. Greedy closes
-  each piece as soon as the next \texttt0 would spoil it, so it never keeps the
-  two sour segments of \texttt{10011}: they are only paid for by the
-  \texttt{11} that comes after them, which greedy does not wait to see.}
+  \caption{Greedy closes \texttt{1} and \texttt{110} too early: the sour segments of \texttt{10011} are only paid for by the \texttt{11} after them.}
   \label{fig:greedy}
 \end{figure}

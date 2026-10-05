@@ -15,18 +15,12 @@
 \maketitle
 
 \begin{abstract}
-A stick of $N$ sweet or sour segments is to be broken so that the pieces
-holding strictly more sweet than sour segments are as long as possible. With
-the prefix balance $P$, a piece sells exactly when $P$ ends higher than it
-starts, and reasoning on the \emph{last piece} of the stick gives a Bellman
-equation on the $N+1$ prefixes. Filled as a table it is exact and runs in
-$\Theta(N^2)$ time and $\Theta(N)$ space: $20\,100$ steps and about one
-millisecond for $N=200$. The same equation written as a plain recursion makes
-exactly $2^N$ calls, about $10^{46}$ years at $N=200$; the obvious greedy rule
-is linear but wrong on $97\%$ of random sticks, and we prove it never sells less
-than half the optimum, a bound that is tight. Every number in the report is
-measured by the code in \texttt{implementation/}, checked against an exhaustive
-search on all $8\,190$ sticks of length up to $12$.
+A piece of the stick sells exactly when the prefix balance $P$ ends higher than
+it starts. Conditioning on the last piece gives a Bellman equation on the $N+1$
+prefixes: as a table it is exact, $\Theta(N^2)$ time and $\Theta(N)$ space,
+about a millisecond for $N=200$; as a plain recursion it makes exactly $2^N$
+calls. Greedy is linear, provably within half the optimum, and wrong on $97\%$
+of long random sticks. Every number is measured by \texttt{implementation/}.
 \end{abstract}
 
 \subimport{sections/01-problem/}{section.tex}
@@ -36,8 +30,5 @@ search on all $8\,190$ sticks of length up to $12$.
 \subimport{sections/05-comparison/}{section.tex}
 \subimport{sections/06-complexity/}{section.tex}
 \subimport{sections/07-conclusion/}{section.tex}
-
-\bibliographystyle{plain}
-\bibliography{references}
 
 \end{document}

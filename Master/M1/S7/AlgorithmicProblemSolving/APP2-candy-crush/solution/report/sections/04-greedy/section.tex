@@ -1,112 +1,62 @@
 % Section 4: the first attempt, a greedy rule -- why it fails, how often, and a
 % proof that it never sells less than half the optimum, which is tight.
-\section{The first attempt: a greedy algorithm}
+\section{The first attempt: greedy}
 \label{sec:greedy}
 
-\subsection{The rule}
-
-Our first intuition, in the first session, was local: scan the stick from left
-to right, drop the sour segments that would start a piece, extend the current
-piece while it stays sellable, and sell it as soon as the next segment would
-make it unsellable.
+Scan left to right, drop leading \texttt0s, and sell the current piece as soon
+as the next segment would make it unsellable:
 
 \begin{algorithm}[H]
-\caption{Greedy, the first attempt.}
+\caption{Greedy.}
 \label{alg:greedy}
-\KwIn{a string $\stick[1..N]$ of zeros and ones}
-\KwOut{a total sold length (not always the greatest)}
 $\mathit{total}\leftarrow0$;\ $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
 \For{$i\leftarrow1$ \KwTo $N$}{
-  \lIf(\tcp*[f]{drop a leading sour segment}){$\stick[i]=0$ \textbf{and} $\ones=0$}{%
+  \lIf(\tcp*[f]{drop a leading \texttt0}){$\stick[i]=0$ \textbf{and} $\ones=0$}{%
     $\zeros\leftarrow0$; \textbf{continue}}
   \lIf{$\stick[i]=1$}{$\ones\leftarrow\ones+1$}
   \lElse{$\zeros\leftarrow\zeros+1$}
-  \If(\tcp*[f]{the piece is sellable}){$\ones>\zeros$}{
-    \If{$i=N$ \textbf{or} $(\stick[i+1]=0$ \textbf{and} $\ones=\zeros+1)$}{
-      $\mathit{total}\leftarrow\mathit{total}+\ones+\zeros$;\
-      $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
-    }
+  \If{$\ones>\zeros$ \textbf{and} $\bigl(i=N$ \textbf{or} $(\stick[i+1]=0$ \textbf{and} $\ones=\zeros+1)\bigr)$}{
+    $\mathit{total}\leftarrow\mathit{total}+\ones+\zeros$;\
+    $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
   }
 }
 \Return $\mathit{total}$\;
 \end{algorithm}
 
-It runs in $\Theta(N)$ time and $O(1)$ extra space, and it is wrong.
-
-\subsection{Why it fails}
-
-A cut is final, and the rule only looks one segment ahead. On the running
-example \texttt{1001100011001}, greedy sells \texttt{1}, then \texttt{110},
-then \texttt{110}, then \texttt{1}: $8$ centimetres. The optimum sells
-\texttt{10011} and \texttt{11001}: $10$ (Figure~\ref{fig:greedy}). Each optimal
-piece contains two sour segments that are paid for by sweet segments further
-on, and greedy never waits long enough to see them. The smallest counter-example
-is \texttt{101}: greedy sells \texttt{1}, cannot sell \texttt{01}, and gets $2$,
-while the whole stick sells for $3$. Greedy is also wrong on both samples:
-$7$ instead of $9$, and $12$ instead of $13$.
+It is $\Theta(N)$ time, $O(1)$ space, and wrong: a cut is final and it only
+looks one segment ahead, so the problem has no \keyterm{greedy-choice
+property}. On \texttt{101} it sells $2$ instead of $3$; on the samples $7$ and
+$12$ instead of $9$ and $13$; on the running example $8$ instead of $10$
+(Figure~\ref{fig:greedy}).
 
 \input{figure-greedy-against-optimum.tex}
 
-In the vocabulary of the course, the problem has optimal sub-structure but no
-\keyterm{greedy-choice property}~\cite[Ch.~16]{cormen2009introduction}: the
-locally best cut is not always part of an optimal solution. The table of
-Section~\ref{sec:dp} shows it happening: at $i=10$ the best last piece starts
-at $j=3$, and at $i=13$ the optimum abandons it.
-
-\subsection{How often, and by how much}
-
-We ran greedy against the dynamic program on every stick of each length up to
-$16$, and on $10\,000$ random sticks of length $200$:
+Against the dynamic program, on every stick of a given length and on $10\,000$
+random sticks of length $200$:
 
 \begin{center}
-\begin{tabular}{@{}rrrrc@{}}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
   \toprule
-  $N$ & sticks & greedy wrong & share wrong & worst greedy\,/\,optimum \\
+  $N$ & $4$ & $8$ & $12$ & $16$ & $200$ (random) \\
   \midrule
-  $3$  & $8$       & $2$       & $25.0\%$ & $0.667=2/3$ \\
-  $5$  & $32$      & $14$      & $43.8\%$ & $0.600=3/5$ \\
-  $8$  & $256$     & $158$     & $61.7\%$ & $0.571=4/7$ \\
-  $12$ & $4\,096$  & $3\,089$  & $75.4\%$ & $0.545=6/11$ \\
-  $16$ & $65\,536$ & $53\,923$ & $82.3\%$ & $0.533=8/15$ \\
-  \midrule
-  $200$ & $10\,000$ random & $9\,680$ & $96.8\%$ & $0.768$ (mean $0.933$) \\
+  greedy wrong & $31\%$ & $62\%$ & $75\%$ & $82\%$ & $97\%$ \\
+  worst greedy\,/\,optimum & $2/3$ & $4/7$ & $6/11$ & $8/15$ & $0.77$ (mean $0.93$) \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-Greedy is wrong more often as sticks grow, and almost always at $N=200$, but
-on average it loses only $7\%$. The worst ratios follow the sequence
-$2/3,3/5,4/7,\dots$, which points to a bound.
-
-\begin{proposition}[Greedy is a $\tfrac12$-approximation, and no better]
+\begin{proposition}[Greedy is a tight $\tfrac12$-approximation]
 \label{prop:half}
-On every stick, $\OPT\le2\,\mathit{greedy}$, where $\mathit{greedy}$ is the
-length Algorithm~\ref{alg:greedy} sells. The factor $2$ cannot be improved.
+$\OPT\le2\cdot\mathit{greedy}$ on every stick, and the factor $2$ is reached
+in the limit.
 \end{proposition}
 
 \begin{proof}
-\emph{Greedy sells every sweet segment.} A piece starts at a \texttt1, and its
-balance $\ones-\zeros$ never drops below $1$: a \texttt1 raises it, and a
-\texttt0 either closes the piece first (when the balance is $1$) or lowers a
-balance of at least $2$. A piece still open at $i=N$ therefore sells. So
-$\mathit{greedy}\ge k$, the number of \texttt1 in the stick.
-
-\emph{The optimum sells at most $2k-1$.} A sold piece of length $L$ holding $s$
-sweet segments has $s>L-s$, so $L\le2s-1$. Summing over the sold pieces,
-$\OPT\le2k-(\text{number of sold pieces})\le2k-1$ when $k\ge1$; when $k=0$ both
-are $0$. Hence $\OPT\le2k-1<2\,\mathit{greedy}$.
-
-\emph{Tightness.} On $\texttt1(\texttt{01})^m$, of length $2m+1$ and balance
-$1$, the whole stick sells: $\OPT=2m+1$. Greedy sells each \texttt1 alone,
-since a \texttt0 always follows at balance $1$, and drops each \texttt0 as a
-leading sour segment: $\mathit{greedy}=m+1$. The ratio
-$(m+1)/(2m+1)$ tends to $\tfrac12$; these are exactly the worst cases
-measured above.
+Within a greedy piece the balance never drops below $1$ (a \texttt0 at balance
+$1$ closes the piece first), so greedy sells every one of the $k$ sweet
+segments: $\mathit{greedy}\ge k$. A sold piece of length $L$ with $s$ sweet
+segments has $L\le2s-1$, so $\OPT\le2k$. On $\texttt1(\texttt{01})^m$,
+$\OPT=2m+1$ (the whole stick) and greedy sells each \texttt1 alone, $m+1$: the
+ratio tends to $\tfrac12$, exactly the worst cases measured.
 \end{proof}
-
-\begin{keypoint}
-Greedy is \keyterm{fast and never catastrophic}, a guaranteed half of the
-optimum, but it is not exact. Being exact requires revising earlier cuts, which
-is what the table of Section~\ref{sec:dp} does by keeping every prefix's best
-value available.
-\end{keypoint}

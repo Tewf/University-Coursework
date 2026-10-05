@@ -3,7 +3,7 @@
 % starts, which the two green stretches of the walk show.
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[x=7mm, y=4.2mm]
+  \begin{tikzpicture}[x=7mm, y=3.4mm]
     \def\base{6.2}
     % height grid of the walk
     \foreach \h/\label in {-2/-2,-1/-1,0/0,1/1} {
@@ -33,10 +33,6 @@
       (5.05,-1.8) -- node[below=4pt, font=\scriptsize, black!60] {unsold} (7.95,-1.8);
     \draw[sold brace] (8.05,-1.8) -- node[below=4pt, font=\scriptsize] {sold, $5$} (12.95,-1.8);
   \end{tikzpicture}
-  \caption{The stick \texttt{1001100011001}, with \textcolor{sweetberry}{sweet}
-  and \textcolor{sourlime!80!black}{sour} segments, and above it the prefix
-  balance $P$, which climbs on a \texttt1 and falls on a \texttt0. The optimal
-  cutting \texttt{10011\,|\,000\,|\,11001} sells $10$ of the $13$ centimetres:
-  each sold piece is a stretch of the walk that ends higher than it starts.}
+  \caption{The running example \texttt{1001100011001} and its walk $P$. The optimal cutting \texttt{10011\,|\,000\,|\,11001} sells $10$: each sold piece is a stretch of $P$ that ends higher than it starts.}
   \label{fig:walk}
 \end{figure}

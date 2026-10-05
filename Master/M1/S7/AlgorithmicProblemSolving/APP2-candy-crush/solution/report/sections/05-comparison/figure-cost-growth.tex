@@ -5,7 +5,7 @@
   \centering
   \begin{tikzpicture}
     \begin{semilogyaxis}[
-      name=left, width=0.5\textwidth, height=6.2cm,
+      name=left, width=0.5\textwidth, height=5.2cm,
       xlabel={stick length $N$}, ylabel={seconds},
       xmin=3, xmax=23, ymin=1e-6, ymax=5,
       legend pos=north west, legend cell align=left,
@@ -28,7 +28,7 @@
     \end{semilogyaxis}
     \begin{loglogaxis}[
       at={(left.east)}, anchor=west, xshift=1.4cm,
-      width=0.5\textwidth, height=6.2cm,
+      width=0.5\textwidth, height=5.2cm,
       xlabel={stick length $N$}, ylabel={seconds},
       log basis x=2,
       legend pos=north west, legend cell align=left,
@@ -44,9 +44,6 @@
       \addlegendentry{$c\,N^2$}
     \end{loglogaxis}
   \end{tikzpicture}
-  \caption{Left: on a logarithmic time axis both exponential methods are
-  straight lines, the time doubling with every segment; the table stays near a
-  microsecond. Right: the table alone up to $N=1600$, parallel to $N^2$; at the
-  input's limit $N=200$ it takes $1.1$\,ms.}
+  \caption{Measured times. Left: the exponential methods are straight lines on a log scale. Right: the table follows $N^2$ up to $N=1600$.}
   \label{fig:growth}
 \end{figure}
