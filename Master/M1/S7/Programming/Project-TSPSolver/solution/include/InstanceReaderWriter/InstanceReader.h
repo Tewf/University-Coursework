@@ -1,4 +1,4 @@
-// Reading a TSPLIB instance (.tsp) into a DistanceMatrix.
+// Reading a TSPLIB instance (.tsp) into a Graph.
 //
 // The format is TSPLIB 95 (handout/tsplib95.pdf, section 1). A file is a
 // specification part of `KEYWORD : VALUE` lines, the space before the colon
@@ -19,12 +19,18 @@
 
 #pragma once
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 
 #include <string>
 
-// Reads the instance at `instancePath` and returns its distance matrix.
-// Throws std::runtime_error when the file cannot be opened, when its format
-// is not one of the two above, or when its data part is shorter than
-// DIMENSION says.
-DistanceMatrix readDistanceMatrix(const std::string& instancePath);
+// Reads the instance at `instancePath` and returns its graph: one vertex per
+// city, the distance as the weight of every edge.
+//   open the file (std::runtime_error if it cannot be)
+//   read lines until a data section keyword, keeping DIMENSION,
+//     EDGE_WEIGHT_TYPE and EDGE_WEIGHT_FORMAT ("KEY: V" and "KEY : V" alike)
+//   EDGE_WEIGHT_SECTION with LOWER_DIAG_ROW: read n(n+1)/2 ints row by row
+//     into the graph's weights
+//   NODE_COORD_SECTION: read n "index x y" lines, then weight(i, j) =
+//     distanceForWeightType(city i, city j) for every pair
+//   anything else, or fewer numbers than DIMENSION needs: std::runtime_error
+Graph readGraph(const std::string& instancePath);

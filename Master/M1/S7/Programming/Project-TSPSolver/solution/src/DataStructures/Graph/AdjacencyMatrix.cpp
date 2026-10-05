@@ -1,35 +1,35 @@
-// The contract and the source are in include/DataStructures/DistanceMatrix.h.
+// The contract and the pseudocode are in include/DataStructures/Graph/AdjacencyMatrix.h.
 //
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
-// first draft of the reader; flat storage added on 2026-10-04.
+// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28; renamed with
+// Claude Fable 5.1 on 2026-10-05.
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph/AdjacencyMatrix.h"
 
-DistanceMatrix::DistanceMatrix(int cityCount) {
-    numberOfCities = cityCount;
-    std::size_t n = static_cast<std::size_t>(cityCount);
+AdjacencyMatrix::AdjacencyMatrix(int vertexCount) {
+    numberOfVertices = vertexCount;
+    std::size_t n = static_cast<std::size_t>(vertexCount);
     lowerTriangle.resize(n * (n + 1) / 2);
 }
 
-int DistanceMatrix::cityCount() const {
-    return numberOfCities;
+int AdjacencyMatrix::vertexCount() const {
+    return numberOfVertices;
 }
 
-std::size_t DistanceMatrix::positionOf(int row, int column) const {
+std::size_t AdjacencyMatrix::positionOf(int row, int column) const {
     std::size_t i = static_cast<std::size_t>(row);
     std::size_t j = static_cast<std::size_t>(column);
     return i * (i + 1) / 2 + j;
 }
 
-void DistanceMatrix::setDistance(int a, int b, int distance) {
+void AdjacencyMatrix::setWeight(int a, int b, int weight) {
     if (a >= b) {
-        lowerTriangle.at(positionOf(a, b)) = distance;
+        lowerTriangle.at(positionOf(a, b)) = weight;
     } else {
-        lowerTriangle.at(positionOf(b, a)) = distance;
+        lowerTriangle.at(positionOf(b, a)) = weight;
     }
 }
 
-int DistanceMatrix::distance(int a, int b) const {
+int AdjacencyMatrix::weight(int a, int b) const {
     if (a >= b) {
         return lowerTriangle[positionOf(a, b)];
     }

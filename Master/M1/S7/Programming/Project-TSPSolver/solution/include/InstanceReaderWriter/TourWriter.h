@@ -17,7 +17,9 @@
 #include <string>
 
 // Writes `tour` to `outputPath` in the format above, with `name` on the NAME
-// line, overwriting any existing file. Cities are written one more than
-// their index, back in the .tsp file's numbering. Throws std::runtime_error
-// when the file cannot be opened for writing; does not check the tour is valid.
+// line, overwriting any existing file. Does not check the tour is valid.
+//   open outputPath for writing (std::runtime_error if it cannot be)
+//   write the three specification lines, DIMENSION = number of cities in tour
+//   write TOUR_SECTION, then each city + 1 on its own line (.tsp numbering)
+//   write -1, then EOF
 void writeTour(const Tour& tour, const std::string& outputPath, const std::string& name);

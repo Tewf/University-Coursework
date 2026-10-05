@@ -1,38 +1,49 @@
 #include <gtest/gtest.h>
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
+
+#include <sstream>
 
 namespace {
 
-// The four-city instance of the subject's figure 2: A B C D with
-// AB 5, AC 8, AD 6, BC 4, BD 7, CD 3; the tour A B C D has length 18.
-DistanceMatrix figureTwo() {
-    DistanceMatrix matrix(4);
-    matrix.setDistance(0, 1, 5);
-    matrix.setDistance(0, 2, 8);
-    matrix.setDistance(0, 3, 6);
-    matrix.setDistance(1, 2, 4);
-    matrix.setDistance(1, 3, 7);
-    matrix.setDistance(2, 3, 3);
-    return matrix;
+// The four-city instance of the subject's figure 2; the tour A B C D has length 18.
+Graph figureTwo() {
+    Graph graph(4);
+    graph.setWeight(0, 1, 5);
+    graph.setWeight(0, 2, 8);
+    graph.setWeight(0, 3, 6);
+    graph.setWeight(1, 2, 4);
+    graph.setWeight(1, 3, 7);
+    graph.setWeight(2, 3, 3);
+    return graph;
 }
 
 } // namespace
 
 TEST(Tour, LengthClosesTheTour) {
-    EXPECT_EQ(tourLength(Tour{{0, 1, 2, 3}}, figureTwo()), 18);
-    EXPECT_EQ(tourLength(Tour{{0, 2, 1, 3}}, figureTwo()), 8 + 4 + 7 + 6);
+    EXPECT_EQ(Tour({0, 1, 2, 3}).length(figureTwo()), 18);
+    EXPECT_EQ(Tour({0, 2, 1, 3}).length(figureTwo()), 8 + 4 + 7 + 6);
 }
 
 TEST(Tour, TrivialToursHaveLengthZero) {
-    EXPECT_EQ(tourLength(Tour{}, figureTwo()), 0);
-    EXPECT_EQ(tourLength(Tour{{2}}, figureTwo()), 0);
+    EXPECT_EQ(Tour().length(figureTwo()), 0);
+    EXPECT_EQ(Tour({2}).length(figureTwo()), 0);
 }
 
 TEST(Tour, ValidityNeedsEachCityExactlyOnce) {
-    EXPECT_TRUE(visitsEveryCityOnce(Tour{{3, 1, 0, 2}}, 4));
-    EXPECT_FALSE(visitsEveryCityOnce(Tour{{0, 1, 2}}, 4));
-    EXPECT_FALSE(visitsEveryCityOnce(Tour{{0, 1, 1, 2}}, 4));
-    EXPECT_FALSE(visitsEveryCityOnce(Tour{{0, 1, 2, 4}}, 4));
+    EXPECT_TRUE(Tour({3, 1, 0, 2}).visitsEveryCityOnce(4));
+    EXPECT_FALSE(Tour({0, 1, 2}).visitsEveryCityOnce(4));
+    EXPECT_FALSE(Tour({0, 1, 1, 2}).visitsEveryCityOnce(4));
+    EXPECT_FALSE(Tour({0, 1, 2, 4}).visitsEveryCityOnce(4));
+}
+
+TEST(Tour, AppendsAndPrintsFromOne) {
+    Tour tour;
+    tour.append(2);
+    tour.append(0);
+    EXPECT_EQ(tour.order(), (std::vector<int>{2, 0}));
+    std::ostringstream out;
+    out << tour;
+    EXPECT_EQ(out.str(), "3 1");
 }

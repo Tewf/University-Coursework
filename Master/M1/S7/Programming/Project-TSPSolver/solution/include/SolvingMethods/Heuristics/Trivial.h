@@ -6,9 +6,12 @@
 
 #pragma once
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
-// The tour 0, 1, ..., n-1 over the n cities of `distances`. Never fails. Its
-// length is whatever it is: this method makes no attempt to be short.
-Tour solveTrivial(const DistanceMatrix& distances);
+// The tour 0, 1, ..., n-1 over the n cities of `graph`. Never fails, and
+// makes no attempt to be short.
+//   tour = empty
+//   for city in 0 .. n-1: tour.append(city)
+//   return tour
+Tour solveTrivial(const Graph& graph);

@@ -1,8 +1,8 @@
 // The nearest-neighbour construction heuristic: from the current city, go to
-// the closest city not yet visited, until none is left. Linear memory and
-// O(n^2) time, so it runs on every provided instance in well under a second,
-// which makes it the starting tour for improvement heuristics (TwoOpt.h) and
-// the fallback when Held-Karp's memory runs out.
+// the closest city not yet visited, until none is left. O(n^2) time and O(n)
+// memory, so it runs on every provided instance in well under a second; it
+// is the starting tour of TwoOpt.h and the fallback when Held-Karp's memory
+// runs out.
 //
 // Source: Rosenkrantz, Stearns and Lewis, "An analysis of several heuristics
 // for the traveling salesman problem", SIAM J. Comput. 6(3), 1977, which also
@@ -13,14 +13,21 @@
 
 #pragma once
 
-#include "DataStructures/DistanceMatrix.h"
+#include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
-// The nearest-neighbour tour of `distances` starting from `startCity`, which
-// must be a city of the instance (0 <= startCity < cityCount; throws
-// std::invalid_argument otherwise). Ties go to the lowest-numbered city, so
-// the result is deterministic.
-Tour solveNearestNeighbourFrom(const DistanceMatrix& distances, int startCity);
+// The nearest-neighbour tour of `graph` from `startCity`, which must be a
+// vertex (std::invalid_argument otherwise). Ties go to the lowest-numbered
+// city, so the result is deterministic.
+//   check startCity is a vertex
+//   visited = n flags at false; tour = empty
+//   current = startCity; visited[current] = true; tour.append(current)
+//   repeat n - 1 times:
+//     next = the unvisited city c with the smallest graph.weight(current, c),
+//            the lowest c on a tie
+//     visited[next] = true; tour.append(next); current = next
+//   return tour
+Tour solveNearestNeighbourFrom(const Graph& graph, int startCity);
 
-// solveNearestNeighbourFrom with startCity 0: the SolvingMethod signature.
-Tour solveNearestNeighbour(const DistanceMatrix& distances);
+// solveNearestNeighbourFrom(graph, 0): the SolvingMethod signature.
+Tour solveNearestNeighbour(const Graph& graph);

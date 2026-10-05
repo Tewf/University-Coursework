@@ -1,17 +1,26 @@
-// The contract is in include/DataStructures/Tour.h.
+// The contract and the pseudocode are in include/DataStructures/Tour.h.
 //
 // AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05.
 
 #include "DataStructures/Tour.h"
 
-#include <vector>
+Tour::Tour(std::vector<int> order) : cities(std::move(order)) {
+}
 
-bool visitsEveryCityOnce(const Tour& tour, int cityCount) {
-    if (static_cast<int>(tour.order.size()) != cityCount) {
+const std::vector<int>& Tour::order() const {
+    return cities;
+}
+
+void Tour::append(int city) {
+    cities.push_back(city);
+}
+
+bool Tour::visitsEveryCityOnce(int cityCount) const {
+    if (static_cast<int>(cities.size()) != cityCount) {
         return false;
     }
     std::vector<bool> seen(static_cast<std::size_t>(cityCount), false);
-    for (int city : tour.order) {
+    for (int city : cities) {
         if (city < 0 || city >= cityCount || seen[static_cast<std::size_t>(city)]) {
             return false;
         }
@@ -20,14 +29,21 @@ bool visitsEveryCityOnce(const Tour& tour, int cityCount) {
     return true;
 }
 
-long long tourLength(const Tour& tour, const DistanceMatrix& distances) {
-    if (tour.order.size() < 2) {
+long long Tour::length(const Graph& graph) const {
+    if (cities.size() < 2) {
         return 0;
     }
-    long long length = 0;
-    for (std::size_t step = 0; step + 1 < tour.order.size(); step++) {
-        length += distances.distance(tour.order[step], tour.order[step + 1]);
+    long long total = 0;
+    for (std::size_t i = 0; i + 1 < cities.size(); i++) {
+        total += graph.weight(cities[i], cities[i + 1]);
     }
-    length += distances.distance(tour.order.back(), tour.order.front());
-    return length;
+    total += graph.weight(cities.back(), cities.front());
+    return total;
+}
+
+std::ostream& operator<<(std::ostream& out, const Tour& tour) {
+    for (std::size_t i = 0; i < tour.cities.size(); i++) {
+        out << (i == 0 ? "" : " ") << tour.cities[i] + 1;
+    }
+    return out;
 }
