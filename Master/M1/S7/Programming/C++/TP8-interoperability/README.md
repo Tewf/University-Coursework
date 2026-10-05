@@ -14,12 +14,20 @@ decided.
 
 ## Layout
 
+Two folders hold the work:
+
+- `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp-python`), with the library in `include/` and `src/`, one binding file per module in `bindings/`, the provided demo in `apps/`, Google Test in `tests/*.cpp` and pytest in `tests/*.py`. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
+- `solution-explained/` holds the step-by-step notebook, [`TP8-interoperability-explained.ipynb`](solution-explained/TP8-interoperability-explained.ipynb): per question, what was asked, what was done and why, the binding code of `solution/` shown where it answers it, and the module used from Python. It runs on the Python kernel of the course environment, since what each question shows is the module imported and called; it builds both presets at the top.
+
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
 | `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp-python`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
-| `steps.json`, `steps/` | the walkthrough, one page per question |
+| `solution/bindings/my_math.cpp` | the provided module, completed (Q1 to Q3) |
+| `solution/bindings/fractions_lib.cpp` | the `Fraction` class bound (Q4 to Q7) |
+| `solution/bindings/subset_iterator_binder.cpp` | TP5's `Subset` and its iterators bound (Q8 to Q11) |
+| `solution/include/`, `solution/src/` | `Fraction` (provided, `as_float` corrected) and TP5's `Subset`, copied unchanged |
+| `solution/tests/` | 5 Google Test cases and 16 pytest cases, one Python file per module |
 
 ## What the handout provides
 
@@ -39,6 +47,8 @@ cmake --preset python && cmake --build --preset python
 PYTHONPATH=build/python python -m pytest tests -q      # the Python side of all three modules
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'
 ```
+
+The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook --execute --inplace TP8-interoperability-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 
