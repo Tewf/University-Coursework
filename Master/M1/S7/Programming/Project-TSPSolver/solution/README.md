@@ -13,9 +13,9 @@ weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
 command line of the subject, runs the method `-m` names and writes the tour
 file. Of the methods, only `trivial` is implemented; `held-karp`,
 `nearest-neighbour` and `two-opt` are declared with their contracts and
-planned in pseudocode inside their `.cpp`, and throw until they are written;
-in its header. 19 tests cover the data structures, the reader, the writer and
-the method table.
+planned in pseudocode in their headers, and throw until they are written;
+header. 24 tests cover the data structures, the reader, the writer and the
+method table.
 
 ## Layout
 
@@ -24,12 +24,12 @@ the method table.
 | `CMakeLists.txt` | names the project, declares the options, picks the pieces |
 | `CMakePresets.json` | includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
 | `cmake/` | the targets, the compiler flags and each optional dependency |
-| `include/` | public headers, a contract comment on every declaration; `src/` mirrors its folders |
-| `include/DataStructures/` | `DistanceMatrix`, the instance; `Tour`, every method's result; `CitySubset`, the bitmask the subset methods enumerate |
+| `include/` | public headers; every function's comment says what it returns and, as pseudocode, how; `src/` mirrors its folders |
+| `include/DataStructures/` | `Graph`, the instance, stored as `Graph/AdjacencyMatrix`; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
 | `include/InstanceReaderWriter/` | `.tsp` in, `.tour` out |
 | `include/SolvingMethods.h` | the method table behind `-m`, and the signature every method shares |
 | `include/SolvingMethods/` | one header per method, `Exact/` or `Heuristics/` by what it guarantees |
-| `src/` | the library, one `.cpp` per header; a method not yet written holds its pseudocode as comments |
+| `src/` | the library, one `.cpp` per header; a method not yet written throws until its header's pseudocode becomes code |
 | `apps/` | one `.cpp` per program: `apps/TSPsolver.cpp` builds `TSPsolver` |
 | `tests/` | Google Test, one file per unit under test |
 | `TSP-instances/` | the provided instances, `coord/` and `lower_diag/` |
@@ -42,8 +42,8 @@ build finds it. A header sits beside the folder it introduces
 
 A method is added in three places: its header under `SolvingMethods/`, its
 `.cpp` under `src/SolvingMethods/`, and one row of the table in
-`src/SolvingMethods.cpp`. Every instance is a complete graph, so the
-distance matrix is the graph: there is no `Graph` type to wrap it.
+`src/SolvingMethods.cpp`. `Graph` takes its method set from our TP4 graphs
+and `Subset` is TP5's class copied in; the C++ practicals are the toolbox.
 
 ## Build, run, test
 
@@ -60,9 +60,10 @@ unoptimised and its numbers mean nothing.
 
 ## What the code must look like
 
-A contract comment on every public declaration — what it takes, what it
-returns, what it guarantees, never how it works. No instance-specific
-constant inside `src/`. A test for anything meant to be reused.
+Every public declaration carries a comment that says what it takes, what it
+returns and what it guarantees, then the steps as pseudocode, so the header
+alone reads as the design. No instance-specific constant inside `src/`. A
+test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
 [`../report/`](../report/) is for, and the commits that go with it.
