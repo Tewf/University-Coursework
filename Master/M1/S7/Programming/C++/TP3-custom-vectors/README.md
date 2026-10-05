@@ -23,11 +23,18 @@ Valgrind found 40 bytes lost before the destructor existed and none after.
 
 ## Layout
 
+Two folders hold the work:
+
+- `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the two classes in `include/` and `src/`, the four programs in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
+- `solution-explained/` holds the step-by-step notebook, [`TP3-custom-vectors-explained.ipynb`](solution-explained/TP3-custom-vectors-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells use the classes directly; the memory questions run the programs under valgrind, and the states the solution has left behind (no destructor, no copy constructor) are rebuilt in `build/` so valgrind and the compiler can answer.
+
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `solution/` | the work: a project started from [`../template/`](../template/) (`cpp`); [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed |
-| `steps.json`, `steps/` | the walkthrough, one page per question |
+| `solution/include/raw_vector.hpp`, `solution/src/raw_vector.cpp` | `RawVector` (Q2 to Q8) |
+| `solution/include/vector.hpp`, `solution/src/vector.cpp` | `Vector` (Q9 to Q14) |
+| `solution/apps/` | the four programs of the table above |
+| `solution/tests/` | 4 cases on `RawVector`, 13 on `Vector` |
 
 ## Running it
 
@@ -38,6 +45,8 @@ ctest --preset debug                                   # 17 tests
 ./build/debug/growing-vector                           # one program per file in apps/
 valgrind --leak-check=full ./build/debug/ten-element-vector
 ```
+
+The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP3-custom-vectors-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 
