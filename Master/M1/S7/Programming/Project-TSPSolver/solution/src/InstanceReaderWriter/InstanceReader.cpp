@@ -1,4 +1,4 @@
-// The contract and the formats are in include/InstanceReader.h.
+// The contract and the formats are in include/InstanceReaderWriter/InstanceReader.h.
 //
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
 // first draft of the reader.
