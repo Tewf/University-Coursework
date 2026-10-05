@@ -5,9 +5,10 @@ two measured against each other.
 
 ## State
 
-In progress. The reader turns any provided instance into one
-lower-triangular distance matrix, with each file's own distance function
-([issue #1](https://github.com/Tewf/TSP/issues/1)); no solver exists yet.
+In progress. The chain from instance file to tour file works end to end
+with the trivial method, which is what the mid-term checkpoint asks for; the
+other methods are declared and planned, not written. The state of each piece:
+[`solution/README.md`](solution/README.md).
 
 ## What the handout provides
 
@@ -27,17 +28,17 @@ work. None of it is redistributed here — see Source material below.
 
 ## Running it
 
-Not yet a solver: `TSPsolver` only reads an instance and prints its city
-count, and the build script is not written. Once it is, a single `bash build-TSPsolver.sh` at the project root is
-meant to produce `build/TSPsolver` — taking an instance path, an output path,
-and an optional method flag — and `build/tests`.
-
-Meanwhile the library and `TSPsolver` build from [`solution/`](solution/):
-
 ```bash
-cd solution && cmake --preset debug && cmake --build --preset debug
-./build/debug/TSPsolver TSP-instances/coord/burma14.tsp   # 14 cities
+bash build-TSPsolver.sh                       # -> build/TSPsolver and build/tests
+./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour
+./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour -m held-karp
+./build/tests
 ```
+
+`-m` picks the method; without it the default in `solution/include/SolvingMethods.h`
+runs. An unknown name is refused with the list of known ones. During
+development the presets in [`solution/`](solution/) build the same targets
+under `solution/build/<preset>/`, with sanitizers and tests on demand.
 
 ## The record of how it was built
 
