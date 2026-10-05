@@ -1,0 +1,61 @@
+% Section 7: what the report established, the linear improvement, what did
+% not work, and how the group got there.
+\section{Conclusion and discussion}
+\label{sec:conclusion}
+
+With the prefix balance $P$, a piece sells exactly when the walk ends higher
+than it starts, and conditioning on the last piece of the stick gives a Bellman
+equation over the $N+1$ prefixes. Filled as a table, it is exact
+(Proposition~\ref{prop:dp-correct}) and costs exactly $N(N+1)/2$ steps and
+$\Theta(N)$ memory: about a millisecond for the largest stick of the input. The
+same equation as a plain recursion is just as exact and makes exactly $2^N$
+calls, because it recomputes $N+1$ sub-problems an exponential number of times;
+memoization gives the table back. The greedy rule we started from is linear,
+sells every sweet segment and so at least half of the optimum, but no more
+than half in the worst case, and it is wrong on almost every long stick.
+
+\paragraph{Improvement: linear time.} The inner loop of the table looks for the
+best $\dpv[j]-j$ among the borders $j$ lower than the current height $P[i]$:
+\[
+  \dpv[i]=\max\Bigl(\dpv[i-1],\; i+\max_{j<i,\;P[j]<P[i]}\bigl(\dpv[j]-j\bigr)\Bigr).
+\]
+Group the borders by height and keep, for each height $h$, the best value
+$\dpv[j]-j$ found at any height below $h$. Because $P$ moves by $\pm1$, this
+running maximum only needs extending by one height when the walk climbs, in
+$O(1)$. The result is a $\Theta(N)$-time, $\Theta(N)$-space algorithm, which
+meets the lower bound of Proposition~\ref{prop:lower}. It is implemented as
+\texttt{solve\_linear}, agrees with the table on every tested stick, and takes
+$33\,\mu$s at $N=200$ against $1.1$\,ms. For $N\le200$ the quadratic table is
+already fast enough, so we kept it as the deliverable, being the simpler one to
+prove.
+
+\paragraph{What was tried and did not work.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Greedy cutting}: simple and linear, but a cut is never revised.
+    A sour segment that should be paid for by sweet segments further on is
+    either dropped or closes a piece too early (Section~\ref{sec:greedy}).
+  \item \emph{Exhaustive search}: exact, but $2^{N-1}$ cuttings make it
+    unusable beyond $N\approx25$. We kept it as the oracle for testing.
+  \item \emph{A recurrence on the last segment}: our first equation was
+    $\dpv[k]=\dpv[k-1]+1$ if $\stick[k]=1$ and $\dpv[k]=\dpv[k-1]$ otherwise.
+    It never sells a sour segment, so it fails on \texttt{11110} (it gives $4$,
+    the answer is $5$) and on \texttt{101} ($2$ instead of $3$). The fix was to
+    condition on the last \emph{piece}, which is where the real decision is made.
+\end{itemize}
+
+\paragraph{How the solution evolved.} In the first session we worked on small
+sticks by hand and wrote the greedy algorithm. In the second we built a
+counter-example to it, noted that trying every cut is exponential, and
+followed the method of the course: a general version of the same nature
+(prefixes), a recursive relation, then a table; our first relation was the
+wrong one above, rejected on two counter-examples. In the third session we
+corrected it by reasoning on the last piece, and filled the table by hand on
+the greedy's counter-example to check that it reaches $10$. The fourth was
+spent on the proofs, the complexities and the comparison.
+
+\paragraph{Teamwork.} As in APP1, our first idea was the most natural one and
+it was wrong. This time we found the counter-example ourselves, by building
+sticks meant to trap the greedy rule, and small counter-examples
+(\texttt{101}, \texttt{11110}) were also how we rejected our first recurrence
+quickly. Filling the $\dpv$ table by hand on \texttt{1001100011001} was the
+step that convinced the whole group.

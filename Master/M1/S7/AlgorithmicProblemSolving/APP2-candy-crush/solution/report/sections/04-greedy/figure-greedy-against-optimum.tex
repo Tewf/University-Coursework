@@ -1,0 +1,30 @@
+% The running example cut twice: by the greedy rule (8 cm) and optimally (10 cm).
+% Faded segments are left unsold; braces mark the sold pieces.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=7mm, y=7mm]
+    % \row{y}{list of k/a/s}: segment k, value a, s = 1 if sold
+    \newcommand{\stickrow}[2]{
+      \foreach \k/\a/\s in {#2} {
+        \ifnum\s=0 \node[faded] at (\k-0.5,#1) {\a};
+        \else \ifnum\a=1 \node[sweet] at (\k-0.5,#1) {1};
+              \else \node[sour] at (\k-0.5,#1) {0}; \fi \fi
+      }
+    }
+    \node[font=\small, anchor=east] at (-0.4,0) {greedy};
+    \stickrow{0}{1/1/1,2/0/0,3/0/0,4/1/1,5/1/1,6/0/1,7/0/0,8/0/0,9/1/1,10/1/1,11/0/1,12/0/0,13/1/1}
+    \foreach \a/\b/\l in {0/1/1,3/6/3,8/11/3,12/13/1}
+      \draw[sold brace] (\a+0.05,-0.55) -- node[below=3pt, font=\scriptsize] {$\l$} (\b-0.05,-0.55);
+    \node[font=\small, wastered, anchor=west] at (13.4,0) {$8$ cm};
+    \node[font=\small, anchor=east] at (-0.4,-2.3) {optimum};
+    \stickrow{-2.3}{1/1/1,2/0/1,3/0/1,4/1/1,5/1/1,6/0/0,7/0/0,8/0/0,9/1/1,10/1/1,11/0/1,12/0/1,13/1/1}
+    \foreach \a/\b/\l in {0/5/5,8/13/5}
+      \draw[sold brace] (\a+0.05,-2.85) -- node[below=3pt, font=\scriptsize] {$\l$} (\b-0.05,-2.85);
+    \node[font=\small, soldgreen, anchor=west] at (13.4,-2.3) {$10$ cm};
+  \end{tikzpicture}
+  \caption{Greedy against the optimum on \texttt{1001100011001}. Greedy closes
+  each piece as soon as the next \texttt0 would spoil it, so it never keeps the
+  two sour segments of \texttt{10011}: they are only paid for by the
+  \texttt{11} that comes after them, which greedy does not wait to see.}
+  \label{fig:greedy}
+\end{figure}

@@ -6,11 +6,14 @@ programming.
 
 ## State
 
-Written: [report/](solution/report), twelve pages, one LaTeX folder per section — the
-problem and its lemmas, then five exact methods from Θ(N³) down to Θ(N), each
-with its Bellman equation, pseudocode, proof and complexity, and a summary
-table. A film in seven chapters, following that order on one stick, is in
-[animation/](solution/animation).
+Written: [report/](solution/report), twelve pages, one LaTeX folder per section —
+the problem and its prefix-balance walk, the dynamic program on prefixes with
+its Bellman equation and proof, the plain recursion that explodes into exactly
+2^N calls and memoization, the greedy first attempt and a proof that it sells at
+least half the optimum, a measured comparison, and the complexity proofs. Every
+number in it comes from [implementation/](solution/implementation), which tests
+each solver against an exhaustive search. A film in seven chapters, made for the
+earlier five-method version of the report, is in [animation/](solution/animation).
 
 ## What the handout provides
 
@@ -19,8 +22,9 @@ practical.
 
 ## Running it
 
-The deliverable is worked out on paper; the report builds with
-`cd report && make`.
+The report builds with `cd solution/report && make`. The numbers come from
+`cd solution/implementation && python tests.py && python benchmark.py`
+(Python ≥ 3.10, standard library only; under half a minute for the benchmark).
 
 ## Where the explanation lives
 

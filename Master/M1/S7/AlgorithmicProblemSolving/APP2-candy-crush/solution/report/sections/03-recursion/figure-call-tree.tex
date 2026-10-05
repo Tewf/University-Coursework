@@ -1,0 +1,63 @@
+% Left: the call tree of the plain recursion on N = 4, a binomial tree of 2^4
+% nodes (coordinates generated: leaves left to right, parents centred). Right:
+% the same sub-problems once each, as the dependency graph memoization walks.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.92]
+    \node[call 4] (c0) at (4.156,0.00) {4};
+    \node[call 3] (c1) at (1.662,-1.05) {3};
+    \node[call 2] (c2) at (0.475,-2.10) {2};
+    \node[call 1] (c3) at (0.000,-3.15) {1};
+    \node[call 0] (c4) at (0.000,-4.20) {0};
+    \node[call 0] (c5) at (0.950,-3.15) {0};
+    \node[call 1] (c6) at (1.900,-2.10) {1};
+    \node[call 0] (c7) at (1.900,-3.15) {0};
+    \node[call 0] (c8) at (2.850,-2.10) {0};
+    \node[call 2] (c9) at (4.275,-1.05) {2};
+    \node[call 1] (c10) at (3.800,-2.10) {1};
+    \node[call 0] (c11) at (3.800,-3.15) {0};
+    \node[call 0] (c12) at (4.750,-2.10) {0};
+    \node[call 1] (c13) at (5.700,-1.05) {1};
+    \node[call 0] (c14) at (5.700,-2.10) {0};
+    \node[call 0] (c15) at (6.650,-1.05) {0};
+    \draw[tree edge] (c3) -- (c4);
+    \draw[tree edge] (c2) -- (c3);
+    \draw[tree edge] (c2) -- (c5);
+    \draw[tree edge] (c1) -- (c2);
+    \draw[tree edge] (c6) -- (c7);
+    \draw[tree edge] (c1) -- (c6);
+    \draw[tree edge] (c1) -- (c8);
+    \draw[tree edge] (c0) -- (c1);
+    \draw[tree edge] (c10) -- (c11);
+    \draw[tree edge] (c9) -- (c10);
+    \draw[tree edge] (c9) -- (c12);
+    \draw[tree edge] (c0) -- (c9);
+    \draw[tree edge] (c13) -- (c14);
+    \draw[tree edge] (c0) -- (c13);
+    \draw[tree edge] (c0) -- (c15);
+    \end{tikzpicture}
+    \caption{Plain recursion: $16=2^4$ calls. $\textsc{Solve}(1)$ is computed
+    $4$ times, $\textsc{Solve}(0)$ $8$ times.}
+    \label{fig:call-tree}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.92]
+      \foreach \i in {0,...,4} \node[call \i] (d\i) at (1.25*\i,0) {\i};
+      \foreach \j/\i in {0/1,1/2,2/3,3/4}
+        \draw[dag edge] (d\j) -- (d\i);
+      \foreach \j/\i/\b in {0/2/35,1/3/35,2/4/35,0/3/50,1/4/50,0/4/62}
+        \draw[dag edge] (d\j) to[bend left=\b] (d\i);
+      \node at (2.5,-2.6) {};
+    \end{tikzpicture}
+    \caption{Memoized: $N+1=5$ sub-problems, each solved once, and
+    $N(N+1)/2=10$ arcs $j\to i$, one per term of the equation.}
+    \label{fig:dag}
+  \end{subfigure}
+  \caption{Why the recursion explodes and why the table does not. Both read the
+  same Bellman equation; the tree recomputes shared sub-problems, the table
+  stores them.}
+  \label{fig:recursion}
+\end{figure}

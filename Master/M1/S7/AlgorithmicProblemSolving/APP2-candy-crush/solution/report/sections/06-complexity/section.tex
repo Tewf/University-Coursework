@@ -1,0 +1,105 @@
+% Section 6: the proofs of the complexities claimed in the comparison, and the
+% lower bound that every exact algorithm must meet.
+\section{Proof of the complexities}
+\label{sec:complexity}
+
+We count in the RAM model: an arithmetic operation, a comparison and an array
+access cost $O(1)$. $N$ is the length of one stick.
+
+\subsection{The iterative table}
+
+\begin{proposition}
+\label{prop:quadratic}
+Algorithm~\ref{alg:bottom-up} runs in $\Theta(N^2)$ time and $\Theta(N)$
+space, on every stick of length $N$.
+\end{proposition}
+
+\begin{proof}
+\emph{Time.} For each $i$ the inner loop runs for $j=i-1,\dots,0$, that is $i$
+times, and each iteration does a constant amount of work: one counter update,
+one comparison $\ones>\zeros$, one addition, one comparison with $\dpv[i]$, at
+most two writes. The number of inner iterations is therefore exactly
+\[
+  \sum_{i=1}^{N} i \;=\; \frac{N(N+1)}{2},
+\]
+independently of the segments, so the best, worst and average cases coincide
+at $\Theta(N^2)$. The initialisation is $\Theta(N)$, and
+Algorithm~\ref{alg:recover} is $O(N)$ since $\mathit{cut}[i]<i$ makes $i$
+strictly decrease. The total is $\Theta(N^2)$. The benchmark counts
+$N(N+1)/2$ exactly ($20\,100$ for $N=200$), and the measured time follows the
+slope $2$ on a log-log scale (Figure~\ref{fig:growth}): doubling $N$ from $400$
+to $800$ to $1600$ multiplies the time by $5.0$ and $4.1$.
+
+\emph{Space.} The arrays $\dpv[0..N]$ and $\mathit{cut}[0..N]$ hold $N+1$
+integers each, plus a constant number of counters: $\Theta(N)$. The
+$\mathit{cut}$ array is only needed to rebuild the cutting.
+\end{proof}
+
+Unlike the Pascal-triangle example of the course, the space cannot be cut down
+to a few rows with this equation, since $\dpv[i]$ may read any earlier
+$\dpv[j]$.
+
+\subsection{The memoized recursion}
+
+\begin{proposition}
+Algorithm~\ref{alg:memo} makes exactly $1+N(N+1)/2$ calls and runs in
+$\Theta(N^2)$ time and $\Theta(N)$ space.
+\end{proposition}
+
+\begin{proof}
+Each $\textsc{Solve}(i)$, $1\le i\le N$, runs its loop only once, the first time
+it is called; afterwards its value is read from the table in $O(1)$. That first
+evaluation makes $i$ calls, one per $j<i$. Adding the initial call
+$\textsc{Solve}(N)$, the number of calls is $1+\sum_{i=1}^{N}i=1+N(N+1)/2$, each
+doing $O(1)$ work outside its loop, which gives $\Theta(N^2)$. The table and the
+$\mathit{cut}$ array are $\Theta(N)$, and the recursion is at most $N+1$ calls
+deep, which adds $\Theta(N)$ of stack.
+\end{proof}
+
+\subsection{The exponential methods}
+
+\begin{proposition}
+Algorithm~\ref{alg:plain} runs in $\Theta(2^N)$ time; the exhaustive search in
+$\Theta(N\,2^N)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:explode} the plain recursion makes $2^N$ calls, so it
+takes $\Omega(2^N)$ time. For the upper bound, a call to $\textsc{Solve}(j)$
+does $j$ loop iterations besides its sub-calls, and for $j<N$ it is made
+$2^{N-1-j}$ times (once for each subset of $\{j+1,\dots,N-1\}$, the prefixes
+visited on the way down from $N$). The total loop work is
+\[
+  N+\sum_{j=0}^{N-1} j\,2^{N-1-j}
+  \;=\;N+2^{N-1}\sum_{j=0}^{N-1}\frac{j}{2^{j}}
+  \;\le\;N+2^{N-1}\cdot2\;=\;O(2^N),
+\]
+using $\sum_{j\ge0}j/2^j=2$.
+The exhaustive search enumerates the $2^{N-1}$ subsets of borders and spends
+$\Theta(N)$ on each to evaluate the pieces: $\Theta(N\,2^N)$.
+\end{proof}
+
+The measured times agree: from $N=20$ to $22$ the recursion is multiplied by
+$4.1$ ($2^2=4$) and the exhaustive search by $4.5$ ($2^2\cdot22/20=4.4$).
+
+\subsection{A lower bound for any exact algorithm}
+
+\begin{proposition}
+\label{prop:lower}
+Every exact algorithm reads all $N$ segments in the worst case, so it takes
+$\Omega(N)$ time.
+\end{proposition}
+
+\begin{proof}
+Suppose an algorithm answers without reading segment $k$ of the all-sour stick
+$\texttt0^N$. It then gives the same answer on the stick where only segment $k$
+is sweet. But the answers differ: $0$ for the first stick and at least $1$ for
+the second, which sells $\piece{k}{k}$.
+\end{proof}
+
+\begin{keypoint}
+The table is $\Theta(N^2)$, exactly $N(N+1)/2$ steps, against a lower bound of
+$\Omega(N)$. For a whole input of $M$ sticks the cost is
+$\Theta\bigl(\sum_m N_m^2\bigr)\le M\cdot20\,100$ steps. The gap between
+$N^2$ and $N$ is closed in Section~\ref{sec:conclusion}.
+\end{keypoint}

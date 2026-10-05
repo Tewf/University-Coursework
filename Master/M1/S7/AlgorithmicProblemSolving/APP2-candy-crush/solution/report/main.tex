@@ -1,22 +1,43 @@
 % APP2 deliverable -- Algorithmic Problem Solving, M1 AI, UGA.
 % Skeleton only: each section lives in its own folder under sections/.
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{APP2 -- Candy Crush\\[2pt]\large Five exact algorithms: Bellman equations, pseudocode, proofs}
-\author{M1 AI -- Algorithmic Problem Solving}
-\date{}
+\title{Selling BerLim sticks:\\
+       from a greedy guess to the Bellman equation}
+\author{Siwar Daghar \qquad Riyyan Ahmed \qquad Amine\\
+        Mohamed Ali Tewfik Hamlil \qquad Helena Dardha\\[6pt]
+  \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
+  \small Algorithmic Problem Solving --- APP2}
+\date{\today}
 
 \begin{document}
 \maketitle
-\tableofcontents
 
-\subimport{sections/00-problem/}{section.tex}         % common: problem, notation, lemmas
-\subimport{sections/01-cubic-interval/}{section.tex}  % Theta(N^3): interval DP on the indices of the substrings
-\subimport{sections/02-prefix-dp/}{section.tex}       % Theta(N^2): last sold piece
-\subimport{sections/03-bellman-counter/}{section.tex} % Theta(N^2): state graph, table V[i][c]
-\subimport{sections/04-linear-prefix/}{section.tex}   % Theta(N):   method 2 + running maximum on the walk P
-\subimport{sections/05-linear-bellman/}{section.tex}  % Theta(N):   method 3 collapsed on column 0 + running maximum
-\subimport{sections/06-summary/}{section.tex}
+\begin{abstract}
+A stick of $N$ sweet or sour segments is to be broken so that the pieces
+holding strictly more sweet than sour segments are as long as possible. With
+the prefix balance $P$, a piece sells exactly when $P$ ends higher than it
+starts, and reasoning on the \emph{last piece} of the stick gives a Bellman
+equation on the $N+1$ prefixes. Filled as a table it is exact and runs in
+$\Theta(N^2)$ time and $\Theta(N)$ space: $20\,100$ steps and about one
+millisecond for $N=200$. The same equation written as a plain recursion makes
+exactly $2^N$ calls, about $10^{46}$ years at $N=200$; the obvious greedy rule
+is linear but wrong on $97\%$ of random sticks, and we prove it never sells less
+than half the optimum, a bound that is tight. Every number in the report is
+measured by the code in \texttt{implementation/}, checked against an exhaustive
+search on all $8\,190$ sticks of length up to $12$.
+\end{abstract}
+
+\subimport{sections/01-problem/}{section.tex}
+\subimport{sections/02-dynamic-programming/}{section.tex}
+\subimport{sections/03-recursion/}{section.tex}
+\subimport{sections/04-greedy/}{section.tex}
+\subimport{sections/05-comparison/}{section.tex}
+\subimport{sections/06-complexity/}{section.tex}
+\subimport{sections/07-conclusion/}{section.tex}
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}

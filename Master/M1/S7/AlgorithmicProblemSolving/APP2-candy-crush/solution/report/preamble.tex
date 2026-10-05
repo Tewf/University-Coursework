@@ -1,37 +1,100 @@
-% ---------------------------------------------------------------
-% preamble.tex -- shared packages and macros (APP2 Candy Crush)
-% ---------------------------------------------------------------
+% Everything the document needs before the first section: packages, page setup,
+% the theorem and pseudocode environments, the drawing styles shared by every
+% figure, and the notation macros. Sections and figures declare nothing of their
+% own, so one edit here restyles the whole report.
+
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
-\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+% Short paragraphs read badly with first-line indents: space them instead.
+\usepackage{parskip}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{float}
-\usepackage{needspace}
-\usepackage{algorithm}
-\usepackage[noend]{algpseudocode}
-\usepackage{booktabs,array}
+\usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
 \usepackage{xcolor}
-\usepackage{import}   % \subimport: one folder per section
-\usepackage[hidelinks]{hyperref}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage{import}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+\usepackage{bookmark}
 
-\setlist{nosep,leftmargin=*}
+% --- Shared palette ------------------------------------------------------
+% Named by the role each colour plays in a figure, not by the colour itself.
+\definecolor{linkblue}{HTML}{1F4E79}
+\definecolor{sweetberry}{HTML}{AD1457}   % a '1' segment: sweet, berry
+\definecolor{sourlime}{HTML}{7CB342}     % a '0' segment: sour, lime
+\definecolor{soldgreen}{HTML}{2E7D32}    % a piece that sells
+\definecolor{wastered}{HTML}{C62828}     % length lost, or an exploding cost
+\definecolor{unsoldgrey}{HTML}{B0BEC5}   % a segment nobody buys
+\definecolor{walkink}{HTML}{263238}      % the prefix-balance walk P
 
-\newtheorem{lemma}{Lemma}
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}{Corollary}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+
+% --- Shared drawing styles ----------------------------------------------
+\tikzset{
+  segment/.style    = {draw=white, line width=0.8pt, minimum width=6.2mm,
+                       minimum height=6.2mm, inner sep=0pt, font=\scriptsize\bfseries,
+                       text=white},
+  sweet/.style      = {segment, fill=sweetberry},
+  sour/.style       = {segment, fill=sourlime},
+  faded/.style      = {segment, fill=unsoldgrey},
+  sold brace/.style = {decorate, decoration={brace, amplitude=4pt, mirror},
+                       soldgreen, line width=1pt},
+  walk/.style       = {walkink, line width=1pt},
+  walk point/.style = {circle, fill=walkink, inner sep=0pt, minimum size=3pt},
+  tree edge/.style  = {black!45},
+  call/.style       = {circle, draw=black!70, inner sep=0pt, minimum size=5.4mm,
+                       font=\scriptsize},
+  call 0/.style     = {call, fill=black!6},
+  call 1/.style     = {call, fill=wastered!45},
+  call 2/.style     = {call, fill=wastered!22},
+  call 3/.style     = {call, fill=linkblue!18},
+  call 4/.style     = {call, fill=linkblue!35},
+  dag edge/.style   = {-{Stealth[length=1.6mm]}, black!55},
+}
+
+% --- Emphasis ------------------------------------------------------------
+% Two levels and no more, so that emphasis keeps meaning something:
+%   \keyterm  a term at the point it is defined, or the load-bearing word of a
+%             sentence -- bold, dark, never more than one per paragraph;
+%   keypoint  a boxed claim the rest of the section leans on.
+\definecolor{keyink}{HTML}{263238}
+\newcommand{\keyterm}[1]{\textbf{\textcolor{keyink}{#1}}}
+
+\newtcolorbox{keypoint}{%
+  enhanced, breakable, colback=linkblue!4, colframe=linkblue!65,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}
+
+% --- Theorem-like environments ------------------------------------------
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
-% notation
+% --- Notation ------------------------------------------------------------
+% The same symbols in prose, in displays and in pseudocode.
+\newcommand{\stick}{A}
+\newcommand{\piece}[2]{A[#1..#2]}        % segments #1 to #2
+\newcommand{\dpv}{\mathit{dp}}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\ones}{\mathit{ones}}
 \newcommand{\zeros}{\mathit{zeros}}
-\newcommand{\best}{\mathit{best}}
-\newcommand{\Iv}[1]{[\,#1\,]}            % Iverson bracket
-\newcommand{\seg}[2]{A[#1..#2]}          % block of segments
-\algrenewcommand\algorithmicrequire{\textbf{Input:}}
-\algrenewcommand\algorithmicensure{\textbf{Output:}}
-\newcommand{\Legend}{\paragraph{Legend of the variables.}}
+\SetKwProg{Fn}{Function}{:}{}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}

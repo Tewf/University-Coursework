@@ -1,0 +1,74 @@
+% Section 1: the problem, the prefix balance that models it, the size of the
+% search space, and the plan of the report.
+\section{The problem, and how to model it}
+\label{sec:problem}
+
+\subsection{Statement}
+
+We want to open a candy shop selling BerLim, a stick-like candy made of
+one-centimetre segments. Each segment is sweet (berry, written \texttt1) or sour
+(lime, written \texttt0). The manufacturer delivers long sticks, which we may
+break at any border between two segments. A child buys a piece only if it holds
+\keyterm{strictly more sweet segments than sour ones}. For each stick
+$\stick[1..N]$, $1\le N\le200$, we must print the greatest total length that can
+be sold when the stick is broken in the best possible way. The input gives $M$
+sticks, each as its length $N$ and a line of $N$ characters. On the two sample
+sticks the expected answers are $9$ for \texttt{100110001010001} and $13$ for
+\texttt{0010111101100000}.
+
+\subsection{As a walk}
+
+Counting the segments of every candidate piece again and again is what makes a
+naive method slow. One array removes the counting.
+
+\begin{definition}[Prefix balance]
+$P[0]=0$ and, for $1\le i\le N$, $P[i]=P[i-1]+1$ if $\stick[i]=1$ and
+$P[i]=P[i-1]-1$ if $\stick[i]=0$: the number of sweet minus the number of sour
+segments among the first $i$.
+\end{definition}
+
+The piece $\piece{j+1}{i}$ is the prefix $\piece{1}{i}$ with the prefix
+$\piece{1}{j}$ removed, so its balance is $P[i]-P[j]$.
+
+\begin{keypoint}
+The piece $\piece{j+1}{i}$ is \keyterm{sellable if and only if $P[i]>P[j]$}.
+After $\Theta(N)$ work to build $P$, every sellability test costs $O(1)$
+instead of $O(i-j)$.
+\end{keypoint}
+
+$P$ is a walk that moves by $\pm1$ at each segment, and a sellable piece is a
+stretch of that walk which ends higher than it started
+(Figure~\ref{fig:walk}). This picture is used throughout the report.
+
+\input{figure-stick-and-walk.tex}
+
+\subsection{How many ways to break a stick}
+
+A stick of length $N$ has $N-1$ inner borders, each cut or not: there are
+\keyterm{$2^{N-1}$ cuttings}. For $N=15$ that is $16\,384$; for $N=200$ it is
+\[
+  2^{199}\approx 8.0\times10^{59},
+\]
+more than the number of atoms in the Earth ($\approx10^{50}$). Checking each
+cutting costs $\Theta(N)$, so complete exploration costs $\Theta(N\,2^N)$: we
+keep it only as the reference against which every other algorithm is tested on
+short sticks. The other two difficulties are that a local decision is
+misleading, since a piece that is not sellable now may become sellable once more
+segments are added, and that we need a sub-problem of the same nature as the
+whole problem to apply dynamic programming.
+
+\subsection{Plan}
+
+\begin{description}[leftmargin=*,style=nextline,itemsep=3pt]
+  \item[Section~\ref{sec:dp}] is the solution: the Bellman equation on prefixes,
+    filled iteratively in a table, its proof of optimality, and the recovery of
+    the cuts.
+  \item[Section~\ref{sec:recursion}] writes the same equation as a recursion,
+    shows that it explodes into exactly $2^N$ calls, and how memoization brings
+    it back.
+  \item[Section~\ref{sec:greedy}] is our first attempt, a greedy rule: why it
+    fails, how often, and by how much at worst.
+  \item[Section~\ref{sec:comparison}] compares the approaches on measured times.
+  \item[Section~\ref{sec:complexity}] proves the complexities.
+  \item[Section~\ref{sec:conclusion}] concludes and discusses.
+\end{description}

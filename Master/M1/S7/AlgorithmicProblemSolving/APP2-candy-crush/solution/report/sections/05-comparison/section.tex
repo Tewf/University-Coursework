@@ -1,0 +1,60 @@
+% Section 5: the approaches side by side, on correctness, counted work and
+% measured time.
+\section{Comparison of the approaches}
+\label{sec:comparison}
+
+All the algorithms are implemented in Python in \texttt{implementation/}, from
+the pseudocode above. \texttt{tests.py} checks every exact method against the
+exhaustive search on all $8\,190$ sticks of length $1$ to $12$, checks that the
+recovered pieces are sellable and add up to the answer, and checks the methods
+against each other on $2\,000$ random sticks of length up to $200$; the samples
+give $9$ and $13$. \texttt{benchmark.py} produces every number below, on random
+sticks with a fixed seed.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccrrr@{}}
+  \toprule
+  Approach & Exact & Time & Work at $N=200$ & Time at $N=20$ & Time at $N=200$ \\
+  \midrule
+  Greedy (Alg.~\ref{alg:greedy})          & no  & $\Theta(N)$ & $200$ steps
+    & $1.6\,\mu$s & $15\,\mu$s \\
+  Exhaustive search                       & yes & $\Theta(N\,2^N)$ & $2^{199}$ cuttings
+    & $0.40$\,s & ${\approx}\,2\times10^{47}$ years \\
+  Plain recursion (Alg.~\ref{alg:plain})  & yes & $\Theta(2^N)$ & $2^{200}$ calls
+    & $0.15$\,s & ${\approx}\,8\times10^{45}$ years \\
+  Memoized (Alg.~\ref{alg:memo})          & yes & $\Theta(N^2)$ & $20\,101$ calls
+    & $31\,\mu$s & $3.1$\,ms \\
+  Table (Alg.~\ref{alg:bottom-up})        & yes & $\Theta(N^2)$ & $20\,100$ steps
+    & $14\,\mu$s & $1.1$\,ms \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The two exponential times at $N=200$ are extrapolated from the measured time
+per call or per cutting; every other figure is measured.
+
+\input{figure-cost-growth.tex}
+
+\begin{description}[leftmargin=*,style=nextline,itemsep=4pt]
+  \item[Greedy against the table: fast, but wrong.] Greedy is about $70$ times
+    faster at $N=200$, and wrong on $97\%$ of random sticks of that length,
+    by $7\%$ on average and by up to half in the worst case
+    (Proposition~\ref{prop:half}).
+  \item[Recursion and exhaustive search against the table: the same answer,
+    more than $10^{56}$ times later.] Both are exact. Both double their time with each
+    segment (Figure~\ref{fig:growth}, left), so the gap is not a constant
+    factor that a faster machine could close: a computer $10^{9}$ times faster
+    buys about $30$ more segments.
+  \item[Memoized against iterative: the same order.] Both make
+    $\Theta(N^2)$ steps and agree on every stick. The table is two to three times
+    faster, since it pays no function call per sub-problem and no test of
+    whether a value is already known; the recursive version is closer to the
+    equation as written.
+\end{description}
+
+\begin{keypoint}
+For $N\le200$ the iterative table is the right deliverable: exact, $20\,100$
+steps per stick, about a millisecond, and $\Theta(N)$ memory.
+\end{keypoint}

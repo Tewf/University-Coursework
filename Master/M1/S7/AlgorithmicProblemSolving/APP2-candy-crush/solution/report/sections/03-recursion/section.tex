@@ -1,0 +1,127 @@
+% Section 3: the same Bellman equation as a plain recursion -- exactly 2^N
+% calls, measured -- and memoization, which brings it back to the table.
+\section{The recursion that explodes}
+\label{sec:recursion}
+
+\subsection{The equation, written as it reads}
+
+The most direct implementation of the Bellman equation is a recursive function
+that calls itself on every shorter prefix:
+
+\begin{algorithm}[H]
+\caption{Plain recursion on the Bellman equation (no table).}
+\label{alg:plain}
+\SetKwFunction{Solve}{Solve}
+\Fn{\Solve{$i$}}{
+  $\mathit{best}\leftarrow0$\;
+  \For{$j\leftarrow0$ \KwTo $i-1$}{
+    $\mathit{best}\leftarrow\max\bigl(\mathit{best},\ \Solve{$j$}+
+      (i-j)\cdot[\,P[i]>P[j]\,]\bigr)$\;
+  }
+  \Return $\mathit{best}$\;
+}
+\end{algorithm}
+
+It is correct, since it computes exactly the equation proved in
+Proposition~\ref{prop:dp-correct}. It is also unusable.
+
+\begin{proposition}[Exactly $2^N$ calls]
+\label{prop:explode}
+On any stick of length $N$, \textup{\textsc{Solve}}$(N)$ makes exactly $2^N$
+calls, whatever the segments are.
+\end{proposition}
+
+\begin{proof}
+Let $C(i)$ be the number of calls made by \textsc{Solve}$(i)$, itself included.
+Then $C(0)=1$ and $C(i)=1+\sum_{j=0}^{i-1}C(j)$. By induction, if $C(j)=2^j$
+for all $j<i$, then $C(i)=1+(2^i-1)=2^i$.
+\end{proof}
+
+Equivalently, $C(i)=2\,C(i-1)$: each extra segment doubles the work. The call
+tree is the binomial tree of Figure~\ref{fig:call-tree}, in which
+\textsc{Solve}$(j)$ is evaluated $2^{N-1-j}$ times although its value never
+changes. The work per call adds a factor at most $N$, so the time is between
+$\Omega(2^N)$ and $O(N\,2^N)$; Section~\ref{sec:complexity} shows it is
+$\Theta(2^N)$.
+
+\input{figure-call-tree.tex}
+
+\subsection{Measured}
+
+The implementation counts the calls; the counts match $2^N$ exactly, and the
+time doubles with each segment:
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+  \toprule
+  $N$ & calls & time (s) & time per call (ns) \\
+  \midrule
+  $10$ & $1\,024$     & $0.000140$ & $136$ \\
+  $14$ & $16\,384$    & $0.00243$  & $149$ \\
+  $18$ & $262\,144$   & $0.0378$   & $144$ \\
+  $20$ & $1\,048\,576$ & $0.153$  & $146$ \\
+  $22$ & $4\,194\,304$ & $0.624$  & $149$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+At about $150$\,ns per call, the largest stick of the input, $N=200$, would take
+\[
+  2^{200}\times1.49\times10^{-7}\ \text{s}\;\approx\;2.4\times10^{53}\ \text{s}
+  \;\approx\;7.6\times10^{45}\ \text{years},
+\]
+against $1.4\times10^{10}$ years for the age of the universe. The table of
+Section~\ref{sec:dp} answers in about one millisecond.
+
+\begin{keypoint}
+The equation is not what makes dynamic programming fast. The \keyterm{same
+equation} costs $2^N$ calls as a recursion and $N(N+1)/2$ steps as a table: the
+whole difference is whether sub-problem values are stored.
+\end{keypoint}
+
+\subsection{The two conditions, and memoization}
+
+The course (and \cite[Ch.~15]{cormen2009introduction}) gives two conditions for
+dynamic programming to apply. Both hold here.
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \keyterm{Optimal sub-structure}: an optimal cutting of $\piece{1}{i}$
+    contains an optimal cutting of a shorter prefix
+    (Proposition~\ref{prop:dp-correct}).
+  \item \keyterm{Overlapping sub-problems}: the recursion makes $2^N$ calls but
+    there are only $N+1$ distinct sub-problems, so the same $\dpv[j]$ is
+    recomputed an exponential number of times.
+\end{enumerate}
+
+Storing each value the first time it is computed keeps the recursive shape and
+removes the redundancy. Algorithm~\ref{alg:memo} is the top-down version of
+Algorithm~\ref{alg:bottom-up}: the same loop, with \textsc{Solve}$(j)$ in place
+of $\dpv[j]$.
+
+\begin{algorithm}[H]
+\caption{Recursive dynamic programming with memoization (top-down).}
+\label{alg:memo}
+\SetKwFunction{Solve}{Solve}
+$\dpv[0]\leftarrow0$;\ $\dpv[1..N]\leftarrow$ \textit{uncomputed};\
+$\mathit{cut}[0..N]\leftarrow0$\;
+\Fn{\Solve{$i$}}{
+  \lIf(\tcp*[f]{already in the table}){$\dpv[i]\neq$ \textit{uncomputed}}{\Return $\dpv[i]$}
+  $\mathit{best}\leftarrow0$;\ $\ones\leftarrow0$;\ $\zeros\leftarrow0$\;
+  \For{$j\leftarrow i-1$ \KwTo $0$}{
+    \lIf{$\stick[j+1]=1$}{$\ones\leftarrow\ones+1$}
+    \lElse{$\zeros\leftarrow\zeros+1$}
+    $\mathit{candidate}\leftarrow\Solve{$j$}$\;
+    \lIf{$\ones>\zeros$}{$\mathit{candidate}\leftarrow\mathit{candidate}+(i-j)$}
+    \If{$\mathit{candidate}\ge\mathit{best}$}{
+      $\mathit{best}\leftarrow\mathit{candidate}$;\ $\mathit{cut}[i]\leftarrow j$\;
+    }
+  }
+  $\dpv[i]\leftarrow\mathit{best}$;\ \Return $\mathit{best}$\;
+}
+\Return $\bigl(\Solve{$N$},\ \textsc{RecoverCuts}(\mathit{cut},N)\bigr)$\;
+\end{algorithm}
+
+Each $\dpv[i]$ is now computed once, and the measured number of calls is
+exactly $1+N(N+1)/2$: $211$ for $N=20$ instead of $1\,048\,576$, and $20\,101$
+for $N=200$ instead of $2^{200}$. The recursion is $N$ deep, so $200$ frames at
+most, well within any stack.
