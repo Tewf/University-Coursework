@@ -13,7 +13,7 @@ tree, the coin-flip baseline, both cross-validation splitters) is seeded from th
 Machine Learning labs' one shared `SEED = 2024` in `../seed.py`, so a rerun prints the
 same numbers; two full runs gave identical outputs. Question 9 still measures what
 the split is worth, over ten seeded splits: the logistic AUC moves by 0.0189.
-Reviewed on 2026-10-03, when four answers were corrected (see `steps/`), then
+Reviewed on 2026-10-03, when four answers were corrected (see the record cells of the notebook), then
 brought in line with the seeded run on 2026-10-04, and rerun on the shared seed the
 same day.
 

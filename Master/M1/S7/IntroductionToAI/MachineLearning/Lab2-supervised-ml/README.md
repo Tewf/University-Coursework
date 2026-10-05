@@ -10,7 +10,7 @@ root, committed with its output: 8 figures, one clean run top to bottom, no
 warnings left. Each question of the subject is followed by a markdown cell
 holding the answer. Ran end to end in 10 s, kernel start included. Reviewed on
 2026-10-03: the reading of the tree in question 10 was reversed and is corrected,
-and three answers now quote checks printed by the notebook (see `steps/`). Every
+and three answers now quote checks printed by the notebook (see the record cells of the notebook). Every
 random draw now uses the Machine Learning folder's shared `SEED` (`../seed.py`),
 and every number below comes from that run.
 
