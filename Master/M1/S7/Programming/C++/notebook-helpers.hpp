@@ -19,6 +19,7 @@
 #include <iostream>
 #include <string>
 #include <sys/wait.h>
+#include <vector>
 
 #include "CppInterOp/CppInterOp.h"
 #include "xcpp/xdisplay.hpp"
@@ -54,34 +55,50 @@ size_t indentation(const std::string& line) {
 }
 
 // Display a file of ../solution/, or only the lines of it from the first one
-// containing `first` to the first one after it containing `last` (to the end
-// of the file when `last` is empty). `last` only counts on a line indented no
-// deeper than the `first` line, so show("x.cpp", "int f(", "}") ends at f's
-// own closing brace, not at the brace of an `if` inside it. The notebook never
-// holds a copy of the code: this reads it from the solution as it is.
+// containing `first` to the one containing `last` (to the end of the file
+// when `last` is empty or never found). Among the lines containing `last`,
+// the first one indented no deeper than the `first` line wins, so
+// show("x.cpp", "int f(", "}") ends at f's own closing brace and not at the
+// brace of an `if` inside it; when no such line exists, the first one
+// containing `last` is taken, so a marker inside the block works too. The
+// notebook never holds a copy of the code: this reads it from the solution
+// as it is.
 void show(const std::string& path, const std::string& first = "", const std::string& last = "") {
     std::ifstream file("../solution/" + path);
     if (!file) {
         std::cout << "no such file in ../solution/: " << path << std::endl;
         return;
     }
+    std::vector<std::string> lines;
     std::string line;
-    std::string selected;
     bool inside = first.empty();
     size_t start_indentation = 0;
+    size_t end_at_same_depth = std::string::npos;  // index of the line to stop at, if found
+    size_t end_anywhere = std::string::npos;
     while (std::getline(file, line)) {
         if (!inside && line.find(first) != std::string::npos) {
             inside = true;
             start_indentation = indentation(line);
         }
-        if (inside) {
-            selected += line + "\n";
-            bool ends_here = !last.empty() && line.find(last) != std::string::npos
-                             && indentation(line) <= start_indentation;
-            if (ends_here) {
-                break;
-            }
+        if (!inside) {
+            continue;
         }
+        lines.push_back(line);
+        bool holds_last = !last.empty() && line.find(last) != std::string::npos;
+        if (holds_last && end_anywhere == std::string::npos) {
+            end_anywhere = lines.size() - 1;
+        }
+        if (holds_last && indentation(line) <= start_indentation) {
+            end_at_same_depth = lines.size() - 1;
+            break;
+        }
+    }
+    size_t end = end_at_same_depth != std::string::npos ? end_at_same_depth
+                 : end_anywhere != std::string::npos    ? end_anywhere
+                                                        : lines.size() - 1;
+    std::string selected;
+    for (size_t i = 0; i < lines.size() && i <= end; i++) {
+        selected += lines[i] + "\n";
     }
     xcpp::display(Source{language_of(path), selected});
 }
