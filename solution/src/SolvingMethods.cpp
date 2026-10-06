@@ -16,8 +16,6 @@ namespace {
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},
-    {"nearest-neighbour", solveNearestNeighbour},
-    {"two-opt", solveTwoOpt},
 };
 
 } // namespace

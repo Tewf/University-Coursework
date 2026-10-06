@@ -15,17 +15,16 @@
 #include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 #include "SolvingMethods/Exact/HeldKarp.h"
-#include "SolvingMethods/Heuristics/NearestNeighbour.h"
 #include "SolvingMethods/Heuristics/Trivial.h"
-#include "SolvingMethods/Heuristics/TwoOpt.h"
 
 #include <string>
 #include <vector>
 
-// Every solving method takes the graph of an instance and returns a tour
-// that visits each of its cities exactly once (Tour::visitsEveryCityOnce). A
-// method that cannot handle the instance throws std::invalid_argument saying
-// why; one not implemented yet throws std::logic_error.
+// Every solving method takes the graph of an instance, which must be
+// complete (std::invalid_argument otherwise), and returns a tour that visits
+// each of its cities exactly once (Tour::visitsEveryCityOnce). A method that
+// cannot handle the instance throws std::invalid_argument saying why; one not
+// implemented yet throws std::logic_error.
 using SolvingMethod = Tour (*)(const Graph& graph);
 
 // The method TSPsolver runs when -m is not given. PROVISIONAL: "trivial" until
