@@ -2,7 +2,7 @@
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
-#include "DataStructures/Graph/MatrixGraph.h"
+#include "DataStructures/Graph/CompleteMatrixGraph.h"
 
 #include <filesystem>
 #include <fstream>
@@ -31,8 +31,8 @@ TEST(InstanceReader, ReadsALowerDiagonalRowMatrix) {
                                                             "8 4 0\n"
                                                             "EOF\n");
     const std::unique_ptr<Graph> graph = readGraph(path);
-    EXPECT_NE(dynamic_cast<MatrixGraph*>(graph.get()), nullptr);
-    EXPECT_EQ(graph->size(), 3);
+    EXPECT_NE(dynamic_cast<CompleteMatrixGraph*>(graph.get()), nullptr);
+    EXPECT_EQ(graph->vertexCount(), 3);
     EXPECT_EQ(graph->weight(0, 1), 5);
     EXPECT_EQ(graph->weight(2, 0), 8);
     EXPECT_EQ(graph->weight(1, 2), 4);
@@ -53,7 +53,7 @@ TEST(InstanceReader, ComputesEuclideanDistancesFromCoordinates) {
     EXPECT_EQ(graph->weight(0, 1), 5);
     EXPECT_EQ(graph->weight(0, 2), 4);
     EXPECT_EQ(graph->weight(1, 2), 3);
-    EXPECT_EQ(graph->weight(2, 2), 0);
+    EXPECT_THROW(graph->weight(2, 2), std::invalid_argument);
 }
 
 TEST(InstanceReader, RejectsMissingFilesAndShortData) {

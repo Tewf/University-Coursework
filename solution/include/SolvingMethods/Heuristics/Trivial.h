@@ -9,8 +9,9 @@
 #include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
-// The tour 0, 1, ..., n-1 over the n cities of `graph`. Never fails, and
-// makes no attempt to be short.
+// The tour 0, 1, ..., n-1 over the n cities of `graph`. Makes no attempt to
+// be short.
+//   if not graph.isComplete(): std::invalid_argument
 //   tour = empty
 //   for city in 0 .. n-1: tour.append(city)
 //   return tour

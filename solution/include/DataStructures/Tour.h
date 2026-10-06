@@ -34,6 +34,7 @@ public:
     bool visitsEveryCityOnce(int cityCount) const;
 
     // The length of the closed tour on `graph`; 0 for fewer than two cities.
+    // Throws std::invalid_argument if two consecutive cities are not joined.
     //   length = 0
     //   for i in 0 .. n-2: length += graph.weight(order[i], order[i+1])
     //   length += graph.weight(order[n-1], order[0])

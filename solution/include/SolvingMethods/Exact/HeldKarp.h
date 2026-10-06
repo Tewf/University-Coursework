@@ -26,9 +26,9 @@ inline constexpr int heldKarpMaxCities = 24;
 // An optimal tour of `graph`, starting at city 0. Throws std::invalid_argument
 // when the graph has more than heldKarpMaxCities cities. Among equally short
 // tours, which one is returned is unspecified.
-//   n = graph.size(); n > heldKarpMaxCities: std::invalid_argument; n == 1: {0}
-//   w = MatrixGraph(graph): n <= 24 so the matrix is tiny, and the inner loop
-//       reads it n^2 2^n times, so no distance formula is paid twice
+//   not complete, or n > heldKarpMaxCities: std::invalid_argument; n == 1: {0}
+//   w = CompleteMatrixGraph(graph): n <= 24 so the matrix is tiny, and the
+//       inner loop reads it n^2 2^n times, so no formula or list scan is paid twice
 //   S: a subset::Subset of {1 .. n-1}, indexed by S.bits(); k: a city of S
 //   cost[S][k] = "unreached", parent[S][k] = -1, for all S, k
 //   base: for k in 1 .. n-1: cost[{k}][k] = w(0, k); parent = 0

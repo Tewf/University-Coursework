@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "DataStructures/Graph/MatrixGraph.h"
+#include "DataStructures/Graph/CompleteMatrixGraph.h"
 #include "DataStructures/Tour.h"
 
 #include <sstream>
@@ -8,14 +8,14 @@
 namespace {
 
 // The four-city instance of the subject's figure 2; the tour A B C D has length 18.
-MatrixGraph figureTwo() {
-    MatrixGraph graph(4);
-    graph.setWeight(0, 1, 5);
-    graph.setWeight(0, 2, 8);
-    graph.setWeight(0, 3, 6);
-    graph.setWeight(1, 2, 4);
-    graph.setWeight(1, 3, 7);
-    graph.setWeight(2, 3, 3);
+CompleteMatrixGraph figureTwo() {
+    CompleteMatrixGraph graph(4);
+    graph.addEdge(0, 1, 5);
+    graph.addEdge(0, 2, 8);
+    graph.addEdge(0, 3, 6);
+    graph.addEdge(1, 2, 4);
+    graph.addEdge(1, 3, 7);
+    graph.addEdge(2, 3, 3);
     return graph;
 }
 
