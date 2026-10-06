@@ -32,7 +32,7 @@
 //   read lines until a data section keyword, keeping DIMENSION,
 //     EDGE_WEIGHT_TYPE and EDGE_WEIGHT_FORMAT ("KEY: V" and "KEY : V" alike)
 //   EDGE_WEIGHT_SECTION with LOWER_DIAG_ROW: read n(n+1)/2 ints row by row
-//     into a MatrixGraph (the weights are given, nothing can recompute them)
+//     into a CompleteMatrixGraph (the weights are given, nothing can recompute them)
 //   NODE_COORD_SECTION: read n "index x y" lines into a CoordinatesGraph with
 //     the function EDGE_WEIGHT_TYPE names (O(n) space; distances on demand)
 //   anything else, or fewer numbers than DIMENSION needs: std::runtime_error

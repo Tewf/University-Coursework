@@ -6,7 +6,7 @@
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
-#include "DataStructures/Graph/MatrixGraph.h"
+#include "DataStructures/Graph/CompleteMatrixGraph.h"
 
 #include "DistanceFunctions.h"
 
@@ -20,8 +20,8 @@
 // Reads the weights of a LOWER_DIAG_ROW section: row 0 has 1 number, row 1
 // has 2, and so on. Line breaks fall anywhere, so the numbers are read one
 // at a time with >>, which skips them, and simply placed in reading order.
-std::unique_ptr<MatrixGraph> readLowerDiagonalRows(std::ifstream& file, int cityCount) {
-    auto graph = std::make_unique<MatrixGraph>(cityCount);
+std::unique_ptr<CompleteMatrixGraph> readLowerDiagonalRows(std::ifstream& file, int cityCount) {
+    auto graph = std::make_unique<CompleteMatrixGraph>(cityCount);
     for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column <= row; column++) {
             int weight = 0;
@@ -29,7 +29,9 @@ std::unique_ptr<MatrixGraph> readLowerDiagonalRows(std::ifstream& file, int city
                 throw std::runtime_error(
                     "EDGE_WEIGHT_SECTION has fewer weights than DIMENSION needs");
             }
-            graph->setWeight(row, column, weight);
+            if (row != column) {
+                graph->addEdge(row, column, weight);
+            }
         }
     }
     return graph;

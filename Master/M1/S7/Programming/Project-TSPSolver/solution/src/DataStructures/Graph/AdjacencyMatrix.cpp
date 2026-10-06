@@ -15,6 +15,11 @@ int AdjacencyMatrix::vertexCount() const {
     return numberOfVertices;
 }
 
+void AdjacencyMatrix::addRow() {
+    numberOfVertices++;
+    lowerTriangle.resize(lowerTriangle.size() + static_cast<std::size_t>(numberOfVertices), 0);
+}
+
 std::size_t AdjacencyMatrix::positionOf(int row, int column) const {
     std::size_t i = static_cast<std::size_t>(row);
     std::size_t j = static_cast<std::size_t>(column);
