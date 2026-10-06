@@ -82,6 +82,7 @@ Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
 Master/M1/S7/Programming/Python/TP2-image-processing/solution/output/
 # The datasets ML Lab 5 downloads into data/ (about 420 MB); the notebook downloads them again.
 # Run from the lab folder or from solution/, it writes beside where it runs.
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/
+Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/*
+!Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/README.md
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
 !Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/hitters.csv
