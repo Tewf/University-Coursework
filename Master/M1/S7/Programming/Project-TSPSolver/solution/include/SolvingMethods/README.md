@@ -1,0 +1,12 @@
+# SolvingMethods/
+
+One header per solving method, grouped by what it guarantees. Each declares
+the method's function with its contract and plans it in pseudocode.
+
+| Header | Method |
+|---|---|
+| `Exact/HeldKarp.h` | Held-Karp's dynamic programme: the optimal tour, for small instances |
+| `Heuristics/Trivial.h` | the cities in index order, to test the chain from file to file |
+
+Adding a method: its header here, its `.cpp` under `src/SolvingMethods/`, and
+one row in the table of `src/SolvingMethods.cpp`. Nothing else changes.
