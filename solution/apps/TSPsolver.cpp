@@ -64,7 +64,7 @@ int main(int argumentCount, char* argumentValues[]) {
         std::unique_ptr<Graph> graph = readGraph(arguments.instancePath);
         Tour tour = solve(*graph);
         writeTour(tour, arguments.outputPath, std::filesystem::path(arguments.outputPath).filename().string());
-        std::cout << arguments.methodName << ": " << graph->size() << " cities, tour length "
+        std::cout << arguments.methodName << ": " << graph->vertexCount() << " cities, tour length "
                   << tour.length(*graph) << ", written to " << arguments.outputPath << "\n";
     } catch (const std::exception& error) {
         std::cerr << "TSPsolver: " << error.what() << "\n";

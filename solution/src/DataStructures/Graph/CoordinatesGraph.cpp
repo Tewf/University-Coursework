@@ -14,20 +14,37 @@ CoordinatesGraph::CoordinatesGraph(std::vector<City> cities, DistanceFunction di
     }
 }
 
-int CoordinatesGraph::size() const {
+int CoordinatesGraph::vertexCount() const {
     return static_cast<int>(cities.size());
 }
 
-int CoordinatesGraph::weight(int i, int j) const {
-    checkVertex(i, "CoordinatesGraph::weight");
-    checkVertex(j, "CoordinatesGraph::weight");
-    if (i == j) {
-        return 0;
+int CoordinatesGraph::weight(int u, int v) const {
+    checkVertex(u, "CoordinatesGraph::weight");
+    checkVertex(v, "CoordinatesGraph::weight");
+    if (u == v) {
+        throw std::invalid_argument("CoordinatesGraph::weight: no edge from a city to itself");
     }
-    return distance(cities[static_cast<std::size_t>(i)], cities[static_cast<std::size_t>(j)]);
+    return distance(cities[static_cast<std::size_t>(u)], cities[static_cast<std::size_t>(v)]);
 }
 
-City CoordinatesGraph::city(int i) const {
-    checkVertex(i, "CoordinatesGraph::city");
-    return cities[static_cast<std::size_t>(i)];
+int CoordinatesGraph::addVertex(const std::vector<int>&) {
+    throw std::logic_error("CoordinatesGraph::addVertex: the weights are distances; use addCity");
+}
+
+int CoordinatesGraph::addCity(City city) {
+    cities.push_back(city);
+    return vertexCount() - 1;
+}
+
+City CoordinatesGraph::city(int u) const {
+    checkVertex(u, "CoordinatesGraph::city");
+    return cities[static_cast<std::size_t>(u)];
+}
+
+std::unique_ptr<Graph> CoordinatesGraph::copy() const {
+    return std::make_unique<CoordinatesGraph>(*this);
+}
+
+void CoordinatesGraph::setWeight(int, int, int) {
+    throw std::logic_error("CoordinatesGraph::addEdge: the weights are distances and cannot be set");
 }

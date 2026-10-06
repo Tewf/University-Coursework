@@ -35,8 +35,8 @@ using DistanceFunction = int (*)(City a, City b);
 // The function `weightType` names: "EUC_2D", "GEO" or "ATT". Throws
 // std::runtime_error for any other weight type.
 //   compare weightType with the three names; return the matching function
-DistanceFunction distanceFunctionForWeightType(const std::string& weightType);
+DistanceFunction distanceFunctionForWeightType(const std::string &weightType);
 
 // The distance `weightType` names between two different cities.
 //   return distanceFunctionForWeightType(weightType)(a, b)
-int distanceForWeightType(City a, City b, const std::string& weightType);
+int distanceForWeightType(City a, City b, const std::string &weightType);

@@ -11,11 +11,10 @@ The reader compiles and handles every instance in the archive: explicit
 weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
 ([issue #1](https://github.com/Tewf/TSP/issues/1)). `TSPsolver` takes the
 command line of the subject, runs the method `-m` names and writes the tour
-file. Of the methods, only `trivial` is implemented; `held-karp`,
-`nearest-neighbour` and `two-opt` are declared with their contracts and
-planned in pseudocode in their headers, and throw until they are written;
-header. 24 tests cover the data structures, the reader, the writer and the
-method table.
+file. Of the methods, only `trivial` is implemented; `held-karp` is declared
+with its contract and planned in pseudocode in its header, and throws until
+planned in its header. 29 tests cover the data structures, the reader, the
+writer and the method table.
 
 ## Layout
 
@@ -25,8 +24,8 @@ method table.
 | `CMakePresets.json` | includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
 | `cmake/` | the targets, the compiler flags and each optional dependency |
 | `include/` | public headers; every function's comment says what it returns and, as pseudocode, how; `src/` mirrors its folders |
-| `include/DataStructures/` | `Graph`, the instance, abstract; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
-| `include/DataStructures/Graph/` | the storages: `MatrixGraph` (explicit weights, n²), `CoordinatesGraph` (cities, distances on demand, n), `SubgraphView` (a subset of another graph, k) |
+| `include/DataStructures/` | `Graph`, any undirected weighted graph, in Boost's vocabulary; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
+| `include/DataStructures/Graph/` | `CompleteGraph`, the subclass that is complete by construction and refuses to become otherwise; the storages: `AdjacencyListGraph` (any graph, n + m), `CompleteMatrixGraph` (explicit weights, n²), `CoordinatesGraph` (cities, distances on demand, n), `SubgraphView` (a subset of another graph, k) |
 | `include/InstanceReaderWriter/` | `.tsp` in, `.tour` out |
 | `include/SolvingMethods.h` | the method table behind `-m`, and the signature every method shares |
 | `include/SolvingMethods/` | one header per method, `Exact/` or `Heuristics/` by what it guarantees |
@@ -43,10 +42,12 @@ build finds it. A header sits beside the folder it introduces
 
 A method is added in three places: its header under `SolvingMethods/`, its
 `.cpp` under `src/SolvingMethods/`, and one row of the table in
-`src/SolvingMethods.cpp`. `Graph` is TP4's complete graph with two storages
-behind it, and `Subset` is TP5's class copied in; the C++ practicals are the
-toolbox. The reader returns the cheapest storage for the file, and a solver
-that will read every weight many times copies it into a `MatrixGraph` first.
+`src/SolvingMethods.cpp`. `Graph` and `CompleteGraph` follow TP4, with the
+Boost Graph Library's method set, and `Subset` is TP5's class copied in; the
+C++ practicals are the toolbox. The reader returns the cheapest storage for
+the file, and a solver that will read every weight many times copies it into
+a `CompleteMatrixGraph` first. Every graph has `copy()` and a constructor
+from any other graph.
 
 ## Build, run, test
 

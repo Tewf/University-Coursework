@@ -8,35 +8,30 @@
 #include <stdexcept>
 #include <string>
 
-int Graph::edgeCount() const {
-    return size() * (size() - 1) / 2;
+bool Graph::hasVertex(int u) const {
+    return u >= 0 && u < vertexCount();
 }
 
-bool Graph::hasVertex(int i) const {
-    return i >= 0 && i < size();
-}
-
-void Graph::checkVertex(int i, const char* where) const {
-    if (!hasVertex(i)) {
-        throw std::invalid_argument(std::string(where) + ": " + std::to_string(i) + " is not a vertex");
+void Graph::checkVertex(int u, const char* where) const {
+    if (!hasVertex(u)) {
+        throw std::invalid_argument(std::string(where) + ": " + std::to_string(u) + " is not a vertex");
     }
 }
 
-bool Graph::edgeExists(int i, int j) const {
-    checkVertex(i, "Graph::edgeExists");
-    checkVertex(j, "Graph::edgeExists");
-    return i != j;
+void Graph::checkEdgeArguments(int u, int v, int weight, const char* where) const {
+    checkVertex(u, where);
+    checkVertex(v, where);
+    if (u == v) {
+        throw std::invalid_argument(std::string(where) + ": no edge from a vertex to itself");
+    }
+    if (weight < 0) {
+        throw std::invalid_argument(std::string(where) + ": negative weight");
+    }
 }
 
-std::vector<int> Graph::neighbours(int i) const {
-    checkVertex(i, "Graph::neighbours");
-    std::vector<int> result;
-    for (int j = 0; j < size(); j++) {
-        if (j != i) {
-            result.push_back(j);
-        }
-    }
-    return result;
+bool Graph::isComplete() const {
+    int n = vertexCount();
+    return edgeCount() == n * (n - 1) / 2;
 }
 
 SubgraphView Graph::inducedSubgraph(const subset::Subset& vertices) const {

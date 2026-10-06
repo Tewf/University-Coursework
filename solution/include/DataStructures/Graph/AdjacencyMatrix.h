@@ -31,6 +31,11 @@ public:
     // The number of vertices, n.
     int vertexCount() const;
 
+    // One more vertex, with weight 0 to every other: the lower triangle grows
+    // by one row of n + 1 entries at its end, nothing else moves.
+    //   n = n + 1; append n zeros
+    void addRow();
+
     // Stores `weight` between `a` and `b`, in either order.
     //   if a >= b: lowerTriangle[positionOf(a, b)] = weight
     //   else:      lowerTriangle[positionOf(b, a)] = weight
