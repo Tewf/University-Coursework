@@ -13,7 +13,8 @@ weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
 command line of the subject, runs the method `-m` names and writes the tour
 file. Of the methods, only `trivial` is implemented; `held-karp` is declared
 with its contract and planned in pseudocode in its header, and throws until
-it is written. 29 tests cover the data structures, the reader, the
+it is written.
+Tests cover the data structures, the reader, the
 writer and the method table.
 
 ## Layout
