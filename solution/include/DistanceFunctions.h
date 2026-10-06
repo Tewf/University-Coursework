@@ -29,6 +29,14 @@ int geographicalDistance(City a, City b);
 // ATT, section 2.5: the straight-line distance divided by sqrt(10), rounded up.
 int pseudoEuclideanDistance(City a, City b);
 
-// The distance `weightType` names, "EUC_2D", "GEO" or "ATT", between two
-// different cities. Throws std::runtime_error for any other weight type.
-int distanceForWeightType(City a, City b, const std::string& weightType);
+// Any of the three functions above: what a CoordinatesGraph measures with.
+using DistanceFunction = int (*)(City a, City b);
+
+// The function `weightType` names: "EUC_2D", "GEO" or "ATT". Throws
+// std::runtime_error for any other weight type.
+//   compare weightType with the three names; return the matching function
+DistanceFunction distanceFunctionForWeightType(const std::string &weightType);
+
+// The distance `weightType` names between two different cities.
+//   return distanceFunctionForWeightType(weightType)(a, b)
+int distanceForWeightType(City a, City b, const std::string &weightType);

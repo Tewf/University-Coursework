@@ -52,15 +52,19 @@ int pseudoEuclideanDistance(City a, City b) {
     return rounded;
 }
 
-int distanceForWeightType(City a, City b, const std::string& weightType) {
+DistanceFunction distanceFunctionForWeightType(const std::string& weightType) {
     if (weightType == "EUC_2D") {
-        return euclideanDistance(a, b);
+        return euclideanDistance;
     }
     if (weightType == "GEO") {
-        return geographicalDistance(a, b);
+        return geographicalDistance;
     }
     if (weightType == "ATT") {
-        return pseudoEuclideanDistance(a, b);
+        return pseudoEuclideanDistance;
     }
     throw std::runtime_error("unsupported EDGE_WEIGHT_TYPE: " + weightType);
+}
+
+int distanceForWeightType(City a, City b, const std::string& weightType) {
+    return distanceFunctionForWeightType(weightType)(a, b);
 }

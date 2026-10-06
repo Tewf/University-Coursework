@@ -1,14 +1,18 @@
-// The contract and the formats are in include/InstanceReader.h.
+// The contract, the formats and the pseudocode are in
+// include/InstanceReaderWriter/InstanceReader.h.
 //
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
 // first draft of the reader.
 
-#include "InstanceReader.h"
+#include "InstanceReaderWriter/InstanceReader.h"
+#include "DataStructures/Graph/CoordinatesGraph.h"
+#include "DataStructures/Graph/CompleteMatrixGraph.h"
 
 #include "DistanceFunctions.h"
 
 #include <algorithm>
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <vector>
@@ -16,8 +20,8 @@
 // Reads the weights of a LOWER_DIAG_ROW section: row 0 has 1 number, row 1
 // has 2, and so on. Line breaks fall anywhere, so the numbers are read one
 // at a time with >>, which skips them, and simply placed in reading order.
-DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int cityCount) {
-    DistanceMatrix matrix(cityCount);
+std::unique_ptr<CompleteMatrixGraph> readLowerDiagonalRows(std::ifstream& file, int cityCount) {
+    auto graph = std::make_unique<CompleteMatrixGraph>(cityCount);
     for (int row = 0; row < cityCount; row++) {
         for (int column = 0; column <= row; column++) {
             int weight = 0;
@@ -25,10 +29,12 @@ DistanceMatrix readLowerDiagonalRows(std::ifstream& file, int cityCount) {
                 throw std::runtime_error(
                     "EDGE_WEIGHT_SECTION has fewer weights than DIMENSION needs");
             }
-            matrix.setDistance(row, column, weight);
+            if (row != column) {
+                graph->addEdge(row, column, weight);
+            }
         }
     }
-    return matrix;
+    return graph;
 }
 
 // Reads the `cityCount` lines of a NODE_COORD_SECTION. The index at the
@@ -46,22 +52,7 @@ std::vector<City> readCities(std::ifstream& file, int cityCount) {
     return cities;
 }
 
-// Fills the lower triangle from coordinates. The diagonal is set to 0 by
-// hand: the GEO formula only holds for two different cities, and would
-// give 1 kilometre from a city to itself.
-DistanceMatrix computeDistances(const std::vector<City>& cities, const std::string& weightType) {
-    int cityCount = static_cast<int>(cities.size());
-    DistanceMatrix matrix(cityCount);
-    for (int row = 0; row < cityCount; row++) {
-        for (int column = 0; column < row; column++) {
-            matrix.setDistance(row, column, distanceForWeightType(cities[row], cities[column], weightType));
-        }
-        matrix.setDistance(row, row, 0);
-    }
-    return matrix;
-}
-
-DistanceMatrix readDistanceMatrix(const std::string& instancePath) {
+std::unique_ptr<Graph> readGraph(const std::string& instancePath) {
     std::ifstream file(instancePath);
     if (!file) {
         throw std::runtime_error("cannot open " + instancePath);
@@ -103,8 +94,8 @@ DistanceMatrix readDistanceMatrix(const std::string& instancePath) {
         return readLowerDiagonalRows(file, cityCount);
     }
     if (dataSection == "NODE_COORD_SECTION") {
-        std::vector<City> cities = readCities(file, cityCount);
-        return computeDistances(cities, weightType);
+        return std::make_unique<CoordinatesGraph>(readCities(file, cityCount),
+                                                  distanceFunctionForWeightType(weightType));
     }
     throw std::runtime_error("no NODE_COORD_SECTION or EDGE_WEIGHT_SECTION in " + instancePath);
 }

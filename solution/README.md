@@ -9,10 +9,12 @@ under `-Wall -Wextra -Wpedantic -Werror`. Started from the course's
 
 The reader compiles and handles every instance in the archive: explicit
 weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
-([issue #1](https://github.com/Tewf/TSP/issues/1)). `apps/TSPsolver.cpp`
-builds `TSPsolver`, which reads one instance and prints its city count; no
-solving method exists yet. Nothing in `tests/` exists, so there is no `tests`
-program.
+([issue #1](https://github.com/Tewf/TSP/issues/1)). `TSPsolver` takes the
+command line of the subject, runs the method `-m` names and writes the tour
+file. Of the methods, only `trivial` is implemented; `held-karp` is declared
+with its contract and planned in pseudocode in its header, and throws until
+it is written. 29 tests cover the data structures, the reader, the
+writer and the method table.
 
 ## Layout
 
@@ -21,15 +23,31 @@ program.
 | `CMakeLists.txt` | names the project, declares the options, picks the pieces |
 | `CMakePresets.json` | includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
 | `cmake/` | the targets, the compiler flags and each optional dependency |
-| `include/` | public headers, a contract comment on every declaration |
-| `src/` | the library: reading an instance into a `DistanceMatrix` struct |
-| `apps/` | one `.cpp` per program — `apps/TSPsolver.cpp` will build `TSPsolver` |
+| `include/` | public headers; every function's comment says what it returns and, as pseudocode, how; `src/` mirrors its folders |
+| `include/DataStructures/` | `Graph`, any undirected weighted graph, in Boost's vocabulary; `Tour`, every method's result; `Subset`, TP5's class, for the sets of cities the subset methods walk |
+| `include/DataStructures/Graph/` | `CompleteGraph`, the subclass that is complete by construction and refuses to become otherwise; the storages: `AdjacencyListGraph` (any graph, n + m), `CompleteMatrixGraph` (explicit weights, n²), `CoordinatesGraph` (cities, distances on demand, n), `SubgraphView` (a subset of another graph, k) |
+| `include/InstanceReaderWriter/` | `.tsp` in, `.tour` out |
+| `include/SolvingMethods.h` | the method table behind `-m`, and the signature every method shares |
+| `include/SolvingMethods/` | one header per method, `Exact/` or `Heuristics/` by what it guarantees |
+| `src/` | the library, one `.cpp` per header; a method not yet written throws until its header's pseudocode becomes code |
+| `apps/` | one `.cpp` per program: `apps/TSPsolver.cpp` builds `TSPsolver` |
 | `tests/` | Google Test, one file per unit under test |
 | `TSP-instances/` | the provided instances, `coord/` and `lower_diag/` |
 | `build/<preset>/` | generated, never committed |
 
 A file added to `src/`, `apps/` or `tests/` needs no CMake edit: the next
-build finds it.
+build finds it. A header sits beside the folder it introduces
+(`SolvingMethods.h` next to `SolvingMethods/`), the way Boost lays out
+`graph.hpp` and `graph/`.
+
+A method is added in three places: its header under `SolvingMethods/`, its
+`.cpp` under `src/SolvingMethods/`, and one row of the table in
+`src/SolvingMethods.cpp`. `Graph` and `CompleteGraph` follow TP4, with the
+Boost Graph Library's method set, and `Subset` is TP5's class copied in; the
+C++ practicals are the toolbox. The reader returns the cheapest storage for
+the file, and a solver that will read every weight many times copies it into
+a `CompleteMatrixGraph` first. Every graph has `copy()` and a constructor
+from any other graph.
 
 ## Build, run, test
 
@@ -46,9 +64,10 @@ unoptimised and its numbers mean nothing.
 
 ## What the code must look like
 
-A contract comment on every public declaration — what it takes, what it
-returns, what it guarantees, never how it works. No instance-specific
-constant inside `src/`. A test for anything meant to be reused.
+Every public declaration carries a comment that says what it takes, what it
+returns and what it guarantees, then the steps as pseudocode, so the header
+alone reads as the design. No instance-specific constant inside `src/`. A
+test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
 [`../report/`](../report/) is for, and the commits that go with it.
