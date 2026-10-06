@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <iterator>
+#include <limits>
 #include <ostream>
 
 namespace subset {
@@ -24,9 +25,12 @@ class SubsetIterator;
 // subset {0, 3}. The element is the bit position, so nothing else is stored.
 class Subset {
 public:
-    // The biggest set we can handle: an unsigned long long holds 64 bits, so at
-    // most 64 elements. Every size check below uses this instead of writing 64.
-    static constexpr size_t MAX_SIZE = 64;
+    // The biggest set we can handle: one element per bit of the unsigned long
+    // long that stores the subset. Read from the type rather than written as 64:
+    // the standard guarantees at least 64 bits, whatever the machine's word size
+    // (std::numeric_limits, https://en.cppreference.com/w/cpp/types/numeric_limits/digits).
+    // Every size check below uses this instead of writing the number.
+    static constexpr size_t MAX_SIZE = std::numeric_limits<unsigned long long>::digits;
 
     // The empty subset of an empty set: it holds nothing and accepts nothing.
     Subset();

@@ -2,6 +2,7 @@
 
 #include <bit>
 #include <stdexcept>
+#include <string>
 
 namespace subset {
 
@@ -12,7 +13,7 @@ Subset::Subset() {
 
 Subset::Subset(size_t k, size_t n) {
     if (n > MAX_SIZE) {
-        throw std::invalid_argument("Subset: n is too big, 64 elements at most");
+        throw std::invalid_argument("Subset: n is too big, " + std::to_string(MAX_SIZE) + " elements at most");
     }
     if (k > n) {
         throw std::invalid_argument("Subset: k is bigger than n");
