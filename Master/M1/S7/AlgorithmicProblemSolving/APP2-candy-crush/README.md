@@ -15,6 +15,13 @@ number in it comes from [implementation/](solution/implementation), which tests
 each solver against an exhaustive search. A film in seven chapters, made for the
 earlier five-method version of the report, is in [animation/](solution/animation).
 
+## Layout
+
+Two folders hold the work:
+
+- `solution/` holds the deliverable: `report/`, `animation/`, and `implementation/`, every solver with its tests and benchmark.
+- `solution-explained/` holds the step-by-step notebook, [`APP2-candy-crush-explained.ipynb`](solution-explained/APP2-candy-crush-explained.ipynb): per approach, what was asked, what was done and why, each solver shown from `implementation/candy_stick.py` and run on the subject's two reference sticks and on the counter-examples, then the tests and the report's tables.
+
 ## What the handout provides
 
 Nothing beyond the subject itself: no starter code or data ships with this
@@ -25,6 +32,7 @@ practical.
 The report builds with `cd solution/report && make`. The numbers come from
 `cd solution/implementation && python tests.py && python benchmark.py`
 (Python ≥ 3.10, standard library only; under half a minute for the benchmark).
+The notebook imports the same module: open it with the kernel "Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook --execute --inplace APP2-candy-crush-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 

@@ -18,6 +18,13 @@ Implementing it was optional; it is done anyway, in
 none with a dependency outside its standard library. The three give the same
 maze from the same seed and print the same numbers.
 
+## Layout
+
+Two folders hold the work:
+
+- `solution/` holds the deliverable: `report/`, `animation/`, and `implementation/`, the program three times over with its tests and benchmark.
+- `solution-explained/` holds the step-by-step notebook, [`APP1-maze-explained.ipynb`](solution-explained/APP1-maze-explained.ipynb): per problem, what was asked, what was done and why, the generator and both solvers shown from `implementation/python/` and run, the mazes drawn inline, then the tests, the benchmark, and the check that the C, C++ and Python versions write the same SVG.
+
 ## What the handout provides
 
 `main.c`, `maze.h`, `svg.c`, `svg.h` and `Makefile`, unpacked from
@@ -32,6 +39,8 @@ cd implementation/c && make     # or cpp/ the same way; python/ needs no build
 ./benchmark 200           # the report's measurements
 make test                 # 1121 assertions
 ```
+
+The notebook imports the Python version and builds the C and C++ ones: open it with the kernel "Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook --execute --inplace APP1-maze-explained.ipynb` from `solution-explained/`.
 
 The provided C skeleton is not built. It is kept as it was downloaded; the
 course [README](../README.md) says what keeps a first build of it from

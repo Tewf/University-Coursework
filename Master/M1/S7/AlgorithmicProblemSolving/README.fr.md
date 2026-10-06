@@ -57,11 +57,13 @@ AlgorithmicProblemSolving/
 |-- APP1-maze/
 |   |-- handout/               <- le PDF du sujet à côté de son extraction .txt
 |   |-- README.md               <- la demande avec mes mots
+|   |-- solution-explained/    <- le notebook qui montre et exécute l'implémentation, pas à pas
 |   |-- report/                <- le livrable, un dossier LaTeX par section
 |   |-- implementation/        <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
 |   |-- main.c maze.h svg.c/.h Makefile   <- le squelette fourni, et mon maze.c
 |   |-- code-as-downloaded.tar.gz
 |-- APP2-candy-crush/
+|   |-- solution-explained/    <- le notebook, une section par approche
 |   |-- report/                <- le livrable, un dossier LaTeX par section
 |   |-- animation/             <- le film Manim, les cinq méthodes sur un même bâton
 |-- APP3-scheduling/ APP4-hole-drilling/
