@@ -17,6 +17,7 @@ somebody can read.
 | [Lab2-duckdb-sql-taxi-data/](Lab2-duckdb-sql-taxi-data/) | Build a feature table with joins on the taxi data and taxi zone lookup, check it with anti-joins, compute window functions, and sample | DuckDB, SQL | subject notebook, both datasets |
 | [Lab3-web-api-open-library/](Lab3-web-api-open-library/) | Write a network-aware client that retries with backoff, paginate Open Library, and store the dataset with an acquisition log | requests, pandas, Parquet | subject notebook, recorded fixtures for offline |
 | [Lab4-web-scraping-books/](Lab4-web-scraping-books/) | Parse listing pages into rows, follow next-page links, fetch detail pages, and store both in Parquet | BeautifulSoup, pandas, Parquet | subject notebook, recorded fixtures for offline |
+| [Lab5-eda-taxi-data/](Lab5-eda-taxi-data/) | Back to the taxi sample: trace why five columns go blank on the same rows, sort impossible, extreme and ambiguous values, and write a ranked findings report | pandas, seaborn | subject notebook, findings template, the taxi sample |
 
 ## The project
 
