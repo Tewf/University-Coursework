@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Push the TSP solver folder to the partner repository (remote `tsp`) with our
+# own work left out, as if it did not exist: every file whose path matches
+# `git config scrub.pattern` is dropped, and every line that matches it is
+# deleted from the rest. That work is kept local on purpose (PRIVATE.md), which
+# is why this replaces `git subtree push` for this folder. The pattern sits in
+# the local config so that this script, which is published, never names it.
+#
+#   ./push-tsp <branch> "subject" ["body"]    e.g. ./push-tsp main "Implement Held-Karp"
+#
+# The pushed commit is the filtered folder on top of tsp/<branch>, so the push
+# is a fast-forward and never needs --force. Before pushing, the script refuses
+# if any mention survives the filter, then builds the filtered tree and runs
+# its tests; a filter that leaves a dangling reference fails there, not on the
+# partner's machine. Nothing here touches the work tree or the local history.
+set -euo pipefail
+
+PREFIX=Master/M1/S7/Programming/Project-TSPSolver
+REMOTE="${TSP_REMOTE:-tsp}"  # overridable to rehearse against a scratch clone
+# What is withheld: a path or a line matching this extended regex.
+if ! PATTERN="$(git config --get scrub.pattern)"; then
+  echo "push-tsp: scrub.pattern is not set in this clone; see PRIVATE.md, \"On a new machine\"." >&2
+  exit 1
+fi
+
+BRANCH="${1:?usage: ./push-tsp <branch> \"subject\" [\"body\"]}"
+SUBJECT="${2:?usage: ./push-tsp <branch> \"subject\" [\"body\"]}"
+BODY="${3:-}"
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+export GIT_INDEX_FILE="$WORK/index"
+
+git fetch -q "$REMOTE"
+PARENT="$(git rev-parse "$REMOTE/$BRANCH")"
+
+# 1. The folder as committed locally, minus the files whose path names it.
+git read-tree "HEAD:$PREFIX"
+{ git ls-files | grep -E -- "$PATTERN" || true; } | xargs -r -d '\n' git rm -q --cached --
+
+# 2. The lines that name it, deleted from every other file. handout/ and
+#    provided-files/ are the course's, left as they are.
+{ git grep --cached -E -l -e "$PATTERN" -- . ':!handout' ':!provided-files' || true; } |
+while IFS= read -r file; do
+  mode="$(git ls-files -s -- "$file" | cut -d' ' -f1)"
+  # grep exits 1 when every line goes; the empty file is still what we want.
+  blob="$(git show ":$file" | { grep -E -v -- "$PATTERN" || true; } | git hash-object -w --stdin)"
+  git update-index --cacheinfo "$mode,$blob,$file"
+done
+
+# 3. Nothing may survive.
+if git grep --cached -E -l -e "$PATTERN" -- . ':!handout' ':!provided-files'; then
+  echo "push-tsp: the files above still match scrub.pattern; nothing pushed." >&2
+  exit 1
+fi
+TREE="$(git write-tree)"
+unset GIT_INDEX_FILE
+
+if [ "$TREE" = "$(git rev-parse "$PARENT^{tree}")" ]; then
+  echo "push-tsp: $REMOTE/$BRANCH already holds this tree; nothing to push."
+  exit 0
+fi
+
+# 4. The filtered tree must build and pass its tests.
+mkdir "$WORK/tree"
+git archive "$TREE" | tar -x -C "$WORK/tree"
+(
+  cd "$WORK/tree/solution"
+  cmake --preset debug >/dev/null
+  cmake --build --preset debug -j "$(nproc)" >/dev/null
+  ctest --preset debug --output-on-failure >/dev/null
+) || { echo "push-tsp: the filtered tree does not build or pass its tests; nothing pushed." >&2; exit 1; }
+
+# 5. One commit on top of theirs, pushed as a fast-forward.
+COMMIT="$(printf '%s\n\n%s\n' "$SUBJECT" "$BODY" | git stripspace | git commit-tree "$TREE" -p "$PARENT")"
+git push "$REMOTE" "$COMMIT:refs/heads/$BRANCH"
