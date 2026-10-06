@@ -38,6 +38,22 @@ conda activate m1ai-intro-ai
 ```
 
 `ortools` and `dokusan` are both declared in the course's `environment.yml`.
+Each script prints its answers; run them from `solution/`, where `got.csv` is
+read by a relative path. `n_queens.py` takes the board size and, optionally,
+which of its two models to use:
+
+```bash
+python cryptarithmetic.py
+python discover_ortools.py
+python got_ancestors.py
+python got_family.py
+python got_parents.py
+python got_siblings_cousins.py
+python n_queens.py 8
+python n_queens.py 8 --model binary
+python n_queens_timing.py
+python sudoku.py
+```
 
 ## Where the explanation lives
 
