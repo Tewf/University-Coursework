@@ -11,6 +11,13 @@
 # would not fast-forward, the script stops and says so; --force is the
 # deliberate answer. The push goes through git's own hooks, so the pre-push
 # tell-scan runs against the public remote, exactly where it belongs.
+#
+# Beyond paths, words: `git config scrub.pattern` holds an extended regex of
+# what never leaves this machine. Every path it matches is withheld like a
+# .publishignore rule, every line it matches is dropped from the text files
+# and the commit messages, and the push is refused if anything matching is
+# left. It lives in the local config so the pattern itself is never published;
+# the script refuses to run without it (PRIVATE.md, "On a new machine").
 set -euo pipefail
 
 BRANCH=main
@@ -24,6 +31,11 @@ esac
 
 ROOT="$(git rev-parse --show-toplevel)"
 PUBLIC_URL="$(git -C "$ROOT" config --get "remote.$REMOTE.url")"
+if ! SCRUB="$(git -C "$ROOT" config --get scrub.pattern)"; then
+  echo "publish: scrub.pattern is not set in this clone; see PRIVATE.md, \"On a new machine\"." >&2
+  exit 1
+fi
+export PUBLISH_SCRUB="$SCRUB"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -33,11 +45,14 @@ trap 'rm -rf "$WORK"' EXIT
 #    the commits that held them are rewritten too.
 git -C "$ROOT" show "$BRANCH:.publishignore" >"$WORK/rules"
 EMPTY_BLOB="$(git -C "$ROOT" hash-object -w --stdin </dev/null)"
-git -C "$ROOT" log --format= --name-only --no-renames --diff-filter=A "$BRANCH" \
-  | grep . | sort -u | awk -v blob="$EMPTY_BLOB" '{print "100644 " blob "\t" $0}' \
+git -C "$ROOT" -c core.quotePath=false log --format= --name-only --no-renames --diff-filter=A "$BRANCH" \
+  | grep . | sort -u >"$WORK/paths"
+awk -v blob="$EMPTY_BLOB" '{print "100644 " blob "\t" $0}' "$WORK/paths" \
   | GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" update-index --index-info
-GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" -c core.quotePath=false ls-files --cached --ignored --exclude-from="$WORK/rules" \
-  | sed 's/^/literal:/' >"$WORK/hidden"
+{
+  GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" -c core.quotePath=false ls-files --cached --ignored --exclude-from="$WORK/rules"
+  grep -E -- "$SCRUB" "$WORK/paths" || true
+} | sort -u | sed 's/^/literal:/' >"$WORK/hidden"
 
 # 2. Rewrite a throwaway clone. filter-repo drops the listed paths from every
 #    commit, prunes the commits left empty, and runs only in a fresh clone,
@@ -48,12 +63,26 @@ git clone --quiet --no-local --bare --branch "$BRANCH" --single-branch "$ROOT" "
 #    right on both sides (PRIVATE.md, "One README, two readers").
 git -C "$WORK/repo" filter-repo --quiet --invert-paths --paths-from-file "$WORK/hidden" \
   --blob-callback '
-import re
+import os, re
 if b"<!-- " in blob.data:
     data = re.sub(rb"[ \t]*[ \t]*\n?", b"", blob.data, flags=re.S)
     data = re.sub(rb"[ \t]*<!-- public[ \t]*\n(.*?)\n[ \t]*-->[ \t]*\n", rb"\1\n", data, flags=re.S)
     blob.data = re.sub(rb"\n{3,}", b"\n\n", data)
+scrub = os.environb[b"PUBLISH_SCRUB"]
+if b"\0" not in blob.data[:8000] and re.search(scrub, blob.data):
+    blob.data = b"".join(line for line in blob.data.splitlines(keepends=True) if not re.search(scrub, line))
+' \
+  --message-callback '
+import os, re
+scrub = os.environb[b"PUBLISH_SCRUB"]
+return b"".join(line for line in message.splitlines(keepends=True) if not re.search(scrub, line))
 '
+#    What scrub.pattern names must be gone; stop here rather than publish it.
+if git -C "$WORK/repo" log --format=%B "$BRANCH" | grep -E -q -- "$SCRUB" \
+   || git -C "$WORK/repo" grep -E -I -q -e "$SCRUB" "$BRANCH"; then
+  echo "publish: something matching scrub.pattern survived the rewrite; nothing pushed." >&2
+  exit 1
+fi
 git -C "$ROOT" config --get-all tells.allow 2>/dev/null \
   | while read -r allow; do git -C "$WORK/repo" config --add tells.allow "$allow"; done || true
 
