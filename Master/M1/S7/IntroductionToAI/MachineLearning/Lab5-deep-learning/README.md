@@ -25,10 +25,33 @@ shared `SEED` of `../seed.py`, so a rerun prints the same numbers.
 
 `handout/` holds the subject notebook only. The lab root also carries a
 training-and-plotting helper module, a `data/` folder with the Hitters salary
-table, and the archive it was unpacked from; the notebook downloads
-FashionMNIST and CIFAR-10 into `data/` on first run (about 250 MB). Those
-downloads are **not** covered by `.gitignore` yet; only `data/hitters.csv` is
-meant to be tracked.
+table, and the archive it was unpacked from.
+
+## The image datasets are not tracked
+
+FashionMNIST and CIFAR-10 (about 420 MB together) are never committed. The
+notebook fetches them itself through torchvision, `FashionMNIST(root="data",
+download=True)` and `CIFAR10(root="data", download=True)`, into a `data/`
+folder beside wherever Jupyter runs it: `solution/data/` from `solution/`, or
+`data/` from this folder. Both are ignored by the repository `.gitignore`;
+only `solution/data/hitters.csv` is tracked. To get them back, run the two
+loading cells again, or fetch them without the notebook:
+
+```bash
+conda activate m1ai-intro-ai
+cd solution && python -c "from torchvision.datasets import FashionMNIST, CIFAR10
+for train in (True, False):
+    FashionMNIST(root='data', train=train, download=True)
+    CIFAR10(root='data', train=train, download=True)"
+```
+
+The addresses torchvision downloads from (read in its `datasets/cifar.py`
+and `datasets/mnist.py`): CIFAR-10 is
+`https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz` (163 MB), and
+FashionMNIST is the four `*-ubyte.gz` files at
+`http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/`, the mirror of
+`https://github.com/zalandoresearch/fashion-mnist`. A copy downloaded on
+2026-10-03 also sits untracked in this folder's `data/`.
 
 ## Running it
 
