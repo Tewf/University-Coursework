@@ -1,0 +1,15 @@
+# tests/
+
+Google Test, one file per unit under test; every `.cpp` here joins the
+`tests` program and CTest at the next build. Run them with
+`ctest --preset debug`, or `./build/debug/tests` for Google Test's report.
+
+| File | Tests |
+|---|---|
+| `test_graph.cpp` | `Graph` and its storages, on the subject's four-city example |
+| `test_adjacency_matrix.cpp` | the lower-triangle storage |
+| `test_subset.cpp` | `Subset` and its iterators |
+| `test_tour.cpp` | `Tour` |
+| `test_instance_reader.cpp` | reading explicit and coordinate instances, refusing missing or short files |
+| `test_tour_writer.cpp` | the TOUR output format |
+| `test_solving_methods.cpp` | the method table and the trivial method |
