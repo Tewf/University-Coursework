@@ -19,7 +19,7 @@ TP8's last questions reuse this library: `include/subset.hpp` and
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the one unit `subset.hpp` / `subset.cpp` in `include/` and `src/`, the demo in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the step-by-step notebook, [`TP5-subsets-explained.ipynb`](solution-explained/TP5-subsets-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells use the classes directly; the two traps (the shift by 64, Gosper's hack at the 64-bit edge) are reproduced in the cells.
+- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -37,7 +37,7 @@ ctest --preset debug                                   # the 24 tests
 ./build/debug/main                                     # a tour: {0,3}, then every 3-subset of {0..4}
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP5-subsets-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

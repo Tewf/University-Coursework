@@ -17,7 +17,7 @@ decided.
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp-python`), with the library in `include/` and `src/`, one binding file per module in `bindings/`, the provided demo in `apps/`, Google Test in `tests/*.cpp` and pytest in `tests/*.py`. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
-- `solution-explained/` holds the step-by-step notebook, [`TP8-interoperability-explained.ipynb`](solution-explained/TP8-interoperability-explained.ipynb): per question, what was asked, what was done and why, the binding code of `solution/` shown where it answers it, and the module used from Python. It runs on the Python kernel of the course environment, since what each question shows is the module imported and called; it builds both presets at the top.
+- `solution-explained/` holds the Quarto book, [`solution-explained/`](solution-explained/), a lesson per question that states what is asked, lays out the plan, explains each step with its keywords, and shows the binding code of `solution/` and runs the modules from Python, building both presets at the top.
 
 | Path | Holds |
 |---|---|
@@ -48,7 +48,7 @@ PYTHONPATH=build/python python -m pytest tests -q      # the Python side of all 
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook --execute --inplace TP8-interoperability-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

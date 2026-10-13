@@ -27,20 +27,20 @@ Two folders:
   driver `organise_images_logged.py` (TP3's command with standard or own logging)
   and the tests in `tests/`. `pytest.ini` puts TP3's solution folder on the path,
   because the driver imports `image_dataset` from there.
-- `solution-explained/` holds the step-by-step notebook
-  `TP4-logger-explained.ipynb`: each question's explanation, the code it explains
-  (shown from `../solution/`, never copied) and its output. Its runs write into
+- `solution-explained/` holds the explained Quarto book,
+  a lesson per question: what is asked, the plan, each step with its keywords, the code from `solution/` shown (never copied) and run. Its runs write into
   `solution-explained/build/`, which git ignores.
 
 ## Running it
 
-Open the notebook with the kernel "Python (m1ai-programming)" and run it top to
-bottom from `solution-explained/`; or from a shell:
+Render the book with `quarto render` from `solution-explained/` (its code runs on
+the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site); or
+from a shell:
 
 ```bash
 conda activate m1ai-programming
 cd solution-explained
-jupyter nbconvert --to notebook --execute --inplace TP4-logger-explained.ipynb
+quarto render
 cd ../solution
 PYTHONPATH=../../TP3-cli-tool/solution python organise_images_logged.py SOURCE_DIR TARGET_DIR --log-level DEBUG
 python -m pytest -q

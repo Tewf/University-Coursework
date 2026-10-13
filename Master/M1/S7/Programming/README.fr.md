@@ -97,7 +97,7 @@ C'est l'exercice, pas une installation cassée.
 ## Structure du dossier
 
 Chaque TP a la même forme : le sujet dans `handout/`, l'archive du sujet à côté
-de son déballage intact dans `provided-files/`, le notebook expliqué dans `solution-explained/`, qui montre et exécute le code de `solution/` question par question, et
+de son déballage intact dans `provided-files/`, le livre expliqué dans `solution-explained/`, qui montre et exécute le code de `solution/` question par question, et
 le travail dans `solution/`, un projet sur le modèle dans lequel les fichiers
 fournis ont été copiés. Le README de chaque TP liste ce qui est sorti de
 l'archive et où c'est allé.
@@ -118,7 +118,7 @@ Programming/
 |   |   |-- handout/         <- le sujet
 |   |   |-- provided-files/  <- le code fourni, intact, à côté de son zip
 |   |   |-- solution/        <- le travail, sur le modèle
-|   |   |-- solution-explained/  <- le notebook qui le parcourt
+|   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- le projet, et les instances TSPLIB
 ```

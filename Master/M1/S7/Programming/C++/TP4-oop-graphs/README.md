@@ -30,7 +30,7 @@ program's comment says.
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, the four programs in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the step-by-step notebook, [`TP4-oop-graphs-explained.ipynb`](solution-explained/TP4-oop-graphs-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells use the classes directly; the states the solution has left behind (the diamond before `virtual`) are rebuilt in `build/` so the compiler can answer.
+- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -50,7 +50,7 @@ ctest --preset debug                                   # 22 tests
 ./build/debug/find-paths                               # one program per file in apps/
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP4-oop-graphs-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

@@ -21,7 +21,7 @@ deliberate one in `increment_unprotected`, and nothing else.
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, one program per stage in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the step-by-step notebook, [`TP7-concurrency-explained.ipynb`](solution-explained/TP7-concurrency-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells drive the library's counters and buffers with threads; the programs whose point is that runs differ are run several times from a shell, and the last cell rebuilds under ThreadSanitizer.
+- `solution-explained/` holds the Quarto book, [`solution-explained/`](solution-explained/), a lesson per question that states what is asked, lays out the plan, explains each step with its keywords, and shows and runs the code of `solution/` (threads driven from C++ code, the programs run several times from a shell, a ThreadSanitizer rebuild at the end).
 
 | Path | Holds |
 |---|---|
@@ -41,7 +41,7 @@ ctest --preset debug                                   # the 15 tests
 ./build/debug/timing                                   # one program per file in apps/
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP7-concurrency-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

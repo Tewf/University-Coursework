@@ -11,7 +11,7 @@ All fourteen questions are answered; the build is warning-free under `-Wall -Wex
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, one program per part in `apps/`, Google Test in `tests/`, and the `Doxyfile` of Q9. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
-- `solution-explained/` holds the step-by-step notebook, [`TP2-without-objects-explained.ipynb`](solution-explained/TP2-without-objects-explained.ipynb): per question, what was asked, what was done and why, the code of `solution/` shown where it answers it, and its run. Its C++ cells call the library's own functions; where a question is about a wrong version (by value, a missing `const`), the cell writes that version and lets the compiler answer.
+- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/), a lesson per question: what is asked taken apart, the plan, each step with the keywords it needs, the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -37,7 +37,7 @@ ctest --preset debug
 doxygen                                                # the documentation, in docs/html/index.html
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP2-without-objects-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

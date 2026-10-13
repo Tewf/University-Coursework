@@ -7,8 +7,8 @@ Images as Numpy arrays: loading, greyscale, padding, convolution, blurring and e
 All eight questions are answered and run on the ten sample images. The code is
 in `solution/` (library, demo and 36 passing tests, the convolution
 cross-checked against `scipy.signal.convolve2d`); `solution-explained/` holds
-the notebook that explains it step by step. The written answer to question 4 is
-its own step there.
+the explained Quarto book, a lesson per question: what is asked, the plan, each step with its keywords, the code from the solution shown and run. The written answer to question 4 is
+its own section there.
 
 The `solution/output/` folder the demo writes is generated and git-ignored.
 
@@ -35,7 +35,7 @@ From `sample_images.zip`:
 ## Layout
 
 `solution/` holds what the handout asks for; `solution-explained/` holds the
-step-by-step notebook, which imports `solution/` and shows its code.
+explained Quarto book, one section per question, which imports `solution/` and shows its code.
 
 | File | Role |
 |------|------|
@@ -43,7 +43,7 @@ step-by-step notebook, which imports `solution/` and shows its code.
 | [`solution/filters.py`](solution/filters.py) | Greyscale, padding, convolution, box and Gaussian blur, Sobel edges (3, 5 to 8) |
 | [`solution/demo.py`](solution/demo.py) | Runs every filter over a folder of images |
 | `solution/test_*.py` | The checks, including the scipy cross-check of the convolution |
-| [`solution-explained/TP2-image-processing-explained.ipynb`](solution-explained/TP2-image-processing-explained.ipynb) | Each question: what is asked, what is done and why, the code, its run; the written answer to question 4 |
+| [`solution-explained/`](solution-explained/) | A lesson per question: what is asked, the plan, each step with its keywords, the code from the solution shown and run; includes the written answer to question 4 |
 | `solution/sample_images/`, `sample_images.zip` | The handout's pictures |
 
 The library functions take paths as arguments and never name a folder; only
@@ -56,7 +56,8 @@ conda activate m1ai-programming
 cd solution
 python -m pytest -q
 python demo.py
-jupyter lab ../solution-explained/TP2-image-processing-explained.ipynb   # kernel "Python (m1ai-programming)"
+cd ../solution-explained
+quarto render   # kernel "Python (m1ai-programming)"; the output _book/ is not committed
 ```
 
 ## Where the explanation lives

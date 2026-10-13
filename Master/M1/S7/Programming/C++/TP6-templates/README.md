@@ -16,7 +16,7 @@ was still empty: it was rebuilt from TP3's questions as `Vector<T>` rather than 
 Two folders hold the work:
 
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), header-only, with one header per topic in `include/`, the demo in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the step-by-step notebook, [`TP6-templates-explained.ipynb`](solution-explained/TP6-templates-explained.ipynb): per question, what was asked, what was done and why, the template of `solution/` shown where it answers it, and its run. Its C++ cells instantiate the templates directly; the calls the compiler must refuse are made in the cells and refused there.
+- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path in `solution/include/` | Holds |
 |---|---|
@@ -37,7 +37,7 @@ ctest --preset debug                                   # the 26 tests
 ./build/debug/main                                     # every question once
 ```
 
-The notebook runs the same commands and builds into `solution/build/`: open it with the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), or execute it with `jupyter nbconvert --to notebook --execute --inplace TP6-templates-explained.ipynb` from `solution-explained/`.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

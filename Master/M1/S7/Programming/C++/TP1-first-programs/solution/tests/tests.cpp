@@ -46,6 +46,6 @@ TEST(LcmTest, ZeroAndNegativeNumbers) {
 }
 
 TEST(LcmTest, LargeValuesThatStillFit) {
-    // 40000 * 30000 overflows an int, but the lcm, 120000, does not
-    EXPECT_EQ(lcm(40000, 30000), 120000);
+    // 60000 * 40000 overflows a 32-bit int (2.4e9 > INT_MAX), but the lcm, 120000, does not
+    EXPECT_EQ(lcm(60000, 40000), 120000);
 }
