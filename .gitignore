@@ -35,6 +35,7 @@ Master/M1/S7/AlgorithmicProblemSolving/*/animation/media/
 .quarto/
 _freeze/
 _site/
+_book/
 *_files/
 # except the figures the rendered reports embed, which GitHub Pages serves
 !**/rapport/**/*_files/
