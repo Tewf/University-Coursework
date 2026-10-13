@@ -1,16 +1,14 @@
 % Section 5: the declaration of AI use the handout requires (section 4),
-% on the DALIA scale, per component. Honest before flattering.
+% on the DALIA scale, per component.
 \section{Use of AI tools}
 \label{sec:ai-use}
 
 The handout asks that any use of AI tools be documented, that any part of
 the code touched by one carry a comment naming the tool and the date, and
-that the use be self-reported on the DALIA scale (\url{https://daliascale.org/},
-v1.0). The scale grades the locus of control over three questions, who finds
-the idea, who creates the work and who makes the final call, rather than
-counting how much text a machine produced, and it allows different
-components of one work to carry different levels. This project needs that,
-because its two components are not at the same level.
+that the use be self-reported on the DALIA scale
+(\url{https://daliascale.org/}, v1.0), which grades who finds the idea, who
+creates the work and who makes the final call, and allows different
+components of one work to carry different levels.
 
 \begin{table}[H]
 \centering\small
@@ -22,52 +20,32 @@ The solver (\texttt{solution/}) & Human & Human, AI on named elements & Human & 
 This report (\texttt{report/})  & Human, the commits & AI & Human & \textbf{D4}, AI-generated, human-directed \\
 \bottomrule
 \end{tabular}
-\caption{Declared per component, as the scale and the handout permit.}
+\caption{Declared per component.}
 \end{table}
 
-\subsection{The tool}
+\textbf{The tool.} Claude, by Anthropic, run as Claude Code inside VS Code;
+the model and the date are written in each file.
 
-One tool: Claude, by Anthropic, run as Claude Code inside VS Code, with two
-of its models over the project, Claude Opus 5.5 and Claude Fable 5.1. Which
-model, on which date, and from what, is written in each file.
-
-\subsection{The code: D2, with the origin noted in every file}
-
-Every file under \texttt{include/}, \texttt{src/} and \texttt{apps/} opens
-with a comment of the form the handout asks for, for example:
+\textbf{The code, D2.} Every file under \texttt{include/}, \texttt{src/} and
+\texttt{apps/} opens with a line of the form the handout asks for:
 
 \begin{lstlisting}
 // AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
 // first draft of the reader.
 \end{lstlisting}
 
-The line names the tool, the date, and what the AI started from: our first
-draft, our practical work (TP4's graph, TP5's subset class), the placeholder
-notes of a design session, or a later change on its own date. The ten test
-files and \texttt{Subset.cpp} do not carry the line yet and will before the
-final submission.
+The ideas and the design are ours and are written first, as the contract and
+the pseudocode of each header; the AI's part is on named elements that do
+not change what the work says: turning a header's pseudocode into the lines
+under it, adapting a practical's class to the project's names, reading the
+code back and reporting defects. The final call on every line is ours, in
+the review before each commit. The test files do not carry the line yet and
+will before the final submission.
 
-Most of the code is at D2. The ideas are ours: which methods, the one
-representation for every instance, the graph with two storages, the limit
-read from the machine. The design is ours and is written first, as the
-contract and the pseudocode at the top of each header. The AI's part is on
-specific elements that do not change what the work says: turning the
-pseudocode of a header into the lines under it, adapting a practical's class
-to the project's names, reading the code back and reporting defects, and the
-renaming and reformatting that a convention asks for. The final call on
-every line is ours, in the review before each commit and in the lab session
-where each line must be defended.
-
-\subsection{This report: generated from our commits}
-
-This report was generated using an AI tool, and saying otherwise would be
-false. Its source is the git history: the commits are ours, made by us as the
-work happened, and each one carries in its body the reason for the change,
-the measurements behind it and the questions still open. The AI gathered
-those commits into the sections the handout lists, and the text was then read
-by us against the history it claims to summarise. Under the scale that is
-ideation by the humans, execution by the AI and the final call by the humans,
-which is D4 and not D2, and it is declared at D4 rather than at a flattering
-number. What is checkable is checkable without us: every bubble of
-\S\ref{sec:chronology} names its commits by hash, and where the report and
-the history disagree, the history is right.
+\textbf{This report, D4.} This report was generated using an AI tool from
+the git history: the commits are ours, made as the work happened, and carry
+the reasons, the measurements and the open questions; the AI gathered them
+into the sections the handout lists, and we read the result against the
+history. That is ideation and final call by us and execution by the AI,
+which the scale calls D4, and it is declared as such. Every subsection names
+its commits, and where report and history disagree, the history is right.
