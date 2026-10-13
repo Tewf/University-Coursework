@@ -28,7 +28,10 @@ std::uint64_t physicalMemoryBytes() {
 #ifdef _WIN32
     MEMORYSTATUSEX status{};
     status.dwLength = sizeof(status);
-    return GlobalMemoryStatusEx(&status) ? status.ullTotalPhys : 0;
+    if (!GlobalMemoryStatusEx(&status)) {
+        return 0;
+    }
+    return status.ullTotalPhys;
 #else
     const long pages = sysconf(_SC_PHYS_PAGES);
     const long pageSize = sysconf(_SC_PAGE_SIZE);
@@ -46,7 +49,7 @@ std::uint64_t heldKarpTableBytes(int cityCount) {
     if (cityCount <= 1) {
         return 0;
     }
-    const auto otherCities = static_cast<std::uint64_t>(cityCount - 1);
+    const std::uint64_t otherCities = static_cast<std::uint64_t>(cityCount - 1);
     if (otherCities >= std::numeric_limits<std::uint64_t>::digits) {
         return saturated;
     }
@@ -68,14 +71,18 @@ int heldKarpMaxCitiesFor(std::uint64_t memoryBytes) {
 }
 
 int heldKarpMaxCities() {
-    static const int limit = [] {
+    // static: kept between calls, so the memory is read at the first call
+    // only. 0 means "not computed yet", since every real limit is at least 1.
+    static int limit = 0;
+    if (limit == 0) {
         const std::uint64_t memory = physicalMemoryBytes();
         if (memory == 0) {
-            return heldKarpFallbackMaxCities;
+            limit = heldKarpFallbackMaxCities;
+        } else {
+            const double budget = static_cast<double>(memory) * heldKarpMemoryFraction;
+            limit = heldKarpMaxCitiesFor(static_cast<std::uint64_t>(budget));
         }
-        const auto budget = static_cast<std::uint64_t>(static_cast<double>(memory) * heldKarpMemoryFraction);
-        return heldKarpMaxCitiesFor(budget);
-    }();
+    }
     return limit;
 }
 
