@@ -1,0 +1,118 @@
+---
+title: "Lab 1: descriptive statistics and simulation"
+jupyter: m1ai-applied-stats
+format: ipynb
+---
+
+```{python}
+from functools import partial
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from lab1 import descriptive, limit_theorems, simulation
+
+rng = np.random.default_rng(seed=42)
+```
+
+# Exercise 1: descriptive statistics
+
+## Data and summary numbers
+
+```{python}
+lifetimes = np.array([4.4, 2.6, 5.4, 7.8, 0.9, 0.5, 2.7, 9.1, 2.9, 1.2])
+descriptive.summary(lifetimes)
+```
+
+## Boxplot and histogram
+
+```{python}
+descriptive.plot_boxplot_and_histogram(lifetimes, unit="months", bins=5)
+plt.show()
+```
+
+## Skewness and shape
+
+The skewness is about 0.69, positive: the distribution is not symmetric. The mean (3.75) is above the median (2.8), the right whisker is long and the histogram has its mass on short lifetimes with a tail to the right.
+
+A Gaussian model fits poorly. A lifetime cannot be negative and the data pile up near 0 with a right tail, whereas a Gaussian is symmetric and puts mass below 0. With only ten points the evidence is weak, but a skewed positive law such as the exponential or the gamma is the more natural model.
+
+# Exercise 2: simulating random variables
+
+## Samples and histograms against theory
+
+```{python}
+n = 1000
+draws = {
+    "Uniform U(0, 1)": simulation.simulate_uniform(rng, n),
+    "Binomial B(10, 0.3)": simulation.simulate_binomial(rng, n, trials=10, probability=0.3),
+    "Normal N(0, 1)": simulation.simulate_normal(rng, n),
+    "Exponential, rate 2": simulation.simulate_exponential(rng, n, rate=2),
+}
+figure, panels = plt.subplots(2, 2, figsize=(8, 6), layout="constrained")
+for axes, (title, (sample, law)) in zip(panels.ravel(), draws.items()):
+    simulation.plot_against_law(axes, sample, law, title)
+plt.show()
+```
+
+## Empirical against theoretical moments
+
+```{python}
+pd.DataFrame({title: simulation.moment_comparison(sample, law)
+              for title, (sample, law) in draws.items()}).T
+```
+
+With 1000 draws the empirical means and variances agree with the theoretical ones to about two decimals; the small gaps are sampling noise and shrink as n grows.
+
+# Exercise 3: law of large numbers
+
+## One running mean
+
+```{python}
+simulate_waiting_time = partial(simulation.simulate_exponential, rate=1 / 5)
+sample, law = simulate_waiting_time(rng, 2000)
+plt.plot(limit_theorems.running_means(sample))
+plt.axhline(law.mean(), color="black", linestyle="--")
+plt.xlabel("number of draws k")
+plt.ylabel("mean of the first k draws")
+plt.show()
+```
+
+## Five paths
+
+```{python}
+limit_theorems.plot_running_means(rng, simulate_waiting_time, paths=5, length=2000)
+plt.show()
+```
+
+## Comment
+
+This is the law of large numbers: the running mean converges to E(X) = 5. The five paths start far apart and scattered, then squeeze onto the line at 5; the fluctuations shrink as k grows, at the rate 1 / sqrt(k).
+
+# Exercise 4: central limit theorem
+
+## Uniform and exponential sample means
+
+```{python}
+simulators = {
+    "Uniform U(0, 1)": simulation.simulate_uniform,
+    "Exponential, rate 1": partial(simulation.simulate_exponential, rate=1),
+}
+limit_theorems.plot_sample_mean_grid(
+    rng, simulators, sample_sizes=(5, 30, 100), number_of_samples=5000)
+plt.show()
+```
+
+## Comment
+
+For the uniform, the histogram of the means is already close to the limiting normal at n = 5 and indistinguishable from it by n = 30. For the exponential, n = 5 is visibly skewed to the right, the normal curve misses the peak and the tail, and the fit becomes good only around n = 30 to 100. The exponential is asymmetric (skewness 2) while the uniform is symmetric, so the exponential needs a larger n before the mean forgets the shape of the law.
+
+## Normal QQ-plots for n = 30
+
+```{python}
+limit_theorems.plot_normal_qq(rng, simulators, sample_size=30, number_of_samples=5000)
+plt.show()
+```
+
+The uniform means follow the line closely. The exponential means leave it at both ends: the right tail is heavier and the left tail lighter than a normal one, a skewness left over at n = 30.
