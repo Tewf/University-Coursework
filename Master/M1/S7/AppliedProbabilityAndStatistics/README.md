@@ -37,7 +37,7 @@ Quarto renders both the hand-in and the explained book:
 
 ```bash
 python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # the hand-in, executed
-cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # the book, in _book/
+cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # the book, in _book/, served by the site
 ```
 
 ## Folder Structure

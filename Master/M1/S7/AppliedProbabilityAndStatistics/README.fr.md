@@ -39,7 +39,7 @@ Quarto produit le rendu à remettre et le livre expliqué :
 
 ```bash
 python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # le rendu, exécuté
-cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # le livre, dans _book/
+cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # le livre, dans _book/, servi par le site
 ```
 
 ## Organisation
