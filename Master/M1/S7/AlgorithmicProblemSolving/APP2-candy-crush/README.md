@@ -14,13 +14,16 @@ least half the optimum, a measured comparison, and the complexity proofs. Every
 number in it comes from [implementation/](solution/implementation), which tests
 each solver against an exhaustive search. A film in seven chapters, made for the
 earlier five-method version of the report, is in [animation/](solution/animation).
+[animation-iterative/](solution/animation-iterative) holds two films of the iterative
+DP, one per report version (final and first), stepping through every inner-loop
+step and RecoverCuts.
 
 ## Layout
 
 Two folders hold the work:
 
 - `solution/` holds the deliverable: `report/`, `animation/`, and `implementation/`, every solver with its tests and benchmark.
-- `solution-explained/` holds the step-by-step notebook, [`APP2-candy-crush-explained.ipynb`](solution-explained/APP2-candy-crush-explained.ipynb): per approach, what was asked, what was done and why, each solver shown from `implementation/candy_stick.py` and run on the subject's two reference sticks and on the counter-examples, then the tests and the report's tables.
+- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): one section per approach, what was asked, what was done and why, each solver shown from `implementation/candy_stick.py` and run on the subject's two reference sticks and on the counter-examples, then the tests and the report's tables.
 
 ## What the handout provides
 
@@ -32,7 +35,7 @@ practical.
 The report builds with `cd solution/report && make`. The numbers come from
 `cd solution/implementation && python tests.py && python benchmark.py`
 (Python ≥ 3.10, standard library only; under half a minute for the benchmark).
-The notebook imports the same module: open it with the kernel "Python (m1ai-programming)", or execute it with `jupyter nbconvert --to notebook --execute --inplace APP2-candy-crush-explained.ipynb` from `solution-explained/`.
+The book imports the same module: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 
