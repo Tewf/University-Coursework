@@ -10,6 +10,9 @@ folder holds everything they would otherwise repeat.
 | [style.css](style.css) | the whole visual design |
 | [chart.js](chart.js) | draws results from the data files that produced them |
 | [replay.js](replay.js) | replays a recorded Battleship game |
+| [share_quarto_libs.py](share_quarto_libs.py) | after a render, moves a book's `site_libs/` into `quarto-libs/` and relinks its pages |
+| [list_books.py](list_books.py) | writes each course page's list of rendered explained books, from the books on disk |
+| quarto-libs/ | the one copy of Quarto's page libraries every rendered book links to, moved there by [share_quarto_libs.py](share_quarto_libs.py) |
 | favicon.svg · og.png | the tab icon and the social preview |
 
 ## Adding a page

@@ -35,10 +35,12 @@ Master/M1/S7/AlgorithmicProblemSolving/*/animation/media/
 .quarto/
 _freeze/
 _site/
-_book/
 *_files/
-# except the figures the rendered reports embed, which GitHub Pages serves
+# except the figures the rendered reports and the explained books embed, which GitHub Pages serves
 !**/rapport/**/*_files/
+!**/_book/**/*_files/
+# The .gitignore Quarto drops into every project folder; the root already ignores .quarto/
+**/solution-explained/.gitignore
 
 # LaTeX intermediates; the compiled PDF is the deliverable and stays
 *.aux
