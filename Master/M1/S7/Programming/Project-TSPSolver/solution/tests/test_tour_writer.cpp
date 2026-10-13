@@ -30,6 +30,15 @@ TEST(TourWriter, WritesTheSubjectsExample) {
     std::filesystem::remove(path);
 }
 
+TEST(TourWriter, CreatesTheFoldersOnTheWay) {
+    const std::filesystem::path folder = std::filesystem::temp_directory_path() / "tour-writer-test";
+    std::filesystem::remove_all(folder);
+    const std::filesystem::path path = folder / "out" / "x.tour";
+    writeTour(Tour({0}), path.string(), "x.tour");
+    EXPECT_TRUE(std::filesystem::exists(path));
+    std::filesystem::remove_all(folder);
+}
+
 TEST(TourWriter, RefusesAnUnwritablePath) {
     EXPECT_THROW(writeTour(Tour({0}), "/nonexistent-directory/x.tour", "x"), std::runtime_error);
 }

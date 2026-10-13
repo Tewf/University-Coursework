@@ -8,7 +8,8 @@
 //   -1
 //   EOF
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05.
+// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05; missing
+// folders created with Claude Opus 5.5 on 2026-10-13.
 
 #pragma once
 
@@ -17,7 +18,9 @@
 #include <string>
 
 // Writes `tour` to `outputPath` in the format above, with `name` on the NAME
-// line, overwriting any existing file. Does not check the tour is valid.
+// line, overwriting any existing file and creating the folders that lead to
+// it. Does not check the tour is valid.
+//   create the missing folders of outputPath (a failure surfaces at the open)
 //   open outputPath for writing (std::runtime_error if it cannot be)
 //   write the three specification lines, DIMENSION = number of cities in tour
 //   write TOUR_SECTION, then each city + 1 on its own line (.tsp numbering)
