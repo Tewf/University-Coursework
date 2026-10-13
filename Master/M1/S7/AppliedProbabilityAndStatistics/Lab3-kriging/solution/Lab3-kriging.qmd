@@ -1,0 +1,101 @@
+---
+title: "Lab 3: simulating a Gaussian vector, forecasting by kriging"
+jupyter: m1ai-applied-stats
+format: ipynb
+---
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from lab3 import data, gaussian_vector, kriging, maps
+
+rng = np.random.default_rng(seed=42)
+```
+
+# Exercise 1: simulating a Gaussian vector
+
+## Square roots and simulation
+
+```{python}
+mean = np.array([1.0, 0.0, -1.0])
+covariance = np.array([[1.0, 0.7, -0.3], [0.7, 2.0, 0.0], [-0.3, 0.0, 3.0]])
+samples = {method: gaussian_vector.simulate(rng, 1000, mean, covariance, method)
+           for method in gaussian_vector.SQUARE_ROOTS}
+for method, root in gaussian_vector.SQUARE_ROOTS.items():
+    print(f"{method:>9}: largest gap of S S^T to the covariance = "
+          f"{gaussian_vector.largest_gap(root(covariance) @ root(covariance).T, covariance):.1e}")
+```
+
+Each of the three roots reproduces the covariance to rounding error, so each is a square root.
+Then $SZ \sim \mathcal N(0, \Sigma)$, $X = \mu + SZ \sim \mathcal N(\mu, \Sigma)$ and $X_1 \sim \mathcal N(\mu_1, \Sigma_{1,1})$.
+
+## Empirical check
+
+```{python}
+for method, sample in samples.items():
+    sample_mean, sample_covariance = gaussian_vector.empirical_moments(sample)
+    print(method, "| mean", sample_mean.round(2),
+          "| largest covariance gap", round(gaussian_vector.largest_gap(sample_covariance, covariance), 3))
+```
+
+```{python}
+fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
+for k, ax in enumerate(axes):
+    ax.hist(samples["eigen"][:, k], bins=30, density=True)
+    ax.set_xlabel(f"$X_{k + 1}$")
+axes[0].set_ylabel("density")
+plt.show()
+```
+
+The three samples have means within 0.1 of $\mu$ and covariances within about 0.25 of $\Sigma$ (the sampling error at 1000 draws).
+The root changes the cloud's orientation in space, not its law.
+
+# Exercise 2: kriging temperatures over France
+
+## The data
+
+```{python}
+stations = data.load_stations("data_temperatures.Rdata")
+grid = data.load_grid("grille_france.Rdata")
+frontier = data.load_frontier("frontieres_france.Rdata")
+print(len(stations), "stations,", len(grid), "grid points")
+
+fig, ax = plt.subplots(figsize=(5, 5))
+maps.draw_stations(fig, ax, stations, frontier, grid)
+plt.show()
+```
+
+The Channel and Brittany stations are the coolest; the south-west and the centre are the hottest.
+
+## Range of the covariance
+
+```{python}
+VARIANCE, COINCIDENT_KM = 16.2, 10.0
+candidates = np.arange(40, 401, 10)
+best_range, curve = kriging.fit_range(stations, candidates, VARIANCE, COINCIDENT_KM)
+print("range with the largest likelihood:", best_range, "km")
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(candidates, curve, ".")
+ax.set_xlabel("range (km)"); ax.set_ylabel("minus log-likelihood")
+plt.show()
+```
+
+The likelihood is largest for a range of 160 km.
+
+## Forecast at the campus and over the grid
+
+```{python}
+campus = np.array([(5.6, 45.0)], dtype=[("lon", "f8"), ("lat", "f8")])
+campus_mean, campus_variance = kriging.krige(stations, campus, best_range, VARIANCE, COINCIDENT_KM)
+print(f"campus: {campus_mean[0]:.2f} deg C, standard deviation {np.sqrt(campus_variance[0]):.2f}")
+
+forecast, variance = kriging.krige(stations, grid, best_range, VARIANCE, COINCIDENT_KM)
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+maps.draw_field(fig, axes[0], grid, forecast, frontier, "forecast (deg C)", stations)
+maps.draw_field(fig, axes[1], grid, np.sqrt(variance), frontier, "standard deviation (deg C)", stations, cmap="Greys")
+plt.show()
+```
+
+The campus forecast is 37.25 deg C with a standard deviation of 2.27, against 4.02 without the stations.
+The forecast map smooths the station readings and falls back to the mean (34.8 deg C) far from them; the uncertainty is lowest at the stations.
