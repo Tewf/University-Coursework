@@ -27,7 +27,8 @@
 //   heldKarpMemoryFraction: the share of physical memory the tables may take,
 //     leaving the rest to the system and to the graph. PROVISIONAL.
 //   heldKarpFallbackMaxCities: the limit when the machine cannot report its
-//     memory (the constant this used to be, sized for a 16 GB machine).
+//     memory, so it cannot follow the machine and must be safe on any: at 24
+//     the tables take 1.5 GB, within half of a 4 GB machine.
 inline constexpr std::uint64_t heldKarpBytesPerState = 2 * sizeof(int);
 inline constexpr double heldKarpMemoryFraction = 0.5;
 inline constexpr int heldKarpFallbackMaxCities = 24;
