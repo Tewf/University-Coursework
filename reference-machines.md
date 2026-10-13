@@ -9,7 +9,7 @@ here. Add a row when you measure on yours.
 
 | Who | Machine | CPU | Memory | OS, compiler |
 |---|---|---|---|---|
-| Mohamed Ali Tewfik Hamlil | laptop | Intel Core i5-12450H: 8 cores (4 performance, 4 efficient), 12 threads, up to 4.4 GHz, 12 MiB L3 | 31 GiB (33.3 GB) | Ubuntu 24.04, g++ 13.3 |
+| Mohamed Ali Tewfik Hamlil | laptop | Intel Core i5-12450H: 8 cores (4 performance, 4 efficient), 12 threads, up to 4.4 GHz, 12 MiB L3 | 32 GB DDR5-4800, dual channel (31 GiB usable); STREAM triad 52.5 GB/s | Ubuntu 24.04, g++ 13.3 |
 
 ## What the solver computes on each
 
