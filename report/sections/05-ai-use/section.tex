@@ -1,0 +1,51 @@
+% Section 5: the declaration of AI use the handout requires (section 4),
+% on the DALIA scale, per component.
+\section{Use of AI tools}
+\label{sec:ai-use}
+
+The handout asks that any use of AI tools be documented, that any part of
+the code touched by one carry a comment naming the tool and the date, and
+that the use be self-reported on the DALIA scale
+(\url{https://daliascale.org/}, v1.0), which grades who finds the idea, who
+creates the work and who makes the final call, and allows different
+components of one work to carry different levels.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.14\textwidth}p{0.2\textwidth}p{0.1\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Component & Ideation & Execution & Final call & Level \\
+\midrule
+The solver (\texttt{solution/}) & Human & Human, AI on named elements & Human & \textbf{D2}, AI-augmented \\
+This report (\texttt{report/})  & Human, the commits & AI & Human & \textbf{D4}, AI-generated, human-directed \\
+\bottomrule
+\end{tabular}
+\caption{Declared per component.}
+\end{table}
+
+\textbf{The tool.} Claude, by Anthropic, run as Claude Code inside VS Code;
+the model and the date are written in each file.
+
+\textbf{The code, D2.} Every file under \texttt{include/}, \texttt{src/} and
+\texttt{apps/} opens with a line of the form the handout asks for:
+
+\begin{lstlisting}
+// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
+// first draft of the reader.
+\end{lstlisting}
+
+The ideas and the design are ours and are written first, as the contract and
+the pseudocode of each header; the AI's part is on named elements that do
+not change what the work says: turning a header's pseudocode into the lines
+under it, adapting a practical's class to the project's names, reading the
+code back and reporting defects. The final call on every line is ours, in
+the review before each commit. The test files do not carry the line yet and
+will before the final submission.
+
+\textbf{This report, D4.} This report was generated using an AI tool from
+the git history: the commits are ours, made as the work happened, and carry
+the reasons, the measurements and the open questions; the AI gathered them
+into the sections the handout lists, and we read the result against the
+history. That is ideation and final call by us and execution by the AI,
+which the scale calls D4, and it is declared as such. Every subsection names
+its commits, and where report and history disagree, the history is right.

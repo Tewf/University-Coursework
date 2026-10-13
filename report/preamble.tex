@@ -17,6 +17,7 @@
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{subcaption}
+\usepackage{float}  % [H]: a table stays under the sentence that introduces it
 \usepackage{xcolor}
 \usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \usepackage{tikz}
@@ -84,3 +85,34 @@
 \newcommand{\tour}{T}
 \newcommand{\weighttype}{\texttt{EDGE\_WEIGHT\_TYPE}}
 \SetKwProg{Fn}{Function}{:}{}
+
+% --- Timeline ------------------------------------------------------------
+% The chronology opens on three pipeline rows: one bubble per subsection,
+% one milestone per deadline of the handout. Done is solid, planned is dashed.
+\definecolor{stepink}{HTML}{37474F}       % a bubble: work done
+\definecolor{milestoneink}{HTML}{2E7D32}  % a deadline of the handout
+\tikzset{
+  bubble/.style={draw=stepink!70, fill=stepink!5, rounded corners=5pt,
+    line width=0.7pt, text width=2.3cm, minimum height=2.4cm, align=center,
+    inner sep=4pt, font=\footnotesize},
+  planned/.style={bubble, dashed, fill=white},
+  milestone/.style={draw=milestoneink!80, fill=milestoneink!9, rounded corners=1pt,
+    line width=0.9pt, text width=1.6cm, minimum height=2.4cm, align=center,
+    inner sep=4pt, font=\footnotesize},
+  flow/.style={-{Stealth[length=5pt]}, line width=0.7pt, draw=black!60},
+  plannedflow/.style={flow, dashed},
+  carried/.style={font=\scriptsize, text=black!60, above=1pt, align=center},
+  rowtitle/.style={font=\small\bfseries, text=stepink, anchor=south west, inner sep=0pt}
+}
+% The date of a bubble and the commits it stands on, printed in the node.
+\newcommand{\bubbledate}[1]{{\scriptsize\textcolor{black!55}{#1}}}
+
+% --- Timeline rows in the text -------------------------------------------
+% A row of the timeline is a group of subsections; its name is printed as an
+% unnumbered lead-in so the subsections keep the numbering of the bubbles.
+\newcommand{\timelinerow}[1]{%
+  \par\bigskip\noindent{\large\bfseries\textcolor{stepink}{#1}}\par\medskip}
+
+% A section the handout asks for but that is not written yet.
+\newcommand{\tobewritten}[1]{%
+  \noindent\textcolor{black!60}{\emph{#1}}\par}

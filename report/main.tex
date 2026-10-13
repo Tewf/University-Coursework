@@ -1,41 +1,39 @@
-% Project logbook -- Programming, M1 AI, UGA.
-% Skeleton only: each entry lives in its own folder under sections/, in the
-% order the work happened. New entries are appended, never inserted.
+% Project report -- Programming, M1 AI, UGA.
+% Skeleton only: one folder per section under sections/, in the order the
+% handout lists them (section 3.2), then the declaration of AI use (section 4).
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
 \title{Solving the Travelling Salesman Problem\\
-       \large Cahier de bord --- the project as it was decided}
-\author{Mohamed Ali Tewfik Hamlil\\[6pt]
+       \large Project report, mid-term state}
+\author{Mohamed Ali Tewfik Hamlil \quad Yousra Amachat\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
-  \small Programming --- Project}
-\date{\today}
+  \small Programming, project}
+\date{13 October 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This is the record of how the solver was built, not a description of the
-finished thing. Each entry is dated, states what was known at the time, what
-was decided, and what the decision cost or bought; the commits named in each
-heading are where that decision landed in the code. Two entries are the spine
-of the project so far: every instance is normalised to a single internal
-representation before any solver sees it, and the subject's specification of
-the distance function turned out to be incomplete, which is raised as an issue
-rather than patched over in silence. Entries for the algorithms and for the
-performance evaluation are open and marked as such.
+This report follows the four headings the handout asks for. The first, the
+chronological documentation, is written: it gathers the project's git history
+into three timeline rows, one bubble per step and one milestone per deadline,
+and answers the handout's questions on the challenges met, the tools used and
+the way the pair works. The other three headings, the features, the design
+and the performance evaluation, are in place and will be written for the
+final submission, once the two remaining methods exist and can be measured.
+The last section declares the use of AI tools, per component, on the DALIA
+scale.
 \end{abstract}
 
 \tableofcontents
 \bigskip
 
-\subimport{sections/01-method/}{section.tex}
-\subimport{sections/02-setup/}{section.tex}
-\subimport{sections/03-instances/}{section.tex}
-\subimport{sections/04-distances/}{section.tex}
-\subimport{sections/05-algorithms/}{section.tex}
-\subimport{sections/06-evaluation/}{section.tex}
-\subimport{sections/07-conclusion/}{section.tex}
+\subimport{sections/01-chronology/}{section.tex}
+\subimport{sections/02-features/}{section.tex}
+\subimport{sections/03-design/}{section.tex}
+\subimport{sections/04-evaluation/}{section.tex}
+\subimport{sections/05-ai-use/}{section.tex}
 
 \bibliographystyle{plain}
 \bibliography{references}
