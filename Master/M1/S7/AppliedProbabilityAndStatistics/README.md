@@ -4,73 +4,72 @@
 
 **Course:** Applied Probability and Statistics, M1 Artificial Intelligence, Semester 7, Université Grenoble Alpes (shared with the M1 Applied Mathematics)
 
-Four practical sessions in R, from a first hour with the language to a
-Gaussian-vector forecast of temperatures over France. Three come as R Markdown
-notebooks to complete, one as a PDF alone; each has a folder here. The exercise
-sheets, the short tests and the training exam are worked on paper and are not
-here.
+Four practical sessions in Python, in Jupyter, from a first hour with numpy and
+pandas to a Gaussian-vector forecast of temperatures over France. The 2026
+edition moved the course from R to Python; each session comes as a PDF subject
+and is handed in as a notebook. The exercise sheets, the short tests and the
+training exam are worked on paper and are not here.
 
 ## The labs
 
 | Folder | Problem | Solved with | Provided |
 |---|---|---|---|
-| [Lab0-first-manipulations-with-r/](Lab0-first-manipulations-with-r/) | An R warm-up: object classes, vectorised code instead of loops, first random draws | base R, `sample()`, `runif()` | `.Rmd`, `saison_2022.csv`, `BreastCancer.csv` |
-| [Lab1-real-random-variables/](Lab1-real-random-variables/) | Distribution functions, densities, medians and the inversion method, by hand then by simulation | `rexp`, `runif`, `ecdf`, `curve` | `.Rmd` |
-| [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | The law of large numbers and the central limit theorem by simulation, then estimators in the exponential model | simulation, method of moments, likelihood | PDF |
-| [Lab3-kriging/](Lab3-kriging/) | Simulate a Gaussian vector from a square root of its covariance, then forecast temperatures over France by kriging | Gaussian vectors, conditioning | PDF, `.Rmd`, official `Lab-Solutions.r`, three `.Rdata` |
+| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | A Python warm-up for R users: object types, vectorised code instead of loops, discrete random draws, a first DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (two CSV) |
+| [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Summaries and plots of one sample, four laws simulated against their densities, the law of large numbers and the central limit theorem seen | numpy, `scipy.stats`, matplotlib | PDF subject, PDF command reference |
+| [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Limit theorems across four models, two estimators of the exponential rate compared by risk and limit law, exact and asymptotic confidence intervals | simulation, delta method, chi-square and normal quantiles | PDF subject, PDF command reference |
+| [Lab3-kriging/](Lab3-kriging/) | Simulate a Gaussian vector from a square root of its covariance, then forecast temperatures over France by kriging | Gaussian vectors, conditioning, `pyreadr` for the three R workspaces | PDF, three `.Rdata` |
 
-Two things to know before opening one:
-
-- **Lab 0's `BreastCancer.csv` is read by no code.** The notebook takes that
-  dataset from the `mlbench` package. The file shipped with the lab anyway and
-  is kept beside it for that reason alone.
-- **`Lab-Solutions.r` runs from `Lab3-kriging/solution/`.** It `load()`s the
-  three `.Rdata` files by bare name, and that is where they sit, not `handout/`.
+Lab 3 has no Python subject yet: its solution is last year's R work ported, on
+last year's PDF, and will be redone when the Python version is handed out.
 
 ## Setting up
 
-One conda environment, declared in [environment.yml](environment.yml):
+One conda environment, declared in [environment.yml](environment.yml), which is
+also the Jupyter kernel every notebook and book names:
 
 ```bash
 conda env create -f environment.yml
 conda activate m1ai-applied-stats
+python -m ipykernel install --user --name m1ai-applied-stats
 ```
 
-Start a lab by copying its notebook out of `handout/` into `solution/` and knitting the copy:
+Quarto renders both the hand-in and the explained book:
 
 ```bash
-cd Lab3-kriging
-cp handout/Lab3-kriging.Rmd solution/
-cd solution && Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
+python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # the hand-in, executed
+cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # the book, in _book/
 ```
-
-That copy is the file that gets committed. The one in `handout/` never changes.
 
 ## Folder Structure
 
-Each lab keeps what the staff handed out in `handout/` (the `.Rmd` or PDF
-subject, a `.txt` extraction of any PDF so it greps, and the official solution
-when one exists). Datasets sit at the lab root, where the code `load()`s them.
-`.publishignore` withholds all of it, so what a folder shows on GitHub is my work
-and nothing else: a README saying what it asks, in my words, and the completed
-notebook once there is one.
+Each lab keeps what the staff handed out in `handout/` (the PDF subject, a
+`.txt` extraction so it greps, the command reference, the data archive). The
+datasets sit in `solution/`, where the code reads them. `.publishignore`
+withholds all of it, so what a folder shows on GitHub is my work and nothing
+else: a README saying what it asks, in my words, the hand-in and the book.
 
 ```
 AppliedProbabilityAndStatistics/
-|-- environment.yml              <- the one conda environment
-|-- notebook-helpers.R           <- what the explained notebooks share
-|-- Lab0-first-manipulations-with-r/
-|   |-- handout/                 <- the .Rmd subject
+|-- environment.yml              <- the one conda environment, also the kernel
+|-- past-year-in-r/              <- the 2025 edition, in R Markdown: kept as reference, not maintained
+|-- Lab0-first-steps-in-python/
+|   |-- handout/                 <- the PDF subject and data.zip
 |   |-- README.md                <- the ask in my words
-|   |-- solution/                <- the completed .Rmd, saison_2022.csv, BreastCancer.csv
-|   |-- solution-explained/      <- the notebook that walks through it
-|-- Lab1-real-random-variables/
+|   |-- solution/                <- the hand-in: lab0/ package, the .qmd source, its executed .ipynb, the two CSV
+|   |-- solution-explained/      <- the Quarto book that solves it again, section by section
+|-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
-|   |-- handout/                 <- the PDF subject and its .txt
 |-- Lab3-kriging/
-|   |-- handout/                 <- PDF + .txt, the .Rmd, Lab-Solutions.r
-|   |-- solution/                <- the completed .Rmd and the three .Rdata
+|   |-- solution/                <- the hand-in and the three .Rdata
 ```
+
+`solution/` is what a teacher receives: the code in a small package (one module
+per exercise, each public function with its contract), a `.qmd` that calls it
+question by question with a short answer, and the `.ipynb` that `.qmd` renders
+to. `solution-explained/` is a Quarto book, laid out like a LaTeX report (one
+folder per section), that explains the same code to an early junior: what is
+asked, what is done and why, the function shown from the package and run, a
+figure that reads itself, and a last chapter copied from the course notes.
 
 ## Where the explanations live
 
@@ -79,8 +78,10 @@ variables, simulation of random variables, random vectors and conditional
 expectation, parameter estimation, the law of large numbers and the central
 limit theorem — are written up in a separate Obsidian vault, one note per
 concept, alongside the lecture slides they come from, the exercise sheets, the
-tests and the textbooks. Each lab there maps its questions to the concepts they
-need. A comment here that starts teaching theory belongs in that note instead.
+tests and the textbooks. Each book names the note that owns an idea instead of
+re-teaching it, and its recap chapter copies the handful of pieces worth
+keeping at hand. A comment here that starts teaching theory belongs in that
+note instead.
 
 ## Source material
 

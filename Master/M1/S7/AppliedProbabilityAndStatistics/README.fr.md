@@ -1,91 +1,94 @@
-# Applied Probability and Statistics
+# Probabilités et statistiques appliquées
 
 > [Read in English](README.md)
 
-**Cours :** Applied Probability and Statistics, M1 Intelligence Artificielle, semestre 7, Université Grenoble Alpes (partagé avec le M1 Mathématiques Appliquées)
+**Cours :** Applied Probability and Statistics, M1 Intelligence Artificielle, semestre 7, Université Grenoble Alpes (partagé avec le M1 Mathématiques appliquées)
 
-Quatre séances pratiques en R, d'une première heure avec le langage à une
-prévision de températures sur la France par vecteurs gaussiens. Trois arrivent
-en notebooks R Markdown à compléter, une en PDF seul ; chacune a son dossier
-ici. Les feuilles d'exercices, les tests courts et l'examen d'entraînement se
-traitent sur papier et ne sont pas ici.
+Quatre séances de TP en Python, sous Jupyter, d'une première heure avec numpy
+et pandas jusqu'à une prévision de températures sur la France par vecteur
+gaussien. L'édition 2026 fait passer le cours de R à Python ; chaque séance
+arrive sous forme de sujet PDF et se rend sous forme de notebook. Les feuilles
+d'exercices, les tests courts et l'examen d'entraînement se font sur papier et
+ne sont pas ici.
 
 ## Les TP
 
 | Dossier | Problème | Résolu avec | Fourni |
 |---|---|---|---|
-| [Lab0-first-manipulations-with-r/](Lab0-first-manipulations-with-r/) | Une prise en main de R : classes d'objets, code vectorisé plutôt que boucles, premiers tirages aléatoires | R de base, `sample()`, `runif()` | `.Rmd`, `saison_2022.csv`, `BreastCancer.csv` |
-| [Lab1-real-random-variables/](Lab1-real-random-variables/) | Fonctions de répartition, densités, médianes et méthode d'inversion, à la main puis par simulation | `rexp`, `runif`, `ecdf`, `curve` | `.Rmd` |
-| [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | La loi des grands nombres et le théorème central limite par simulation, puis des estimateurs dans le modèle exponentiel | simulation, méthode des moments, vraisemblance | PDF |
-| [Lab3-kriging/](Lab3-kriging/) | Simuler un vecteur gaussien à partir d'une racine carrée de sa covariance, puis prévoir les températures sur la France par krigeage | vecteurs gaussiens, conditionnement | PDF, `.Rmd`, `Lab-Solutions.r` officiel, trois `.Rdata` |
+| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | Échauffement Python pour qui vient de R : types d'objets, code vectorisé plutôt que boucles, tirages discrets, un premier DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (deux CSV) |
+| [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Résumés et graphiques d'un échantillon, quatre lois simulées contre leur densité, loi des grands nombres et théorème central limite observés | numpy, `scipy.stats`, matplotlib | sujet PDF, aide-mémoire PDF |
+| [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Théorèmes limites sur quatre modèles, deux estimateurs du paramètre exponentiel comparés par risque et loi limite, intervalles de confiance exact et asymptotique | simulation, méthode delta, quantiles du khi-deux et de la normale | sujet PDF, aide-mémoire PDF |
+| [Lab3-kriging/](Lab3-kriging/) | Simuler un vecteur gaussien à partir d'une racine carrée de sa covariance, puis prévoir des températures sur la France par krigeage | vecteurs gaussiens, conditionnement, `pyreadr` pour les trois espaces R | PDF, trois `.Rdata` |
 
-Deux choses à savoir avant d'en ouvrir un :
-
-- **Le `BreastCancer.csv` du TP 0 n'est lu par aucun code.** Le notebook prend
-  ce jeu de données dans le paquet `mlbench`. Le fichier a été livré avec le TP
-  malgré tout et reste à côté de lui pour cette seule raison.
-- **`Lab-Solutions.r` s'exécute depuis la racine du TP.** Il `load()` les trois
-  `.Rdata` par leur nom nu : le lancer depuis `Lab3-kriging/`, pas depuis
-  `handout/`.
+Le TP 3 n'a pas encore de sujet Python : sa solution est le travail R de l'an
+dernier porté, sur le PDF de l'an dernier, à refaire quand la version Python
+sera distribuée.
 
 ## Mise en place
 
-Un environnement conda, déclaré dans [environment.yml](environment.yml) :
+Un seul environnement conda, déclaré dans [environment.yml](environment.yml),
+qui est aussi le noyau Jupyter que nomment tous les notebooks et livres :
 
 ```bash
 conda env create -f environment.yml
 conda activate m1ai-applied-stats
+python -m ipykernel install --user --name m1ai-applied-stats
 ```
 
-On commence un TP en copiant son notebook hors de `handout/` et en tricotant la copie :
+Quarto produit le rendu à remettre et le livre expliqué :
 
 ```bash
-cd Lab3-kriging
-cp handout/Lab3-kriging.Rmd .
-Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
+python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # le rendu, exécuté
+cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # le livre, dans _book/
 ```
 
-Cette copie est le fichier versionné. Celui de `handout/` ne change jamais.
+## Organisation
 
-## Structure du dossier
-
-Chaque TP garde ce que l'équipe a distribué dans `handout/` (le sujet `.Rmd` ou
-PDF, une extraction `.txt` de tout PDF pour qu'il soit greppable, et la
-solution officielle quand elle existe). Les jeux de données sont à la racine du
-TP, là où le code les `load()`. `.publishignore` retient tout cela, donc ce qu'un
-dossier montre sur GitHub est mon travail et rien d'autre : un README qui dit,
-avec mes mots, ce qui est demandé, et le
-notebook complété dès qu'il existe.
+Chaque TP garde ce que l'équipe a distribué dans `handout/` (le sujet PDF, son
+extraction `.txt` pour grep, l'aide-mémoire, l'archive de données). Les jeux de
+données sont dans `solution/`, là où le code les lit. `.publishignore` retient
+tout cela : ce qu'un dossier montre sur GitHub est mon travail et rien d'autre,
+un README qui dit ce qui est demandé, avec mes mots, le rendu et le livre.
 
 ```
 AppliedProbabilityAndStatistics/
-|-- environment.yml              <- l'unique environnement conda
-|-- Lab0-first-manipulations-with-r/
-|   |-- handout/                 <- le sujet .Rmd
-|   |-- README.md               <- la demande avec mes mots
-|   |-- saison_2022.csv BreastCancer.csv
-|-- Lab1-real-random-variables/
+|-- environment.yml              <- l'unique environnement conda, aussi le noyau
+|-- past-year-in-r/              <- l'édition 2025, en R Markdown : gardée en référence, plus maintenue
+|-- Lab0-first-steps-in-python/
+|   |-- handout/                 <- le sujet PDF et data.zip
+|   |-- README.md                <- la demande, avec mes mots
+|   |-- solution/                <- le rendu : paquet lab0/, la source .qmd, son .ipynb exécuté, les deux CSV
+|   |-- solution-explained/      <- le livre Quarto qui le refait, section par section
+|-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
-|   |-- handout/                 <- le sujet PDF et son .txt
 |-- Lab3-kriging/
-|   |-- handout/                 <- PDF + .txt, le .Rmd, Lab-Solutions.r
-|   |-- data_temperatures.Rdata frontieres_france.Rdata grille_france.Rdata
+|   |-- solution/                <- le rendu et les trois .Rdata
 ```
 
-## Où sont les explications
+`solution/` est ce qu'un enseignant reçoit : le code dans un petit paquet (un
+module par exercice, chaque fonction publique avec son contrat), un `.qmd` qui
+l'appelle question par question avec une réponse courte, et le `.ipynb` que ce
+`.qmd` produit. `solution-explained/` est un livre Quarto, organisé comme un
+rapport LaTeX (un dossier par section), qui explique le même code à un junior
+débutant : ce qui est demandé, ce qui est fait et pourquoi, la fonction montrée
+depuis le paquet puis exécutée, une figure qui se lit seule, et un dernier
+chapitre copié des notes de cours.
 
-Pas ici. Les concepts dont chaque TP a besoin — espaces probabilisés,
-variables aléatoires réelles, simulation de variables aléatoires, vecteurs
-aléatoires et espérance conditionnelle, estimation paramétrique, loi des grands
-nombres et théorème central limite — sont rédigés dans un coffre Obsidian
-séparé, une note par concept, avec les diapositives de cours dont ils viennent,
-les feuilles d'exercices, les tests et les manuels. Chaque TP y associe ses
-questions aux concepts qu'elles demandent. Un commentaire d'ici qui se met à
-enseigner la théorie a sa place dans cette note.
+## Où vivent les explications
 
-## Matériel source
+Pas ici. Les concepts dont chaque TP a besoin — espaces probabilisés, variables
+aléatoires réelles, simulation de variables aléatoires, vecteurs aléatoires et
+espérance conditionnelle, estimation paramétrique, loi des grands nombres et
+théorème central limite — sont rédigés dans un coffre Obsidian séparé, une note
+par concept, à côté des diapositives de cours dont ils viennent, des feuilles
+d'exercices, des tests et des manuels. Chaque livre nomme la note qui porte une
+idée au lieu de la réexpliquer, et son chapitre de rappel en copie les quelques
+morceaux à garder sous la main. Un commentaire ici qui se met à enseigner la
+théorie a sa place dans cette note.
 
-Les sujets, la solution officielle et les jeux de données ne sont **pas
-redistribués ici** : voir [NOTICE](../../../../NOTICE). Ils restent à côté du travail, côté privé,
-dans chaque dossier de TP et `.publishignore` les retient de cette copie. Ce qui
-est versionné est le travail écrit en réponse.
+## Sources
+
+Les sujets, la correction officielle et les jeux de données ne sont **pas
+redistribués ici** : voir [NOTICE](../../../../NOTICE). Ils restent avec le travail, côté privé, dans
+chaque dossier de TP, et `.publishignore` les tient hors de cette copie. Ce qui
+est publié est le travail écrit à partir d'eux.
