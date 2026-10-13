@@ -1,0 +1,68 @@
+% The chronology at a glance: three rows, one per stretch of the project up to
+% a deadline of the handout. Each bubble is a subsection of the chronology
+% and links to it; each milestone is a deadline. The word on an arrow is what
+% one step handed to the next.
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % --- Row 1: from nothing to a reader -----------------------------------
+  \node[rowtitle] at (-1.3, 1.45) {Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances};
+  \node[bubble] (plan) at (0, 0)
+    {\hyperref[sec:plan]{\textbf{Opening plan}}\\[2pt] \bubbledate{14 Sept}\\[2pt] shared repository before any code};
+  \node[milestone] (start) at (3.55, 0)
+    {\textbf{Project start}\\[2pt] \bubbledate{21 Sept}\\[2pt] pair registered};
+  \node[bubble] (logbook) at (6.8, 0)
+    {\hyperref[sec:logbook]{\textbf{Record, AI rule}}\\[2pt] \bubbledate{21 Sept}\\[2pt] history is the record; DALIA per component};
+  \node[bubble] (skeleton) at (10.5, 0)
+    {\hyperref[sec:skeleton]{\textbf{Skeleton, first reader}}\\[2pt] \bubbledate{21 Sept}\\[2pt] course template; reader committed broken};
+  \node[bubble] (distance) at (14.2, 0)
+    {\hyperref[sec:distance]{\textbf{Issue \#1: distance}}\\[2pt] \bubbledate{21 to 28 Sept}\\[2pt] four weight types; GEO settled by optima};
+  \draw[flow] (plan) -- node[carried] {plan} (start);
+  \draw[flow] (start) -- node[carried] {repo} (logbook);
+  \draw[flow] (logbook) -- node[carried] {rules} (skeleton);
+  \draw[flow] (skeleton) -- node[carried] {question} (distance);
+
+  % --- Row 2: the chain end to end, for the checkpoint --------------------
+  \node[rowtitle] at (-1.3, -3.25) {Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint};
+  \node[bubble] (matrix) at (0, -4.7)
+    {\hyperref[sec:matrix]{\textbf{Flat triangle, a main}}\\[2pt] \bubbledate{4 Oct}\\[2pt] one allocation; build links end to end};
+  \node[bubble] (cli) at (3.7, -4.7)
+    {\hyperref[sec:cli]{\textbf{Subject's command line}}\\[2pt] \bubbledate{5 Oct}\\[2pt] writer, trivial, method table, build script};
+  \node[bubble] (graph) at (7.4, -4.7)
+    {\hyperref[sec:graph]{\textbf{Graph, with the partner}}\\[2pt] \bubbledate{5 to 6 Oct}\\[2pt] abstract Graph, 3 storages, 3 methods};
+  \node[bubble] (limit) at (11.1, -4.7)
+    {\hyperref[sec:limit]{\textbf{Held-Karp limit by machine}}\\[2pt] \bubbledate{13 Oct}\\[2pt] from memory: 27 here, 24 fallback};
+  \node[milestone] (midterm) at (14.55, -4.7)
+    {\hyperref[sec:midterm]{\textbf{Mid-term checkpoint}}\\[2pt] \bubbledate{18 Oct}\\[2pt] trivial, end to end};
+  \draw[flow] (matrix) -- node[carried] {matrix} (cli);
+  \draw[flow] (cli) -- node[carried] {chain} (graph);
+  \draw[flow] (graph) -- node[carried] {Graph} (limit);
+  \draw[flow] (limit) -- node[carried] {limit} (midterm);
+
+  % --- Row 3: what remains, planned ---------------------------------------
+  \node[rowtitle] at (-1.3, -7.95) {Row 3 \quad 18 October to 23 November: what remains, in order (planned, dashed)};
+  \node[planned] (hk) at (0, -9.4)
+    {\hyperref[sec:plan-heldkarp]{\textbf{Held-Karp body}}\\[2pt] \bubbledate{next}\\[2pt] fill, walk back; optima as tests};
+  \node[planned] (iso) at (3.7, -9.4)
+  \node[planned] (eval) at (7.4, -9.4)
+    {\hyperref[sec:plan-evaluation]{\textbf{Evaluation}}\\[2pt] \bubbledate{then}\\[2pt] release build; time, gap, scaling};
+  \node[milestone] (final) at (10.75, -9.4)
+    {\textbf{Final submission}\\[2pt] \bubbledate{15 Nov}\\[2pt] code and report};
+  \node[milestone] (defense) at (13.65, -9.4)
+    {\textbf{Defense}\\[2pt] \bubbledate{23 Nov}\\[2pt] 15 minutes, demo and questions};
+  \draw[plannedflow] (hk) -- node[carried] {exact} (iso);
+  \draw[plannedflow] (iso) -- node[carried] {heuristic} (eval);
+  \draw[plannedflow] (eval) -- node[carried] {numbers} (final);
+  \draw[plannedflow] (final) -- node[carried] {report} (defense);
+
+  % --- Between the rows ---------------------------------------------------
+  \draw[flow, rounded corners=6pt] (distance.south) -- (14.2, -2.45) -- node[carried] {fifteen matrices} (0, -2.45) -- (matrix.north);
+  \draw[plannedflow, rounded corners=6pt] (midterm.south) -- (14.55, -7.15) -- node[carried] {the trivial method works} (0, -7.15) -- (hk.north);
+\end{tikzpicture}}
+\caption{The project as three pipelines. A solid bubble is a step taken, with
+the date of its commits; a dashed one is planned. A green box is a deadline
+of the handout. Each bubble is a subsection below, and the word on an arrow
+is what the step handed to the next one.}
+\label{fig:timeline}
+\end{figure}
