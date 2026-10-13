@@ -54,14 +54,14 @@ AlgorithmicProblemSolving/
 |-- APP1-maze/
 |   |-- handout/               <- the subject PDF beside its .txt extraction
 |   |-- README.md              <- the ask in my words
-|   |-- solution-explained/    <- the notebook that shows and runs the implementation, step by step
+|   |-- solution-explained/    <- the book that shows and runs the implementation, step by step
 |   |-- report/                <- the deliverable, one LaTeX folder per section
 |   |-- implementation/        <- generation, both solvers, tests, benchmark: c/, cpp/, python/
 |   |-- animation/             <- the Manim film, five chapters in the report's order
 |   |-- main.c maze.h svg.c/.h Makefile   <- the provided C skeleton, unbuilt
 |   |-- code-as-downloaded.tar.gz
 |-- APP2-candy-crush/
-|   |-- solution-explained/    <- the notebook, one section per approach
+|   |-- solution-explained/    <- the book, one section per approach
 |   |-- report/                <- the deliverable, one LaTeX folder per section
 |   |-- animation/             <- the Manim film, the five methods on one stick
 |-- APP3-scheduling/ APP4-hole-drilling/
