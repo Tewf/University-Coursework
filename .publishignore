@@ -19,8 +19,11 @@ CLAUDE.md
 *.iml
 .idea/
 
-# What a practical still asks, in my words, where no explained book exists yet
+# What a practical still asks, in my words, where no explained book exists yet,
+# and the steps pages retired on 2026-10-13, kept withheld from the history
 Master/**/steps.json
+Master/**/steps/
+Master/M1/steps-pages/
 
 # Cours non publiés
 Bachelor/L3/S6/Reseaux/
