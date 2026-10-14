@@ -1,0 +1,256 @@
+---
+title: "Lab 3: a kriging surrogate of a building energy simulator"
+jupyter: m1ai-applied-stats
+format: ipynb
+---
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from lab3 import simulations, design_space, covariance, likelihood, validation, plots
+from lab3 import sequential_design as sequential
+from lab3.kriging import KrigingModel
+
+rng = np.random.default_rng(seed=42)
+pd.options.display.float_format = "{:.4g}".format
+```
+
+The output to model is a parameter: the handout's dropdown is replaced by this one line, so the notebook runs from top to bottom without widgets. Any of the three outputs works; the answers below are written for the life-cycle cost.
+
+```{python}
+target = "Life_Cycle_Cost"
+```
+
+# Exercise 1: explore the dataset
+
+## a) Structure
+
+```{python}
+runs = simulations.load_simulations("out_py.csv")
+print(runs.shape)
+print(runs.dtypes.value_counts())
+```
+
+1000 simulations, 8 inputs and 3 outputs, all numeric, no missing value (`load_simulations` refuses a table with one). The climate file is a code from 0 to 3, a categorical input stored as a number.
+
+## b) Correlations with the output
+
+```{python}
+correlations = simulations.correlations_with(runs, target)
+plots.plot_correlations(correlations)
+plt.show()
+print(correlations.round(3))
+```
+
+## c) The two inputs kept
+
+```{python}
+inputs = simulations.most_correlated_inputs(runs, target)
+plots.plot_output_against_inputs(runs, inputs, target)
+plt.show()
+inputs
+```
+
+The cost is driven first by the daytime heating setpoint (correlation 0.86) and then by the infiltration rate (0.36): heating more, or heating air that leaks out, costs more. The other six inputs have correlations below 0.25 in absolute value; their effects are what a two-input model will miss. Two remarks on the choice: the life-cycle assessment is almost the same output (its correlation with the cost is 0.9999), and the thermal comfort is correlated at most 0.25 with any single input, so a two-input surrogate of comfort would explain little.
+
+# Exercise 2: from geographic distance to design-space distance
+
+## a), b) Training and test sets
+
+```{python}
+train, test = design_space.split_train_test(runs, train_size=150, rng=rng)
+print(len(train), "runs to fit the surrogate,", len(test), "kept for validation")
+```
+
+## c) Standardisation on the training set only
+
+```{python}
+standardiser = design_space.Standardiser.fit(train, inputs)
+train_points, test_points = standardiser.transform(train), standardiser.transform(test)
+train_values, test_values = train[target].to_numpy(), test[target].to_numpy()
+print(pd.DataFrame({"mean": standardiser.means, "standard deviation": standardiser.deviations}))
+```
+
+The setpoint is in degrees Celsius and the infiltration in volumes per hour; without scaling, the distance would weigh whichever has the larger spread. The mean and standard deviation come from the 150 training runs and are applied unchanged to the test runs. Estimating them on all 1000 runs would let the test inputs shape the preprocessing of the training inputs: a leak that makes the validation score optimistic about configurations the model has, in a small way, already seen.
+
+# Exercise 3: measurement noise against numerical regularisation
+
+## 3.1 Which case
+
+Case B. EnergyPlus is deterministic: the same configuration gives the same output, so there is no measurement error to filter, and the surrogate should return the simulated value at a simulated configuration. A nugget is only there, if needed, to keep the covariance matrix invertible.
+
+## 3.2 a) Smallest gap in the design
+
+```{python}
+from scipy.spatial.distance import pdist
+print(f"smallest distance between two training runs: {pdist(train_points).min():.4f}")
+```
+
+## 3.2 b) Conditioning without a nugget
+
+```{python}
+probe_ranges = np.array([0.5, 1, 3, 6, 10, 20])
+condition_numbers = {
+    f"nugget ratio {ratio:g}": [covariance.conditioning(covariance.design_correlation(train_points, range_, ratio))[1] for range_ in probe_ranges]
+    for ratio in (0.0, 1e-6, 1e-4)
+}
+plots.plot_conditioning(probe_ranges, condition_numbers)
+plt.show()
+print(pd.DataFrame(condition_numbers, index=pd.Index(probe_ranges, name="range")))
+```
+
+The condition number grows roughly in proportion to the range, from about 500 to 2 x 10^5, yet it stays far from the 10^16 at which double precision loses every digit: the matrix is always invertible here. The reason is the kernel. The exponential covariance is rough at the origin, so two close points stay distinguishable; the matrix becomes truly singular with smooth kernels such as the Gaussian one, which is where the regularising nugget is indispensable (Andrianakis and Challenor, *Comput. Stat. Data Anal.* 56, 2012). The question still matters: with more runs, closer pairs, or a smoother kernel, it would bite.
+
+## 3.2 c) A small regularising nugget
+
+```{python}
+for ratio in (1e-6, 1e-4):
+    model = KrigingModel.fit(train_points, train_values, range_=6.0, nugget_ratio=ratio)
+    gap = np.abs(model.predict(train_points) - train_values).max()
+    print(f"ratio {ratio:g}: largest |prediction - observation| at the training runs = {gap:.3g}")
+```
+
+The ratio 10^-6 barely changes the condition number (the table above) and the model stays an interpolator: it misses the observed costs, which are in the thousands, by less than one unit. At 10^-4 the misfit grows to about twenty units, still negligible next to the output's standard deviation of about 2900.
+
+## 3.3 Case A
+
+With noisy observations the matrix inverted becomes $\sigma^2 R + \tau^2 I$ while the covariances between a new point and the data keep only $\sigma^2$: the weights shrink, the predictor smooths through the data instead of passing through them, and the prediction variance at an observed point stays near $\tau^2$ instead of falling to zero. Exercise 8 shows it.
+
+# Exercise 4: covariance model with a regularising nugget
+
+a) $C_0(h) = \sigma^2 \exp(-|h|/\lambda)$.
+
+b) $C(h) = (\sigma^2 + \tau^2)\left[(1-p)\exp(-|h|/\lambda) + p\,\delta_0(h)\right]$ with $p = \tau^2/(\sigma^2+\tau^2)$, which is `covariance.design_correlation` times the total variance.
+
+c) The ratio lives in $[0, 1)$ whatever the unit of the output, and the total variance factors out of the likelihood in closed form (next exercise), so the search is over two bounded, unitless numbers instead of two variances whose scale depends on the output.
+
+# Exercise 5: range and nugget by maximum likelihood
+
+## a), b) The likelihood and its concentrated form
+
+With $y \sim \mathcal N(\beta \mathbf 1, s^2 R)$, $R = R(\lambda, p)$,
+$$-\ell = \tfrac n2 \log(2\pi s^2) + \tfrac12 \log|R| + \tfrac1{2s^2}(y-\beta\mathbf 1)^\top R^{-1}(y - \beta\mathbf 1).$$
+Setting the derivatives in $\beta$ and $s^2$ to zero gives $\hat\beta = \mathbf 1^\top R^{-1}y / \mathbf 1^\top R^{-1}\mathbf 1$ and $\hat s^2 = (y-\hat\beta\mathbf 1)^\top R^{-1}(y-\hat\beta\mathbf 1)/n$; put back, $-\ell_c(\lambda,p) = \tfrac n2\log(2\pi\hat s^2) + \tfrac12\log|R| + \tfrac n2$.
+
+## c) The function
+
+`likelihood.concentrated_nll` computes it. `likelihood.fixed_variance_nll` is the handout's version, where the mean is the sample mean and the total variance stays at the sample variance; it is kept for comparison.
+
+## d), e), f) The grid and its minimum
+
+```{python}
+ranges = np.geomspace(0.1, 200, 45)
+nugget_ratios = np.geomspace(1e-4, 0.5, 50)
+fits = {}
+for name, nll in {"concentrated": likelihood.concentrated_nll, "handout (fixed variance)": likelihood.fixed_variance_nll}.items():
+    scores = likelihood.likelihood_grid(nll, train_points, train_values, ranges, nugget_ratios)
+    fits[name] = (scores, *likelihood.grid_minimiser(scores, ranges, nugget_ratios))
+print(pd.DataFrame({name: {"range": f[1], "nugget ratio": f[2], "minus log-likelihood": f[3], "on the grid's edge": f[4]} for name, f in fits.items()}))
+```
+
+```{python}
+scores, range_hat, ratio_hat, _, _ = fits["concentrated"]
+plots.plot_likelihood_surface(scores, ranges, nugget_ratios, (range_hat, ratio_hat))
+plt.show()
+```
+
+The likelihood does not have a sharp peak but a long valley: along it, a larger range comes with a smaller nugget ratio and a larger variance, and the innermost white contour, 0.5 unit above the minimum, runs from a range of about 15 to the top of the grid. This is expected with the exponential kernel: from data in a bounded region, only the ratio of variance to range can be estimated well, and models along that ratio predict almost alike (Zhang, *J. Amer. Statist. Assoc.* 99, 2004). The handout's version, with the variance held at the sample variance, cannot slide along the valley and stops at a range of 7.5 and a ratio of 0.05, a point 1.5 units worse. Either way, the nugget ratio stays between about 0.003 and 0.05, never near the regularising 10^-6.
+
+## g) The estimated nugget against the regularising one
+
+```{python}
+model = KrigingModel.fit(train_points, train_values, range_hat, ratio_hat)
+print(f"nugget variance {ratio_hat * model.total_variance:.3g}, i.e. a standard deviation of {np.sqrt(ratio_hat * model.total_variance):.0f}")
+```
+
+The estimated ratio is four orders of magnitude above the regularising $10^{-6}$. The simulator is not noisy; the nugget stands for the six inputs left out. Two runs with the same setpoint and infiltration differ by their insulation, orientation, climate and other setpoints, and in a two-input model that difference looks like noise of standard deviation in the hundreds. A large estimated nugget is the signature of a reduced model.
+
+# Exercise 6: prediction and validation on the held-out runs
+
+```{python}
+predicted = model.predict(test_points)
+rmse, r2 = validation.root_mean_squared_error(predicted, test_values), validation.r_squared(predicted, test_values)
+print(f"RMSE = {rmse:.0f}, R^2 = {r2:.3f} on the {len(test_values)} held-out runs")
+plots.plot_predicted_against_true(predicted, test_values, target)
+plt.show()
+```
+
+From 150 runs and two inputs, the surrogate explains about 90 % of the variance of the cost on 850 runs it never saw. The remaining error, of the order of 800, is close to the nugget's standard deviation: what is left is mostly the effect of the omitted inputs, which no amount of runs in two dimensions will remove.
+
+# Exercise 7: response surface
+
+```{python}
+axis_values, grid_points = design_space.regular_grid(train_points, size=80)
+surface = model.predict(grid_points).reshape(80, 80)
+candidate = np.array([[0.5, -0.3]])
+in_units = lambda points: standardiser.inverse(points)
+axis_in_units = (in_units(np.column_stack([axis_values[0], np.zeros(80)]))[:, 0],
+                 in_units(np.column_stack([np.zeros(80), axis_values[1]]))[:, 1])
+plots.plot_response_surface(axis_in_units, surface, in_units(train_points), inputs, target, in_units(candidate))
+plt.show()
+mean, variance = model.predict(candidate, with_variance=True)
+print(f"candidate {in_units(candidate).round(2)}: predicted cost {mean[0]:.0f}, standard deviation {np.sqrt(variance[0]):.0f}")
+```
+
+The axes are back in physical units, so the map reads directly: the cost rises steadily with the daytime setpoint and more slowly with the infiltration. The candidate, half a standard deviation above the mean setpoint and slightly less leaky than average, sits in the middle of the design and is predicted with a standard deviation well below the cost's spread.
+
+# Exercise 8 (bonus): noise against nugget
+
+```{python}
+noise_sd = 0.10 * runs[target].std()
+noisy_values = train_values + rng.normal(0, noise_sd, size=len(train_values))
+known_total = np.var(train_values, ddof=1)
+models = {
+    "a) nugget by likelihood": (KrigingModel.fit(train_points, train_values, range_hat, ratio_hat), train_values),
+    "b) nugget ratio 1e-6": (KrigingModel.fit(train_points, train_values, range_hat, 1e-6), train_values),
+    "c) noisy data, known noise": (KrigingModel.fit(train_points, noisy_values, range_hat, noise_sd**2 / known_total, known_total), noisy_values),
+}
+plots.plot_surfaces_side_by_side(axis_in_units, {name: m.predict(grid_points).reshape(80, 80) for name, (m, _) in models.items()},
+                                 in_units(train_points), inputs, target)
+plt.show()
+print(pd.DataFrame({name: {"largest gap at the training runs": np.abs(m.predict(train_points) - y).max(),
+                     "test RMSE": validation.root_mean_squared_error(m.predict(test_points), test_values)}
+              for name, (m, y) in models.items()}).T)
+```
+
+Model b) passes through every training run (gap under two units, on costs in the thousands) and is the only interpolator; to do so it bends around each run, and the bumps show on its map. Model a) does not interpolate: its likelihood-estimated nugget lets it miss a run by up to 1600, for the reason of Exercise 5 g), and it predicts the held-out runs better than b) (RMSE 826 against 918), because b) fits the omitted inputs' scatter as if it were signal. Model c) smooths by construction, the noise being real there and its known variance telling the predictor how much to discount each observation. That a) and c) look alike is no accident: a noise of 10 % of the output's standard deviation is a ratio of about 0.009, and the likelihood estimated 0.011. Two models smooth for two different reasons, an inadequate model in one case and noisy data in the other, and from the data alone the two are indistinguishable: the six omitted inputs act on this two-input model exactly like a measurement noise of that size.
+
+# Exercise 9: active learning guided by the kriging variance
+
+Two changes to the handout's protocol. Its candidates come from all 1000 runs while the score is the RMSE on the test set of Exercise 6, so a test run can join the design and then be scored as if unseen; here each repetition splits the 1000 runs into a pool of 500, the only source of designs, and 500 held-out runs for the RMSE. And one comparison depends on one split, one initial design and one random path, and a first try of this notebook gave the opposite verdict to the next one, so the experiment is repeated 20 times and the conclusion read from all of them.
+
+## a) Initial design: maximin Latin hypercube of 10 points
+
+```{python}
+pool, held_out = design_space.split_train_test(runs, train_size=500, rng=rng)
+pool_points = design_space.Standardiser.fit(pool, inputs).transform(pool)
+wanted = sequential.maximin_latin_hypercube(10, pool_points.min(axis=0), pool_points.max(axis=0), rng)
+initial = sequential.nearest_unused(wanted, pool_points)
+print(f"closest pair: {pdist(pool_points[initial]).min():.2f} standardised units (maximin), "
+      f"against {pdist(sequential.maximin_latin_hypercube(10, pool_points.min(axis=0), pool_points.max(axis=0), rng, tries=1)).min():.2f} for one plain hypercube")
+```
+
+A Latin hypercube puts one point in each of 10 slices of every input; the maximin choice keeps, among many hypercubes, the one whose two closest points are farthest apart, so no two of the few runs are spent on nearly the same configuration.
+
+## b) to f) The sequential loop, g) and h) against random additions
+
+In each repetition the range and nugget ratio are estimated once on the initial design and kept fixed, as the handout allows; the mean and total variance are re-estimated after each run. The candidates are all unused runs of the pool, 490 down to 471, scored by their kriging variance, which needs no simulation. The random rule is run 5 times from the same start in each repetition.
+
+```{python}
+repetitions = [sequential.compare_rules(runs, inputs, target, pool_size=500, initial_size=10, added=20,
+                                        ranges=ranges, nugget_ratios=nugget_ratios, rng=rng, random_repeats=5)
+               for _ in range(20)]
+active = np.array([variance_rule for variance_rule, _ in repetitions])
+random = np.array([random_rule for _, random_rule in repetitions])
+plots.plot_learning_curves({"largest kriging variance": active, "uniformly at random": random.reshape(-1, active.shape[1])})
+plt.show()
+final_random = np.median(random[:, :, -1], axis=1)
+print(f"after 20 runs, the variance rule beats the median random path in {np.sum(active[:, -1] < final_random)} of 20 repetitions; "
+      f"median RMSE {np.median(active[:, -1]):.0f} against {np.median(random[:, :, -1]):.0f}")
+```
+
+## i) Discussion
+
+Choosing the run where the model is least sure lowers the test error faster than choosing at random, and it does so in most repetitions (18 of 20), not on average only. The gain comes early: the first two runs added take the median error from about 1100 to under 1000, because they go to the corners and edges that ten points leave uncovered, where a surrogate extrapolates and errs most. After that both curves flatten towards the floor set by the omitted inputs, the error a two-input model cannot go below (about 830 with 150 runs, Exercise 6); after twenty random runs the median error is still about 1000, where the variance rule stood after two. The strategy pays when each simulation is expensive (an annual EnergyPlus run, minutes to hours) and the budget is counted in tens of runs; when runs are cheap, running many of them wins. Its limit is its own criterion: the variance depends only on where the runs are, not on what they returned, so it fills space well but cannot seek the regions where the output changes fastest; criteria that use the outputs, such as the expected improvement of the EGO algorithm, are the next step.

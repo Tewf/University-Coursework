@@ -18,11 +18,9 @@ ne sont pas ici.
 | [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | Échauffement Python pour qui vient de R : types d'objets, code vectorisé plutôt que boucles, tirages discrets, un premier DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (deux CSV) |
 | [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Résumés et graphiques d'un échantillon, quatre lois simulées contre leur densité, loi des grands nombres et théorème central limite observés | numpy, `scipy.stats`, matplotlib | sujet PDF, aide-mémoire PDF |
 | [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Théorèmes limites sur quatre modèles, deux estimateurs du paramètre exponentiel comparés par risque et loi limite, intervalles de confiance exact et asymptotique | simulation, méthode delta, quantiles du khi-deux et de la normale | sujet PDF, aide-mémoire PDF |
-| [Lab3-kriging/](Lab3-kriging/) | Simuler un vecteur gaussien à partir d'une racine carrée de sa covariance, puis prévoir des températures sur la France par krigeage | vecteurs gaussiens, conditionnement, `pyreadr` pour les trois espaces R | PDF, trois `.Rdata` |
+| [Lab3-kriging-surrogate-model/](Lab3-kriging-surrogate-model/) | Un modèle de substitution par krigeage d'un simulateur énergétique de bâtiment, à partir de 1000 simulations EnergyPlus : portée et pépite ajustées par vraisemblance, validation sur des simulations mises de côté, apprentissage actif guidé par la variance de krigeage | régression par processus gaussien, vraisemblance concentrée, hypercube latin maximin | notebook, `out_py.csv` |
 
-Le TP 3 n'a pas encore de sujet Python : sa solution est le travail R de l'an
-dernier porté, sur le PDF de l'an dernier, à refaire quand la version Python
-sera distribuée.
+Chaque sujet est d'abord venu en PDF, puis en notebook à compléter ; les deux sont dans `handout/`. Le notebook du Lab 3 apporte un nouveau sujet : le Lab 3 de l'an dernier (températures sur la France) et son portage Python sont passés dans `past-year-in-r/`.
 
 ## Mise en place
 
@@ -61,8 +59,8 @@ AppliedProbabilityAndStatistics/
 |   |-- solution-explained/      <- le livre Quarto qui le refait, section par section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
-|-- Lab3-kriging/
-|   |-- solution/                <- le rendu et les trois .Rdata
+|-- Lab3-kriging-surrogate-model/
+|   |-- solution/                <- le rendu, le paquet lab3/, ses tests et out_py.csv
 ```
 
 `solution/` est ce qu'un enseignant reçoit : le code dans un petit paquet (un

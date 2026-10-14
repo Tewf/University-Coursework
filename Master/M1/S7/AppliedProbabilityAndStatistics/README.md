@@ -17,10 +17,9 @@ training exam are worked on paper and are not here.
 | [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | A Python warm-up for R users: object types, vectorised code instead of loops, discrete random draws, a first DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (two CSV) |
 | [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Summaries and plots of one sample, four laws simulated against their densities, the law of large numbers and the central limit theorem seen | numpy, `scipy.stats`, matplotlib | PDF subject, PDF command reference |
 | [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Limit theorems across four models, two estimators of the exponential rate compared by risk and limit law, exact and asymptotic confidence intervals | simulation, delta method, chi-square and normal quantiles | PDF subject, PDF command reference |
-| [Lab3-kriging/](Lab3-kriging/) | Simulate a Gaussian vector from a square root of its covariance, then forecast temperatures over France by kriging | Gaussian vectors, conditioning, `pyreadr` for the three R workspaces | PDF, three `.Rdata` |
+| [Lab3-kriging-surrogate-model/](Lab3-kriging-surrogate-model/) | A kriging surrogate of a building energy simulator from 1000 EnergyPlus runs: likelihood fit of range and nugget, validation on held-out runs, active learning by the kriging variance | Gaussian process regression, concentrated likelihood, maximin Latin hypercube | notebook, `out_py.csv` |
 
-Lab 3 has no Python subject yet: its solution is last year's R work ported, on
-last year's PDF, and will be redone when the Python version is handed out.
+Each subject came first as a PDF and then as a notebook to complete; both are in `handout/`. Lab 3's notebook brought a new subject, so last year's Lab 3 (temperatures over France) and its Python port moved to `past-year-in-r/`.
 
 ## Setting up
 
@@ -42,7 +41,7 @@ cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto rende
 
 ## Folder Structure
 
-Each lab keeps what the staff handed out in `handout/` (the PDF subject, a
+Each lab keeps what the staff handed out in `handout/` (the PDF subject and the notebook, a
 `.txt` extraction so it greps, the command reference, the data archive). The
 datasets sit in `solution/`, where the code reads them. `.publishignore`
 withholds all of it, so what a folder shows on GitHub is my work and nothing
@@ -59,8 +58,8 @@ AppliedProbabilityAndStatistics/
 |   |-- solution-explained/      <- the Quarto book that solves it again, section by section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
-|-- Lab3-kriging/
-|   |-- solution/                <- the hand-in and the three .Rdata
+|-- Lab3-kriging-surrogate-model/
+|   |-- solution/                <- the hand-in, the lab3/ package, its tests and out_py.csv
 ```
 
 `solution/` is what a teacher receives: the code in a small package (one module

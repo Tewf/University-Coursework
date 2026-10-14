@@ -132,6 +132,7 @@ Master/M1/S7/AppliedProbabilityAndStatistics/**/handout/
 Master/M1/S7/AppliedProbabilityAndStatistics/**/*.Rdata
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/saison_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/BreastCancer.csv
+Master/M1/S7/AppliedProbabilityAndStatistics/Lab3-kriging-surrogate-model/solution/out_py.csv
 # where the same two files sat until 2026-10-13, so the history stays as published
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/saison_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/BreastCancer.csv
