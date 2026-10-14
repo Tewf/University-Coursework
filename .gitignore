@@ -17,10 +17,11 @@
 # check ourselves against, and a glob would silently ignore those too.
 /out/
 
-# The archive handed in at the end: rebuilt from the sources every time, and
-# named so it cannot match TSP-instances.zip.
+# The archives handed in: rebuilt from the sources every time (the mid-term
+# one by zip-midterm.sh), and named so none can match TSP-instances.zip.
 /TSPsolver.zip
 /TSPsolver.tar.gz
+/TSPsolver-midterm.zip
 
 # The provided Python scripts in provided-files/
 __pycache__/
