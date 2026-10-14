@@ -13,7 +13,7 @@ Done: the four exercises of the subject, as a package, a short hand-in notebook 
 
 ## What the handout provides
 
-The subject and a table of the staff's R to Python commands, in `handout/`. No dataset: every question draws its own samples.
+The subject and a table of the staff's R to Python commands, in `handout/`. No dataset: every question draws its own samples. The same subject came later as a notebook to complete, `TP2.ipynb`, which also fixes two misprints of the PDF (the lower quantile of the exact interval, the half-width of the asymptotic one); the solution already used the corrected forms.
 
 ## Running it
 

@@ -15,7 +15,7 @@ Two folders hold the work:
 
 ## What the handout provides
 
-The subject and the staff's command reference, as PDF and text, in `handout/`. No dataset: the lifetimes are in the subject and everything else is simulated.
+The subject and the staff's command reference, as PDF and text, in `handout/`. No dataset: the lifetimes are in the subject and everything else is simulated. The same subject came later as a notebook to complete, `TP1.ipynb`.
 
 ## Running it
 

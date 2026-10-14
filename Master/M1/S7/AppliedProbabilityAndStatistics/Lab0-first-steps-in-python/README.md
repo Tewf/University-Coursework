@@ -13,7 +13,7 @@ Done: every exercise of the handout, as a package `lab0`, a short hand-in notebo
 
 ## What the handout provides
 
-A twelve-page PDF with an R-to-Python equivalence table, a note on Jupyter and the working directory, and the exercises; the two datasets come in an archive, unpacked into `solution/`.
+A twelve-page PDF with an R-to-Python equivalence table, a note on Jupyter and the working directory, and the exercises; the two datasets come in an archive, unpacked into `solution/`. The same exercises came later as a notebook to complete, `TP0.ipynb`, beside the PDF; it reads the season file as `season_2022.csv`, the same data as `saison_2022.csv`.
 
 ## Running it
 
