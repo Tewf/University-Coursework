@@ -6,6 +6,9 @@
 // SolvingMethods.h), writes the tour to the output file in TOUR format, and
 // prints the method and the tour length. Exit status 1, with the reason on
 // stderr, when the arguments, the instance or the method are not usable.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05, from the reader-only main of 2026-10-04.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "InstanceReaderWriter/TourWriter.h"

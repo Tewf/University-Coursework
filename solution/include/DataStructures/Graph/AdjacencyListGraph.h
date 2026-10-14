@@ -3,6 +3,9 @@
 // adjacency_list with an undirected, weighted edge. Reading a weight scans
 // one list, O(degree), so the solvers copy a complete graph of this storage
 // into a CompleteMatrixGraph before their inner loops.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-06.
 
 #pragma once
 

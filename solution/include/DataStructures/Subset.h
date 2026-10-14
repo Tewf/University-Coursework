@@ -2,6 +2,9 @@
 // a given size. Copied from our TP5 (C++/TP5-subsets/solution), which built it;
 // the two methods marked "added for the solver" are the only change. The
 // solvers use it for Held-Karp's sets S of visited cities.
+//
+// Human-written, AI-augmented (DALIA D2): TP5's code, adapted with
+// Claude Fable 5.1 (Anthropic) on 2026-10-05.
 
 #pragma once
 

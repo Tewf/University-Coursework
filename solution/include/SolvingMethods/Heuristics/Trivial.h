@@ -1,6 +1,9 @@
 // The trivial method of the subject (section 2.4.1): the cities in index
 // order, so that the whole chain from instance file to tour file can be
 // checked before any real method exists.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05.
 
 #pragma once
 
