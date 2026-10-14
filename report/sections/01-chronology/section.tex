@@ -19,11 +19,11 @@ change, which the commits it names already hold.
 \label{sec:howwework}
 
 \textbf{One repository, from the first line.} The project is a private
-repository on GitHub, \texttt{Tewf/TSP}, shared by the two of us. Yousra
-clones it and works in it directly; Mohamed keeps it as a subtree of his
-coursework repository and syncs with two commands. The rules that keep two
-routes to one trunk painless are written in \texttt{CONTRIBUTING.md}: pull
-at the start of a session, push at the end, never force-push \texttt{main}.
+repository on GitHub, \texttt{Tewf/TSP}, shared by the two of us and
+reached from two clones, one of them a subtree of a larger coursework
+repository that syncs with two commands. The rules that keep two routes to
+one trunk painless are written in \texttt{CONTRIBUTING.md}: pull at the
+start of a session, push at the end, never force-push \texttt{main}.
 
 \textbf{The trunk always builds.} Anything unfinished or that might be
 abandoned goes to a branch; the Graph redesign of \S\ref{sec:graph} lived on
@@ -141,13 +141,13 @@ written; the others hold their plan as pseudocode and throw until written.
 The flag is parsed by hand rather than with a library, because three options
 do not justify a dependency the grader's machine may lack.
 
-\subsection{Graph, with the partner}
+\subsection{Graph}
 \label{sec:graph}
 \entrydate{5 to 6 October 2026}{\texttt{d5ff766e}, \texttt{0496ad4d}, \texttt{db7361f0}, \texttt{3df73a01}}
 
-Yousra had planned a \texttt{Graph} type from the start, with the Boost
-Graph Library as its vocabulary; the bare matrix of the day before was
-replaced by it after discussion.
+A \texttt{Graph} type with the Boost Graph Library as its vocabulary had
+been planned from the start; the bare matrix of the day before was replaced
+by it after discussion.
 
 \begin{decision}[The instance is a graph, with the cheapest storage for the file]
 \texttt{Graph} is abstract, with the method set of TP4's graph in Boost's
