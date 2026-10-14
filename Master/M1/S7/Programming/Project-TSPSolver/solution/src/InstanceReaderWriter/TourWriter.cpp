@@ -1,4 +1,7 @@
 // The contract and the format are in include/InstanceReaderWriter/TourWriter.h.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05; missing folders created with Claude Opus 5.5 on 2026-10-13.
 
 #include "InstanceReaderWriter/TourWriter.h"
 

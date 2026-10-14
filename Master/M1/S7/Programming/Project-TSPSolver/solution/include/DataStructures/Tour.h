@@ -1,5 +1,8 @@
 // The result every solving method returns: the order in which the cities are
 // visited, closed by the return to the first one.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05, from the placeholder notes of 2026-10-05.
 
 #pragma once
 
