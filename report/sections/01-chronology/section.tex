@@ -1,0 +1,305 @@
+% Section 1: the chronological documentation the handout asks for (3.2).
+% Gathered from the git history; each bubble names the commits it stands on
+% by their short hash, so document and history can be checked against each
+% other. Only what the handout asks about is kept: the process, the team
+% organisation, the challenges, the tools, the use of AI.
+\section{Chronological documentation}
+\label{sec:chronology}
+
+The git history is the project's record: one commit is one subject, its
+subject line says what changed and its body says why. This section gathers
+it into the three rows of Figure~\ref{fig:timeline}, one bubble per
+subsection, one green box per deadline of the handout. Each bubble gives the
+idea behind a step and where to see it in the code, not the detail of the
+change, which the commits it names already hold.
+
+\input{timeline.tex}
+
+\subsection{How we work as a team}
+\label{sec:howwework}
+
+\textbf{One repository, from the first line.} The project is a private
+repository on GitHub, \texttt{Tewf/TSP}, shared by the two of us and
+reached from two clones, one of them a subtree of a larger coursework
+repository that syncs with two commands. The rules that keep two routes to
+one trunk painless are written in \texttt{CONTRIBUTING.md}: pull at the
+start of a session, push at the end, never force-push \texttt{main}.
+
+\textbf{The trunk always builds.} Anything unfinished or that might be
+abandoned goes to a branch; the Graph redesign of \S\ref{sec:graph} lived on
+one until it built and passed its tests.
+
+\textbf{Decisions are written where both of us will find them.} A question
+neither of us can settle alone becomes an issue on the repository (issue~\#1,
+\S\ref{sec:distance}). A decision taken is recorded in the body of the commit
+that applies it, so the history explains the code; this report gathers the
+history and adds nothing the commits do not say.
+
+\textbf{The design is written before the code.} Every public declaration
+carries a comment with its contract, what it takes, returns and guarantees,
+followed by its steps as pseudocode, so the headers alone read as the design
+and are what we review together. Each folder has a README of one line per
+file. The code is kept at the level of the course, so that either of us can
+defend every line in the lab session, and the course's practicals are the
+toolbox: the graph of TP4 and the subset class of TP5 were copied in rather
+than rewritten. Everything compiles under \texttt{-Wall -Wextra -Wpedantic
+-Werror}, and anything meant to be reused has a test.
+
+\timelinerow{Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances}
+
+\subsection{The opening plan}
+\label{sec:plan}
+\entrydate{14 September 2026}{\texttt{7989bed3}, \texttt{383cb1f7}}
+
+With the subject in hand and nothing written, the first decision was how to
+run a two-month project in pairs that ends as an archive built by a single
+command on a machine we do not control. That pointed at a shared repository
+from the first line, since a build that must work from one command has to be
+tried from a clean checkout, and at fixing the division of labour with AI
+tools before starting (\S\ref{sec:ai-use}). The plan missed one thing: the
+fifteen instance files had not been read closely, and that is where the real
+design question of the first month was.
+
+\subsection{The skeleton and a first reader}
+\label{sec:skeleton}
+\entrydate{21 September 2026}{\texttt{8b4f3d11}, \texttt{8452acb1}, \texttt{d1e69ae5}, \texttt{687ed6fe}}
+
+The C++ project comes from our rework of the course's template, the one
+every practical of the semester starts from: a library in
+\texttt{src/} and \texttt{include/}, one program per file in
+\texttt{apps/}, Google Test in \texttt{tests/}, and three presets,
+\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from
+the course's skeleton is tabled in \texttt{solution/README.md}. The instances live under
+\texttt{solution/}, so that no path climbs out of the project once the
+archive is unpacked on its own.
+
+\begin{decision}[Normalise every instance to one representation]
+The fifteen files are not uniform: ten give coordinates, five give the lower
+triangle of the weight matrix, and their spelling varies. A solver needs one
+thing from an instance, the distance between two cities, so reading and
+solving are separated: one reader turns any supported file into one
+in-memory graph, and every method is written against that graph alone,
+knowing nothing of file formats. Where to see it:
+\texttt{include/InstanceReaderWriter/InstanceReader.h}.
+\end{decision}
+
+\subsection{Issue \#1: which distance function}
+\label{sec:distance}
+\entrydate{21 to 28 September 2026}{\texttt{d093213f}, \texttt{f18fcfbb}, \texttt{029e23fb}, \texttt{eb0cefcf}, \texttt{bb47549a}, \texttt{f30c856c}}
+
+The first version of the subject described the two data layouts but not how
+a pair of coordinates becomes a distance, while the archive declares four
+\weighttype{} values: \texttt{EXPLICIT}, \texttt{EUC\_2D}, \texttt{GEO} and
+\texttt{ATT}. The question matters because solution quality is graded
+against the published optima, and those are only comparable to our lengths
+if the distance is the one TSPLIB defines: read as plane coordinates,
+\texttt{burma14} has an optimum of $30.88$; read as the degrees and minutes
+its \texttt{GEO} type means, it has $3323$, the published value, with the
+published permutation.
+
+\begin{decision}[Raised to the teacher, then followed to the letter]
+The choice belonged to the teacher, so it was opened as issue~\#1 on the
+repository. The revised subject of 28 September answered it: follow each
+file's \weighttype{} as TSPLIB~95~\cite{reinelt1991tsplib} defines it. All
+four types are implemented, every distance is an integer as the optima are,
+and each function was checked distance by distance against an independent
+implementation on all fifteen instances. Where to see it:
+\texttt{include/DistanceFunctions.h}, with the specification section each
+function follows.
+\end{decision}
+
+One point where the printed specification and the published optima disagree
+(the rounding of the degrees in \texttt{GEO}) was settled by measuring both
+readings against the optima; the one that reproduces them is used, and the
+table is in commit \texttt{eb0cefcf}.
+
+\timelinerow{Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint}
+
+\subsection{One storage, and a build that links end to end}
+\label{sec:matrix}
+\entrydate{4 October 2026}{\texttt{151643e8}, \texttt{43e6ad13}}
+
+The distance matrix became one flat vector of $n(n+1)/2$ integers, the lower
+triangle of a symmetric matrix: one allocation, rows next to each other in
+memory, and one accessor that orders its two arguments so that no caller can
+read the missing half. A first \texttt{main} that reads an instance made the
+project build and run from the script the subject asks for, before any
+solver existed.
+
+\subsection{The subject's command line}
+\label{sec:cli}
+\entrydate{5 October 2026}{\texttt{e7a529d1}, \texttt{d5cb215e}, \texttt{e016c573}, \texttt{bf674dc0}}
+
+In one day the chain the checkpoint asks for was closed:
+\texttt{TSPsolver <instance> <output> [-m <method>]}, the tour written in
+the \texttt{TOUR} format of the subject, the length printed, exit status 1
+with the reason on a bad argument. The methods became contracts, one header
+each under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
+name \texttt{-m} takes to the function, so adding a method touches three
+known places (\texttt{include/SolvingMethods.h}). The trivial method was
+written; the others hold their plan as pseudocode and throw until written.
+The flag is parsed by hand rather than with a library, because three options
+do not justify a dependency the grader's machine may lack.
+
+\subsection{Graph}
+\label{sec:graph}
+\entrydate{5 to 6 October 2026}{\texttt{d5ff766e}, \texttt{0496ad4d}, \texttt{db7361f0}, \texttt{3df73a01}}
+
+A \texttt{Graph} type with the Boost Graph Library as its vocabulary had
+been planned from the start; the bare matrix of the day before was replaced
+by it after discussion.
+
+\begin{decision}[The instance is a graph, with the cheapest storage for the file]
+\texttt{Graph} is abstract, with the method set of TP4's graph in Boost's
+names. Behind it, a matrix storage keeps the explicit weights that nothing
+can recompute, and a coordinates storage keeps one city per vertex and
+computes distances on demand, $O(n)$ memory instead of $O(n^2)$, which is
+what \texttt{pr1002} needs. The reader returns whichever fits the file, and
+a solver that reads every weight many times copies into the matrix first.
+\texttt{CompleteGraph} is the subclass that cannot be made incomplete, which
+is what every instance is, and every method checks completeness on entry.
+Where to see it: \texttt{include/DataStructures/Graph.h} and the
+\texttt{Graph/} folder beside it.
+\end{decision}
+
+The same step fixed the three methods the project keeps: the trivial one,
+Held-Karp, and our own heuristic (\S\ref{sec:plan-heuristic}); the
+nearest-neighbour and 2-opt headers were removed and stay in the history as
+a possible baseline.
+
+\subsection{Held-Karp sized by the machine}
+\label{sec:limit}
+\entrydate{13 October 2026}{\texttt{15c4091f}, \texttt{2d665e81}}
+
+Held-Karp's tables take $O(n\,2^n)$ memory, so the largest instance it can
+take depends on the machine, and a limit fixed in the code is only true of
+the machine it was chosen on. The limit is now computed at run time: the
+largest $n$ whose tables fit in a set fraction of the physical memory, with
+a conservative fallback when the memory cannot be read. On the laptop the
+project is measured on it gives 27 cities, which puts five of the fifteen
+instances within reach of the exact method.
+\texttt{reference-machines.md} records each machine a figure is quoted
+from. Where to see it: \texttt{include/SolvingMethods/Exact/HeldKarp.h}.
+
+\subsection{The mid-term checkpoint}
+\label{sec:midterm}
+\entrydate{due 18 October 2026}{state of the trunk on 13 October}
+
+The checkpoint asks for a working version supporting the trivial method.
+From a clean checkout, \texttt{bash build-TSPsolver.sh} builds
+\texttt{build/TSPsolver} and \texttt{build/tests}; the 36 tests pass; the
+default method writes a valid tour for every instance of the archive,
+\texttt{pr1002} included; and \texttt{-m held-karp} refuses with a clear
+message, as its contract says, until it is written.
+
+\timelinerow{Row 3 \quad 18 October to 23 November: what remains, in order}
+
+\subsection{Planned: Held-Karp}
+\label{sec:plan-heldkarp}
+
+Turn the pseudocode of the header into code, and make the published optima
+of the five reachable instances assertions in the test suite, so that the
+exact method must reproduce them or the build fails. Then measure the size
+at which it stops being runnable rather than predict it.
+
+\label{sec:plan-heuristic}
+
+A heuristic on the Held-Karp programme that does not enumerate every
+subset: two subsets whose induced subgraphs are alike enough, by a similarity
+score, are treated as one state, and the solution of one is carried to the
+other through the permutation that maps the subgraphs
+(Umeyama's weighted graph matching~\cite{umeyama1988eigendecomposition}). Its
+two knobs, the threshold and the width of a layer, are to be set from
+measurement, against plain Held-Karp where it fits. As the subject asks, the
+idea is discussed with the teacher before it is coded.
+
+\subsection{Planned: the evaluation, then the final report and the defense}
+\label{sec:plan-evaluation}
+
+Timings from the \texttt{release} build; quality as the gap above the
+published optimum in percent; scaling on the provided instances and on
+generated ones, which the subject allows. Sections~\ref{sec:features}
+to~\ref{sec:evaluation} are then written for 15 November, and the defense of
+23 November demonstrates the program.
+
+\subsection{Challenges, and how they were overcome}
+\label{sec:challenges}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{0.4\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Challenge & How it was overcome \\
+\midrule
+The subject did not say which distance function to use; the archive needs four
+  & Raised as an issue to the teacher with the evidence; the revised subject answered; each function checked against an independent implementation (\S\ref{sec:distance}) \\
+Two people, two routes to one trunk
+  & Written rules: pull before push, no force-push, a branch for anything unfinished (\S\ref{sec:howwework}) \\
+A design replaced in week three
+  & The partner's planned \texttt{Graph} replaced the first matrix design; the change was made on a branch, with the trunk kept building (\S\ref{sec:graph}) \\
+A size limit that was true of one machine only
+  & Computed from the machine at run time, with a fallback (\S\ref{sec:limit}) \\
+Code drifting above the level of the course
+  & Rewritten with the tools of the course, so that every line can be defended \\
+\bottomrule
+\end{tabular}
+\caption{Each row points at the subsection where the detail is.}
+\end{table}
+
+\subsection{Reflections}
+\label{sec:reflections}
+
+Three things we would do again: read the data before designing, since the
+one real design question of the first month was in the instance files and
+not in the subject; settle arguments with evidence, the published optima
+having decided every question about the distance; and write a question down
+while it is open, as an issue, so that the answer has somewhere to land. One
+thing we would do earlier: start from the partner's plan for the graph, which
+would have saved the first design.
+
+\subsection{Tools and libraries}
+\label{sec:tools}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lp{0.64\textwidth}@{}}
+\toprule
+Tool & Used for \\
+\midrule
+git, GitHub & the shared repository, the branches, the issues \\
+CMake, presets & the build, from our rework of the course's template; \texttt{build-TSPsolver.sh} drives it \\
+g++ 13.3, C++20 & the compiler, under \texttt{-Wall -Wextra -Wpedantic -Werror} \\
+Google Test, CTest & the tests, one file per unit \\
+AddressSanitizer, UBSan & the \texttt{asan} preset, run on the reader over all fifteen instances \\
+clang-format, VS Code & one style and one editor for both of us \\
+Python 3 & an independent implementation of the TSPLIB distances to check the reader; the course's generator and tour checker \\
+TSPLIB 95~\cite{reinelt1991tsplib} & the format and the distance definitions \\
+LaTeX, TikZ & this report \\
+Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\
+\bottomrule
+\end{tabular}
+\caption{No library beyond the standard one is linked into the solver.}
+\end{table}
+
+\subsection{Against the assessment criteria}
+\label{sec:assessment}
+
+\textbf{Correctness and completeness (40\%).} Of section 2 of the subject,
+the build script, the command line, the two data formats with every weight
+type of the archive, the \texttt{TOUR} output and the trivial method are in
+place and tested; Held-Karp and the third method are declared with their
+contracts and are the next two bubbles.
+
+\textbf{Quality and design (50\%).} The design is in the headers, as
+contract and pseudocode, and the reasons are in the commits this section
+cites; \S\ref{sec:design} will gather them.
+
+\textbf{Performance evaluation (10\%).} The protocol is fixed
+(\S\ref{sec:plan-evaluation}); the measurements follow the two methods.
+
+\subsection{Use of AI tools, in short}
+
+AI tools were used under rules fixed on the first day and declared per
+component in \S\ref{sec:ai-use}: the code at D2, with the tool and the date
+at the top of every file; this report generated from our commits, declared
+at D4.

@@ -7,8 +7,8 @@
 // in the matching src/ file, include the header below and add one row to the
 // table in src/SolvingMethods.cpp. Nothing else changes.
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from the
-// placeholder notes of 2026-10-05.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05, from the placeholder notes of 2026-10-05.
 
 #pragma once
 

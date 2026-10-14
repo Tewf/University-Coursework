@@ -5,8 +5,8 @@
 // Every distance is an integer: the published optimal tour lengths are sums
 // of these integers, so that is what makes our results comparable to them.
 //
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
-// first draft of the reader.
+// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
+// 2026-09-28, from our first draft of the reader.
 
 #pragma once
 

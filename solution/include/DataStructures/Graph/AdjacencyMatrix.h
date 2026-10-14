@@ -11,9 +11,9 @@
 // than 1, and weight() reads (a, b) and (b, a) alike, where the original get()
 // returns 0 above the diagonal. The blog states no licence.
 //
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
-// first draft of the reader; flat storage added on 2026-10-04; renamed from
-// DistanceMatrix with Claude Fable 5.1 on 2026-10-05.
+// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
+// 2026-09-28, from our first draft of the reader; flat storage added on
+// 2026-10-04; renamed from DistanceMatrix with Claude Fable 5.1 on 2026-10-05.
 
 #pragma once
 

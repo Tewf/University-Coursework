@@ -4,8 +4,9 @@
 // n(n+1)/2 ints: 2 MB at pr1002, 1.2 KB at gr24. No edge needs a presence
 // bit, since every pair is an edge.
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from TP4's
-// AdjacenceMatrixWeightedGraph; made a CompleteGraph on 2026-10-06.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05, from TP4's AdjacenceMatrixWeightedGraph; made a CompleteGraph on
+// 2026-10-06.
 
 #pragma once
 

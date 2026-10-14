@@ -1,8 +1,8 @@
 // The contract, the formats and the pseudocode are in
 // include/InstanceReaderWriter/InstanceReader.h.
 //
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
-// first draft of the reader.
+// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
+// 2026-09-28, from our first draft of the reader.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"

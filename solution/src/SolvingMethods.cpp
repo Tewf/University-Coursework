@@ -2,7 +2,8 @@
 // that maps a -m name to a method; everything else about a method lives in
 // its own pair of files.
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05.
 
 #include "SolvingMethods.h"
 

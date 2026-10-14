@@ -6,7 +6,8 @@
 // metric on Points. A weight cannot be set: it is the distance, so addEdge
 // is refused and a vertex is added by its coordinates.
 //
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from TP4.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05, from TP4.
 
 #pragma once
 
