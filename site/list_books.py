@@ -20,7 +20,7 @@ def books_under(folder):
     """(relative link to the rendered book, its title) for every book beneath folder, in path order."""
     found = []
     for yml in sorted(folder.glob("**/solution-explained/_quarto.yml")):
-        if "past-year" in yml.parts or not (yml.parent / "_book" / "index.html").exists():
+        if any(part.startswith("past-year") for part in yml.parts) or not (yml.parent / "_book" / "index.html").exists():
             continue
         title = TITLE.search(yml.read_text(encoding="utf-8"))
         found.append((str((yml.parent / "_book" / "index.html").relative_to(folder)), title.group(1) if title else yml.parent.parent.name))
