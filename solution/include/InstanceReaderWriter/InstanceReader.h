@@ -13,9 +13,6 @@
 //   - EDGE_WEIGHT_SECTION, with EDGE_WEIGHT_TYPE: EXPLICIT and
 //     EDGE_WEIGHT_FORMAT: LOWER_DIAG_ROW: n(n+1)/2 integer weights, row by
 //     row, wrapped over lines of any length.
-//
-// AI use: written with Claude Opus 5.5 (Anthropic) on 2026-09-28, from our
-// first draft of the reader.
 
 #pragma once
 

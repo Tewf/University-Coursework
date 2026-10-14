@@ -7,9 +7,6 @@
 //   <one city per line, numbered from 1 as in the .tsp file>
 //   -1
 //   EOF
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05; missing
-// folders created with Claude Opus 5.5 on 2026-10-13.
 
 #pragma once
 
