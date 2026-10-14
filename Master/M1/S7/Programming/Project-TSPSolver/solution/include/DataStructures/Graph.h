@@ -22,9 +22,6 @@
 // remove_vertex is left out, as Boost's adjacency_matrix leaves it out: the
 // solvers never remove a city. The base class follows our TP4 Graph
 // (C++/TP4-oop-graphs/solution): pure virtual questions, the checks shared.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from TP4
-// and the partner's note; made general on 2026-10-06.
 
 #pragma once
 

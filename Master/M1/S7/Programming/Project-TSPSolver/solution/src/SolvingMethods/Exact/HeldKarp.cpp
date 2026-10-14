@@ -1,8 +1,5 @@
 // The contract and the pseudocode are in include/SolvingMethods/Exact/HeldKarp.h.
 // The size limit is computed; the solver itself is not implemented yet.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05; the size
-// limit with Claude Opus 5.5 on 2026-10-13.
 
 #include "SolvingMethods/Exact/HeldKarp.h"
 
