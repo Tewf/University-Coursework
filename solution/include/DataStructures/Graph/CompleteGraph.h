@@ -4,6 +4,9 @@
 // true, the edge questions follow from vertexCount() alone, and the changes
 // that would break completeness are refused. Our TP4 CompleteGraph, with the
 // refusals added.
+//
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-06, from TP4.
 
 #pragma once
 
