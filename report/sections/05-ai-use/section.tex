@@ -26,8 +26,9 @@ This report (\texttt{report/})  & Human, the commits & AI & Human & \textbf{D4},
 \textbf{The tool.} Claude, by Anthropic, run as Claude Code inside VS Code;
 the model and the date are written in each file.
 
-\textbf{The code, D2.} Every file under \texttt{include/}, \texttt{src/} and
-\texttt{apps/} opens with a line of the form the handout asks for:
+\textbf{The code, D2.} Every file under \texttt{include/}, \texttt{src/},
+\texttt{apps/} and \texttt{tests/}, and \texttt{build-TSPsolver.sh}, opens
+with a line of the form the handout asks for:
 
 \begin{lstlisting}
 // Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
@@ -39,8 +40,7 @@ the pseudocode of each header; the AI's part is on named elements that do
 not change what the work says: turning a header's pseudocode into the lines
 under it, adapting a practical's class to the project's names, reading the
 code back and reporting defects. The final call on every line is ours, in
-the review before each commit. The test files do not carry the line yet and
-will before the final submission.
+the review before each commit.
 
 \textbf{This report, D4.} This report was generated using an AI tool from
 the git history: the commits are ours, made as the work happened, and carry

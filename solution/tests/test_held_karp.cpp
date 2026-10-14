@@ -1,3 +1,6 @@
+// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
+// 2026-10-13.
+
 #include <gtest/gtest.h>
 
 #include "SolvingMethods/Exact/HeldKarp.h"
