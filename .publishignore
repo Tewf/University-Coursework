@@ -130,6 +130,7 @@ Master/M1/S7/IntroductionToAI/SymbolicAI/Lab1-datalog/solution/test-pyDatalog.py
 # de l'an dernier (past-year-in-r/) suit les mêmes règles : handout/ retenu.
 Master/M1/S7/AppliedProbabilityAndStatistics/**/handout/
 Master/M1/S7/AppliedProbabilityAndStatistics/**/*.Rdata
+Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/season_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/saison_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/BreastCancer.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab3-kriging-surrogate-model/solution/out_py.csv

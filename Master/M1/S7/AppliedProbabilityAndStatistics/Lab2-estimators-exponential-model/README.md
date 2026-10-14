@@ -4,11 +4,11 @@ A simulation study of the exponential model. The limit theorems are watched on f
 
 ## State
 
-Done: the four exercises of the subject, as a package, a short hand-in notebook and an explained Quarto book. The real-data exercise gives an estimate of 0.267 and a 90 % interval of about [0.130, 0.398] (exact, best split). Numbers agree with last year's R edition (risks 0.010 and 0.014 at n = 10, best split 0.28 for n = 10, asymptotic risk ratio 1.25).
+Done: the four exercises of the subject, as a package, the staff's notebook completed as the hand-in and an explained Quarto book. The real-data exercise gives an estimate of 0.267 and a 90 % interval of about [0.130, 0.398] (exact, best split). Numbers agree with last year's R edition (risks 0.010 and 0.014 at n = 10, best split 0.28 for n = 10, asymptotic risk ratio 1.25).
 
 ## Layout
 
-- `solution/` holds the hand-in `Lab2-estimators-exponential-model.qmd` and its executed `.ipynb`, and the package `lab2/`: `models.py` (the four laws at a common mean), `limit_theorems.py`, `estimators.py`, `confidence_intervals.py`, `plots.py` (the figures).
+- `solution/` holds the hand-in `TP2.ipynb` (the staff's notebook, every question answered, executed), and the package `lab2/`: `models.py` (the four laws at a common mean), `limit_theorems.py`, `estimators.py`, `confidence_intervals.py`, `plots.py` (the figures).
 - `solution-explained/` holds the Quarto book: one chapter per exercise, plus `recap.json`.
 
 ## What the handout provides
@@ -20,7 +20,7 @@ The subject and a table of the staff's R to Python commands, in `handout/`. No d
 ```bash
 conda activate m1ai-applied-stats
 cd solution-explained && quarto render
-python3 ../../../explained/render_handin.py solution/Lab2-estimators-exponential-model.qmd   # the hand-in, executed
+cd solution && jupyter nbconvert --to notebook --execute --inplace TP2.ipynb && cd ..   # the hand-in, executed
 ```
 
 ## Where the explanation lives

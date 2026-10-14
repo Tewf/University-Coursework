@@ -32,10 +32,10 @@ conda activate m1ai-applied-stats
 python -m ipykernel install --user --name m1ai-applied-stats
 ```
 
-Quarto renders both the hand-in and the explained book:
+The hand-in is the staff's notebook, completed and executed in place; Quarto renders the explained book:
 
 ```bash
-python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # the hand-in, executed
+cd Lab1-descriptive-statistics-and-simulation/solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ../..   # the hand-in, executed
 cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # the book, in _book/, served by the site
 ```
 
@@ -54,18 +54,18 @@ AppliedProbabilityAndStatistics/
 |-- Lab0-first-steps-in-python/
 |   |-- handout/                 <- the PDF subject and data.zip
 |   |-- README.md                <- the ask in my words
-|   |-- solution/                <- the hand-in: lab0/ package, the .qmd source, its executed .ipynb, the two CSV
+|   |-- solution/                <- the hand-in: TP0.ipynb completed, the lab0/ package it calls, the two CSV
 |   |-- solution-explained/      <- the Quarto book that solves it again, section by section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- the hand-in, the lab3/ package, its tests and out_py.csv
+|   |-- solution/                <- the hand-in TP3.ipynb, the lab3/ package, its tests and out_py.csv
 ```
 
-`solution/` is what a teacher receives: the code in a small package (one module
-per exercise, each public function with its contract), a `.qmd` that calls it
-question by question with a short answer, and the `.ipynb` that `.qmd` renders
-to. `solution-explained/` is a Quarto book, laid out like a LaTeX report (one
+`solution/` is what a teacher receives: the staff's notebook with every blank
+filled and every question answered, executed, and beside it the code in a small
+package (one module per exercise, each public function with its contract) that
+the notebook calls. `solution-explained/` is a Quarto book, laid out like a LaTeX report (one
 folder per section), that explains the same code to an early junior: what is
 asked, what is done and why, the function shown from the package and run, a
 figure that reads itself, and a last chapter copied from the course notes.

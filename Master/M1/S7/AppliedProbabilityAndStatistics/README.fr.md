@@ -33,10 +33,10 @@ conda activate m1ai-applied-stats
 python -m ipykernel install --user --name m1ai-applied-stats
 ```
 
-Quarto produit le rendu à remettre et le livre expliqué :
+Le rendu est le notebook de l'équipe, complété et exécuté sur place ; Quarto produit le livre expliqué :
 
 ```bash
-python3 ../../../explained/render_handin.py Lab1-descriptive-statistics-and-simulation/solution/Lab1-descriptive-statistics-and-simulation.qmd   # le rendu, exécuté
+cd Lab1-descriptive-statistics-and-simulation/solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ../..   # le rendu, exécuté
 cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # le livre, dans _book/, servi par le site
 ```
 
@@ -55,18 +55,18 @@ AppliedProbabilityAndStatistics/
 |-- Lab0-first-steps-in-python/
 |   |-- handout/                 <- le sujet PDF et data.zip
 |   |-- README.md                <- la demande, avec mes mots
-|   |-- solution/                <- le rendu : paquet lab0/, la source .qmd, son .ipynb exécuté, les deux CSV
+|   |-- solution/                <- le rendu : TP0.ipynb complété, le paquet lab0/ qu'il appelle, les deux CSV
 |   |-- solution-explained/      <- le livre Quarto qui le refait, section par section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- le rendu, le paquet lab3/, ses tests et out_py.csv
+|   |-- solution/                <- le rendu TP3.ipynb, le paquet lab3/, ses tests et out_py.csv
 ```
 
-`solution/` est ce qu'un enseignant reçoit : le code dans un petit paquet (un
-module par exercice, chaque fonction publique avec son contrat), un `.qmd` qui
-l'appelle question par question avec une réponse courte, et le `.ipynb` que ce
-`.qmd` produit. `solution-explained/` est un livre Quarto, organisé comme un
+`solution/` est ce que reçoit l'enseignant : le notebook de l'équipe, chaque trou
+rempli et chaque question répondue, exécuté, et à côté le code dans un petit
+paquet (un module par exercice, chaque fonction publique avec son contrat) que
+le notebook appelle. `solution-explained/` est un livre Quarto, organisé comme un
 rapport LaTeX (un dossier par section), qui explique le même code à un junior
 débutant : ce qui est demandé, ce qui est fait et pourquoi, la fonction montrée
 depuis le paquet puis exécutée, une figure qui se lit seule, et un dernier
