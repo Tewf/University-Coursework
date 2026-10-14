@@ -64,10 +64,12 @@ design question of the first month was.
 \label{sec:skeleton}
 \entrydate{21 September 2026}{\texttt{8b4f3d11}, \texttt{8452acb1}, \texttt{d1e69ae5}, \texttt{687ed6fe}}
 
-The C++ project comes from the course's template: a library in
+The C++ project comes from our rework of the course's template, the one
+every practical of the semester starts from: a library in
 \texttt{src/} and \texttt{include/}, one program per file in
 \texttt{apps/}, Google Test in \texttt{tests/}, and three presets,
-\texttt{debug}, \texttt{asan} and \texttt{release}. The instances live under
+\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from
+the course's skeleton is tabled in \texttt{solution/README.md}. The instances live under
 \texttt{solution/}, so that no path climbs out of the project once the
 archive is unpacked on its own.
 
@@ -265,7 +267,7 @@ would have saved the first design.
 Tool & Used for \\
 \midrule
 git, GitHub & the shared repository, the branches, the issues \\
-CMake, presets & the build from the course's template; \texttt{build-TSPsolver.sh} drives it \\
+CMake, presets & the build, from our rework of the course's template; \texttt{build-TSPsolver.sh} drives it \\
 g++ 13.3, C++20 & the compiler, under \texttt{-Wall -Wextra -Wpedantic -Werror} \\
 Google Test, CTest & the tests, one file per unit \\
 AddressSanitizer, UBSan & the \texttt{asan} preset, run on the reader over all fifteen instances \\
