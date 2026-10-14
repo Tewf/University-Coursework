@@ -75,8 +75,9 @@ unoptimised and its numbers mean nothing.
 
 Every public declaration carries a comment that says what it takes, what it
 returns and what it guarantees, then the steps as pseudocode, so the header
-alone reads as the design. No instance-specific constant inside `src/`. A
-test for anything meant to be reused.
+alone reads as the design; how a header is written, and when its `.cpp` may
+follow, is in [`include/`](include/). No instance-specific constant inside
+`src/`. A test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
 [`../report/`](../report/) is for, and the commits that go with it.
