@@ -2,8 +2,9 @@
 
 The C++ project: a static library in `src/` with its headers in `include/`,
 one program per file in `apps/`, Google Test in `tests/`. C++20, compiled
-under `-Wall -Wextra -Wpedantic -Werror`. Started from the course's
-`C++/template/`; [cmake/](cmake/) holds the build, one file per concern.
+under `-Wall -Wextra -Wpedantic -Werror`. The layout is ours, the course's
+skeleton reworked (see The template below); [cmake/](cmake/) holds the build,
+one file per concern.
 
 ## State
 
@@ -33,6 +34,23 @@ writer and the method table.
 
 Each folder's README lists what it holds, one line per file. A file added to
 `src/`, `apps/` or `tests/` needs no CMake edit: the next build finds it.
+
+## The template
+
+The course hands every practical the same skeleton, `cmake-template`: one
+`CMakeLists.txt`, `include/`, `src/` with `main.cpp` inside, `tests/`. This
+project starts from our rework of it, kept as `C++/template/` in the
+coursework repository so that every practical and this project share one
+layout; its `cmake/README.md` there carries each decision with the trail
+behind it. What the rework changed:
+
+| The course's skeleton | Here | Why |
+|---|---|---|
+| `main.cpp` inside `src/`, removed from the library by name | `apps/`, one program per file | the library holds no `main`, so tests and other programs link it unchanged |
+| one `CMakeLists.txt` | `CMakeLists.txt` plus `cmake/`, one file per concern | a flag, a dependency or a target is edited in one place |
+| flags in `CMAKE_CXX_FLAGS`, so fetched Google Test compiles under them too | an INTERFACE target linked to our code only | a compiler upgrade cannot break the build inside code that is not ours |
+| `mkdir build && cmake ..` | presets `debug`, `asan`, `release` | the same build on both machines, sanitizers by name |
+| sources of `src/` only, re-listed at configure time | every subfolder, re-read at each build | `include/` and `src/` can mirror the design's tree, and a file added is built at the next build |
 
 `Graph` and `CompleteGraph` follow TP4, with the Boost Graph Library's method
 set, and `Subset` is TP5's class copied in; the C++ practicals are the
