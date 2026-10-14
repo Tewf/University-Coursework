@@ -14,6 +14,10 @@ This document adds only what a commit message has no room for: the
 measurements behind a choice, and the questions that were still open when it
 was made.
 
+**Left out on purpose:** `zip-midterm.sh`, `zip-midterm.md` and the commits
+that touch them. Packing the hand-in is not work on the solver; see
+[`../zip-midterm.md`](../zip-midterm.md).
+
 ## Building it
 
 ```bash

@@ -72,6 +72,7 @@ CMake trees and `report/.gitignore` the LaTeX droppings.
 | `provided-files/` | what the course gave, as downloaded: the instances archive, the generator, the tour checker |
 | `solution/TSP-instances/` | the provided instances, unpacked where the code reads them |
 | `reference-machines.md` | the machines we measured on, and the limits the solver computes on each |
+| `zip-midterm.sh` | packs the mid-term hand-in; [`zip-midterm.md`](zip-midterm.md) says what and how, and why the report leaves it out |
 
 Open questions are issues on the repository rather than remarks in a commit,
 so that the answer arrives somewhere both of us will find it.
