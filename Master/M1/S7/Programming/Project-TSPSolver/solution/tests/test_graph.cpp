@@ -1,3 +1,6 @@
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05; made general on 2026-10-06.
+
 #include <gtest/gtest.h>
 
 #include "DataStructures/Graph/AdjacencyListGraph.h"

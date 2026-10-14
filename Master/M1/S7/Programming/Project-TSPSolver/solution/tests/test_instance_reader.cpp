@@ -1,3 +1,6 @@
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05; updated on 2026-10-06.
+
 #include <gtest/gtest.h>
 
 #include "InstanceReaderWriter/InstanceReader.h"

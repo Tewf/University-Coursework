@@ -1,3 +1,6 @@
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
+// 2026-10-05; missing folders with Claude Opus 5.5 on 2026-10-13.
+
 #include <gtest/gtest.h>
 
 #include "InstanceReaderWriter/TourWriter.h"
