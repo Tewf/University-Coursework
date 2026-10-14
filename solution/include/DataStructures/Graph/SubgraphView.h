@@ -3,8 +3,6 @@
 // O(k) and copies nothing. Built by Graph::inducedSubgraph(); a method that
 // looks at many subsets makes one per subset, which is why it must not
 // allocate k^2 ints each time. Read-only: the changes throw.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05.
 
 #pragma once
 

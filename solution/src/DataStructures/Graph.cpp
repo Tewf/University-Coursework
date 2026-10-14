@@ -1,6 +1,4 @@
 // The contract and the pseudocode are in include/DataStructures/Graph.h.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from TP4.
 
 #include "DataStructures/Graph.h"
 #include "DataStructures/Graph/SubgraphView.h"

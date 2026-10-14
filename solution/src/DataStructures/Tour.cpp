@@ -1,6 +1,4 @@
 // The contract and the pseudocode are in include/DataStructures/Tour.h.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05.
 
 #include "DataStructures/Tour.h"
 

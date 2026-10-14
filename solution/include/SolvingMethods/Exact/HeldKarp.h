@@ -8,10 +8,6 @@
 // problems", J. SIAM 10(1), 1962; the same recurrence appears independently
 // in Bellman, "Dynamic programming treatment of the travelling salesman
 // problem", J. ACM 9(1), 1962.
-//
-// AI use: written with Claude Fable 5.1 (Anthropic) on 2026-10-05, from the
-// placeholder notes of 2026-10-05; the size limit made to follow the machine
-// with Claude Opus 5.5 on 2026-10-13.
 
 #pragma once
 
