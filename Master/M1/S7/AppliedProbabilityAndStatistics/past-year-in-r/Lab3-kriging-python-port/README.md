@@ -1,4 +1,9 @@
-# Lab3: Meteorological forecast by kriging
+# Lab3: Meteorological forecast by kriging (2025 subject, ported to Python)
+
+The 2025 Lab 3, redone in Python while the 2026 subject was not out yet. The
+2026 edition handed out a different Lab 3, kriging as a surrogate of building
+energy simulations, which is `../../Lab3-kriging-surrogate-model/`; this port is
+kept beside the R original, `../Lab3-kriging/`, as reference and is not maintained.
 
 Two parts that share one idea, a Gaussian vector as a linear image of independent
 normals. The first simulates Gaussian vectors from three square roots of a
@@ -27,13 +32,13 @@ $C_0$ is not fitted, the variance is fixed at 16.2 as in the R lab.
 
 The subject as a PDF (and its text extraction) written for R, and the three
 workspaces `data_temperatures.Rdata`, `frontieres_france.Rdata` and
-`grille_france.Rdata`. Last year's R solution is kept in `../past-year-in-r/Lab3-kriging/`.
+`grille_france.Rdata`. The R solution is beside this folder, in `../Lab3-kriging/`.
 
 ## Running it
 
 ```bash
 conda activate m1ai-applied-stats
-python3 ../../../explained/render_handin.py solution/Lab3-kriging.qmd   # the hand-in, executed
+python3 ../../../../explained/render_handin.py solution/Lab3-kriging.qmd   # the hand-in, executed
 cd solution-explained && quarto render                            # the book, in _book/
 ```
 
@@ -46,5 +51,5 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 The handout is by the teaching staff of Applied Probability and Statistics
 (M1AM, UGA) and is **not redistributed here**: see
-[NOTICE](../../../../../NOTICE). It sits in `handout/`, and `.publishignore`
+[NOTICE](../../../../../../NOTICE). It sits in `handout/`, and `.publishignore`
 keeps that directory out of this copy.
