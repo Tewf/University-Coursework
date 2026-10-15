@@ -55,11 +55,13 @@ cd solution-explained && quarto render    # the book, in _book/
 ## Where the explanation lives
 
 The book explains each step in place, leakage, cross-validation and target
-encoding included. The Notes vault has no week 6 note yet; the cleaning half
-leans on notes under
-`S7/Data Acquisition, Processing and Mining for AI/EDA for Data Quality/`
-(impossible, extreme and ambiguous values; missingness mechanisms), and the
-target encoding on `Introduction and Python for Data/Split-Apply-Combine with groupby.md`.
+encoding included. The Notes vault's week 6 chapter,
+`S7/Data Acquisition, Processing and Mining for AI/Data Cleaning and Leakage/`,
+owns the ideas behind it: the decisions log, imputation and the indicator
+column, the outlier fences, fit on train and transform both, the three kinds of
+leak, target encoding and the cross-validated spread. The cleaning half also
+leans on the week 5 notes under `EDA for Data Quality/`, and
+`Labs/Lab 6 - Cleaning and Leakage.md` maps each exercise to the notes it needs.
 
 ## Source material
 
