@@ -37,8 +37,10 @@ picked: query the API rather than scrape it, keep bulk pulls out of class hours,
 read every credential from the environment instead of a notebook cell, and say
 in the report what personal data was collected and what was dropped.
 
-**No collected data is committed here.** The raw Parquet stays on disk; what the
-repository carries is the code that produced it and the writing about it.
+**No collected data is published.** The project's raw Parquet and cached API
+responses sit in `Project/solution/data/`, so the pull can be reread without a
+key, and `.publishignore` keeps that folder out of the public copy; what is
+published is the code that produced it and the writing about it.
 
 ## Setting up
 
@@ -59,33 +61,48 @@ python Setup/handout/verify_setup.py   # prints SETUP OK when every import resol
 
 Every unit keeps its own `handout/`: whatever the staff shipped for that piece
 of work sits beside the work itself, rather than in one pile at the course root.
-`.publishignore` withholds all of them, so what a folder shows is my work — a README
-saying what it asks in my own words, and the completed notebook once there is one.
+Each practical then has two answers: `solution/`, the staff's notebook completed
+under its own name, which runs from that folder with the data, fixtures or
+template it needs copied in, and `solution-explained/`, a Quarto book that
+explains it question by question. `.publishignore` withholds every `handout/`
+and the staff's data and fixtures, so what a folder shows is my work: a README
+saying what it asks in my own words, the completed notebook and the book.
 
 ```
 DataAcquisitionProcessingAndMiningForAI/
 |-- Setup/
 |   |-- handout/               <- setup guide, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/
-|   |-- handout/               <- the subject notebook, the bundle as downloaded
-|   |-- data/raw/              <- the Parquet sample the notebook reads
+|-- Lab1-pandas-taxi-data/     (Lab2 to Lab5 alike; what their solution/ adds is below)
+|   |-- handout/               <- the subject notebook lab1.ipynb, the bundle as downloaded
+|   |-- solution/              <- lab1.ipynb completed and executed, data/raw/ it reads
+|   |-- solution-explained/    <- the Quarto book, one chapter per exercise, rendered in _book/
 |   |-- README.md
+|-- Lab3-web-api-open-library/
+|   |-- solution/              <- lab3.ipynb, fixtures/ (recorded responses for offline runs)
+|-- Lab5-eda-taxi-data/
+|   |-- solution/              <- lab5.ipynb, findings_template.md, data/raw/, findings.md it writes
 |-- Project/
 |   |-- handout/               <- the project handout, the data card template
+|   |-- solution/              <- acquire_movies.py, its log and shapes, data_card.md, data/
+|   |-- solution-explained/    <- a short book on what the project has done so far
 |   |-- README.md
 ```
 
 ## Where the explanations live
 
-Not here. Parquet and columnar storage, API pagination and rate limits, tidy
-data, the cleaning decisions worth recording, association rules and clustering —
-each is a note in a separate Obsidian vault, beside the slides it comes from. A
-comment here that starts teaching theory belongs in that note instead.
+Each practical's `solution-explained/` book explains it in place, for a reader
+who has nothing else open. The concepts behind them, Parquet and columnar
+storage, API pagination and rate limits, tidy data, the cleaning decisions worth
+recording, association rules and clustering, are also notes in a separate
+Obsidian vault, beside the slides they come from; each book names the notes it
+leans on and ends with a recap copied from them.
 
 ## Source material
 
 The project handout, the data card template, the setup guide, `environment.yml`,
-`verify_setup.py`, the lab notebooks and the datasets they read are **not
-redistributed here**: see [NOTICE](../../../../NOTICE). Each stays with the work on the private side in
-the `handout/` of the unit it belongs to, and `.publishignore` keeps every one of
-those out of this copy. What is committed is written against them.
+`verify_setup.py`, the subject notebooks, the datasets, fixtures and template
+they read are **not redistributed here**: see [NOTICE](../../../../NOTICE). Each
+stays with the work on the private side, in the `handout/` of the unit it
+belongs to and, where a hand-in reads it, as a copy in that unit's `solution/`;
+`.publishignore` keeps every one of those out of this copy. What is committed is
+written against them.

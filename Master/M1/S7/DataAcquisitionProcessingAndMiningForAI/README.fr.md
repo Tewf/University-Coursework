@@ -40,9 +40,10 @@ l'environnement plutôt que depuis une cellule de notebook, et indiquer dans le
 rapport quelles données personnelles ont été collectées et lesquelles ont été
 écartées.
 
-**Aucune donnée collectée n'est versionnée ici.** Le Parquet brut reste sur le
-disque ; ce que le dépôt porte, c'est le code qui l'a produit et ce qui en est
-écrit.
+**Aucune donnée collectée n'est publiée.** Le Parquet brut du projet et les
+réponses d'API mises en cache sont dans `Project/solution/data/`, pour relire la
+collecte sans clé, et `.publishignore` retient ce dossier de la copie publique ;
+ce qui est publié, c'est le code qui les a produits et ce qui en est écrit.
 
 ## Mise en place
 
@@ -64,36 +65,50 @@ python Setup/handout/verify_setup.py   # affiche SETUP OK quand tous les imports
 
 Chaque unité garde son propre `handout/` : ce que l'équipe pédagogique a fourni
 pour ce travail-là vit à côté de ce travail-là, plutôt qu'en un seul tas à la
-racine du cours. `.publishignore` les retient tous : ce qu'un dossier montre est donc
-mon travail — un README qui dit ce qui est demandé avec mes mots, et le notebook
-complété quand il existe.
+racine du cours. Chaque TP a ensuite deux réponses : `solution/`, le notebook de
+l'équipe complété sous son propre nom, qui tourne depuis ce dossier avec les
+données, enregistrements ou modèle dont il a besoin copiés dedans, et
+`solution-explained/`, un livre Quarto qui l'explique question par question.
+`.publishignore` retient tous les `handout/` ainsi que les données et
+enregistrements de l'équipe : ce qu'un dossier montre est donc mon travail — un
+README qui dit ce qui est demandé avec mes mots, le notebook complété et le livre.
 
 ```
 DataAcquisitionProcessingAndMiningForAI/
 |-- Setup/
 |   |-- handout/               <- guide de mise en place, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/
-|   |-- handout/               <- le notebook sujet, l'archive telle que téléchargée
-|   |-- data/raw/              <- l'échantillon Parquet que lit le notebook
+|-- Lab1-pandas-taxi-data/     (Lab2 à Lab5 de même ; ce que leur solution/ ajoute est plus bas)
+|   |-- handout/               <- le notebook sujet lab1.ipynb, l'archive telle que téléchargée
+|   |-- solution/              <- lab1.ipynb complété et exécuté, le data/raw/ qu'il lit
+|   |-- solution-explained/    <- le livre Quarto, un chapitre par exercice, rendu dans _book/
 |   |-- README.md
+|-- Lab3-web-api-open-library/
+|   |-- solution/              <- lab3.ipynb, fixtures/ (réponses enregistrées pour le mode hors ligne)
+|-- Lab5-eda-taxi-data/
+|   |-- solution/              <- lab5.ipynb, findings_template.md, data/raw/, le findings.md qu'il écrit
 |-- Project/
 |   |-- handout/               <- le sujet du projet, le modèle de fiche de données
+|   |-- solution/              <- acquire_movies.py, son journal et ses dimensions, data_card.md, data/
+|   |-- solution-explained/    <- un court livre sur ce que le projet a fait jusqu'ici
 |   |-- README.md
 ```
 
 ## Où vivent les explications
 
-Pas ici. Parquet et stockage en colonnes, pagination et limites de débit des
-API, données bien rangées, les décisions de nettoyage qui méritent d'être
-consignées, règles d'association et clustering — chacun est une note dans un
-coffre Obsidian séparé, à côté du cours dont elle vient. Un commentaire d'ici
-qui se met à enseigner la théorie a sa place dans cette note.
+Le livre `solution-explained/` de chaque TP l'explique sur place, pour un lecteur
+qui n'a rien d'autre d'ouvert. Les notions qui le portent, Parquet et stockage en
+colonnes, pagination et limites de débit des API, données bien rangées, les
+décisions de nettoyage qui méritent d'être consignées, règles d'association et
+clustering, sont aussi des notes dans un coffre Obsidian séparé, à côté du cours
+dont elles viennent ; chaque livre nomme les notes sur lesquelles il s'appuie et
+se termine par un récapitulatif copié de celles-ci.
 
 ## Matériel source
 
 Le sujet du projet, le modèle de fiche de données, le guide de mise en place,
-`environment.yml`, `verify_setup.py`, les notebooks de TP et les jeux de données
-qu'ils lisent ne sont **pas rediffusés ici** : voir
-[NOTICE](../../../../NOTICE). Chacun reste à côté du travail, côté privé, dans le `handout/` de
-l'unité à laquelle il appartient, et `.publishignore` les retient tous de cette copie.
-Ce qui est versionné est écrit contre eux.
+`environment.yml`, `verify_setup.py`, les notebooks sujets, les jeux de données, enregistrements
+et modèle qu'ils lisent ne sont **pas rediffusés ici** : voir
+[NOTICE](../../../../NOTICE). Chacun reste à côté du travail, côté privé, dans le
+`handout/` de l'unité à laquelle il appartient et, quand un rendu le lit, en
+copie dans le `solution/` de cette unité ; `.publishignore` les retient tous de
+cette copie. Ce qui est versionné est écrit contre eux.
