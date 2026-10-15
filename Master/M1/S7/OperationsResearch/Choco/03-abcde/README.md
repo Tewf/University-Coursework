@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python abcde.py
+cd solution && python abcde.py
 ```
 
 ## Where the explanation lives

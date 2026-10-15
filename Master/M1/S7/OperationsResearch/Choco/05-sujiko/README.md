@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python sujiko.py
+cd solution && python sujiko.py
 ```
 
 ## Where the explanation lives

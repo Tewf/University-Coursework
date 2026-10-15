@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python birthday.py
+cd solution && python birthday.py
 ```
 
 ## Where the explanation lives

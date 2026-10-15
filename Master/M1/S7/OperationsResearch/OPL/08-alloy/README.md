@@ -16,11 +16,11 @@ Done: `steel.mod` completed in kilograms, following the course's video correctio
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
 
-CPLEX is not installed here, so `steel.mod` has not been run on this machine. `check_steel.py` is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
+CPLEX is not installed here, so `steel.mod` has not been run on this machine. `check_steel.py`, kept in `solution-explained/` and not handed in, is its twin: the same model in PuLP, solved by HiGHS, written line for line after the `.mod`, then re-checked by recomputing the objective and every constraint from the values. It runs in the course's `operations_research` environment (`../../environment.yml`):
 
 ```bash
 conda activate operations_research
-python check_steel.py
+python solution-explained/check_steel.py
 ```
 
 ## Where the explanation lives

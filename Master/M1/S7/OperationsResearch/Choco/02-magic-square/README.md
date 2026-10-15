@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python magic_square.py
+cd solution && python magic_square.py
 ```
 
 ## Where the explanation lives

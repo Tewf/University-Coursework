@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python magic_series.py
+cd solution && python magic_series.py
 ```
 
 ## Where the explanation lives

@@ -6,7 +6,7 @@ The statement points at the course's CP exercise sheet for the problem descripti
 
 ## State
 
-Done: both channelings in [car_seq_solver.py](solution/car_seq_solver.py) (`get_name()` added, the driver calls it). Five instances solved and checked, ford25_5_5 proved infeasible, ford100_19_5 unsolved within 30 s and 60 s. `executable.py` reads Caseine's `lib/car_sequencing/` paths, which this folder keeps as `instances/`.
+Done: both channelings in [car_seq_solver.py](solution/car_seq_solver.py) (`get_name()` added, the driver calls it). Five instances solved and checked, ford25_5_5 proved infeasible, ford100_19_5 unsolved within 30 s and 60 s. `executable.py` reads Caseine's `lib/car_sequencing/` paths, which `solution/` keeps as Caseine laid them out.
 
 ## What is provided
 
@@ -15,7 +15,7 @@ Done: both channelings in [car_seq_solver.py](solution/car_seq_solver.py) (`get_
 - `car_seq_instance.py` — `CarSeqInstance`, reads a `.car` file and checks a candidate solution
 - `executable.py` — runs the solver over the instance files, one instance uncommented by default
 - `configExe` — the Caseine grader config, names `executable.py`
-- `instances/*.car` — seven Ford car-sequencing benchmark instances, 10 to 100 cars
+- `lib/car_sequencing/*.car` — seven Ford car-sequencing benchmark instances, 10 to 100 cars
 
 ## Running it
 
@@ -30,7 +30,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python executable.py
+cd solution && python executable.py
 ```
 
 ## Where the explanation lives

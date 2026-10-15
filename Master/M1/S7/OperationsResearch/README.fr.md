@@ -54,8 +54,8 @@ résolus par pychoco.
 | [Choco/07-magic-series/](Choco/07-magic-series/) | Séries magiques | pychoco | handout/, magic_series.py |
 | [Choco/08-n-queens/](Choco/08-n-queens/) | N reines | pychoco | handout/, n_queens.py |
 | [Choco/09-warehouse-location/](Choco/09-warehouse-location/) | Problème de localisation d'entrepôts | pychoco | handout/, warehouse_location.py |
-| [Choco/10-car-sequencing/](Choco/10-car-sequencing/) | Séquencement de voitures, plusieurs tailles d'instance | pychoco | handout/, car_seq_solver.py, car_seq_instance.py, executable.py, instances/*.car |
-| [Choco/11-steel-production/](Choco/11-steel-production/) | Production d'acier, plusieurs tailles d'instance | pychoco | handout/, steel_prod_solver_m2.py, steel_instance.py, executable.py, instances/*.mill |
+| [Choco/10-car-sequencing/](Choco/10-car-sequencing/) | Séquencement de voitures, plusieurs tailles d'instance | pychoco | handout/, car_seq_solver.py, car_seq_instance.py, executable.py, lib/car_sequencing/*.car |
+| [Choco/11-steel-production/](Choco/11-steel-production/) | Production d'acier, plusieurs tailles d'instance | pychoco | handout/, steel_prod_solver_m2.py, steel_instance.py, executable.py, lib/steel_production/*.mill |
 
 ## Mise en place
 
@@ -70,32 +70,42 @@ conda activate operations_research
 
 ## Structure du dossier
 
-Chaque exercice garde l'énoncé Caseine dans `handout/` (mot pour mot) et le
-modèle ou script de départ livré avec lui, à la racine de l'exercice, là où le
-correcteur l'attend. `.publishignore` retient `handout/`, la configuration du
-correcteur `configExe`, les fichiers `.dat` requis et les `instances/` CSPLib,
-donc rien de ce que Caseine distribue n'apparaît sur GitHub ; le fichier de
-départ, si, puisque le correcteur le modifie sur place plutôt que de produire
-un fichier de sortie à part — un README dit ce qui est demandé, avec mes
-mots. Les supports du cours (tutoriels OPL, aide-mémoire pychoco, activité de
-modélisation) sont dans un `handout/` à ce niveau, retenu de la même façon.
+Chaque exercice garde l'énoncé Caseine dans `handout/` (mot pour mot), le
+rendu dans `solution/` (le modèle ou script de départ, modifié sur place, avec
+les fichiers que le correcteur attend à côté, y compris l'arborescence `lib/`
+de Caseine), et le livre expliqué dans `solution-explained/`, qui contient aussi
+les vérifications qui ne sont pas rendues : le jumeau PuLP de chaque modèle OPL,
+les vérifications par force brute ou indépendantes de six des exercices Choco.
+`.publishignore` retient `handout/`, la configuration du correcteur `configExe`,
+les fichiers `.dat` requis et les fichiers d'instances CSPLib, donc rien de ce
+que Caseine distribue n'apparaît sur GitHub ; le fichier de départ, si, puisque
+le correcteur le modifie sur place plutôt que de produire un fichier de sortie à
+part — un README dit ce qui est demandé, avec mes mots. Les supports du cours
+(tutoriels OPL, aide-mémoire pychoco, activité de modélisation) sont dans un
+`handout/` à ce niveau, retenu de la même façon.
 
 ```
 OperationsResearch/
-|-- environment.yml               <- l'unique environnement conda, pour la moitié Choco
+|-- environment.yml               <- l'unique environnement conda
 |-- handout/                      <- les supports du cours : tutoriels OPL, aide-mémoire pychoco
 |-- OPL/
+|   |-- opl_data.py opl_sensitivity.py   <- aides importées par les jumeaux PuLP des livres
 |   |-- 01-opl-example/
-|   |   |-- handout/               <- l'énoncé Caseine
 |   |   |-- README.md              <- la demande avec mes mots
-|   |   |-- example.mod            <- le modèle de départ, modifié sur place
-|   |   |-- configExe              <- la configuration du correcteur, gardée en local
+|   |   |-- handout/               <- l'énoncé Caseine
+|   |   |-- solution/              <- le rendu : example.mod, configExe
+|   |   |-- solution-explained/    <- le livre, et check_example.py, le jumeau PuLP
 |   |-- 02-vegetables/ ... 26-toys/
 |-- Choco/
 |   |-- 01-toy-meeting/
 |   |   |-- handout/
-|   |   |-- toy_meeting.py extended_toy_meeting.py main.py
-|   |-- 02-magic-square/ ... 11-steel-production/
+|   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
+|   |   |-- solution-explained/    <- le livre, et brute_force_check.py
+|   |-- 02-magic-square/ ... 09-warehouse-location/
+|   |-- 10-car-sequencing/
+|   |   |-- solution/              <- les scripts, configExe, lib/car_sequencing/*.car
+|   |-- 11-steel-production/
+|   |   |-- solution/              <- les scripts, lib/steel_production/*.mill
 ```
 
 `configExe` est la configuration du correcteur Caseine pour cet exercice VPL :

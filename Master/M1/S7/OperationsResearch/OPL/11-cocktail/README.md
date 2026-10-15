@@ -18,7 +18,7 @@ Done: all three questions. The recipe is 2 cl of b1 and 6 cl of b2 for 1.40 €;
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
 
-To check the model without CPLEX, `check_cocktail.py` beside it builds the same program in PuLP and solves it with HiGHS: `python check_cocktail.py` in the `operations_research` conda env (`../../environment.yml`).
+To check the model without CPLEX, `solution-explained/check_cocktail.py` builds the same program in PuLP and solves it with HiGHS: `python solution-explained/check_cocktail.py` in the `operations_research` conda env (`../../environment.yml`).
 
 ## Where the explanation lives
 

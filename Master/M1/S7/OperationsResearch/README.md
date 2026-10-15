@@ -53,8 +53,8 @@ here: OPL models solved with CPLEX, Choco models solved with pychoco.
 | [Choco/07-magic-series/](Choco/07-magic-series/) | Magic series | pychoco | handout/, magic_series.py |
 | [Choco/08-n-queens/](Choco/08-n-queens/) | N-queens | pychoco | handout/, n_queens.py |
 | [Choco/09-warehouse-location/](Choco/09-warehouse-location/) | Warehouse location problem | pychoco | handout/, warehouse_location.py |
-| [Choco/10-car-sequencing/](Choco/10-car-sequencing/) | Car sequencing, several instance sizes | pychoco | handout/, car_seq_solver.py, car_seq_instance.py, executable.py, instances/*.car |
-| [Choco/11-steel-production/](Choco/11-steel-production/) | Steel production, several instance sizes | pychoco | handout/, steel_prod_solver_m2.py, steel_instance.py, executable.py, instances/*.mill |
+| [Choco/10-car-sequencing/](Choco/10-car-sequencing/) | Car sequencing, several instance sizes | pychoco | handout/, car_seq_solver.py, car_seq_instance.py, executable.py, lib/car_sequencing/*.car |
+| [Choco/11-steel-production/](Choco/11-steel-production/) | Steel production, several instance sizes | pychoco | handout/, steel_prod_solver_m2.py, steel_instance.py, executable.py, lib/steel_production/*.mill |
 
 ## Setting up
 
@@ -70,31 +70,40 @@ conda activate operations_research
 ## Folder structure
 
 Each exercise keeps the Caseine statement in `handout/` (the wording
-untouched) and the starter model or script it shipped with, at the exercise
-root, where the grader expects it. `.publishignore` withholds `handout/`, the grader
-configuration `configExe`, the required `.dat` files and the CSPLib
-`instances/`, so nothing Caseine distributed shows on GitHub; the starter
-file does, since the grader edits it in place rather than producing a
+untouched), the hand-in in `solution/` (the starter model or script, edited in
+place, with the files the grader expects beside it, Caseine's `lib/` layout
+included), and the explained book in `solution-explained/`, which also holds
+the checks that are not handed in: the PuLP twin of each OPL model, the
+brute-force and independent checks of six of the Choco ones. `.publishignore` withholds
+`handout/`, the grader configuration `configExe`, the required `.dat` files and
+the CSPLib instance files, so nothing Caseine distributed shows on GitHub; the
+starter file does, since the grader edits it in place rather than producing a
 separate output file — a README says what it asks, in my words. The course's own
 handouts (the OPL tutorials, the pychoco cheat sheet, the modelling
 activity) sit in a `handout/` at this level, withheld the same way.
 
 ```
 OperationsResearch/
-|-- environment.yml               <- the one conda environment, for the Choco half
+|-- environment.yml               <- the one conda environment
 |-- handout/                      <- the course handouts: OPL tutorials, pychoco cheat sheet
 |-- OPL/
+|   |-- opl_data.py opl_sensitivity.py   <- helpers the books' PuLP twins import
 |   |-- 01-opl-example/
-|   |   |-- handout/               <- the Caseine statement
 |   |   |-- README.md              <- the ask in my words
-|   |   |-- example.mod            <- the starter model, edited in place
-|   |   |-- configExe              <- the grader configuration, kept local
+|   |   |-- handout/               <- the Caseine statement
+|   |   |-- solution/              <- the hand-in: example.mod, configExe
+|   |   |-- solution-explained/    <- the book, and check_example.py, the PuLP twin
 |   |-- 02-vegetables/ ... 26-toys/
 |-- Choco/
 |   |-- 01-toy-meeting/
 |   |   |-- handout/
-|   |   |-- toy_meeting.py extended_toy_meeting.py main.py
-|   |-- 02-magic-square/ ... 11-steel-production/
+|   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
+|   |   |-- solution-explained/    <- the book, and brute_force_check.py
+|   |-- 02-magic-square/ ... 09-warehouse-location/
+|   |-- 10-car-sequencing/
+|   |   |-- solution/              <- the scripts, configExe, lib/car_sequencing/*.car
+|   |-- 11-steel-production/
+|   |   |-- solution/              <- the scripts, lib/steel_production/*.mill
 ```
 
 `configExe` is the Caseine grader configuration for that VPL exercise: it

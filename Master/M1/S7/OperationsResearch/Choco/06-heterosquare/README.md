@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python heterosquare.py
+cd solution && python heterosquare.py
 ```
 
 ## Where the explanation lives

@@ -18,7 +18,7 @@ Done. The cheapest diet costs 179 €: 5 kg of food 5 and 2 kg of food 6; the du
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
 
-To check the model without CPLEX, `check_vitamins.py` beside it builds the same program in PuLP and solves it with HiGHS: `python check_vitamins.py` in the `operations_research` conda env (`../../environment.yml`).
+To check the model without CPLEX, `solution-explained/check_vitamins.py` builds the same program in PuLP and solves it with HiGHS: `python solution-explained/check_vitamins.py` in the `operations_research` conda env (`../../environment.yml`).
 
 ## Where the explanation lives
 

@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python warehouse_location.py
+cd solution && python warehouse_location.py
 ```
 
 ## Where the explanation lives

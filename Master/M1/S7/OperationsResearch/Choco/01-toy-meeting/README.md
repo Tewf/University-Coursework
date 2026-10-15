@@ -28,7 +28,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python main.py
+cd solution && python main.py
 ```
 
 ## Where the explanation lives

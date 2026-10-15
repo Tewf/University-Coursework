@@ -6,7 +6,7 @@ Model, as a mathematical program with the incompatibility data loaded from `Inst
 
 Answered in `entrepot.mod` as graph colouring. Instance A needs 4 warehouses, and products 1–4, pairwise incompatible, show no plan can use fewer.
 
-CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_entrepot.py`, the same model in PuLP solved with HiGHS (`~/miniforge3/envs/operations_research/bin/python check_entrepot.py`), which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
+CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_entrepot.py`, the same model in PuLP solved with HiGHS (`~/miniforge3/envs/operations_research/bin/python solution-explained/check_entrepot.py`), which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
 
 ## What is provided
 
@@ -19,7 +19,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
 
-Here, without CPLEX, `check_entrepot.py` solves the same model in PuLP on HiGHS and re-checks the solution; it is not part of the Caseine submission.
+Here, without CPLEX, `solution-explained/check_entrepot.py` solves the same model in PuLP on HiGHS and re-checks the solution; it is not part of the Caseine submission.
 
 ## Where the explanation lives
 

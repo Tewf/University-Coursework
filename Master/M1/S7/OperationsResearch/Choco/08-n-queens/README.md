@@ -24,7 +24,7 @@ conda activate operations_research
 Then:
 
 ```bash
-python n_queens.py
+cd solution && python n_queens.py
 ```
 
 ## Where the explanation lives
