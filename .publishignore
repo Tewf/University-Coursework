@@ -150,6 +150,9 @@ Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/sol
 Master/M1/S7/OperationsResearch/**/configExe
 Master/M1/S7/OperationsResearch/**/*.dat
 Master/M1/S7/OperationsResearch/Choco/*/solution/lib/
+# the Caseine runner and instance readers, links to their originals in handout/required_files/
+Master/M1/S7/OperationsResearch/Choco/*/solution/executable.py
+Master/M1/S7/OperationsResearch/Choco/*/solution/*_instance.py
 # where the same Caseine instances sat until 2026-10-15, so the history stays as published
 Master/M1/S7/OperationsResearch/**/instances/
 
