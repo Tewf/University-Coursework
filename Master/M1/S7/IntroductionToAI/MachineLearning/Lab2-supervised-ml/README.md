@@ -1,79 +1,42 @@
-# Lab2: Supervised learning with SVMs and trees
+# Lab2: SVMs, trees and forests on avalanche data
 
-A short SVM warm-up on synthetic blobs, then avalanche prediction from real
-weather and snow data with SVMs, decision trees and random forests.
+A toy two-class problem with three planted outliers shows what the penalty `C` of a linear SVM does to its margin. Then 2448 days of weather and snow measurements, half of them with an avalanche recorded, are classified with an RBF SVM (tuned over kernel, `gamma` and `C`), a three-leaf decision tree read back in physical units, deeper trees that overfit, and a random forest whose feature importances are interpreted.
 
 ## State
 
-All fourteen questions are answered in `Lab2-supervised-ml-solved.ipynb` at the
-root, committed with its output: 8 figures, one clean run top to bottom, no
-warnings left. Each question of the subject is followed by a markdown cell
-holding the answer. Ran end to end in 10 s, kernel start included. Reviewed on
-2026-10-03: the reading of the tree in question 10 was reversed and is corrected,
-and three answers now quote checks printed by the notebook (see the record cells of the notebook). Every
-random draw now uses the Machine Learning folder's shared `SEED` (`../seed.py`),
-and every number below comes from that run.
+Done: the fourteen questions of the subject, in the staff's notebook completed as the hand-in and executed, and an explained Quarto book of five chapters. `C = 0.005` reproduces the reference figure; the hard-margin limit is reached between `C = 1` and `C = 10`. The SVM goes from 0.7688 with the subject's `gamma=0.001` to 0.8889 at `gamma=1`, `C=10` (picked on the test half, so optimistic); the default `gamma="scale"` already gives 0.8472. The three-leaf tree splits first on an afternoon temperature of 276.15 K (3.0 °C): cold afternoons on a snowpack are 86 % avalanches, warm afternoons 19 %. A single tree stalls at 0.8603 from 40 leaves while a forest climbs to 0.8922 and holds; the afternoon temperature leads the importances (0.299).
 
-Three results worth the detour:
+The subject notebook does not run as downloaded on the course environment (`plt.cm.get_cmap`, removed in matplotlib 3.9); the hand-in repairs it. Every random draw takes the seed shared by the Machine Learning labs.
 
-- **The three-leaf tree flags cold afternoons, not the thaw.** Its splits are on
-  standardised columns, so they have to be read back through the scaler: the root
-  split lands on `16pm_temp <= 276.15 K`, which is **3.0 °C**, and the second asks
-  whether there was any snow at all. Cold afternoons on a snowpack are 86 %
-  avalanches; warm afternoons only 19 %, and half of them have no snow at all.
-- **Specifying `gamma` badly is worse than not specifying it.** The subject's
-  `gamma=0.001` scores 0.7688; sklearn's default `gamma="scale"` scores 0.8472 on
-  the same split, and a small grid reaches 0.8889.
-- **The forest does not overfit less — it keeps learning where the tree stalls.**
-  At 100 leaves the train/test gap is comparable for both (+0.125 tree, +0.098
-  forest), but the tree's test accuracy stops at its 40-leaf peak, 0.8603, while
-  the forest's climbs to 0.8922 and then flattens. Extra capacity stops helping it
-  rather than starting to hurt.
+## Layout
+
+- `solution/` holds the hand-in `Lab2-supervised-ml.ipynb` (the staff's notebook, every blank filled and every question answered, executed), the files it reads, copied unchanged from `handout/` (`avalanche_data.csv`, `svm.png`, `svm0.png`), and `seed.py`, a copy of the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution-explained/` holds the Quarto book: five chapters following the subject (its figures are drawn from the hand-in's tagged cells, re-run with `run_cells` from the shared explained tools) and `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds everything the staff distributed: the subject notebook, their
-own worked solution, the avalanche dataset, the two reference figures the subject
-embeds, and the archive it all arrived in. Nothing provided sits outside it, so
-one `.publishignore` rule covers the lot.
-
-That grouping also repaired the subject's own image links: it embeds `svm.png`
-resolved beside itself, and the file used to sit at the lab root.
+The subject notebook, `handout/Lab2-supervised-ml.ipynb` (the archive's `Supervised.ipynb`, kept as downloaded), the staff's correction `handout/Lab2-supervised-ml-solution.ipynb`, the avalanche dataset `avalanche_data.csv`, the two reference figures `svm.png` and `svm0.png`, and the archive they came in, `as-downloaded.zip`.
 
 ## Running it
 
 One conda environment serves every lab, declared in `../../environment.yml`:
 
 ```bash
-conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
+cd solution && jupyter nbconvert --to notebook --execute --inplace Lab2-supervised-ml.ipynb && cd ..   # the hand-in, executed (about 10 s)
+cd solution-explained && quarto render                                                               # the book, in _book/
 ```
-
-The answered notebook is at the root, under the `-solved` suffix that tells it
-apart from the subject it was filled from:
-
-```bash
-jupyter lab Lab2-supervised-ml-solved.ipynb
-```
-
-To start over from the blank subject, copy it out under that same suffix — the
-copy is what gets committed, `handout/` never changes:
-
-```bash
-cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
-```
-
-Note that the subject does not run as distributed: `plot_svm` calls
-`plt.cm.get_cmap`, removed from matplotlib in 3.9.
 
 ## Where the explanation lives
 
-This folder holds code. The concept note for it is in the Notes vault, under
-`S7/Introduction to AI/Labs - Machine Learning/Lab 2 - Supervised ML/Lab 2 - Supervised ML.md`.
+This folder holds code. The note for this lab is in the Notes vault, under
+`S7/Introduction to AI/Labs - Machine Learning/Lab 2 - Supervised ML/Lab 2 - Supervised ML.md`,
+and the concepts it uses under `S7/Introduction to AI/Supervised Learning/`.
 
 ## Source material
 
 The lab notebook, its official solution, the dataset it loads and the two
 reference figures are by Nguyen Kim Thang (UGA) and are not redistributed here:
-see [NOTICE](../../../../../../NOTICE). All of it lives in `handout/`, which
-`.publishignore` keeps out of this copy.
+see [NOTICE](../../../../../../NOTICE). They sit in `handout/` and, for the
+dataset and the figures, in `solution/`, and `.publishignore` keeps them out of
+this copy.
