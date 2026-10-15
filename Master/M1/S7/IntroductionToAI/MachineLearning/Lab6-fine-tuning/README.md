@@ -5,16 +5,30 @@ images, by training a classifier-and-regressor head on top of its features.
 
 ## State
 
-Not started, and it cannot run yet as shipped: the subject imports two Python
-modules and loads three saved tensors that were never distributed with it, so
-the folder holds only the subject until they turn up. All five questions are
-pending.
+Not started. Everything it needs is now here: the two modules arrived in a
+second archive on 2026-10-15, and the data is fetched into `data/` below. All
+five questions are pending, and so are the blanks in both modules.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook, and nothing else: the two Python
-modules it imports and the three saved tensors it loads are missing from what
-the staff distributed.
+`handout/` holds the subject notebook, the two modules it imports, a short
+note on where the data comes from, and the archive they were unpacked from
+(`as-downloaded.zip`, whose copy of the notebook is identical to the subject
+already here and was left packed).
+
+- `model.py`: the detector class. The frozen ResNet18 trunk is given; the
+  classifier head and the bounding-box head are left blank.
+- `utils.py`: normalisation, plotting and prediction are given; the training
+  and validation loops are left blank.
+
+## The data is not tracked
+
+The notebook loads `train_data.pt` and `validation_data.pt` from a `data/`
+folder beside wherever it runs. They come from the staff's FileSender link in
+`handout/readme.md`: one `Archive.zip` of about 1.3 GB that unpacks to about
+5.5 GB. A copy fetched on 2026-10-15 sits in this folder's `data/`.
+FileSender links expire, so keep that copy. `data/` and the `runs/` traces
+TensorBoard writes are both ignored by the repository `.gitignore`.
 
 ## Running it
 
@@ -25,13 +39,18 @@ conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Copying the subject out of `handout/` is the same first step as every other
-lab, but running it further needs the missing modules and tensors above:
+The work starts in `solution/`, from copies of the subject and both modules,
+with `data/` beside them. `handout/` never changes:
 
 ```bash
-cp handout/Lab6-fine-tuning.ipynb .
-jupyter lab Lab6-fine-tuning.ipynb
+mkdir -p solution
+cp handout/Lab6-fine-tuning.ipynb handout/model.py handout/utils.py solution/
+ln -s ../data solution/data
+jupyter lab solution/Lab6-fine-tuning.ipynb
 ```
+
+The first run also downloads the ImageNet ResNet18 weights (about 45 MB) into
+torch's cache.
 
 ## Where the explanation lives
 
@@ -40,6 +59,6 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 ## Source material
 
-The lab notebook is by Nguyen Kim Thang (UGA) and is not redistributed here:
-see [NOTICE](../../../../../../NOTICE). It sits in `handout/`, and
+The lab notebook and its two modules are by Nguyen Kim Thang (UGA) and are not
+redistributed here: see [NOTICE](../../../../../../NOTICE). They sit in `handout/`, and
 `.publishignore` keeps that directory out of this copy.
