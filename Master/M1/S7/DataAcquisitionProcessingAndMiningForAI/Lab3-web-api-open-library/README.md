@@ -15,7 +15,7 @@ Not measured: GitHub's limit with a token (no `GITHUB_TOKEN` was set; anonymousl
 
 ## What the handout provides
 
-The subject as a notebook, `handout/lab3.ipynb`, with `...` left to fill, and the staff's archive `handout/as-downloaded.zip`, which also holds the ten recorded answers. Those are copied, unchanged, into `solution/fixtures/`.
+The subject as a notebook, `handout/lab3.ipynb`, with `...` left to fill, and the ten recorded answers in `handout/fixtures/`, which `solution/fixtures/` links to.
 
 ## Running it
 

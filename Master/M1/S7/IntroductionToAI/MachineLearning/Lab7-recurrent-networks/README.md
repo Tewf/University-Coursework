@@ -17,7 +17,7 @@ Done: the five questions, answered in the staff's notebook completed as the hand
 
 ## What the handout provides
 
-The subject notebook and `as-downloaded.zip`, the staff's archive: the subject again, `utils.py` and `data.csv`, both copied unchanged into `solution/`. No solution was distributed.
+The subject notebook, and the staff's files unpacked in `handout/`: the subject again, `utils.py` and `data.csv`, both linked unchanged into `solution/`. No solution was distributed.
 
 ## Running it
 

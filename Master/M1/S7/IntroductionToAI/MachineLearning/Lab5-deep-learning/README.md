@@ -18,7 +18,7 @@ Done: the regression, the three questions on the training loop, the FashionMNIST
 
 ## What the handout provides
 
-The subject notebook and `as-downloaded.zip`, the staff's archive: the subject again, `utilsDL.py` and `Hitters.csv`, copied unchanged into `solution/` (the table as `data/hitters.csv`, the path the notebook reads). The two image datasets come from torchvision at run time. No solution was distributed.
+The subject notebook, and the staff's files unpacked in `handout/`: the subject again, `utilsDL.py` and `Hitters.csv`, linked unchanged into `solution/` (the table as `data/hitters.csv`, the path the notebook reads). The two image datasets come from torchvision at run time. No solution was distributed.
 
 ## Running it
 

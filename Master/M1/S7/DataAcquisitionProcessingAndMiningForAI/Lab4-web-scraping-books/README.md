@@ -28,9 +28,9 @@ left.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook with its `...` skeletons and the bundle as
-downloaded, whose `fixtures/` (fifteen recorded responses, raw bytes, so the
-encoding bug reproduces) are copied unchanged into `solution/fixtures/`.
+`handout/` holds the subject notebook with its `...` skeletons and `fixtures/`,
+fifteen recorded responses (raw bytes, so the encoding bug reproduces), which
+`solution/fixtures` links to.
 
 ## Running it
 

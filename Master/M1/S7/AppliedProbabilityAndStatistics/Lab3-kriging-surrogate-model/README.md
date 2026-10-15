@@ -15,7 +15,7 @@ Three departures from the corrected notebook the staff handed out, each argued i
 
 ## What the handout provides
 
-The subject as a notebook, `TP3.ipynb`, already corrected by the staff, and the dataset of 1000 simulations, `out_py.csv`, kept in `handout/` and copied into `solution/`, where the notebook reads it. The previous Lab 3, temperatures over France, is kept in `../past-year-in-r/` in R and in its Python port.
+The subject as a notebook, `TP3.ipynb`, already corrected by the staff, and the dataset of 1000 simulations, `out_py.csv`, kept in `handout/`; `solution/out_py.csv`, where the notebook reads it, is a link to it. The previous Lab 3, temperatures over France, is kept in `../past-year-in-r/` in R and in its Python port.
 
 ## Running it
 

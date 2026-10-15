@@ -16,7 +16,7 @@ Two folders hold the work:
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
+| `provided-files/` | the handout's code as downloaded, and unpacked untouched |
 | `solution/include/vector2D.hpp`, `solution/src/vector2D.cpp` | the vector functions and operators (Q1 to Q8) |
 | `solution/include/file_tools.hpp`, `solution/src/file_tools.cpp` | the file functions (Q10 to Q14) |
 | `solution/apps/` | `main` (the vectors), `file-tools` (the files) |

@@ -22,7 +22,7 @@ Two folders hold the work:
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
+| `provided-files/` | the handout's code as downloaded, and unpacked untouched |
 | `solution/bindings/my_math.cpp` | the provided module, completed (Q1 to Q3) |
 | `solution/bindings/fractions_lib.cpp` | the `Fraction` class bound (Q4 to Q7) |
 | `solution/bindings/subset_iterator_binder.cpp` | TP5's `Subset` and its iterators bound (Q8 to Q11) |
@@ -33,7 +33,7 @@ Two folders hold the work:
 
 - `module.cpp`: a self-contained module, `my_math`, to complete (Q1 to Q3)
 - `fractions.cpp`: a self-contained module with the `Fraction` class inside (Q4, Q5)
-- `pybind_cmake_project.zip`, unpacked beside them: the class split into header and source, a demo program, one test, an empty binding file, and the course skeleton with the pybind11 option (Q6, Q7)
+- `pybind_cmake_project/`, the nested zip unpacked: the class split into header and source, a demo program, one test, an empty binding file, and the course skeleton with the pybind11 option (Q6, Q7)
 
 ## Running it
 

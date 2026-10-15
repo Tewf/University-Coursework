@@ -16,7 +16,7 @@ Two folders hold the work:
 | Path | Holds |
 |---|---|
 | `handout/` | the subject: the PDF and a `.txt` extraction that makes it greppable |
-| `provided-files.zip`, `provided-files/` | the handout's code as downloaded, and unpacked untouched |
+| `provided-files/` | the handout's code as downloaded, and unpacked untouched |
 | `solution/include/`, `solution/src/` | `gcd` and `lcm` (Q5, Q6), the circle formulas (Q2 to Q4) |
 | `solution/apps/` | `hello-world` (Q1), `compute-circle` (Q2 to Q4), `main` (Q5), `compute-lcm` (Q6), `calculator` (Q8, Q9) |
 | `solution/tests/` | the Google Test cases (Q7) |

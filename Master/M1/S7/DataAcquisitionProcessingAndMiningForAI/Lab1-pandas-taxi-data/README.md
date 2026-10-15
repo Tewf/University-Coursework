@@ -15,7 +15,7 @@ Nothing is left to do.
 
 ## What the handout provides
 
-The subject as a notebook, `handout/lab1.ipynb`, with `...` left to fill, and the staff's archive `handout/as-downloaded.zip`, which also holds the taxi sample. The sample is copied, unchanged, into `solution/data/raw/`.
+The subject as a notebook, `handout/lab1.ipynb`, with `...` left to fill, and the taxi sample, `handout/data/raw/taxi_2025_01_sample.parquet`, the one copy of it; `solution/data/raw/` links to it.
 
 ## Running it
 

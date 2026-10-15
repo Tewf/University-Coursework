@@ -15,7 +15,7 @@ ne sont pas ici.
 
 | Dossier | Problème | Résolu avec | Fourni |
 |---|---|---|---|
-| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | Échauffement Python pour qui vient de R : types d'objets, code vectorisé plutôt que boucles, tirages discrets, un premier DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (deux CSV) |
+| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | Échauffement Python pour qui vient de R : types d'objets, code vectorisé plutôt que boucles, tirages discrets, un premier DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, les deux CSV |
 | [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Résumés et graphiques d'un échantillon, quatre lois simulées contre leur densité, loi des grands nombres et théorème central limite observés | numpy, `scipy.stats`, matplotlib | sujet PDF, aide-mémoire PDF |
 | [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Théorèmes limites sur quatre modèles, deux estimateurs du paramètre exponentiel comparés par risque et loi limite, intervalles de confiance exact et asymptotique | simulation, méthode delta, quantiles du khi-deux et de la normale | sujet PDF, aide-mémoire PDF |
 | [Lab3-kriging-surrogate-model/](Lab3-kriging-surrogate-model/) | Un modèle de substitution par krigeage d'un simulateur énergétique de bâtiment, à partir de 1000 simulations EnergyPlus : portée et pépite ajustées par vraisemblance, validation sur des simulations mises de côté, apprentissage actif guidé par la variance de krigeage | régression par processus gaussien, vraisemblance concentrée, hypercube latin maximin | notebook, `out_py.csv` |
@@ -44,7 +44,7 @@ cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto rende
 ## Organisation
 
 Chaque TP garde ce que l'équipe a distribué dans `handout/` (le sujet PDF, son
-extraction `.txt` pour grep, l'aide-mémoire, l'archive de données). Les jeux de
+extraction `.txt` pour grep, l'aide-mémoire, les données déballées). Les jeux de
 données sont dans `solution/`, là où le code les lit. `.publishignore` retient
 tout cela : ce qu'un dossier montre sur GitHub est mon travail et rien d'autre,
 un README qui dit ce qui est demandé, avec mes mots, le rendu et le livre.
@@ -53,7 +53,7 @@ un README qui dit ce qui est demandé, avec mes mots, le rendu et le livre.
 AppliedProbabilityAndStatistics/
 |-- past-year-in-r/              <- l'édition 2025, en R Markdown : gardée en référence, plus maintenue
 |-- Lab0-first-steps-in-python/
-|   |-- handout/                 <- le sujet PDF et data.zip
+|   |-- handout/                 <- le sujet PDF et les deux CSV
 |   |-- README.md                <- la demande, avec mes mots
 |   |-- solution/                <- le rendu : TP0.ipynb complété, le paquet lab0/ qu'il appelle, les deux CSV
 |   |-- solution-explained/      <- le livre Quarto qui le refait, section par section

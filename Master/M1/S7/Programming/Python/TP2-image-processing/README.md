@@ -14,12 +14,10 @@ The `solution/output/` folder the demo writes is generated and git-ignored.
 
 ## What the handout provides
 
-`sample_images.zip`, unpacked into `solution/sample_images/` so that the
-demo and the book find the pictures beside the code. The archive itself stays
-beside this README for reference; the `provided-files/` wrapper it unpacked
-into does not.
+`provided-files/sample_images/`, unpacked and untouched; `solution/sample_images`
+links to it, so that the demo and the book find the pictures beside the code.
 
-From `sample_images.zip`:
+From `sample_images/`:
 
 - `060811_131006_GM6A0103.jpg`
 - `060814_073026__M6A0169.jpg`
@@ -45,7 +43,7 @@ explained Quarto book, one section per question, which imports `solution/` and s
 | [`solution/demo.py`](solution/demo.py) | Runs every filter over a folder of images |
 | `solution/test_*.py` | The checks, including the scipy cross-check of the convolution |
 | [`solution-explained/`](solution-explained/) | A lesson per question: what is asked, the plan, each step with its keywords, the code from the solution shown and run; includes the written answer to question 4 |
-| `solution/sample_images/`, `sample_images.zip` | The handout's pictures |
+| `solution/sample_images/`, `provided-files/sample_images/` | The handout's pictures |
 
 The library functions take paths as arguments and never name a folder; only
 the demo has defaults (`sample_images/` in, `output/` out).

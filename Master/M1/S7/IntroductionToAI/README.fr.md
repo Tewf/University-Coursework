@@ -28,15 +28,15 @@ son dossier ici.
 Trois choses à savoir avant d'en ouvrir un :
 
 - **Le TP 5 lit `data/hitters.csv`**, en minuscules et dans un sous-dossier,
-  alors que l'archive livre `Hitters.csv` à sa racine. La copie ici est placée
-  là où la cellule 4 la cherche. Le même notebook télécharge FashionMNIST et
+  alors que l'équipe fournit `Hitters.csv` ; `solution/data/hitters.csv` est un lien vers
+  `handout/Hitters.csv`, placé là où la cellule 4 le cherche. Le même notebook télécharge FashionMNIST et
   CIFAR10 dans `data/`, d'où l'exclusion de ce dossier entier par `.publishignore`.
 - **Le TP 6 est arrivé en deux fois.** Le premier envoi ne contenait que le
   notebook, qui importe `model.py` et `utils.py` et charge `data/*.pt` ; les
   modules sont arrivés ensuite et sont dans `handout/`, et les tenseurs VOC
   (8,2 Go, ignorés par git) dans le `data/` du TP. Le TP n'est pas commencé.
 - **`familyTree.py` est une amorce à laquelle on ajoute des prédicats**
-  (questions 8 à 11). La copie intacte reste telle que fournie, dans `handout/` et dans `solution/` ; le travail va
+  (questions 8 à 11). Le fichier intact reste tel que fourni dans `handout/`, et `solution/` y renvoie par un lien ; le travail va
   dans un module à part qui l'importe, pour ne jamais versionner le fichier de
   l'enseignant comme s'il était le mien.
 
@@ -95,7 +95,7 @@ IntroductionToAI/
 |   |   |-- README.md            <- la demande avec mes mots
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
-|   |   |                           as-downloaded.zip : tout ce qui est fourni
+|   |   |                           tout ce qui est fourni, déballé
 |   |   |-- solution/
 |   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/

@@ -83,7 +83,7 @@ DataAcquisitionProcessingAndMiningForAI/
 |-- Setup/
 |   |-- handout/               <- guide de mise en place, environment.yml, verify_setup.py
 |-- Lab1-pandas-taxi-data/     (Lab2 à Lab5 de même ; ce que leur solution/ ajoute est plus bas)
-|   |-- handout/               <- le notebook sujet lab1.ipynb, l'archive telle que téléchargée
+|   |-- handout/               <- le notebook sujet lab1.ipynb et l'échantillon de taxis, déballé
 |   |-- solution/              <- lab1.ipynb complété et exécuté, le data/raw/ qu'il lit
 |   |-- solution-explained/    <- le livre Quarto, un chapitre par exercice, rendu dans _book/
 |   |-- README.md

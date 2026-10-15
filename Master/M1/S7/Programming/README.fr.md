@@ -101,11 +101,11 @@ C'est l'exercice, pas une installation cassée.
 Chaque TP a le sujet dans `handout/`, le travail dans `solution/`, et le livre
 expliqué dans `solution-explained/`, qui montre et exécute le code de
 `solution/` question par question. Ce qui accompagnait le sujet varie, et le
-README de chaque TP dit où c'est allé : les TP1, TP2 et TP8 de C++ gardent
-l'archive à côté de son déballage intact dans `provided-files/`, et leur
-`solution/from-provided-files.md` dit où chaque fichier a été copié ; les TP1 et
-TP2 de Python gardent l'archive (`provided-files.zip`, `sample_images.zip`) à
-côté du README, déballée dans `solution/` ; les autres TP n'avaient que le sujet.
+README de chaque TP dit où c'est allé : les TP1, TP2 et TP8 de C++ gardent le
+code fourni, déballé et intact, dans `provided-files/`, et leur
+`solution/from-provided-files.md` dit où est allé chaque fichier ; les TP1 et
+TP2 de Python gardent le leur dans `provided-files/`, à côté du README, et
+`solution/` a des liens vers ce qu'il lit sans le modifier ; les autres TP n'avaient que le sujet.
 Un `solution/` C++ est un projet CMake sur le modèle ; un `solution/` Python, des
 modules et leurs tests.
 
@@ -115,18 +115,18 @@ Programming/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- le sujet en PDF, à côté de son extraction .txt
 |   |   |-- README.md        <- ce qu'il demande, ce qu'il fournit, comment le lancer
-|   |   |-- provided-files.zip   <- le meteo.py du sujet, tel que téléchargé
+|   |   |-- provided-files/      <- le meteo.py du sujet, intact
 |   |   |-- solution/        <- le travail : venv-and-pip/ (meteo.py complété), WeatherMapApp/
 |   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
-|   |-- cmake-template/      <- le squelette CMake du cours tel que fourni, à côté de son zip
+|   |-- cmake-template/      <- le squelette CMake du cours tel que fourni, déballé
 |   |-- template/            <- les deux modèles dont part chaque solution C++
 |   |-- notebook-helpers.hpp <- ce dont chaque livre C++ a besoin du noyau xeus-cpp
 |   |-- reference/           <- la note du cours sur les pointeurs et références
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- le sujet
-|   |   |-- provided-files/  <- le code fourni, intact, à côté de son zip
+|   |   |-- provided-files/  <- le code fourni, intact, déballé
 |   |   |-- solution/        <- le travail, sur le modèle
 |   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-without-objects/ ... TP8-interoperability/

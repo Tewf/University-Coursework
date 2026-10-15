@@ -27,8 +27,8 @@ Two folders hold the work:
 
 ## What the handout provides
 
-A C skeleton, `handout/code-as-downloaded.tar.gz`, which unpacks to
-`maze/code/`: `main.c`, `maze.h`, `svg.c`, `svg.h` and a `Makefile`. It leaves
+A C skeleton in `handout/code/`: `main.c`, `maze.h`, `svg.c`, `svg.h` and a
+`Makefile`. It leaves
 `maze.c` to write. The implementation in `solution/implementation/` does not
 build on it: each version has its own `main`, header and SVG writer.
 
@@ -58,4 +58,4 @@ The subject, and the C skeleton listed above, are by Nguyen Kim Thang, Enikő
 Kevi and Lorena León (UGA) and are **not redistributed here**: see
 [NOTICE](../../../../../NOTICE). Both sit in `handout/`, which this copy
 leaves out: the subject as a PDF beside its `.txt` extraction, and the
-skeleton as the archive it was downloaded as.
+skeleton, unpacked.

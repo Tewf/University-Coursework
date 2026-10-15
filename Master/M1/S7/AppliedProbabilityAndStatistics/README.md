@@ -14,7 +14,7 @@ training exam are worked on paper and are not here.
 
 | Folder | Problem | Solved with | Provided |
 |---|---|---|---|
-| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | A Python warm-up for R users: object types, vectorised code instead of loops, discrete random draws, a first DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, `data.zip` (two CSV) |
+| [Lab0-first-steps-in-python/](Lab0-first-steps-in-python/) | A Python warm-up for R users: object types, vectorised code instead of loops, discrete random draws, a first DataFrame | numpy, pandas, `rng.choice`, `scipy.stats.poisson` | PDF, the two CSV |
 | [Lab1-descriptive-statistics-and-simulation/](Lab1-descriptive-statistics-and-simulation/) | Summaries and plots of one sample, four laws simulated against their densities, the law of large numbers and the central limit theorem seen | numpy, `scipy.stats`, matplotlib | PDF subject, PDF command reference |
 | [Lab2-estimators-exponential-model/](Lab2-estimators-exponential-model/) | Limit theorems across four models, two estimators of the exponential rate compared by risk and limit law, exact and asymptotic confidence intervals | simulation, delta method, chi-square and normal quantiles | PDF subject, PDF command reference |
 | [Lab3-kriging-surrogate-model/](Lab3-kriging-surrogate-model/) | A kriging surrogate of a building energy simulator from 1000 EnergyPlus runs: likelihood fit of range and nugget, validation on held-out runs, active learning by the kriging variance | Gaussian process regression, concentrated likelihood, maximin Latin hypercube | notebook, `out_py.csv` |
@@ -43,7 +43,7 @@ cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto rende
 ## Folder Structure
 
 Each lab keeps what the staff handed out in `handout/` (the PDF subject and the notebook, a
-`.txt` extraction so it greps, the command reference, the data archive). The
+`.txt` extraction so it greps, the command reference, the unpacked data). The
 datasets sit in `solution/`, where the code reads them. `.publishignore`
 withholds all of it, so what a folder shows on GitHub is my work and nothing
 else: a README saying what it asks, in my words, the hand-in and the book.
@@ -52,7 +52,7 @@ else: a README saying what it asks, in my words, the hand-in and the book.
 AppliedProbabilityAndStatistics/
 |-- past-year-in-r/              <- the 2025 edition, in R Markdown: kept as reference, not maintained
 |-- Lab0-first-steps-in-python/
-|   |-- handout/                 <- the PDF subject and data.zip
+|   |-- handout/                 <- the PDF subject and the two CSV
 |   |-- README.md                <- the ask in my words
 |   |-- solution/                <- the hand-in: TP0.ipynb completed, the lab0/ package it calls, the two CSV
 |   |-- solution-explained/      <- the Quarto book that solves it again, section by section

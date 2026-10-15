@@ -15,7 +15,7 @@ Nothing is left to do.
 
 ## What the handout provides
 
-The subject as a notebook, `handout/lab2.ipynb`, with `...` left to fill, and the staff's archive `handout/as-downloaded.zip`, which also holds the taxi sample and the zone lookup. Both data files are copied, unchanged, into `solution/data/raw/`.
+The subject as a notebook, `handout/lab2.ipynb`, with `...` left to fill, the zone lookup `handout/data/raw/taxi_zone_lookup.csv`, and the taxi sample, which `handout/data/raw/` links to Lab 1's copy. `solution/data/raw/` links to both files.
 
 ## Running it
 

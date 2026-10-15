@@ -19,7 +19,7 @@ Nothing is left undone.
 
 ## What the handout provides
 
-The subject, `Lab2-constraint-programming.pdf`, with its `.txt` extraction, and the dataset `got.csv`, the same character table as the Datalog lab, copied into `solution/`.
+The subject, `Lab2-constraint-programming.pdf`, with its `.txt` extraction, and the dataset `got.csv`, the same character table as the Datalog lab, of which it is a link; `solution/got.csv` links to it.
 
 ## Running it
 
@@ -38,5 +38,5 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 The subject and the dataset are by Sylvain Bouveret (Grenoble INP, UGA) and are **not
 redistributed here**: see [NOTICE](../../../../../../NOTICE). They sit in
-`handout/`, the subject beside its `.txt` extraction, the dataset also copied into `solution/`, and `.publishignore` keeps that
+`handout/`, the subject beside its `.txt` extraction, the dataset linked from `solution/`, and `.publishignore` keeps that
 directory and the dataset out of this copy.

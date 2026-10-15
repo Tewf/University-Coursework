@@ -10,12 +10,12 @@ The subject notebook does not run as downloaded on the course environment (`plt.
 
 ## Layout
 
-- `solution/` holds the hand-in `Lab2-supervised-ml.ipynb` (the staff's notebook, every blank filled and every question answered, executed), the files it reads, copied unchanged from `handout/` (`avalanche_data.csv`, `svm.png`, `svm0.png`), and `seed.py`, a copy of the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution/` holds the hand-in `Lab2-supervised-ml.ipynb` (the staff's notebook, every blank filled and every question answered, executed), the files it reads, linked unchanged from `handout/` (`avalanche_data.csv`, `svm.png`, `svm0.png`), and `seed.py`, a link to the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
 - `solution-explained/` holds the Quarto book: five chapters following the subject (its figures are drawn from the hand-in's tagged cells, re-run with `run_cells` from the shared explained tools) and `recap.json`.
 
 ## What the handout provides
 
-The subject notebook, `handout/Lab2-supervised-ml.ipynb` (the archive's `Supervised.ipynb`, kept as downloaded), the staff's correction `handout/Lab2-supervised-ml-solution.ipynb`, the avalanche dataset `avalanche_data.csv`, the two reference figures `svm.png` and `svm0.png`, and the archive they came in, `as-downloaded.zip`.
+The subject notebook, `handout/Lab2-supervised-ml.ipynb` (the archive's `Supervised.ipynb`, kept as downloaded), the staff's correction `handout/Lab2-supervised-ml-solution.ipynb`, the avalanche dataset `avalanche_data.csv`, the two reference figures `svm.png` and `svm0.png`.
 
 ## Running it
 

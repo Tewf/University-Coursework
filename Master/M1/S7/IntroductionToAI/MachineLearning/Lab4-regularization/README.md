@@ -15,7 +15,7 @@ Every random draw takes the seed 2024 that all the Machine Learning labs share (
 
 ## What the handout provides
 
-The subject notebook and `as-downloaded.zip`, the staff's archive: the subject again, the abundance table `gut_abundances.tsv` and the status list `ibd_status.lst`, both copied unchanged into `solution/`. No solution was distributed.
+The subject notebook, and the staff's files unpacked in `handout/`: the subject again, the abundance table `gut_abundances.tsv` and the status list `ibd_status.lst`, both linked unchanged into `solution/`. No solution was distributed.
 
 ## Running it
 

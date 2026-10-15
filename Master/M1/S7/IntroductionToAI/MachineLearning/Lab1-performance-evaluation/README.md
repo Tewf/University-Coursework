@@ -10,7 +10,7 @@ Label 1 of this dataset is *benign*, not cancer (`target_names` is `['malignant'
 
 ## Layout
 
-- `solution/` holds the hand-in `Lab1-performance-evaluation.ipynb` (the staff's notebook, every blank filled and every question answered, executed) and `seed.py`, a copy of the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution/` holds the hand-in `Lab1-performance-evaluation.ipynb` (the staff's notebook, every blank filled and every question answered, executed) and `seed.py`, a link to the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
 - `solution-explained/` holds the Quarto book: five chapters following the subject (its figures are drawn from the hand-in's tagged cells, re-run with `run_cells` from the shared explained tools) and `recap.json`.
 
 ## What the handout provides

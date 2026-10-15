@@ -101,11 +101,11 @@ setup.
 Every practical has the subject in `handout/`, the work in `solution/`, and the
 explained book in `solution-explained/`, which shows and runs the code of
 `solution/` question by question. What the handout came with varies, and each
-TP README says where it went: C++ TP1, TP2 and TP8 keep the archive beside its
-untouched unpacking in `provided-files/`, and their `solution/from-provided-files.md`
-says where each file was copied; Python TP1 and TP2 keep the archive
-(`provided-files.zip`, `sample_images.zip`) beside the README, unpacked into
-`solution/`; the other practicals came with the subject alone. A C++ `solution/`
+TP README says where it went: C++ TP1, TP2 and TP8 keep the unpacked staff code
+in `provided-files/`, and their `solution/from-provided-files.md` says where each
+file went; Python TP1 and TP2 keep theirs in `provided-files/` beside the README,
+and `solution/` links to what it reads unchanged; the other practicals came with
+the subject alone. A C++ `solution/`
 is a CMake project on the template; a Python `solution/` is plain modules and
 their tests.
 
@@ -115,18 +115,18 @@ Programming/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- the subject PDF beside its .txt extraction
 |   |   |-- README.md        <- what it asks, what it provides, how to run it
-|   |   |-- provided-files.zip   <- the handout's meteo.py, as downloaded
+|   |   |-- provided-files/      <- the handout's meteo.py, untouched
 |   |   |-- solution/        <- the work: venv-and-pip/ (meteo.py completed), WeatherMapApp/
 |   |   |-- solution-explained/  <- the Quarto book that walks through it
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
-|   |-- cmake-template/      <- the course's CMake skeleton as handed out, beside its zip
+|   |-- cmake-template/      <- the course's CMake skeleton as handed out, unpacked
 |   |-- template/            <- the two templates every C++ solution starts from
 |   |-- notebook-helpers.hpp <- what each C++ book needs from the xeus-cpp kernel
 |   |-- reference/           <- the course note on pointers and references
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- the subject
-|   |   |-- provided-files/  <- the handout's code, untouched, beside its zip
+|   |   |-- provided-files/  <- the handout's code, untouched, unpacked
 |   |   |-- solution/        <- the work, on the template
 |   |   |-- solution-explained/  <- the Quarto book that walks through it
 |   |-- TP2-without-objects/ ... TP8-interoperability/

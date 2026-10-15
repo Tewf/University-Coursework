@@ -27,15 +27,15 @@ notebook or a script to complete, so every lab has a folder here.
 Three things to know before opening one:
 
 - **Lab 5 reads `data/hitters.csv`**, lowercase and in a subfolder, while the
-  archive ships `Hitters.csv` at its root. The copy here is placed where cell 4
-  looks for it. The same notebook downloads FashionMNIST and CIFAR10 into
+  staff ship `Hitters.csv`; `solution/data/hitters.csv` is a link to
+  `handout/Hitters.csv`, placed where cell 4 looks for it. The same notebook downloads FashionMNIST and CIFAR10 into
   `data/`, which is why that directory is gitignored whole.
 - **Lab 6 came in two parts.** The first bundle held only the notebook, which
   imports `model.py` and `utils.py` and loads `data/*.pt`; the helpers came
   later and sit in `handout/`, and the VOC tensors (8.2 GB, gitignored) in
   the lab's `data/`. The lab is not started.
 - **`familyTree.py` is a starter you add predicates to** (questions 8 to 11).
-  The pristine copy stays as provided, in `handout/` and in `solution/`; the work goes in a module of its own
+  The pristine file stays as provided in `handout/`, and `solution/` links to it; the work goes in a module of its own
   that imports it, so the staff's file is never committed as if it were mine.
 
 ## Setting up
@@ -91,7 +91,7 @@ IntroductionToAI/
 |   |   |-- README.md            <- the ask in my words
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
-|   |   |                           as-downloaded.zip: everything given
+|   |   |                           everything given, unpacked
 |   |   |-- solution/
 |   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/

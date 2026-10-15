@@ -19,7 +19,7 @@ Nothing is left undone.
 
 ## What the handout provides
 
-The subject, `Lab1-datalog.pdf`, and the bank's rule sheet, `Datalog-Rules.pdf`, each with a `.txt` extraction; the starter `test-pyDatalog.py` (p1's facts, three rules, one query); `familyTree.py`, a `Character` class and the loader of `got.csv`, which already answers questions 6 and 7; and the two datasets, `got.csv` and `trains.csv`. All are copied unchanged into `solution/`.
+The subject, `Lab1-datalog.pdf`, and the bank's rule sheet, `Datalog-Rules.pdf`, each with a `.txt` extraction; the starter `test-pyDatalog.py` (p1's facts, three rules, one query); `familyTree.py`, a `Character` class and the loader of `got.csv`, which already answers questions 6 and 7; and the two datasets, `got.csv` and `trains.csv`. All are linked unchanged from `solution/`.
 
 ## Running it
 
@@ -40,5 +40,5 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 The subject, the rule base, the starter scripts and the datasets are by Sylvain Bouveret (Grenoble INP, UGA)
 and are **not redistributed here**: see [NOTICE](../../../../../../NOTICE).
-They sit in `handout/` beside their `.txt` extractions and are copied into `solution/`, and `.publishignore`
+They sit in `handout/` beside their `.txt` extractions and `solution/` links to them, and `.publishignore`
 keeps `handout/`, the starter scripts and the datasets out of this copy.

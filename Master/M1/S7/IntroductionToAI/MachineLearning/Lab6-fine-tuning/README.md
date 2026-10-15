@@ -12,10 +12,8 @@ five questions are pending, and so are the blanks in both modules.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook, the two modules it imports, a short
-note on where the data comes from, and the archive they were unpacked from
-(`as-downloaded.zip`, whose copy of the notebook is identical to the subject
-already here and was left packed).
+`handout/` holds the subject notebook, the two modules it imports, and a short
+note on where the data comes from.
 
 - `model.py`: the detector class. The frozen ResNet18 trunk is given; the
   classifier head and the bounding-box head are left blank.
@@ -25,12 +23,12 @@ already here and was left packed).
 ## The data is not tracked
 
 The notebook loads `train_data.pt` and `validation_data.pt` from a `data/`
-folder beside wherever it runs; the archive also carries a `test_data.pt` the
+folder beside wherever it runs; the archive also carried a `test_data.pt` the
 subject never opens. All three come from the staff's FileSender link in
 `handout/readme.md`: one `Archive.zip` of 1.8 GB that unpacks to 6.9 GB
-(3.4 GB of training, 1.75 GB each of validation and test). The archive and its
-unpacked files, fetched on 2026-10-15, sit in this folder's `data/`.
-FileSender links expire, so keep the archive. `data/` and the `runs/` traces
+(3.4 GB of training, 1.75 GB each of validation and test). The three tensors,
+fetched on 2026-10-15, sit in this folder's `data/`. The 1.8 GB archive is
+deleted, and FileSender links expire. `data/` and the `runs/` traces
 TensorBoard writes are both ignored by the repository `.gitignore`.
 
 Each file is a pickled `TensorDataset`. Since PyTorch 2.6 a bare `torch.load`
