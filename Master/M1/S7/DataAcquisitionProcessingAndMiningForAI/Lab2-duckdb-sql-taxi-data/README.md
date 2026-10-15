@@ -1,54 +1,44 @@
 # Lab2: DuckDB and SQL on NYC taxi data
 
-A 200 000-trip sample of January 2025 Yellow Taxi trips, plus the official
-taxi zone lookup table, queried in DuckDB: joined into one table per trip,
-audited for gaps, ranked with window functions, then sampled.
+The 200 000 yellow-cab rides of Lab 1 plus the lookup of the city's 265 taxi zones, queried in SQL with DuckDB straight from the files. Two views name the files; a grouped query keeps the busy hours; the gaps of three columns are counted and traced to one payment code; a left join gives every ride its pickup zone, after a check that the join cannot duplicate rides; anti-joins list the zones nobody is picked up in; window functions give a running total, the top zones per borough and each fare against its zone's mean; seeded and stratified samples are drawn and compared; and one count per borough is done in SQL and in pandas until both agree.
 
 ## State
 
-Done: all eight exercises, the optional seventh included, in
-[Lab2-duckdb-sql-taxi-data.ipynb](solution/Lab2-duckdb-sql-taxi-data.ipynb), run top to
-bottom in the `datacq` kernel.
+Done: all eight exercises, the optional parts included, in the staff's notebook completed as the hand-in, and an explained Quarto book of six chapters. Three columns go missing on the same 31 054 rows (15.53 %), exactly the rides with payment code 0. The join keeps 200 000 rows; 24 zones see no pickup, 13 of them in Staten Island. New Year's Day runs from 438 rides at midnight to 5 217 by 11 p.m. A seeded 1 % sample holds 1 942 rows on every run. pandas loses the 82 rides of the "N/A" borough because `read_csv` reads that text as missing; `keep_default_na=False` makes the two counts agree.
+
+Nothing is left to do.
+
+## Layout
+
+- `solution/` holds the hand-in `lab2.ipynb` (the staff's notebook, every `...` filled and every question answered, executed) and the two files it reads, `data/raw/taxi_2025_01_sample.parquet` and `data/raw/taxi_zone_lookup.csv`.
+- `solution-explained/` holds the Quarto book: six chapters following the exercises, plus `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook, with the `...` placeholders left to fill.
-`data/raw/taxi_2025_01_sample.parquet` is the trips dataset; `data/raw/taxi_zone_lookup.csv`
-is the taxi zone lookup table (265 zones). Both are relative paths the notebook
-reads; they stay where they were shipped.
+The subject as a notebook, `handout/lab2.ipynb`, with `...` left to fill, and the staff's archive `handout/as-downloaded.zip`, which also holds the taxi sample and the zone lookup. Both data files are copied, unchanged, into `solution/data/raw/`.
 
 ## Running it
 
-The course's one conda environment, declared in the staff's `environment.yml`
-in the setup bundle:
-
 ```bash
-conda env create -f ../Setup/handout/environment.yml
+conda env create -f ../Setup/handout/environment.yml   # once: the course's environment, datacq
 conda activate datacq
+cd solution && jupyter nbconvert --to notebook --execute --inplace lab2.ipynb && cd ..   # the hand-in, executed
+cd solution-explained && quarto render                                                   # the book, in _book/
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
-
-```bash
-cp handout/lab2.ipynb Lab2-duckdb-sql-taxi-data.ipynb
-jupyter lab Lab2-duckdb-sql-taxi-data.ipynb
-```
-
-`TRIPS` and `ZONES` in the first code cell point at `../../data/raw/`, the
-depth the Moodle bundle used. Opened at the lab root, both need adjusting to
-`data/raw/`.
+Everything runs offline in a few seconds. The unseeded sample of Exercise 6 changes size at every run, by design.
 
 ## Where the explanation lives
 
-This folder holds code. The concepts it needs — DuckDB's SQL dialects for semi
-and anti joins, HAVING vs WHERE for aggregate filtering, NULL handling in
-counts and comparisons, fan-out risks on join keys, window functions for
-running totals and per-group rankings, stratified sampling and its tradeoffs
-— are notes in the Notes vault, one per concept.
+This folder holds code. The concepts it uses are in the Notes vault, under
+`S7/Data Acquisition, Processing and Mining for AI/`: the lab note
+`Labs/Lab 2 - DuckDB and SQL on the Taxi Data.md`, and the concept notes of
+`Relational Data and Advanced SQL/` (DuckDB, clause order, NULL, joins,
+window functions, sampling).
 
 ## Source material
 
-The subject notebook and the taxi datasets are the course staff's and are not
-redistributed here: see [NOTICE](../../../../../NOTICE). Both stay on disk,
-in `handout/` and `data/`, and `.publishignore` keeps them out of this copy.
+The subject notebook and the taxi data are the course staff's and are not
+redistributed here: see [NOTICE](../../../../../NOTICE). They sit in
+`handout/` and `solution/data/raw/`, and `.publishignore` keeps them out of
+this copy.
