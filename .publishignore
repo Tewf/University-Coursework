@@ -215,3 +215,12 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/handout/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat
+
+# Explanation is private (2026-10-15): every explained book, the tools that build
+# them, the page that navigates them, and the Quarto libraries only they use stay
+# here. The public copy holds the homework; its own navigation is separate.
+Master/**/solution-explained/
+Master/M1/explained/
+Master/M1/recap/
+site/quarto-libs/
+site/share_quarto_libs.py
