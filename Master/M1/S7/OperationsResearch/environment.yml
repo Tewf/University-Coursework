@@ -3,8 +3,10 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  # The explained notebooks run on this env's kernel.
+  # The explained books run on this env's kernel; Quarto reads their YAML
+  # through the same Python, hence pyyaml.
   - ipykernel
+  - pyyaml
   - pip
   - pip:
       - pychoco
