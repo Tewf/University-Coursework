@@ -1,88 +1,44 @@
 # Lab5: From linear regression to CNNs in PyTorch
 
-Hitters salaries by linear and Lasso regression, then a hand-written PyTorch
-training loop, first on FashionMNIST and then on CIFAR-10.
+A first PyTorch lab, built up from familiar ground: baseball salaries predicted by least squares and the lasso, then by a two-layer network trained with a loop written out by hand, then image classification, a given convolutional network on FashionMNIST and one of one's own design on CIFAR-10.
 
 ## State
 
-All six questions are answered in `Lab5-deep-learning-solved.ipynb` at the
-root, committed with its output, each in a markdown cell under the question it
-answers. Ran top to bottom on the CPU build of PyTorch in 12 minutes,
-nearly all of it the two CNN trainings (242 s and 466 s); every seed is the
-shared `SEED` of `../seed.py`, so a rerun prints the same numbers.
+Done: the regression, the three questions on the training loop, the FashionMNIST training and the CIFAR-10 task, answered in the staff's notebook completed as the hand-in, executed once on the CPU build of PyTorch (about twelve minutes, nearly all of it the two image trainings), and an explained Quarto book of four chapters that shows the stored outputs and never retrains.
 
-- **Regression.** On 53 held-out players the scaled Lasso misses by 206.0
-  (thousand dollars) against 209.6 for plain least squares, zeroing 3 of 19
-  coefficients. Two given lines needed help: `X` must be a NumPy array for the
-  later `torch.tensor` call, and the subject never creates the train/test split.
-- **The training loop.** Small cells show the three answers instead of only
-  stating them: dropout makes two train-mode passes disagree, the test error
-  bottoms out at epoch 11 and then drifts up, and `no_grad` removes the graph.
-- **FashionMNIST.** The given network reaches 91.80% test accuracy.
-- **CIFAR-10.** A three-block CNN with batch normalisation reaches 78.61%.
+- Regression: on 53 held-out players the scaled lasso misses by 206.0 (thousand dollars) against 209.6 for least squares, zeroing 3 of 19 coefficients. The subject's cell needed two additions: the train/test split it never creates, and NumPy arrays for the later `torch.tensor` call.
+- Training loop: the network's test MAE bottoms out at 173.7 at epoch 11, then drifts up; small experiments in the notebook show dropout making two train-mode passes disagree and `no_grad` removing the graph.
+- FashionMNIST: the given network reaches 91.80 % test accuracy after 15 epochs.
+- CIFAR-10: a three-block CNN with batch normalisation (620 810 parameters) reaches 78.61 %, stopped early at epoch 17; cats and birds are its weakest classes.
+
+## Layout
+
+- `solution/` holds the hand-in `Lab5-deep-learning.ipynb` (the staff's notebook, every blank filled, every question answered under its code, executed), the staff's `utilsDL.py` (the `Trainer` class), `data/hitters.csv`, and `seed.py`. The notebook downloads FashionMNIST and CIFAR-10 (about 420 MB) into `solution/data/` on its first run; the root `.gitignore` keeps everything there but `hitters.csv` out of git.
+- `solution-explained/` holds the Quarto book: four chapters following the parts of the lab, plus `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook only. The lab root also carries a
-training-and-plotting helper module, a `data/` folder with the Hitters salary
-table, and the archive it was unpacked from.
-
-## The image datasets are not tracked
-
-FashionMNIST and CIFAR-10 (about 420 MB together) are never committed. The
-notebook fetches them itself through torchvision, `FashionMNIST(root="data",
-download=True)` and `CIFAR10(root="data", download=True)`, into a `data/`
-folder beside wherever Jupyter runs it: `solution/data/` from `solution/`, or
-`data/` from this folder. Both are ignored by the repository `.gitignore`;
-only `solution/data/hitters.csv` is tracked. To get them back, run the two
-loading cells again, or fetch them without the notebook:
-
-```bash
-conda activate m1ai-intro-ai
-cd solution && python -c "from torchvision.datasets import FashionMNIST, CIFAR10
-for train in (True, False):
-    FashionMNIST(root='data', train=train, download=True)
-    CIFAR10(root='data', train=train, download=True)"
-```
-
-The addresses torchvision downloads from (read in its `datasets/cifar.py`
-and `datasets/mnist.py`): CIFAR-10 is
-`https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz` (163 MB), and
-FashionMNIST is the four `*-ubyte.gz` files at
-`http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/`, the mirror of
-`https://github.com/zalandoresearch/fashion-mnist`. A copy downloaded on
-2026-10-03 also sits untracked in this folder's `data/`.
+The subject notebook and `as-downloaded.zip`, the staff's archive: the subject again, `utilsDL.py` and `Hitters.csv`, copied unchanged into `solution/` (the table as `data/hitters.csv`, the path the notebook reads). The two image datasets come from torchvision at run time. No solution was distributed.
 
 ## Running it
 
-One conda environment serves every lab, declared in `../../environment.yml`:
-
 ```bash
-conda env create -f ../../environment.yml
-conda activate m1ai-intro-ai
+conda activate m1ai-intro-ai        # declared in ../../environment.yml
+(cd solution && jupyter lab Lab5-deep-learning.ipynb)     # about 12 min on a CPU, downloads ~420 MB the first time
+(cd solution-explained && quarto render)                  # the book, in _book/, from the stored outputs
 ```
 
-The answered notebook is at the root, under the `-solved` suffix that tells it
-apart from the subject it was filled from:
-
-```bash
-jupyter lab Lab5-deep-learning-solved.ipynb
-```
-
-To start over from the blank subject, copy it out under that same suffix — the
-copy is what gets committed, `handout/` never changes:
-
-```bash
-cp handout/Lab5-deep-learning.ipynb Lab5-deep-learning-solved.ipynb
-```
+Re-executing the notebook is slow, so it is run in Jupyter rather than with `nbconvert` in place; every seed is 2024, so a rerun prints the same numbers (the timings aside).
 
 ## Where the explanation lives
 
-This folder holds code. The concept note for it is in the Notes vault, under
-`S7/Introduction to AI/Labs - Machine Learning/Lab 5 - Deep Learning/Lab 5 - Deep Learning.md`.
+This folder holds code. The lab note is in the Notes vault, under
+`S7/Introduction to AI/Labs - Machine Learning/Lab 5 - Deep Learning/Lab 5 - Deep Learning.md`,
+and the concepts under `S7/Introduction to AI/Deep Learning/`.
 
 ## Source material
 
 The lab notebook and its training helper are by Nguyen Kim Thang (UGA) and are
-not redistributed here: see [NOTICE](../../../../../../NOTICE). `handout/` and
-the helper both stay with the work on the private side, and `.publishignore` keeps them out of this copy.
+not redistributed here: see [NOTICE](../../../../../../NOTICE). The subject sits in
+`handout/`, the helper and the salary table in `solution/`, and `.publishignore`
+keeps them out of this copy.

@@ -28,6 +28,7 @@ Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/implementation/*/tests
 Master/M1/S7/AlgorithmicProblemSolving/APP1-maze/solution/implementation/*/benchmark
 # The mazes the APP1 program draws; running it draws them again
 Master/M1/S7/AlgorithmicProblemSolving/**/*.svg
+!Master/M1/S7/AlgorithmicProblemSolving/**/_book/**/*.svg
 # The APP films Manim renders; each animation*/render.sh renders its own again
 Master/M1/S7/AlgorithmicProblemSolving/*/solution/animation*/media/
 # and the renders left behind before the sources moved into solution/
@@ -85,10 +86,7 @@ Thumbs.db
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
 # The filtered images Programming's Python TP2 demo writes; running demo.py writes them again
 Master/M1/S7/Programming/Python/TP2-image-processing/solution/output/
-# The datasets ML Lab 5 downloads into data/ (about 420 MB); the notebook downloads them again.
-# Run from the lab folder or from solution/, it writes beside where it runs.
-Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/*
-!Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/data/README.md
+# The datasets ML Lab 5 downloads into solution/data/ (about 420 MB); the notebook downloads them again.
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
 !Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/hitters.csv
 # The VOC tensors ML Lab 6 trains on (about 5.5 GB, fetched from the link in its handout/readme.md),
