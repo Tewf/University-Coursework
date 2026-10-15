@@ -35,11 +35,11 @@ Two folders:
 ## Running it
 
 Render the book with `quarto render` from `solution-explained/` (its code runs on
-the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site); or
+the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site); or
 from a shell:
 
 ```bash
-conda activate m1ai-programming
+conda activate m1ai
 cd solution-explained
 quarto render
 cd ../solution

@@ -43,14 +43,14 @@ package unchanged into its own `solution/`. Runs write into `solution/build/`, w
 From `solution/`, with the environment active:
 
 ```bash
-conda activate m1ai-programming
+conda activate m1ai
 python sample_tree.py build/sample-images
 python main.py build/sample-images build/dataset
 python -m pytest -q
 ```
 
 The book runs the same commands: render it with `quarto render` from
-`solution-explained/`; its code runs on the kernel "Python (m1ai-programming)",
+`solution-explained/`; its code runs on the kernel "Python (m1ai)",
 and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives

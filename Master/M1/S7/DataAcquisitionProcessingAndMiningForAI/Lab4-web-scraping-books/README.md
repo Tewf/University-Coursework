@@ -35,7 +35,7 @@ encoding bug reproduces) are copied unchanged into `solution/fixtures/`.
 ## Running it
 
 ```bash
-conda activate datacq                     # the course env: ../Setup/handout/environment.yml
+conda activate m1ai                       # stands in for the course's datacq env, kernel name included
 cd solution && OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace lab4.ipynb && cd ..   # replayed, seconds
 cd solution-explained && quarto render    # the book, in _book/; reads solution/data/
 ```

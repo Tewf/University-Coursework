@@ -13,11 +13,11 @@ Done. The default puzzle's single solution is 1 4 9 / 3 2 6 / 8 5 7, confirmed b
 
 ## Running it
 
-One conda environment for the whole subject, declared once in
-[environment.yml](../../environment.yml):
+The subject runs in the `operations_research` env, which
+[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
 
 ```bash
-conda env create -f ../../environment.yml
+../../../../environment/install-environments.sh operations_research   # once per machine
 conda activate operations_research
 ```
 

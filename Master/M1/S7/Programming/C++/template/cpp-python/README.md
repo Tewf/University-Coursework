@@ -19,7 +19,7 @@ A whole project with a module: [worked-example.md](worked-example.md).
 ## Build and import
 
 ```bash
-conda activate m1ai-programming            # the env the module will import from
+conda activate m1ai            # the env the module will import from
 cmake --preset python && cmake --build --preset python
 cd build/python && python -c 'import graphs'      # the stem of the bindings/ file
 ```

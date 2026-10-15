@@ -4,7 +4,7 @@ Lecture 3's reasoning algorithms, built and measured: a DPLL satisfiability solv
 
 ## State
 
-Done: the four tasks and the bonus, as the staff's notebook completed and executed in the `m1ai-logic` env, and an explained Quarto book of five chapters. DPLL and Z3 agree on all 520 random formulas of the sweep (n = 60, 40 per ratio) and none of the 244 models DPLL returns fails the model check. The satisfiable share crosses one half near r = 4.42 (the lecture's large-n value is 4.27); DPLL is slowest on a plateau from r = 4.25 to 5.25, 45 to 57 times slower than at r = 3, while Z3's measured time is over 90% solver construction through the Python API. The 5-cycle is not 2-colourable and is 3-colourable, so its chromatic number is 3. Without the fact B, forward chaining fires no rule and Q is not entailed. On PHP(n+1, n), Z3 overtakes DPLL after n = 6 and is 4.3 times faster at n = 8.
+Done: the four tasks and the bonus, as the staff's notebook completed and executed in the `m1ai` env, and an explained Quarto book of five chapters. DPLL and Z3 agree on all 520 random formulas of the sweep (n = 60, 40 per ratio) and none of the 244 models DPLL returns fails the model check. The satisfiable share crosses one half near r = 4.42 (the lecture's large-n value is 4.27); DPLL is slowest on a plateau from r = 4.25 to 5.25, 45 to 57 times slower than at r = 3, while Z3's measured time is over 90% solver construction through the Python API. The 5-cycle is not 2-colourable and is 3-colourable, so its chromatic number is 3. Without the fact B, forward chaining fires no rule and Q is not entailed. On PHP(n+1, n), Z3 overtakes DPLL after n = 6 and is 4.3 times faster at n = 8.
 
 The first DPLL typed into the notebook had two bugs, both described in chapter 1 of the book: it crashed when pure literals emptied the formula, and its two branches shared one assignment dict.
 
@@ -15,12 +15,12 @@ The first DPLL typed into the notebook had two bugs, both described in chapter 1
 
 ## What the handout provides
 
-The subject as a notebook to complete, `logic-m1-ai-tutorial3.ipynb`, with its given helpers (`simplify`, `pure_literals`, a random 3-SAT generator, a Z3 oracle); a one-page setup guide as PDF with its text extraction; and the staff's `requirements.txt`, `setup.sh` and `setup.ps1`, which build a `.venv`. That `.venv` is not used here: the course's conda env `m1ai-logic` (`../environment.yml`) holds the same packages.
+The subject as a notebook to complete, `logic-m1-ai-tutorial3.ipynb`, with its given helpers (`simplify`, `pure_literals`, a random 3-SAT generator, a Z3 oracle); a one-page setup guide as PDF with its text extraction; and the staff's `requirements.txt`, `setup.sh` and `setup.ps1`, which build a `.venv`. That `.venv` is not used here: the course's conda env `m1ai` (`../environment.yml`) holds the same packages.
 
 ## Running it
 
 ```bash
-conda activate m1ai-logic
+conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace logic-m1-ai-tutorial3.ipynb && cd ..   # the hand-in, about a minute
 cd solution-explained && quarto render                                                                  # the book, in _book/
 ```

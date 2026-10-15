@@ -19,14 +19,16 @@ Later sessions are added as they are taught.
 
 ## Setting up
 
-One conda environment for the course, `m1ai-logic`, described by
-[environment.yml](environment.yml); it registers the Jupyter kernel of the same
-name, which the notebooks and the books run on. It holds what Lab 3's staff
-`requirements.txt` lists, so the staff's `.venv` script is not needed:
+The course runs in `m1ai`, the M1 environment, whose Jupyter kernel of the same
+name the notebooks and books run on. It holds what Lab 3's staff
+`requirements.txt` lists, so the staff's `.venv` script is not needed. It is
+declared in
+[`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
+the same on every machine:
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-logic
+../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 ```
 
 ## Folder structure
@@ -38,7 +40,6 @@ completed notebook in `solution/`, and its explained book in `solution-explained
 
 ```
 Logic/
-|-- environment.yml            <- the course env, m1ai-logic
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- the subject notebook completed and executed, the hand-in

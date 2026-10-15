@@ -40,12 +40,13 @@ Three things to know before opening one:
 
 ## Setting up
 
-One conda environment for every lab, declared once in
-[environment.yml](environment.yml):
+Every lab runs in `m1ai`, the M1 environment, declared in
+[`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
+the same on every machine:
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-intro-ai
+../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 ```
 
 The completed notebook of each machine-learning lab sits in its `solution/`
@@ -81,7 +82,6 @@ what it asks in my words, the completed `solution/` notebook, and its
 
 ```
 IntroductionToAI/
-|-- environment.yml              <- the one conda environment
 |-- MachineLearning/
 |   |-- seed.py                  <- master copy; each solution/ holds its own
 |   |-- Lab1-performance-evaluation/

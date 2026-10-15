@@ -44,7 +44,7 @@ claim the practical asks you to verify, and it was verified by deleting one.
 ## Running it
 
 Render the book with `quarto render` from `solution-explained/`; its cells run on the
-kernel "Python (m1ai-programming)", it needs no network, and its output `_book/` is committed and served by the site. To work on the projects themselves,
+kernel "Python (m1ai)", it needs no network, and its output `_book/` is committed and served by the site. To work on the projects themselves,
 exercise 1 uses `venv` and `pip` as the handout sets out, not the course's conda
 environment, since the tooling is the subject here. Exercise 2 uses `uv`, which
 needs no activation step.

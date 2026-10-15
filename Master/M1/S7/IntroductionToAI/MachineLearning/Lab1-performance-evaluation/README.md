@@ -19,10 +19,11 @@ The subject as a notebook, `handout/Lab1-performance-evaluation.ipynb`, and the 
 
 ## Running it
 
-One conda environment serves every lab, declared in `../../environment.yml`:
+Every lab runs in `m1ai`, the M1 environment that
+[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
 
 ```bash
-conda activate m1ai-intro-ai
+conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace Lab1-performance-evaluation.ipynb && cd ..   # the hand-in, executed
 cd solution-explained && quarto render                                                                        # the book, in _book/
 ```

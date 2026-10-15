@@ -41,7 +41,7 @@ cd solution/implementation/c && make     # or cpp/ the same way; python/ needs n
 make test                 # 1121 assertions
 ```
 
-The book imports the Python version and builds the C and C++ ones: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
+The book imports the Python version and builds the C and C++ ones: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 The provided C skeleton is not built. It is kept in `handout/` as it was
 downloaded; the course [README](../README.md) says what keeps a first build of

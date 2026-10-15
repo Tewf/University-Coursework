@@ -29,7 +29,7 @@ place. No datasets: every question draws its own sample.
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab1-real-random-variables.Rmd")'
 ```

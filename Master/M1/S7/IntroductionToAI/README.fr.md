@@ -42,12 +42,13 @@ Trois choses à savoir avant d'en ouvrir un :
 
 ## Mise en place
 
-Un environnement conda pour tous les TP, déclaré une fois dans
-[environment.yml](environment.yml) :
+Tous les TP tournent dans `m1ai`, l'environnement du M1, déclaré dans
+[`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
+verrous, à l'identique sur chaque machine :
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-intro-ai
+../../environment/install-environments.sh m1ai   # une fois par machine
+conda activate m1ai
 ```
 
 Le notebook complété de chaque TP d'apprentissage automatique se trouve dans son
@@ -85,7 +86,6 @@ README qui dit, avec mes mots, ce qui est demandé, le notebook complété de
 
 ```
 IntroductionToAI/
-|-- environment.yml              <- l'unique environnement conda
 |-- MachineLearning/
 |   |-- seed.py                  <- copie maîtresse ; chaque solution/ en a une
 |   |-- Lab1-performance-evaluation/

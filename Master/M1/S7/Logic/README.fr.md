@@ -20,15 +20,16 @@ Les séances suivantes s'ajoutent au fur et à mesure.
 
 ## Mise en place
 
-Un environnement conda pour tout le cours, `m1ai-logic`, décrit par
-[environment.yml](environment.yml) ; il enregistre le noyau Jupyter du même nom,
-sur lequel tournent les notebooks et les livres. Il contient ce que liste le
+Le cours tourne dans `m1ai`, l'environnement du M1, dont le noyau Jupyter du même
+nom fait tourner les notebooks et les livres. Il contient ce que liste le
 `requirements.txt` des enseignants du TP 3, donc leur script `.venv` n'est pas
-nécessaire :
+nécessaire. Il est déclaré dans
+[`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
+verrous, à l'identique sur chaque machine :
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-logic
+../../environment/install-environments.sh m1ai   # une fois par machine
+conda activate m1ai
 ```
 
 ## Structure des dossiers
@@ -41,7 +42,6 @@ avec mes mots, le notebook complété dans `solution/` et son livre expliqué da
 
 ```
 Logic/
-|-- environment.yml            <- l'environnement du cours, m1ai-logic
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- le notebook sujet complété et exécuté, le rendu

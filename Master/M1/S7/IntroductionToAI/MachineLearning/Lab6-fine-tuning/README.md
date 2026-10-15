@@ -45,11 +45,12 @@ torch.serialization.add_safe_globals([TensorDataset])
 
 ## Running it
 
-One conda environment serves every lab, declared in `../../environment.yml`:
+Every lab runs in `m1ai`, the M1 environment that
+[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
 
 ```bash
-conda env create -f ../../environment.yml
-conda activate m1ai-intro-ai
+../../../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 ```
 
 The work starts in `solution/`, from copies of the subject and both modules,

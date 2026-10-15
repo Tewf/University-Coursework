@@ -59,7 +59,7 @@ by which env is active, which is why the env is activated first.
 
 | Command | Output |
 |---|---|
-| `conda activate m1ai-programming` | the env whose pybind11 3.1.0 is used and whose Python will import the module |
+| `conda activate m1ai` | the env whose pybind11 3.1.0 is used and whose Python will import the module |
 | `cmake --preset python && cmake --build --preset python` | `Built target graphs`, plus the three C++ programs, all with `-O3` |
 | `cd build/python && python`, then `import graphs` | |
 | `g = graphs.Graph(5)`, four `g.add_edge(u, v)`, `graphs.shortest_path(g, 1, 3)` | `[1, 0, 3]`, the same path the C++ program printed |

@@ -20,7 +20,7 @@ The subject as a notebook, `TP3.ipynb`, already corrected by the staff, and the 
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution && python -m unittest discover tests && cd ..
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP3.ipynb && cd ..   # the hand-in, executed
 cd solution-explained && quarto render                                                 # the book, in _book/

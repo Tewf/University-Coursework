@@ -31,13 +31,14 @@ arbre git ; le README de chaque dossier nomme ses auteurs.
 
 ## Environnements
 
-Chaque dossier de cours déclare ses propres dépendances. Le cours de
-programmation utilise un environnement conda pour Python et `apt` pour les
-bibliothèques C++ ; voir [S7/Programming/README.fr.md](S7/Programming/README.fr.md).
-Introduction to AI et Applied Probability and Statistics déclarent chacun leur
-environnement conda (`m1ai-intro-ai`, `m1ai-applied-stats`) ; Algorithmic
-Problem Solving n'a besoin que de `gcc` et `make`. Data Acquisition, Processing
-and Mining for AI tourne dans `datacq`, un environnement fourni par l'équipe
-pédagogique et non écrit ici : son `environment.yml` reste dans le `handout/` de
-ce cours avec le reste de leur matériel.
+Deux environnements conda font tourner tout le Python du M1, déclarés et
+verrouillés une seule fois dans [environment/](environment/README.md) : `m1ai`
+pour tous les cours sauf un, et `operations_research`, tenu à part parce que deux
+de ses bibliothèques de solveurs entrent en conflit avec une de celles d'Intro to
+AI. `environment/install-environments.sh` construit les deux à partir des
+verrous, à l'identique sur le portable et sur les machines de l'Ensimag. `m1ai`
+garde les versions fixées par l'équipe de Data Acquisition et répond au nom de
+leur noyau, `datacq`. Le côté C++ prend Boost et Google Test dans `apt` ; voir
+[S7/Programming/README.fr.md](S7/Programming/README.fr.md). Algorithmic Problem
+Solving n'a besoin en plus que de `gcc` et `make`.
 

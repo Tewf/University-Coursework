@@ -13,11 +13,11 @@ Done. The model returns 1996 first; enumerating it gives 1996 and 2014, the same
 
 ## Running it
 
-One conda environment for the whole subject, declared once in
-[environment.yml](../../environment.yml):
+The subject runs in the `operations_research` env, which
+[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
 
 ```bash
-conda env create -f ../../environment.yml
+../../../../environment/install-environments.sh operations_research   # once per machine
 conda activate operations_research
 ```
 

@@ -20,8 +20,8 @@ The subject as a notebook, `handout/lab3.ipynb`, with `...` left to fill, and th
 ## Running it
 
 ```bash
-conda env create -f ../Setup/handout/environment.yml   # once: the course's environment, datacq
-conda activate datacq
+../../../environment/install-environments.sh m1ai   # once per machine; m1ai stands in for the course's datacq env
+conda activate m1ai
 cd solution && OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace lab3.ipynb && cd ..   # the hand-in, on the recordings
 cd solution-explained && quarto render                                                             # the book, in _book/
 ```

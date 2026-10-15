@@ -31,7 +31,7 @@ cmake --preset debug && cmake --build --preset debug
 ctest --preset debug                                 # the 5 C++ tests
 ./build/debug/main
 
-conda activate m1ai-programming
+conda activate m1ai
 cmake --preset python && cmake --build --preset python   # modules in build/python/
 PYTHONPATH=build/python python -m pytest tests -q        # the 16 Python tests
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'

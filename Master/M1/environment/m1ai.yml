@@ -1,0 +1,89 @@
+# m1ai -- the one Python environment for the M1 AI coursework, every course but
+# Operations Research (see operations_research.yml for why that one is apart).
+# The exact build every machine installs is m1ai.linux-64.lock beside this file;
+# this file is what the lock is solved from. setup.sh builds both; README.md says when
+# to edit which.
+name: m1ai
+
+channels:
+  - conda-forge
+
+dependencies:
+  # 3.12 is the Python the Data Acquisition staff's environment fixes; pyDatalog
+  # (2019) was tested on it 2026-10-15 and runs.
+  - python=3.12
+
+  # Data Acquisition: the staff's environment.yml pins these exact versions
+  # (Setup/handout/environment.yml), so this env keeps them and can stand in for it.
+  - pandas=2.3.3
+  - numpy=2.5.1
+  - python-duckdb=1.5.4
+  - requests=2.34.2
+  - beautifulsoup4=4.15.0
+  - matplotlib=3.11.1
+  - seaborn=0.13.2
+  - scikit-learn=1.9.0
+  - openpyxl
+
+  # Statistics labs: scipy throughout, pyreadr reads the R workspaces of the 2025
+  # lab without R, ipywidgets drives their interactive plots.
+  - scipy
+  - pyreadr
+  - ipywidgets
+
+  # Intro to AI, machine learning: networks, image datasets, summaries, curves.
+  # The CUDA build, on purpose: it uses the laptop's RTX 4060 and runs on the CPU
+  # wherever there is no NVIDIA driver. cuda-version 12.9 needs driver >= 525, older
+  # than 13.x needs, so the lab machines' drivers are more likely to take it.
+  - pytorch=*=cuda*
+  - cuda-version=12.9
+  - torchvision
+  - torchinfo
+  - tensorboard
+  - networkx
+
+  # Programming: Pillow for TP2's images, click and tqdm for TP3's tool, pytest
+  # beside Google Test, pybind11 for TP8's bindings.
+  - pillow
+  - click
+  - tqdm
+  - pytest
+  - pybind11
+
+  # The C++ TPs' notebooks run C++20 cells on xeus-cpp (clang-repl); it registers
+  # the "xcpp20" kernel. xeus-cling, its predecessor, is unmaintained.
+  - xeus-cpp=0.10
+
+  # Notebooks and the Quarto books. ipykernel 7 leaves a finished cell spinning in
+  # VS Code (microsoft/vscode-jupyter#17228, fix unmerged as of 2026-09-27).
+  - jupyterlab
+  - jupyter
+  - ipykernel<7
+  - nbconvert
+  - nbformat
+  - pyyaml
+
+  - pip
+  - pip:
+      # Intro to AI, symbolic labs: Datalog, then constraint programming. Neither
+      # has a current conda-forge build (ortools-python stops at 9.6).
+      - pyDatalog
+      # In one process, import ortools before torch: conda's libtorch brings its own
+      # protobuf and abseil, and once those are loaded CP-SAT segfaults in solve().
+      # The other order works for both (measured 2026-10-15); no M1 file imports both.
+      - ortools
+      - dokusan
+      # Logic lab 3 checks its DPLL solver against Z3.
+      - z3-solver
+      # Data Acquisition, as the staff pin them.
+      - mlxtend==0.23.4
+      - ucimlrepo
+      # Data Acquisition reads Parquet through pyarrow, taken from pip on purpose.
+      # conda's pyarrow loads conda's libre2.so.11 (built on abseil 2605) as soon as
+      # pandas is imported; ortools' native code then binds to that copy instead of
+      # its own bundled one (abseil 2508) and CP-SAT segfaults in solve(). pip's wheel
+      # carries its libraries under private names, so the two never meet. Measured
+      # 2026-10-15 with LD_DEBUG; pyarrow 25.0.0, ortools 9.15.
+      - pyarrow==25.0.0
+      # ortools requires protobuf <6.34; pip replaces conda's newer protobuf with
+      # 6.33.x, and m1ai.pip-requirements.txt records which.

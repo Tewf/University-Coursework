@@ -30,7 +30,7 @@ from the `mlbench` package instead, and the file simply ships alongside it.
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab0-first-manipulations-with-r.Rmd")'
 ```

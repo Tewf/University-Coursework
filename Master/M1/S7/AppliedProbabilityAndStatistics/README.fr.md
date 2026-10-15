@@ -24,13 +24,14 @@ Chaque sujet est d'abord venu en PDF, puis en notebook à compléter ; les deux 
 
 ## Mise en place
 
-Un seul environnement conda, déclaré dans [environment.yml](environment.yml),
-qui est aussi le noyau Jupyter que nomment tous les notebooks et livres :
+Les TP tournent dans `m1ai`, l'environnement du M1, qui est aussi le noyau
+Jupyter que nomment tous les notebooks et livres. Il est déclaré dans
+[`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
+verrous, à l'identique sur chaque machine :
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-applied-stats
-python -m ipykernel install --user --name m1ai-applied-stats
+../../environment/install-environments.sh m1ai   # une fois par machine
+conda activate m1ai
 ```
 
 Le rendu est le notebook de l'équipe, complété et exécuté sur place ; Quarto produit le livre expliqué :
@@ -50,7 +51,6 @@ un README qui dit ce qui est demandé, avec mes mots, le rendu et le livre.
 
 ```
 AppliedProbabilityAndStatistics/
-|-- environment.yml              <- l'unique environnement conda, aussi le noyau
 |-- past-year-in-r/              <- l'édition 2025, en R Markdown : gardée en référence, plus maintenue
 |-- Lab0-first-steps-in-python/
 |   |-- handout/                 <- le sujet PDF et data.zip

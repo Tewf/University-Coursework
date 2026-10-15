@@ -16,6 +16,10 @@ python handout/verify_setup.py
 The checker prints one line per requirement and exits non-zero when one is
 missing. The same environment serves every lab and the project of the course.
 
+This repository does not build `datacq` itself: the M1-wide `m1ai` env keeps the
+same pins and registers a `datacq` kernel, and `verify_setup.py` passes in it
+(see [`Master/M1/environment/`](../../../environment/README.md)).
+
 ## Source material
 
 The setup guide, `environment.yml` and `verify_setup.py` are the course

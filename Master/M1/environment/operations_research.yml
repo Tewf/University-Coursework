@@ -1,0 +1,32 @@
+# operations_research -- Operations Research, M1 AI, UGA. The one course kept out of
+# m1ai, for a measured reason: pip's ortools (Intro to AI) and highspy (here) each ship
+# a libhighs.so.1 with the same SONAME and incompatible symbols, so whichever loads
+# second fails at import. Re-measured 2026-10-15 with ortools 9.15 and highspy 1.15.1,
+# in both orders. The exact build is operations_research.linux-64.lock beside this file.
+name: operations_research
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+
+  # The explained books run on this env's kernel, and Quarto drives them through the
+  # same Python: pyyaml for their YAML, nbformat and nbclient to execute them, so no
+  # QUARTO_PYTHON pointing elsewhere is needed. ipykernel 7 leaves a finished cell
+  # spinning in VS Code (see m1ai.yml), hence the pin.
+  - ipykernel<7
+  - pyyaml
+  - nbformat
+  - nbclient
+
+  - pip
+  - pip:
+      # Pinned at the versions every book's output was produced with.
+      - pychoco==0.3.0
+      # Not the course's: CPLEX is not free, so each OPL model's optimum is checked
+      # by solving the same model with PuLP on HiGHS. PuLP 4 rewrote its API; up to
+      # 3.x it keeps the classic one the examples use. check_cocktail.py reads
+      # HiGHS's ranging through highspy, so PuLP's HiGHS_CMD cannot replace it.
+      - pulp==3.3.2
+      - highspy==1.15.1

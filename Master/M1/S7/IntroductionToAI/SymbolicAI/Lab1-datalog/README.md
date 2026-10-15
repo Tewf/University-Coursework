@@ -4,7 +4,7 @@ Facts and rules in pyDatalog on three separate problems: a bank's loan policy wr
 
 ## State
 
-Done: all eighteen questions, answered in five scripts in `solution/` beside the staff's starter files, each run from that folder with pyDatalog 0.22.4 in `m1ai-intro-ai` without error, and an explained Quarto book of eight chapters. Question 1 is reading only.
+Done: all eighteen questions, answered in five scripts in `solution/` beside the staff's starter files, each run from that folder with pyDatalog 0.22.4 in `m1ai` without error, and an explained Quarto book of eight chapters. Question 1 is reading only.
 
 - The loan base accepts p1 (rule R37) and refuses p2 (R44); with names threaded through the rules, the trails come out identical to the subject's. Three slips of the rule sheet (two misspelt predicate names, a missing parenthesis) are corrected in `loan_decision.py` and named in its header.
 - The staff's loader builds 1 986 characters (1 949 distinct names in 1 989 rows, plus 37 parents with no row). Arya Stark has five siblings and three cousins; Jon Snow has 18 ancestors, one of another recorded house (Alys Karstark) and eight with none; twelve pairs are both siblings and cousins, all children of a brother and a sister.
@@ -24,7 +24,7 @@ The subject, `Lab1-datalog.pdf`, and the bank's rule sheet, `Datalog-Rules.pdf`,
 ## Running it
 
 ```bash
-conda activate m1ai-intro-ai
+conda activate m1ai
 cd solution && for script in family_toy test-pyDatalog loan_decision loan_decision_explained got_queries trains_queries; do python $script.py; done && cd ..
 cd solution-explained && quarto render        # the book, in _book/
 ```

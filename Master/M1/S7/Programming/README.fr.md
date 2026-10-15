@@ -57,16 +57,17 @@ cours sur les pointeurs et les références.
 
 ## Installation
 
-Le côté Python tient dans un seul environnement conda, déclaré une fois dans
-[environment.yml](environment.yml) :
+Le côté Python tourne dans `m1ai`, l'environnement du M1, déclaré dans
+[`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
+verrous, à l'identique sur chaque machine :
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-programming
+../../environment/install-environments.sh m1ai   # une fois par machine
+conda activate m1ai
 ```
 
 Cet environnement s'enregistre aussi comme noyau Jupyter
-*Python 3.11 (m1ai-programming)*, ce que demande la question 7 du TP1.
+*Python (m1ai)*, ce que demande la question 7 du TP1.
 
 Le côté C++ prend ses bibliothèques dans `apt`, pour que le `find_package()` de
 CMake les trouve dans `/usr` comme n'importe quelle bibliothèque système :
@@ -110,7 +111,6 @@ modules et leurs tests.
 
 ```
 Programming/
-|-- environment.yml          <- l'unique environnement conda, pour tous les TP Python
 |-- Python/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- le sujet en PDF, à côté de son extraction .txt

@@ -23,7 +23,7 @@ The subject notebook and `as-downloaded.zip`, the staff's archive: the subject a
 ## Running it
 
 ```bash
-conda activate m1ai-intro-ai        # declared in ../../environment.yml
+conda activate m1ai        # built by ../../../../environment/install-environments.sh
 (cd solution && jupyter lab Lab5-deep-learning.ipynb)     # about 12 min on a CPU, downloads ~420 MB the first time
 (cd solution-explained && quarto render)                  # the book, in _book/, from the stored outputs
 ```

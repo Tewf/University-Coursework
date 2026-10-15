@@ -53,12 +53,12 @@ the demo has defaults (`sample_images/` in, `output/` out).
 ## Running it
 
 ```bash
-conda activate m1ai-programming
+conda activate m1ai
 cd solution
 python -m pytest -q
 python demo.py
 cd ../solution-explained
-quarto render   # kernel "Python (m1ai-programming)"; the output _book/ is committed and served by the site
+quarto render   # kernel "Python (m1ai)"; the output _book/ is committed and served by the site
 ```
 
 ## Where the explanation lives

@@ -20,7 +20,7 @@ The subject and the staff's command reference, as PDF and text, in `handout/`. N
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ..   # the hand-in, executed
 cd solution-explained && quarto render                            # the book, in _book/
 ```

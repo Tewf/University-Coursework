@@ -42,13 +42,13 @@ cd solution
 cmake --preset debug && cmake --build --preset debug   # release, asan: same words
 ctest --preset debug                                   # the C++ tests
 ./build/debug/main                                     # the provided fractions demo
-conda activate m1ai-programming
+conda activate m1ai
 cmake --preset python && cmake --build --preset python
 PYTHONPATH=build/python python -m pytest tests -q      # the Python side of all three modules
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'
 ```
 
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

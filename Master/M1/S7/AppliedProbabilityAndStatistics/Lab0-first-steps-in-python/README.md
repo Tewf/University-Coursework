@@ -18,7 +18,7 @@ A twelve-page PDF with an R-to-Python equivalence table, a note on Jupyter and t
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP0.ipynb && cd ..   # the hand-in, executed
 cd solution-explained && quarto render                            # the book, in _book/
 ```

@@ -19,10 +19,11 @@ The subject notebook, `handout/Lab2-supervised-ml.ipynb` (the archive's `Supervi
 
 ## Running it
 
-One conda environment serves every lab, declared in `../../environment.yml`:
+Every lab runs in `m1ai`, the M1 environment that
+[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
 
 ```bash
-conda activate m1ai-intro-ai
+conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace Lab2-supervised-ml.ipynb && cd ..   # the hand-in, executed (about 10 s)
 cd solution-explained && quarto render                                                               # the book, in _book/
 ```

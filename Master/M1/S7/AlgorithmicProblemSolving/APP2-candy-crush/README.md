@@ -35,7 +35,7 @@ practical.
 The report builds with `cd solution/report && make`. The numbers come from
 `cd solution/implementation && python tests.py && python benchmark.py`
 (Python ≥ 3.10, standard library only; under half a minute for the benchmark).
-The book imports the same module: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
+The book imports the same module: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

@@ -37,7 +37,7 @@ workspaces `data_temperatures.Rdata`, `frontieres_france.Rdata` and
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 python3 ../../../../explained/render_handin.py solution/Lab3-kriging.qmd   # the hand-in, executed
 cd solution-explained && quarto render                            # the book, in _book/
 ```

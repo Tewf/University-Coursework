@@ -28,7 +28,7 @@ there is no starter notebook here: the work is written from scratch.
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab2-estimators-exponential-model.Rmd")'
 ```

@@ -42,7 +42,7 @@ Parquet as Lab 1, byte for byte.
 ## Running it
 
 ```bash
-conda activate datacq                     # the course env: ../Setup/handout/environment.yml
+conda activate m1ai                       # stands in for the course's datacq env, kernel name included
 cd solution && jupyter nbconvert --to notebook --execute --inplace lab5.ipynb && cd ..   # a few seconds, offline
 cd solution-explained && quarto render    # the book, in _book/
 ```

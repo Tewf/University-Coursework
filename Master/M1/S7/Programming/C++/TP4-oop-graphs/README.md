@@ -50,7 +50,7 @@ ctest --preset debug                                   # 22 tests
 ./build/debug/find-paths                               # one program per file in apps/
 ```
 
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the course's `environment.yml`), and its output `_book/` is committed and served by the site.
+The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the `m1ai` env), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

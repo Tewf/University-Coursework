@@ -59,11 +59,13 @@ here: OPL models solved with CPLEX, Choco models solved with pychoco.
 ## Setting up
 
 OPL/CPLEX runs on Caseine's own grader; nothing needs installing locally to
-submit a model. The Choco half is one conda environment, declared once in
-[environment.yml](environment.yml):
+submit a model. The Choco half runs in `operations_research`, kept apart from `m1ai` because
+its HiGHS library clashes with Intro to AI's OR-Tools. It is declared in
+[`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
+the same on every machine:
 
 ```bash
-conda env create -f environment.yml
+../../environment/install-environments.sh operations_research   # once per machine
 conda activate operations_research
 ```
 
@@ -84,7 +86,6 @@ activity) sit in a `handout/` at this level, withheld the same way.
 
 ```
 OperationsResearch/
-|-- environment.yml               <- the one conda environment
 |-- handout/                      <- the course handouts: OPL tutorials, pychoco cheat sheet
 |-- OPL/
 |   |-- opl_data.py opl_sensitivity.py   <- helpers the books' PuLP twins import

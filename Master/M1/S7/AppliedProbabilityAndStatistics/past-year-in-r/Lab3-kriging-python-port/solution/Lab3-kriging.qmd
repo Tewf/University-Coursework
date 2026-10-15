@@ -1,6 +1,6 @@
 ---
 title: "Lab 3: simulating a Gaussian vector, forecasting by kriging"
-jupyter: m1ai-applied-stats
+jupyter: m1ai
 format: ipynb
 ---
 

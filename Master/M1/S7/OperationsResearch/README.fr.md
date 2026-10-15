@@ -60,11 +60,15 @@ résolus par pychoco.
 ## Mise en place
 
 OPL/CPLEX tourne sur le correcteur de Caseine ; rien n'est à installer en
-local pour soumettre un modèle. La moitié Choco tient dans un environnement
-conda, déclaré une fois dans [environment.yml](environment.yml) :
+local pour soumettre un modèle. La moitié Choco
+tourne dans `operations_research`, tenu à part de `m1ai` parce que sa
+bibliothèque HiGHS entre en conflit avec l'OR-Tools d'Intro to AI. Il est
+déclaré dans
+[`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
+verrous, à l'identique sur chaque machine :
 
 ```bash
-conda env create -f environment.yml
+../../environment/install-environments.sh operations_research   # une fois par machine
 conda activate operations_research
 ```
 
@@ -86,7 +90,6 @@ part — un README dit ce qui est demandé, avec mes mots. Les supports du cours
 
 ```
 OperationsResearch/
-|-- environment.yml               <- l'unique environnement conda
 |-- handout/                      <- les supports du cours : tutoriels OPL, aide-mémoire pychoco
 |-- OPL/
 |   |-- opl_data.py opl_sensitivity.py   <- aides importées par les jumeaux PuLP des livres

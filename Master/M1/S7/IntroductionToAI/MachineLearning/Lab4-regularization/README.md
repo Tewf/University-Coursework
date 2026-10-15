@@ -20,7 +20,7 @@ The subject notebook and `as-downloaded.zip`, the staff's archive: the subject a
 ## Running it
 
 ```bash
-conda activate m1ai-intro-ai        # declared in ../../environment.yml
+conda activate m1ai        # built by ../../../../environment/install-environments.sh
 cd solution && jupyter nbconvert --to notebook --execute --inplace Lab4-regularization.ipynb && cd ..
 cd solution-explained && quarto render                                                 # the book, in _book/
 ```

@@ -23,13 +23,14 @@ Each subject came first as a PDF and then as a notebook to complete; both are in
 
 ## Setting up
 
-One conda environment, declared in [environment.yml](environment.yml), which is
-also the Jupyter kernel every notebook and book names:
+The labs run in `m1ai`, the M1 environment, which is also the Jupyter kernel
+every notebook and book names. It is declared in
+[`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
+the same on every machine:
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-applied-stats
-python -m ipykernel install --user --name m1ai-applied-stats
+../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 ```
 
 The hand-in is the staff's notebook, completed and executed in place; Quarto renders the explained book:
@@ -49,7 +50,6 @@ else: a README saying what it asks, in my words, the hand-in and the book.
 
 ```
 AppliedProbabilityAndStatistics/
-|-- environment.yml              <- the one conda environment, also the kernel
 |-- past-year-in-r/              <- the 2025 edition, in R Markdown: kept as reference, not maintained
 |-- Lab0-first-steps-in-python/
 |   |-- handout/                 <- the PDF subject and data.zip

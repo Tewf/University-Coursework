@@ -29,7 +29,7 @@ than in `handout/`, since the code loads them directly by that path.
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
 ```

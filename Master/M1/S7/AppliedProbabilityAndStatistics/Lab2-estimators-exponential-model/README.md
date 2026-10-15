@@ -18,7 +18,7 @@ The subject and a table of the staff's R to Python commands, in `handout/`. No d
 ## Running it
 
 ```bash
-conda activate m1ai-applied-stats
+conda activate m1ai
 cd solution-explained && quarto render
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP2.ipynb && cd ..   # the hand-in, executed
 ```

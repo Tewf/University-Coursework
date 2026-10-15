@@ -31,14 +31,13 @@ folder's README names its authors.
 
 ## Runtimes
 
-Each course folder declares its own dependencies. The Programming course uses a
-conda environment for Python and `apt` for the C++ libraries; see
-[S7/Programming/README.md](S7/Programming/README.md). Introduction to AI and
-Applied Probability and Statistics each declare a conda environment of their
-own (`m1ai-intro-ai`, `m1ai-applied-stats`); Algorithmic Problem Solving needs
-only `gcc` and `make`. Data Acquisition, Processing and Mining for AI runs in
-`datacq`, an environment the staff ship rather than one written here, so its
-`environment.yml` stays in that course's `handout/` with the rest of their
-material. Logic declares nothing at course level: each of its labs builds its
-own `.venv` from the staff's script.
+Two conda environments run all of M1's Python, declared and locked once in
+[environment/](environment/README.md): `m1ai` for every course but one, and
+`operations_research`, kept apart because two of its solver libraries clash with
+one of Intro to AI's. `environment/install-environments.sh` builds both, from
+locks, identically on the laptop and the Ensimag lab machines. `m1ai` keeps the
+Data Acquisition staff's version pins and answers to their kernel name, `datacq`.
+The C++ side takes Boost and Google Test from `apt`; see
+[S7/Programming/README.md](S7/Programming/README.md). Algorithmic Problem Solving
+needs only `gcc` and `make` beyond that.
 

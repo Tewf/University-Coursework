@@ -22,7 +22,7 @@ The subject notebook and `as-downloaded.zip`, the staff's archive: the subject a
 ## Running it
 
 ```bash
-conda activate m1ai-intro-ai        # declared in ../../environment.yml
+conda activate m1ai        # built by ../../../../environment/install-environments.sh
 (cd solution && jupyter lab Lab7-recurrent-networks.ipynb)   # about 10 min on a CPU
 (cd solution-explained && quarto render)                     # the book, in _book/, from the stored outputs
 ```

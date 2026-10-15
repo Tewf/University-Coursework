@@ -57,16 +57,17 @@ on pointers and references.
 
 ## Setting up
 
-The Python side is one conda environment, declared once in
-[environment.yml](environment.yml):
+The Python side runs in `m1ai`, the M1 environment, declared in
+[`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
+the same on every machine:
 
 ```bash
-conda env create -f environment.yml
-conda activate m1ai-programming
+../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 ```
 
 That environment also registers itself as the Jupyter kernel
-*Python 3.11 (m1ai-programming)*, which is what TP1 question 7 asks for.
+*Python (m1ai)*, which is what TP1 question 7 asks for.
 
 The C++ side takes its libraries from `apt`, so CMake's `find_package()` finds
 them in `/usr` like any system library:
@@ -110,7 +111,6 @@ their tests.
 
 ```
 Programming/
-|-- environment.yml          <- the one conda environment, for every Python TP
 |-- Python/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- the subject PDF beside its .txt extraction

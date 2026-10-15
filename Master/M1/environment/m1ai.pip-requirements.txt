@@ -1,0 +1,10 @@
+# m1ai, the packages pip installed, locked 2026-10-15 from m1ai.yml.
+dokusan==0.1.0
+immutabledict==4.3.1
+mlxtend==0.23.4
+ortools==9.15.6755
+protobuf==6.33.6
+pyarrow==25.0.0
+pydatalog==0.22.4
+ucimlrepo==0.0.7
+z3-solver==5.3.0.0
