@@ -18,13 +18,6 @@ random draw now takes the `SEED` shared by all the Machine Learning labs
 cross-validation and the chosen C, and every answer was rewritten from the new
 run. Ran end to end in 12 s, twice, with identical output.
 
-`handout/Lab4-regularization-solution.ipynb` answers the same questions in the
-staff's idiom, carrying their authoring markers — `#!remove_last!` where the
-subject's line held a partial statement, `#*!! correction !!*` where it held none
-— and keeping the subject's own spellings, so the subject could be regenerated
-from it. **It is written here, not distributed by the teaching team**, which
-shipped this lab without one.
-
 The root notebook is the same analysis rewritten to this repo's conventions:
 correlating a matrix against the target, sweeping a decision threshold, scoring a
 model in cross-validation and ranking coefficients are each a named function with
