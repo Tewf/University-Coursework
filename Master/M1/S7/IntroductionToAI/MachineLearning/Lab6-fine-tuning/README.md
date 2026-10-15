@@ -6,7 +6,8 @@ images, by training a classifier-and-regressor head on top of its features.
 ## State
 
 Not started. Everything it needs is now here: the two modules arrived in a
-second archive on 2026-10-15, and the data is fetched into `data/` below. All
+second archive on 2026-10-15, and the data is fetched and unpacked into
+`data/` below. All
 five questions are pending, and so are the blanks in both modules.
 
 ## What the handout provides
@@ -24,11 +25,23 @@ already here and was left packed).
 ## The data is not tracked
 
 The notebook loads `train_data.pt` and `validation_data.pt` from a `data/`
-folder beside wherever it runs. They come from the staff's FileSender link in
-`handout/readme.md`: one `Archive.zip` of about 1.3 GB that unpacks to about
-5.5 GB. A copy fetched on 2026-10-15 sits in this folder's `data/`.
-FileSender links expire, so keep that copy. `data/` and the `runs/` traces
+folder beside wherever it runs; the archive also carries a `test_data.pt` the
+subject never opens. All three come from the staff's FileSender link in
+`handout/readme.md`: one `Archive.zip` of 1.8 GB that unpacks to 6.9 GB
+(3.4 GB of training, 1.75 GB each of validation and test). The archive and its
+unpacked files, fetched on 2026-10-15, sit in this folder's `data/`.
+FileSender links expire, so keep the archive. `data/` and the `runs/` traces
 TensorBoard writes are both ignored by the repository `.gitignore`.
+
+Each file is a pickled `TensorDataset`. Since PyTorch 2.6 a bare `torch.load`
+refuses anything but plain tensors, so the subject's two loading lines fail as
+written. Their pickles reference only torch's own classes (checked with
+`pickletools`, without loading them), so allowing that one class is safe:
+
+```python
+from torch.utils.data import TensorDataset
+torch.serialization.add_safe_globals([TensorDataset])
+```
 
 ## Running it
 

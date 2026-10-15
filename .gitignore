@@ -91,7 +91,7 @@ Master/M1/S7/Programming/Python/TP2-image-processing/solution/output/
 # The datasets ML Lab 5 downloads into solution/data/ (about 420 MB); the notebook downloads them again.
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
 !Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/hitters.csv
-# The VOC tensors ML Lab 6 trains on (about 5.5 GB, fetched from the link in its handout/readme.md),
+# The VOC tensors ML Lab 6 trains on (6.9 GB unpacked, fetched from the link in its handout/readme.md),
 # and the TensorBoard traces its training writes into runs/ beside wherever it runs.
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab6-fine-tuning/**/data
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab6-fine-tuning/**/runs
