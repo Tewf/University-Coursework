@@ -14,9 +14,10 @@ The `solution/output/` folder the demo writes is generated and git-ignored.
 
 ## What the handout provides
 
-Unpacked and set up in place, so this folder reads as a working project
-rather than an archive next to a drop zone. The archive itself stays for
-reference; the `provided-files/` wrapper it unpacked into does not.
+`sample_images.zip`, unpacked into `solution/sample_images/` so that the
+demo and the book find the pictures beside the code. The archive itself stays
+beside this README for reference; the `provided-files/` wrapper it unpacked
+into does not.
 
 From `sample_images.zip`:
 
@@ -57,7 +58,7 @@ cd solution
 python -m pytest -q
 python demo.py
 cd ../solution-explained
-quarto render   # kernel "Python (m1ai-programming)"; the output _book/ is not committed
+quarto render   # kernel "Python (m1ai-programming)"; the output _book/ is committed and served by the site
 ```
 
 ## Where the explanation lives

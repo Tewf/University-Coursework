@@ -79,7 +79,8 @@ Le `solution/` de chaque TP C++ part du même modèle, `C++/template/` (`cpp`,
 ou `cpp-python` pour le TP8, dont pybind11 vient de l'environnement conda) :
 la bibliothèque dans `src/`, les en-têtes dans `include/`, un programme par
 fichier dans `apps/`, les tests dans `tests/`, et les fichiers fournis par le
-sujet déplacés dans ces dossiers, le README de chaque TP disant lequel est allé où.
+sujet, s'il y en a, déplacés dans ces dossiers, `solution/from-provided-files.md`
+disant lequel est allé où.
 
 ```bash
 cd solution
@@ -96,11 +97,16 @@ C'est l'exercice, pas une installation cassée.
 
 ## Structure du dossier
 
-Chaque TP a la même forme : le sujet dans `handout/`, l'archive du sujet à côté
-de son déballage intact dans `provided-files/`, le livre expliqué dans `solution-explained/`, qui montre et exécute le code de `solution/` question par question, et
-le travail dans `solution/`, un projet sur le modèle dans lequel les fichiers
-fournis ont été copiés. Le README de chaque TP liste ce qui est sorti de
-l'archive et où c'est allé.
+Chaque TP a le sujet dans `handout/`, le travail dans `solution/`, et le livre
+expliqué dans `solution-explained/`, qui montre et exécute le code de
+`solution/` question par question. Ce qui accompagnait le sujet varie, et le
+README de chaque TP dit où c'est allé : les TP1, TP2 et TP8 de C++ gardent
+l'archive à côté de son déballage intact dans `provided-files/`, et leur
+`solution/from-provided-files.md` dit où chaque fichier a été copié ; les TP1 et
+TP2 de Python gardent l'archive (`provided-files.zip`, `sample_images.zip`) à
+côté du README, déballée dans `solution/` ; les autres TP n'avaient que le sujet.
+Un `solution/` C++ est un projet CMake sur le modèle ; un `solution/` Python, des
+modules et leurs tests.
 
 ```
 Programming/
@@ -109,10 +115,14 @@ Programming/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- le sujet en PDF, à côté de son extraction .txt
 |   |   |-- README.md        <- ce qu'il demande, ce qu'il fournit, comment le lancer
-|   |   |-- meteo.py         <- le code fourni, installé à sa place
+|   |   |-- provided-files.zip   <- le meteo.py du sujet, tel que téléchargé
+|   |   |-- solution/        <- le travail : venv-and-pip/ (meteo.py complété), WeatherMapApp/
+|   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
+|   |-- cmake-template/      <- le squelette CMake du cours tel que fourni, à côté de son zip
 |   |-- template/            <- les deux modèles dont part chaque solution C++
+|   |-- notebook-helpers.hpp <- ce dont chaque livre C++ a besoin du noyau xeus-cpp
 |   |-- reference/           <- la note du cours sur les pointeurs et références
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- le sujet

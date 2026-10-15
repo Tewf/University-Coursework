@@ -16,11 +16,11 @@ course environment.
 
 ## What the handout provides
 
-`meteo.py`, unpacked from `provided-files.zip` and set up in place so this
-folder reads as a working project rather than an archive beside a drop zone.
+`provided-files.zip`, which holds one file, `meteo.py`. It was unpacked into
+the first exercise's project, as `solution/venv-and-pip/meteo.py`, and
 `plot_temperature` is implemented into it, which makes it derived work; the
-archive stays for reference, the `provided-files/` wrapper it unpacked into
-does not.
+archive stays beside this README for reference, the `provided-files/` wrapper
+it unpacked into does not.
 
 ## Layout
 

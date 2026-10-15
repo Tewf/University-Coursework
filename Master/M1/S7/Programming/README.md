@@ -78,8 +78,9 @@ sudo apt install libboost-all-dev libgtest-dev
 Every C++ TP's `solution/` starts from the same template, `C++/template/`
 (`cpp`, or `cpp-python` for TP8, whose pybind11 comes from the conda
 environment): library in `src/`, headers in `include/`, one program per file
-in `apps/`, tests in `tests/`, and the handout's provided files moved into
-those folders, each TP README saying which went where.
+in `apps/`, tests in `tests/`, and the handout's provided files, when there
+are any, moved into those folders, `solution/from-provided-files.md` saying
+which went where.
 
 ```bash
 cd solution
@@ -96,12 +97,16 @@ setup.
 
 ## Folder Structure
 
-Every practical has the same shape: the subject in `handout/`, the handout's
-archive beside its pristine unpacking in `provided-files/`, the work in
-`solution/`, a project on the template into which the provided files were
-copied, and the explained book in `solution-explained/`, which shows and
-runs the code of `solution/` question by question. The README of each TP lists
-what came out of the archive and where it went.
+Every practical has the subject in `handout/`, the work in `solution/`, and the
+explained book in `solution-explained/`, which shows and runs the code of
+`solution/` question by question. What the handout came with varies, and each
+TP README says where it went: C++ TP1, TP2 and TP8 keep the archive beside its
+untouched unpacking in `provided-files/`, and their `solution/from-provided-files.md`
+says where each file was copied; Python TP1 and TP2 keep the archive
+(`provided-files.zip`, `sample_images.zip`) beside the README, unpacked into
+`solution/`; the other practicals came with the subject alone. A C++ `solution/`
+is a CMake project on the template; a Python `solution/` is plain modules and
+their tests.
 
 ```
 Programming/
@@ -110,10 +115,14 @@ Programming/
 |   |-- TP1-environments/
 |   |   |-- handout/         <- the subject PDF beside its .txt extraction
 |   |   |-- README.md        <- what it asks, what it provides, how to run it
-|   |   |-- meteo.py         <- the provided code, set up in place
+|   |   |-- provided-files.zip   <- the handout's meteo.py, as downloaded
+|   |   |-- solution/        <- the work: venv-and-pip/ (meteo.py completed), WeatherMapApp/
+|   |   |-- solution-explained/  <- the Quarto book that walks through it
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
+|   |-- cmake-template/      <- the course's CMake skeleton as handed out, beside its zip
 |   |-- template/            <- the two templates every C++ solution starts from
+|   |-- notebook-helpers.hpp <- what each C++ book needs from the xeus-cpp kernel
 |   |-- reference/           <- the course note on pointers and references
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- the subject
