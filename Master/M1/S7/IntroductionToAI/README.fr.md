@@ -31,12 +31,12 @@ Trois choses à savoir avant d'en ouvrir un :
   alors que l'archive livre `Hitters.csv` à sa racine. La copie ici est placée
   là où la cellule 4 la cherche. Le même notebook télécharge FashionMNIST et
   CIFAR10 dans `data/`, d'où l'exclusion de ce dossier entier par `.publishignore`.
-- **Le TP 6 ne peut pas s'exécuter tel que livré.** Son notebook importe
-  `model.py` et `utils.py` et charge `data/*.pt`, dont aucun n'a jamais été
-  distribué avec lui. Le dossier contient le sujet et rien d'autre tant qu'ils
-  ne sont pas apparus.
+- **Le TP 6 est arrivé en deux fois.** Le premier envoi ne contenait que le
+  notebook, qui importe `model.py` et `utils.py` et charge `data/*.pt` ; les
+  modules sont arrivés ensuite et sont dans `handout/`, et les tenseurs VOC
+  (8,2 Go, ignorés par git) dans le `data/` du TP. Le TP n'est pas commencé.
 - **`familyTree.py` est une amorce à laquelle on ajoute des prédicats**
-  (questions 8 à 11). La copie intacte reste telle que fournie ; le travail va
+  (questions 8 à 11). La copie intacte reste telle que fournie, dans `handout/` et dans `solution/` ; le travail va
   dans un module à part qui l'importe, pour ne jamais versionner le fichier de
   l'enseignant comme s'il était le mien.
 
@@ -50,57 +50,68 @@ conda env create -f environment.yml
 conda activate m1ai-intro-ai
 ```
 
-On commence un TP en copiant son sujet hors de `handout/` sous le suffixe
-`-solved`, et en ouvrant la copie :
+Le notebook complété de chaque TP d'apprentissage automatique se trouve dans son
+dossier `solution/`, à côté des données et utilitaires de l'équipe qu'il lit, et
+s'exécute depuis là :
 
 ```bash
-cd MachineLearning/Lab2-supervised-ml
-cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
-jupyter lab Lab2-supervised-ml-solved.ipynb
+cd MachineLearning/Lab2-supervised-ml/solution
+jupyter lab Lab2-supervised-ml.ipynb
 ```
 
-Cette copie est le fichier versionné, et le suffixe est ce qui la distingue du
-sujet dont elle est partie. Celui de `handout/` ne change jamais.
+L'explication de chaque TP est un livre Quarto dans `solution-explained/`, à
+rendre depuis ce dossier :
+
+```bash
+cd MachineLearning/Lab2-supervised-ml/solution-explained
+quarto render
+```
+
+Le sujet dans `handout/` appartient à l'équipe et reste tel qu'il a été donné.
 
 ## Structure du dossier
 
 Chaque TP garde ce que l'équipe a distribué dans `handout/` : sujet, correction
 officielle quand elle existe, une extraction `.txt` de tout PDF pour qu'il soit
-greppable, et les jeux de données et figures que lit le notebook. Tout ce qui est
-fourni vit là, donc une seule règle `.publishignore` couvre un TP, et le notebook
-résolu lit `handout/<fichier>`. Les TP encore à faire gardent leurs fichiers
-fournis à la racine, là où le sujet les attend ; ils y entrent au moment où le TP
-est traité.
+greppable, et les jeux de données et figures que lit le notebook. Le travail
+complété se trouve dans `solution/` : le sujet complété sous son propre nom,
+exécuté depuis là, avec `seed.py` et les données de l'équipe qu'il lit.
+`solution-explained/` contient le livre Quarto qui l'explique. Un TP pas encore
+commencé ne garde que son sujet dans `handout/`.
 
 Ce qu'un dossier montre alors sur GitHub est mon travail et rien d'autre : un
-README qui dit, avec mes mots, ce qui est demandé, le notebook `-solved` dès
-qu'il existe, et un `departures-from-the-handout.local.md` qui consigne ce qui
-l'écarte de ce que l'équipe a donné — retenu comme tout `.local.md`.
+README qui dit, avec mes mots, ce qui est demandé, le notebook complété de
+`solution/`, et son livre `solution-explained/`.
 
 ```
 IntroductionToAI/
 |-- environment.yml              <- l'unique environnement conda
 |-- MachineLearning/
+|   |-- seed.py                  <- copie maîtresse ; chaque solution/ en a une
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- sujet, correction officielle
-|   |   |-- Lab1-...-solved.ipynb            <- mes réponses, sorties comprises
-|   |   |-- departures-from-the-handout.local.md
+|   |   |-- solution/            <- mon notebook, exécuté ; seed.py + données de l'équipe
+|   |   |-- solution-explained/  <- livre Quarto, rendu dans _book/
 |   |   |-- README.md            <- la demande avec mes mots
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
 |   |   |                           as-downloaded.zip : tout ce qui est fourni
-|   |   |-- Lab2-...-solved.ipynb
+|   |   |-- solution/
+|   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/
-|   |   |-- handout/             <- sujet, Datalog-Rules.pdf, les deux en .txt aussi
-|   |   |-- familyTree.py test-pyDatalog.py got.csv trains.csv
+|   |   |-- handout/             <- sujet, Datalog-Rules.pdf, les deux en .txt aussi,
+|   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
+|   |   |-- solution/            <- un script par groupe de questions + fichiers de l'équipe
+|   |   |-- solution-explained/  <- livre Quarto, un chapitre par exercice
 |   |-- Lab2-constraint-programming/
 ```
 
 ## Où sont les explications
 
-Pas ici. Les concepts dont chaque TP a besoin — métriques d'évaluation, SVM,
+Pas dans le code. Le livre de chaque TP, dans `solution-explained/`, explique
+ce TP ; les concepts dont chaque TP a besoin — métriques d'évaluation, SVM,
 clustering, régularisation, descente de gradient et rétropropagation, réseaux
 récurrents, logique propositionnelle et du premier ordre, Datalog, propagation
 de contraintes — sont rédigés dans un coffre Obsidian séparé, une note par

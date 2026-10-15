@@ -30,11 +30,12 @@ Three things to know before opening one:
   archive ships `Hitters.csv` at its root. The copy here is placed where cell 4
   looks for it. The same notebook downloads FashionMNIST and CIFAR10 into
   `data/`, which is why that directory is gitignored whole.
-- **Lab 6 cannot run as shipped.** Its notebook imports `model.py` and
-  `utils.py` and loads `data/*.pt`, none of which were ever distributed with
-  it. The folder holds the subject and nothing else until they turn up.
+- **Lab 6 came in two parts.** The first bundle held only the notebook, which
+  imports `model.py` and `utils.py` and loads `data/*.pt`; the helpers came
+  later and sit in `handout/`, and the VOC tensors (8.2 GB, gitignored) in
+  the lab's `data/`. The lab is not started.
 - **`familyTree.py` is a starter you add predicates to** (questions 8 to 11).
-  The pristine copy stays as provided; the work goes in a module of its own
+  The pristine copy stays as provided, in `handout/` and in `solution/`; the work goes in a module of its own
   that imports it, so the staff's file is never committed as if it were mine.
 
 ## Setting up
@@ -47,56 +48,66 @@ conda env create -f environment.yml
 conda activate m1ai-intro-ai
 ```
 
-Start a lab by copying its subject out of `handout/` under the `-solved` suffix,
-and opening the copy:
+The completed notebook of each machine-learning lab sits in its `solution/`
+folder, next to the staff data and helpers it reads, and runs from there:
 
 ```bash
-cd MachineLearning/Lab2-supervised-ml
-cp handout/Lab2-supervised-ml.ipynb Lab2-supervised-ml-solved.ipynb
-jupyter lab Lab2-supervised-ml-solved.ipynb
+cd MachineLearning/Lab2-supervised-ml/solution
+jupyter lab Lab2-supervised-ml.ipynb
 ```
 
-That copy is the file that gets committed, and the suffix is what tells it apart
-from the subject it was filled from. The one in `handout/` never changes.
+Each lab's explanation is a Quarto book in `solution-explained/`, rendered from
+that folder:
+
+```bash
+cd MachineLearning/Lab2-supervised-ml/solution-explained
+quarto render
+```
+
+The subject in `handout/` is the staff's and stays as it was given.
 
 ## Folder Structure
 
 Each lab keeps what the staff handed out in `handout/` — subject, official
 correction when one exists, a `.txt` extraction of any PDF so it greps, and the
-datasets and figures the notebook reads. Everything given lives there, so one
-`.publishignore` rule covers a lab; the solved notebook reads
-`handout/<file>`. The labs still to be done keep their provided files at the lab
-root, where the subject expects them, and they move in as each is taken up.
+datasets and figures the notebook reads. The completed work sits in `solution/`:
+the subject completed under its own name, run from there, with `seed.py` and the
+staff data it reads. `solution-explained/` holds the Quarto book that explains it.
+A lab not yet taken up keeps only its subject in `handout/`.
 
 What a folder shows on GitHub is then my work and nothing else: a README saying
-what it asks in my words, the `-solved` notebook once there is one, and a
-`departures-from-the-handout.local.md` recording how it differs from what the
-staff gave — withheld like every `.local.md`.
+what it asks in my words, the completed `solution/` notebook, and its
+`solution-explained/` book.
 
 ```
 IntroductionToAI/
 |-- environment.yml              <- the one conda environment
 |-- MachineLearning/
+|   |-- seed.py                  <- master copy; each solution/ holds its own
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- subject, official correction
-|   |   |-- Lab1-...-solved.ipynb            <- my answers, committed with output
-|   |   |-- departures-from-the-handout.local.md
+|   |   |-- solution/            <- my notebook, executed; seed.py + staff data
+|   |   |-- solution-explained/  <- Quarto book, rendered in _book/
 |   |   |-- README.md            <- the ask in my words
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
 |   |   |                           as-downloaded.zip: everything given
-|   |   |-- Lab2-...-solved.ipynb
+|   |   |-- solution/
+|   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/
-|   |   |-- handout/             <- subject, Datalog-Rules.pdf, both as .txt too
-|   |   |-- familyTree.py test-pyDatalog.py got.csv trains.csv
+|   |   |-- handout/             <- subject, Datalog-Rules.pdf, both as .txt too,
+|   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
+|   |   |-- solution/            <- one script per group of questions + staff files
+|   |   |-- solution-explained/  <- Quarto book, one chapter per exercise
 |   |-- Lab2-constraint-programming/
 ```
 
 ## Where the explanations live
 
-Not here. The concepts each lab needs — evaluation metrics, SVMs, clustering,
+Not in the code. Each lab's book in `solution-explained/` explains that lab;
+the concepts each lab needs — evaluation metrics, SVMs, clustering,
 regularisation, gradient descent and backpropagation, recurrent networks,
 propositional and first-order logic, Datalog, constraint propagation — are
 written up in a separate Obsidian vault, one note per concept, alongside the
