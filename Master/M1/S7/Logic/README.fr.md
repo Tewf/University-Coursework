@@ -21,7 +21,7 @@ Les séances suivantes s'ajoutent au fur et à mesure.
 ## Mise en place
 
 Le cours tourne dans `m1ai`, l'environnement du M1, dont le noyau Jupyter du même
-nom fait tourner les notebooks et les livres. Il contient ce que liste le
+nom fait tourner les notebooks. Il contient ce que liste le
 `requirements.txt` des enseignants du TP 3, donc leur script `.venv` n'est pas
 nécessaire. Il est déclaré dans
 [`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
@@ -37,15 +37,13 @@ conda activate m1ai
 Chaque TP garde son propre `handout/` : ce que les enseignants ont distribué
 pour ce travail reste à côté du travail. `.publishignore` les retient tous, donc
 ce qu'un dossier montre est mon travail — un README qui dit ce qui est demandé
-avec mes mots, le notebook complété dans `solution/` et son livre expliqué dans
-`solution-explained/`.
+avec mes mots, le notebook complété dans `solution/`.
 
 ```
 Logic/
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- le notebook sujet complété et exécuté, le rendu
-|   |-- solution-explained/    <- le livre Quarto qui l'explique, tâche par tâche
 |   |-- README.md
 ```
 

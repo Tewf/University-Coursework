@@ -4,12 +4,11 @@ A warm-up for people who know R and now work in Python: one random generator pas
 
 ## State
 
-Done: every exercise of the handout, as a package `lab0`, the staff's notebook completed as the hand-in and an explained book. The hand-in notebook is rendered with its outputs. The book renders with every chapter executed. The handout numbers its last section's questions 1 to 5 in the text but 3, 4 and 6 in its table of contents; all five are answered. The recap chapter is generated from `recap.json` and rendered with the book.
+Done: every exercise of the handout, as a package `lab0`, the staff's notebook completed as the hand-in. The hand-in notebook is rendered with its outputs. The handout numbers its last section's questions 1 to 5 in the text but 3, 4 and 6 in its table of contents; all five are answered.
 
 ## Layout
 
 - `solution/` holds the hand-in `TP0.ipynb` (the staff's notebook, every question answered, executed), the package `lab0/` (one module per exercise) and the two datasets, which the code reads.
-- `solution-explained/` holds the Quarto book that solves the lab again, one chapter per exercise, with `recap.json` for the recap chapter.
 
 ## What the handout provides
 
@@ -20,7 +19,6 @@ A twelve-page PDF with an R-to-Python equivalence table, a note on Jupyter and t
 ```bash
 conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP0.ipynb && cd ..   # the hand-in, executed
-cd solution-explained && quarto render                            # the book, in _book/
 ```
 
 ## Where the explanation lives

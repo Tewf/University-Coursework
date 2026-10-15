@@ -16,10 +16,7 @@ TP8's last questions reuse this library: `include/subset.hpp` and
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the one unit `subset.hpp` / `subset.cpp` in `include/` and `src/`, the demo in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -36,8 +33,6 @@ cmake --preset debug && cmake --build --preset debug   # release, asan: same wor
 ctest --preset debug                                   # the 24 tests
 ./build/debug/main                                     # a tour: {0,3}, then every 3-subset of {0..4}
 ```
-
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the `m1ai` env), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

@@ -13,10 +13,7 @@ was still empty: it was rebuilt from TP3's questions as `Vector<T>` rather than 
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), header-only, with one header per topic in `include/`, the demo in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path in `solution/include/` | Holds |
 |---|---|
@@ -36,8 +33,6 @@ cmake --preset debug && cmake --build --preset debug   # release, asan: same wor
 ctest --preset debug                                   # the 26 tests
 ./build/debug/main                                     # every question once
 ```
-
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the `m1ai` env), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

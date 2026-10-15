@@ -14,10 +14,7 @@ decided.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp-python`), with the library in `include/` and `src/`, one binding file per module in `bindings/`, the provided demo in `apps/`, Google Test in `tests/*.cpp` and pytest in `tests/*.py`. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
-- `solution-explained/` holds the Quarto book, [`solution-explained/`](solution-explained/), a lesson per question that states what is asked, lays out the plan, explains each step with its keywords, and shows the binding code of `solution/` and runs the modules from Python, building both presets at the top.
 
 | Path | Holds |
 |---|---|
@@ -47,8 +44,6 @@ cmake --preset python && cmake --build --preset python
 PYTHONPATH=build/python python -m pytest tests -q      # the Python side of all three modules
 cd build/python && python -c 'import my_math; print(my_math.gcd(12, 18))'
 ```
-
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

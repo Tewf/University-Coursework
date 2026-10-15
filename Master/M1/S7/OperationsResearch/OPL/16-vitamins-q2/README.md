@@ -18,8 +18,6 @@ Done. Tablet prices of 3 € per unit of A and 8 € per unit of C bring 179 €
 
 This is a Caseine VPL exercise; no `configExe` was distributed with it. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
 
-To check the model without CPLEX, `solution-explained/check_vitamins2.py` builds the same program in PuLP and solves it with HiGHS: `python solution-explained/check_vitamins2.py` in the `operations_research` conda env (`../../environment.yml`).
-
 ## Where the explanation lives
 
 Not here: the concept notes for Operations Research live in the Notes vault, under `S7/Operations Research/`.

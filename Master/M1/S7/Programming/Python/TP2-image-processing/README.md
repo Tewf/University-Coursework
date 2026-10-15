@@ -6,16 +6,14 @@ Images as Numpy arrays: loading, greyscale, padding, convolution, blurring and e
 
 All eight questions are answered and run on the ten sample images. The code is
 in `solution/` (library, demo and 36 passing tests, the convolution
-cross-checked against `scipy.signal.convolve2d`); `solution-explained/` holds
-the explained Quarto book, a lesson per question: what is asked, the plan, each step with its keywords, the code from the solution shown and run. The written answer to question 4 is
-its own section there.
+cross-checked against `scipy.signal.convolve2d`).
 
 The `solution/output/` folder the demo writes is generated and git-ignored.
 
 ## What the handout provides
 
 `provided-files/sample_images/`, unpacked and untouched; `solution/sample_images`
-links to it, so that the demo and the book find the pictures beside the code.
+links to it, so that the demo finds the pictures beside the code.
 
 From `sample_images/`:
 
@@ -33,8 +31,7 @@ From `sample_images/`:
 
 ## Layout
 
-`solution/` holds what the handout asks for; `solution-explained/` holds the
-explained Quarto book, one section per question, which imports `solution/` and shows its code.
+`solution/` holds what the handout asks for.
 
 | File | Role |
 |------|------|
@@ -42,7 +39,6 @@ explained Quarto book, one section per question, which imports `solution/` and s
 | [`solution/filters.py`](solution/filters.py) | Greyscale, padding, convolution, box and Gaussian blur, Sobel edges (3, 5 to 8) |
 | [`solution/demo.py`](solution/demo.py) | Runs every filter over a folder of images |
 | `solution/test_*.py` | The checks, including the scipy cross-check of the convolution |
-| [`solution-explained/`](solution-explained/) | A lesson per question: what is asked, the plan, each step with its keywords, the code from the solution shown and run; includes the written answer to question 4 |
 | `solution/sample_images/`, `provided-files/sample_images/` | The handout's pictures |
 
 The library functions take paths as arguments and never name a folder; only
@@ -55,8 +51,6 @@ conda activate m1ai
 cd solution
 python -m pytest -q
 python demo.py
-cd ../solution-explained
-quarto render   # kernel "Python (m1ai)"; the output _book/ is committed and served by the site
 ```
 
 ## Where the explanation lives

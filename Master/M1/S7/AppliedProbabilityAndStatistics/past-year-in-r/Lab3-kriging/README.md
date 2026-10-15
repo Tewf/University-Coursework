@@ -13,10 +13,7 @@ campus forecast, 37.25 °C).
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: the R Markdown subject completed in place, the five preliminary questions answered in prose at its top, and the three `.Rdata` files beside it, where the code loads them.
-- `solution-explained/` holds the step-by-step notebook, [`Lab3-kriging-explained.ipynb`](solution-explained/Lab3-kriging-explained.ipynb): per question, what was asked, what was done and why, the chunk or the derivation shown from the `.Rmd`, its run in the R kernel, and the check the record made beside it (the eigen square root's rounding gap, a regression on the draws for the conditional law, the closed-form C₀, the official log-likelihood run on the same grid).
 
 ## What the handout provides
 
@@ -33,8 +30,6 @@ conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab3-kriging.Rmd")'
 ```
-
-The notebook runs the same chunks: open it with the course's R kernel, or execute it with `jupyter nbconvert --to notebook --execute --inplace Lab3-kriging-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 

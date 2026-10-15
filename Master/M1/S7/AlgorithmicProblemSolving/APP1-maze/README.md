@@ -20,10 +20,7 @@ maze from the same seed and print the same numbers.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds the deliverable: `report/`, `animation/`, and `implementation/`, the program three times over with its tests and benchmark.
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): one section per problem, what was asked, what was done and why, the generator and both solvers shown from `implementation/python/` and run, the mazes drawn inline, then the tests, the benchmark, and the check that the C, C++ and Python versions write the same SVG.
 
 ## What the handout provides
 
@@ -40,8 +37,6 @@ cd solution/implementation/c && make     # or cpp/ the same way; python/ needs n
 ./benchmark 200           # the report's measurements
 make test                 # 1121 assertions
 ```
-
-The book imports the Python version and builds the C and C++ ones: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 The provided C skeleton is not built. It is kept in `handout/` as it was
 downloaded; the course [README](../README.md) says what keeps a first build of

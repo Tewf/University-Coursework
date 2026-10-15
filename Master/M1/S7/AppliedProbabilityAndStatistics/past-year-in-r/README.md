@@ -3,9 +3,7 @@
 The 2025 edition of the course, in R, kept as a reference after the 2026 switch
 to Python. Four labs, each as it was: `handout/` (the `.Rmd` or PDF subject, the
 official `Lab-Solutions.r` for Lab 3), `README.md`, `solution/` (the completed
-`.Rmd` and its knit), `solution-explained/` (the explained notebook on the `ir`
-kernel, with its `recap.json`), and `notebook-helpers.R`, which those notebooks
-source. Nothing here is maintained; the current labs are one level up. `Lab3-kriging-python-port/` is the one Python folder here: last year's Lab 3 redone in Python while this year's subject was not out.
+`.Rmd` and its knit). Nothing here is maintained; the current labs are one level up. `Lab3-kriging-python-port/` is the one Python folder here: last year's Lab 3 redone in Python while this year's subject was not out.
 
 | 2025 | 2026 |
 |---|---|

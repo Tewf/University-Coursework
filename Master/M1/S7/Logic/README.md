@@ -20,7 +20,7 @@ Later sessions are added as they are taught.
 ## Setting up
 
 The course runs in `m1ai`, the M1 environment, whose Jupyter kernel of the same
-name the notebooks and books run on. It holds what Lab 3's staff
+name the notebooks run on. It holds what Lab 3's staff
 `requirements.txt` lists, so the staff's `.venv` script is not needed. It is
 declared in
 [`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
@@ -36,14 +36,13 @@ conda activate m1ai
 Each lab keeps its own `handout/`: whatever the staff shipped for that piece of
 work sits beside the work itself. `.publishignore` withholds all of them, so what
 a folder shows is my work — a README saying what it asks in my own words, the
-completed notebook in `solution/`, and its explained book in `solution-explained/`.
+completed notebook in `solution/`.
 
 ```
 Logic/
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- the subject notebook completed and executed, the hand-in
-|   |-- solution-explained/    <- the Quarto book that explains it, task by task
 |   |-- README.md
 ```
 

@@ -66,12 +66,11 @@ python Setup/handout/verify_setup.py   # prints SETUP OK when every import resol
 
 Every unit keeps its own `handout/`: whatever the staff shipped for that piece
 of work sits beside the work itself, rather than in one pile at the course root.
-Each practical then has two answers: `solution/`, the staff's notebook completed
+Each practical then has one answer: `solution/`, the staff's notebook completed
 under its own name, which runs from that folder with the data, fixtures or
-template it needs copied in, and `solution-explained/`, a Quarto book that
-explains it question by question. `.publishignore` withholds every `handout/`
+template it needs copied in. `.publishignore` withholds every `handout/`
 and the staff's data and fixtures, so what a folder shows is my work: a README
-saying what it asks in my own words, the completed notebook and the book.
+saying what it asks in my own words, the completed notebook.
 
 ```
 DataAcquisitionProcessingAndMiningForAI/
@@ -80,7 +79,6 @@ DataAcquisitionProcessingAndMiningForAI/
 |-- Lab1-pandas-taxi-data/     (Lab2 to Lab5 alike; what their solution/ adds is below)
 |   |-- handout/               <- the subject notebook lab1.ipynb, the bundle as downloaded
 |   |-- solution/              <- lab1.ipynb completed and executed, data/raw/ it reads
-|   |-- solution-explained/    <- the Quarto book, one chapter per exercise, rendered in _book/
 |   |-- README.md
 |-- Lab3-web-api-open-library/
 |   |-- solution/              <- lab3.ipynb, fixtures/ (recorded responses for offline runs)
@@ -94,12 +92,10 @@ DataAcquisitionProcessingAndMiningForAI/
 
 ## Where the explanations live
 
-Each practical's `solution-explained/` book explains it in place, for a reader
-who has nothing else open. The concepts behind them, Parquet and columnar
+The concepts behind the practicals, Parquet and columnar
 storage, API pagination and rate limits, tidy data, the cleaning decisions worth
-recording, association rules and clustering, are also notes in a separate
-Obsidian vault, beside the slides they come from; each book names the notes it
-leans on and ends with a recap copied from them.
+recording, association rules and clustering, are notes in a separate
+Obsidian vault, beside the slides they come from.
 
 ## Source material
 

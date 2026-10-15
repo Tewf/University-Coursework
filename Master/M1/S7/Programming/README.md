@@ -98,9 +98,7 @@ setup.
 
 ## Folder Structure
 
-Every practical has the subject in `handout/`, the work in `solution/`, and the
-explained book in `solution-explained/`, which shows and runs the code of
-`solution/` question by question. What the handout came with varies, and each
+Every practical has the subject in `handout/`, the work in `solution/`. What the handout came with varies, and each
 TP README says where it went: C++ TP1, TP2 and TP8 keep the unpacked staff code
 in `provided-files/`, and their `solution/from-provided-files.md` says where each
 file went; Python TP1 and TP2 keep theirs in `provided-files/` beside the README,
@@ -117,18 +115,15 @@ Programming/
 |   |   |-- README.md        <- what it asks, what it provides, how to run it
 |   |   |-- provided-files/      <- the handout's meteo.py, untouched
 |   |   |-- solution/        <- the work: venv-and-pip/ (meteo.py completed), WeatherMapApp/
-|   |   |-- solution-explained/  <- the Quarto book that walks through it
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
 |   |-- cmake-template/      <- the course's CMake skeleton as handed out, unpacked
 |   |-- template/            <- the two templates every C++ solution starts from
-|   |-- notebook-helpers.hpp <- what each C++ book needs from the xeus-cpp kernel
 |   |-- reference/           <- the course note on pointers and references
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- the subject
 |   |   |-- provided-files/  <- the handout's code, untouched, unpacked
 |   |   |-- solution/        <- the work, on the template
-|   |   |-- solution-explained/  <- the Quarto book that walks through it
 |   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- the project, and the TSPLIB instances
 ```

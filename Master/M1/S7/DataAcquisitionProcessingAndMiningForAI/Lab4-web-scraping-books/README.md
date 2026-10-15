@@ -7,7 +7,7 @@ books.toscrape.com, a bookshop built to be scraped.
 ## State
 
 Done: all eight exercises, the optional fifth, sixth and eighth included, in the
-hand-in `solution/lab4.ipynb`, and an explained Quarto book of eight chapters.
+hand-in `solution/lab4.ipynb`.
 The notebook was first run against the live site (2026-10-03), then re-executed
 with `OFFLINE=1` from the staff's recorded responses, which give the same
 numbers: three listing pages, 60 books at 12.84 to 57.31 £ with a flat rating
@@ -23,8 +23,6 @@ left.
   `fixtures/`, the recorded HTTP responses it replays. When run, it writes
   `cache/` (pages already fetched, git-ignored) and `data/` (`books.parquet`,
   `books.csv`, `details.parquet`, `acquisition_log.json`).
-- `solution-explained/` holds the Quarto book: eight chapters following the
-  exercises, plus `recap.json`.
 
 ## What the handout provides
 
@@ -37,7 +35,6 @@ fifteen recorded responses (raw bytes, so the encoding bug reproduces), which
 ```bash
 conda activate m1ai                       # stands in for the course's datacq env, kernel name included
 cd solution && OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace lab4.ipynb && cd ..   # replayed, seconds
-cd solution-explained && quarto render    # the book, in _book/; reads solution/data/
 ```
 
 Without `OFFLINE=1` the notebook fetches the same pages from the live site, one
@@ -45,10 +42,10 @@ second apart, unless they are already in `cache/`.
 
 ## Where the explanation lives
 
-The book explains each step in place. The concepts it needs (reading and
+The concepts the lab needs (reading and
 respecting `robots.txt`, encodings and how to fix a wrong one, HTML parsing with
 CSS selectors, values kept in attributes, pagination, joining detail pages to a
-listing, Parquet against CSV) are also notes in the Notes vault, under
+listing, Parquet against CSV) are notes in the Notes vault, under
 `S7/Data Acquisition, Processing and Mining for AI/Scraping, Ethics and Storage/`,
 with the lab's own note in `Labs/Lab 4 - Scraping a Site.md`.
 

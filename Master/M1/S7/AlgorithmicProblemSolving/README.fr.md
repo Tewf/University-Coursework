@@ -65,7 +65,6 @@ AlgorithmicProblemSolving/
 |   |   |-- report/            <- le livrable, un dossier LaTeX par section
 |   |   |-- implementation/    <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
 |   |   |-- animation/         <- le film Manim, cinq chapitres dans l'ordre du rapport
-|   |-- solution-explained/    <- le livre qui montre et exécute l'implémentation, pas à pas
 |-- APP2-candy-crush/
 |   |-- handout/  README.md
 |   |-- solution/
@@ -73,7 +72,6 @@ AlgorithmicProblemSolving/
 |   |   |-- implementation/    <- chaque solveur, ses tests et ses mesures, en Python
 |   |   |-- animation/         <- le film Manim de la première version à cinq méthodes
 |   |   |-- animation-iterative/  <- deux films qui déroulent la DP itérative
-|   |-- solution-explained/    <- le livre, une section par approche
 |-- APP3-scheduling/           <- pas commencé : handout/ et README.md seulement, pas de solution/
 |-- APP4-hole-drilling/        <- pas commencé : handout/ et README.md seulement, pas de solution/
 ```

@@ -20,10 +20,7 @@ step and RecoverCuts.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds the deliverable: `report/`, `animation/`, and `implementation/`, every solver with its tests and benchmark.
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): one section per approach, what was asked, what was done and why, each solver shown from `implementation/candy_stick.py` and run on the subject's two reference sticks and on the counter-examples, then the tests and the report's tables.
 
 ## What the handout provides
 
@@ -35,7 +32,6 @@ practical.
 The report builds with `cd solution/report && make`. The numbers come from
 `cd solution/implementation && python tests.py && python benchmark.py`
 (Python ≥ 3.10, standard library only; under half a minute for the benchmark).
-The book imports the same module: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

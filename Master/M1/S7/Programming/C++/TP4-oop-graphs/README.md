@@ -27,10 +27,7 @@ program's comment says.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, the four programs in `apps/`, and Google Test in `tests/`. Nothing was provided but the subject ([`solution/from-provided-files.md`](solution/from-provided-files.md)).
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/): a lesson per question with what is asked, a plan, each step with the C++ keywords it needs, and the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -49,8 +46,6 @@ cmake --preset debug && cmake --build --preset debug   # release, asan: same wor
 ctest --preset debug                                   # 22 tests
 ./build/debug/find-paths                               # one program per file in apps/
 ```
-
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the `m1ai` env), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

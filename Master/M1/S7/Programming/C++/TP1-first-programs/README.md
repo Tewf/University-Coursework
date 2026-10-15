@@ -8,10 +8,7 @@ All nine questions are answered. A clean debug build is warning-free under `-Wal
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: a project started from [`../template/`](../template/) (`cpp`), with the library in `include/` and `src/`, one program per file in `apps/`, and Google Test in `tests/`. [`solution/from-provided-files.md`](solution/from-provided-files.md) says how the provided files were placed in it and what changed.
-- `solution-explained/` holds the explained Quarto book, [`solution-explained/`](solution-explained/), a lesson per question: what is asked taken apart, the plan, each step with the keywords it needs, the code of `solution/` shown and run.
 
 | Path | Holds |
 |---|---|
@@ -40,8 +37,6 @@ echo "12 18" | ./build/debug/main                       # gcd
 echo "4 6" | ./build/debug/compute-lcm
 ./build/debug/calculator lcm 4 6
 ```
-
-The book runs the same commands and builds into `solution/build/`: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "C++20" (xeus-cpp, from the `m1ai` env), and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

@@ -8,7 +8,7 @@ only look odd, and a written findings report that ranks what to fix first.
 
 Done: all eight exercises, the optional questions and the optional eighth
 exercise included, in the hand-in `solution/lab5.ipynb`, executed top to bottom
-in the `datacq` kernel, and an explained Quarto book of eight chapters. The five
+in the `datacq` kernel. The five
 gaps fall on the same 31 054 trips (15.5 %), exactly the Flex Fare trips
 (payment code 0), so the missingness is MAR, and the trips `dropna()` would
 remove have a median fare of 14.11 $ against 12.10 $ for the rest. 8 412 trips are impossible
@@ -24,8 +24,6 @@ left.
   `findings_template.md` and taxi sample `data/raw/taxi_2025_01_sample.parquet`
   copied unchanged so it runs from there alone, and `findings.md`, the report the
   notebook writes.
-- `solution-explained/` holds the Quarto book: eight chapters following the
-  exercises, plus `recap.json`.
 
 ## What the handout provides
 
@@ -44,16 +42,15 @@ Parquet as Lab 1, byte for byte.
 ```bash
 conda activate m1ai                       # stands in for the course's datacq env, kernel name included
 cd solution && jupyter nbconvert --to notebook --execute --inplace lab5.ipynb && cd ..   # a few seconds, offline
-cd solution-explained && quarto render    # the book, in _book/
 ```
 
 ## Where the explanation lives
 
-The book explains each step in place. The concepts it uses (the three
+The concepts the lab uses (the three
 missingness mechanisms and how a cross-tabulation tells them apart, why
 `dropna()` biases what is left, impossible against extreme against ambiguous
 values, how a few rows can decide a correlation, naive timestamps, and who a
-dataset leaves out) are also notes in the Notes vault, under
+dataset leaves out) are notes in the Notes vault, under
 `S7/Data Acquisition, Processing and Mining for AI/EDA for Data Quality/`, with
 the lab's own note in `Labs/Lab 5 - Exploratory Analysis of the Taxi Data.md`.
 

@@ -74,9 +74,7 @@ conda activate operations_research
 Each exercise keeps the Caseine statement in `handout/` (the wording
 untouched), the hand-in in `solution/` (the starter model or script, edited in
 place, with the files the grader expects beside it, Caseine's `lib/` layout
-included), and the explained book in `solution-explained/`, which also holds
-the checks that are not handed in: the PuLP twin of each OPL model, the
-brute-force and independent checks of six of the Choco ones. `.publishignore` withholds
+included). `.publishignore` withholds
 `handout/`, the grader configuration `configExe`, the required `.dat` files and
 the CSPLib instance files, so nothing Caseine distributed shows on GitHub; the
 starter file does, since the grader edits it in place rather than producing a
@@ -88,18 +86,15 @@ activity) sit in a `handout/` at this level, withheld the same way.
 OperationsResearch/
 |-- handout/                      <- the course handouts: OPL tutorials, pychoco cheat sheet
 |-- OPL/
-|   |-- opl_data.py opl_sensitivity.py   <- helpers the books' PuLP twins import
 |   |-- 01-opl-example/
 |   |   |-- README.md              <- the ask in my words
 |   |   |-- handout/               <- the Caseine statement
 |   |   |-- solution/              <- the hand-in: example.mod, configExe
-|   |   |-- solution-explained/    <- the book, and check_example.py, the PuLP twin
 |   |-- 02-vegetables/ ... 26-toys/
 |-- Choco/
 |   |-- 01-toy-meeting/
 |   |   |-- handout/
 |   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
-|   |   |-- solution-explained/    <- the book, and brute_force_check.py
 |   |-- 02-magic-square/ ... 09-warehouse-location/
 |   |-- 10-car-sequencing/
 |   |   |-- solution/              <- the scripts, configExe, lib/car_sequencing/*.car

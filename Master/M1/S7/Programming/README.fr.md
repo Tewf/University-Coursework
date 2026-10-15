@@ -98,9 +98,7 @@ C'est l'exercice, pas une installation cassée.
 
 ## Structure du dossier
 
-Chaque TP a le sujet dans `handout/`, le travail dans `solution/`, et le livre
-expliqué dans `solution-explained/`, qui montre et exécute le code de
-`solution/` question par question. Ce qui accompagnait le sujet varie, et le
+Chaque TP a le sujet dans `handout/`, le travail dans `solution/`. Ce qui accompagnait le sujet varie, et le
 README de chaque TP dit où c'est allé : les TP1, TP2 et TP8 de C++ gardent le
 code fourni, déballé et intact, dans `provided-files/`, et leur
 `solution/from-provided-files.md` dit où est allé chaque fichier ; les TP1 et
@@ -117,18 +115,15 @@ Programming/
 |   |   |-- README.md        <- ce qu'il demande, ce qu'il fournit, comment le lancer
 |   |   |-- provided-files/      <- le meteo.py du sujet, intact
 |   |   |-- solution/        <- le travail : venv-and-pip/ (meteo.py complété), WeatherMapApp/
-|   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-image-processing/ ... TP4-logger/
 |-- C++/
 |   |-- cmake-template/      <- le squelette CMake du cours tel que fourni, déballé
 |   |-- template/            <- les deux modèles dont part chaque solution C++
-|   |-- notebook-helpers.hpp <- ce dont chaque livre C++ a besoin du noyau xeus-cpp
 |   |-- reference/           <- la note du cours sur les pointeurs et références
 |   |-- TP1-first-programs/
 |   |   |-- handout/         <- le sujet
 |   |   |-- provided-files/  <- le code fourni, intact, déballé
 |   |   |-- solution/        <- le travail, sur le modèle
-|   |   |-- solution-explained/  <- le livre Quarto qui le parcourt
 |   |-- TP2-without-objects/ ... TP8-interoperability/
 |-- Project-TSPSolver/       <- le projet, et les instances TSPLIB
 ```

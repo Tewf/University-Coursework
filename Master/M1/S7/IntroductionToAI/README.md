@@ -57,14 +57,6 @@ cd MachineLearning/Lab2-supervised-ml/solution
 jupyter lab Lab2-supervised-ml.ipynb
 ```
 
-Each lab's explanation is a Quarto book in `solution-explained/`, rendered from
-that folder:
-
-```bash
-cd MachineLearning/Lab2-supervised-ml/solution-explained
-quarto render
-```
-
 The subject in `handout/` is the staff's and stays as it was given.
 
 ## Folder Structure
@@ -73,12 +65,11 @@ Each lab keeps what the staff handed out in `handout/` — subject, official
 correction when one exists, a `.txt` extraction of any PDF so it greps, and the
 datasets and figures the notebook reads. The completed work sits in `solution/`:
 the subject completed under its own name, run from there, with `seed.py` and the
-staff data it reads. `solution-explained/` holds the Quarto book that explains it.
+staff data it reads.
 A lab not yet taken up keeps only its subject in `handout/`.
 
 What a folder shows on GitHub is then my work and nothing else: a README saying
-what it asks in my words, the completed `solution/` notebook, and its
-`solution-explained/` book.
+what it asks in my words, the completed `solution/` notebook.
 
 ```
 IntroductionToAI/
@@ -87,27 +78,23 @@ IntroductionToAI/
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- subject, official correction
 |   |   |-- solution/            <- my notebook, executed; seed.py + staff data
-|   |   |-- solution-explained/  <- Quarto book, rendered in _book/
 |   |   |-- README.md            <- the ask in my words
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
 |   |   |                           everything given, unpacked
 |   |   |-- solution/
-|   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/
 |   |   |-- handout/             <- subject, Datalog-Rules.pdf, both as .txt too,
 |   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
 |   |   |-- solution/            <- one script per group of questions + staff files
-|   |   |-- solution-explained/  <- Quarto book, one chapter per exercise
 |   |-- Lab2-constraint-programming/
 ```
 
 ## Where the explanations live
 
-Not in the code. Each lab's book in `solution-explained/` explains that lab;
-the concepts each lab needs — evaluation metrics, SVMs, clustering,
+Not in the code. The concepts each lab needs — evaluation metrics, SVMs, clustering,
 regularisation, gradient descent and backpropagation, recurrent networks,
 propositional and first-order logic, Datalog, constraint propagation — are
 written up in a separate Obsidian vault, one note per concept, alongside the

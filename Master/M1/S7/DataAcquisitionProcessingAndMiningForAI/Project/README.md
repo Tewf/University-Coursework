@@ -122,7 +122,7 @@ out of the public copy. `.env` stays on disk only.
 
 ## Where the explanation lives
 
-A project is homework: it has no explained book, and its README and data card
+A project is homework: its README and data card
 say what it does. The concepts behind it (pagination, caching, retries with backoff,
 personal data) are notes in the Notes vault, under
 `S7/Data Acquisition, Processing and Mining for AI/Web APIs/`, with the

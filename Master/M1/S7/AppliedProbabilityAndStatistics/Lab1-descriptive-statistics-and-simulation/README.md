@@ -4,14 +4,11 @@ A first lab in Python for statistics: the descriptive numbers and plots of one s
 
 ## State
 
-Done: all four exercises, as the staff's notebook completed as the hand-in, which calls a small package, and as an explained book. Both render without error. Left undone: nothing the handout asks for, the optional QQ-plot included.
+Done: all four exercises, as the staff's notebook completed as the hand-in, which calls a small package. Left undone: nothing the handout asks for, the optional QQ-plot included.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds the hand-in `TP1.ipynb` (the staff's notebook, every question answered, executed), plus the package `lab1/` (`descriptive.py`, `simulation.py`, `limit_theorems.py`).
-- `solution-explained/` holds the Quarto book that solves the lab again in front of a reader, one chapter per exercise, with the source of each function shown from the package.
 
 ## What the handout provides
 
@@ -22,7 +19,6 @@ The subject and the staff's command reference, as PDF and text, in `handout/`. N
 ```bash
 conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ..   # the hand-in, executed
-cd solution-explained && quarto render                            # the book, in _book/
 ```
 
 ## Where the explanation lives

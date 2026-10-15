@@ -70,13 +70,12 @@ python Setup/handout/verify_setup.py   # affiche SETUP OK quand tous les imports
 
 Chaque unité garde son propre `handout/` : ce que l'équipe pédagogique a fourni
 pour ce travail-là vit à côté de ce travail-là, plutôt qu'en un seul tas à la
-racine du cours. Chaque TP a ensuite deux réponses : `solution/`, le notebook de
+racine du cours. Chaque TP a ensuite une réponse : `solution/`, le notebook de
 l'équipe complété sous son propre nom, qui tourne depuis ce dossier avec les
-données, enregistrements ou modèle dont il a besoin copiés dedans, et
-`solution-explained/`, un livre Quarto qui l'explique question par question.
+données, enregistrements ou modèle dont il a besoin copiés dedans.
 `.publishignore` retient tous les `handout/` ainsi que les données et
 enregistrements de l'équipe : ce qu'un dossier montre est donc mon travail — un
-README qui dit ce qui est demandé avec mes mots, le notebook complété et le livre.
+README qui dit ce qui est demandé avec mes mots, le notebook complété.
 
 ```
 DataAcquisitionProcessingAndMiningForAI/
@@ -85,7 +84,6 @@ DataAcquisitionProcessingAndMiningForAI/
 |-- Lab1-pandas-taxi-data/     (Lab2 à Lab5 de même ; ce que leur solution/ ajoute est plus bas)
 |   |-- handout/               <- le notebook sujet lab1.ipynb et l'échantillon de taxis, déballé
 |   |-- solution/              <- lab1.ipynb complété et exécuté, le data/raw/ qu'il lit
-|   |-- solution-explained/    <- le livre Quarto, un chapitre par exercice, rendu dans _book/
 |   |-- README.md
 |-- Lab3-web-api-open-library/
 |   |-- solution/              <- lab3.ipynb, fixtures/ (réponses enregistrées pour le mode hors ligne)
@@ -99,13 +97,11 @@ DataAcquisitionProcessingAndMiningForAI/
 
 ## Où vivent les explications
 
-Le livre `solution-explained/` de chaque TP l'explique sur place, pour un lecteur
-qui n'a rien d'autre d'ouvert. Les notions qui le portent, Parquet et stockage en
+Les notions qui portent chaque TP, Parquet et stockage en
 colonnes, pagination et limites de débit des API, données bien rangées, les
 décisions de nettoyage qui méritent d'être consignées, règles d'association et
-clustering, sont aussi des notes dans un coffre Obsidian séparé, à côté du cours
-dont elles viennent ; chaque livre nomme les notes sur lesquelles il s'appuie et
-se termine par un récapitulatif copié de celles-ci.
+clustering, sont des notes dans un coffre Obsidian séparé, à côté du cours
+dont elles viennent.
 
 ## Matériel source
 

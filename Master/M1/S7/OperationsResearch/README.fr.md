@@ -77,9 +77,7 @@ conda activate operations_research
 Chaque exercice garde l'énoncé Caseine dans `handout/` (mot pour mot), le
 rendu dans `solution/` (le modèle ou script de départ, modifié sur place, avec
 les fichiers que le correcteur attend à côté, y compris l'arborescence `lib/`
-de Caseine), et le livre expliqué dans `solution-explained/`, qui contient aussi
-les vérifications qui ne sont pas rendues : le jumeau PuLP de chaque modèle OPL,
-les vérifications par force brute ou indépendantes de six des exercices Choco.
+de Caseine).
 `.publishignore` retient `handout/`, la configuration du correcteur `configExe`,
 les fichiers `.dat` requis et les fichiers d'instances CSPLib, donc rien de ce
 que Caseine distribue n'apparaît sur GitHub ; le fichier de départ, si, puisque
@@ -92,18 +90,15 @@ part — un README dit ce qui est demandé, avec mes mots. Les supports du cours
 OperationsResearch/
 |-- handout/                      <- les supports du cours : tutoriels OPL, aide-mémoire pychoco
 |-- OPL/
-|   |-- opl_data.py opl_sensitivity.py   <- aides importées par les jumeaux PuLP des livres
 |   |-- 01-opl-example/
 |   |   |-- README.md              <- la demande avec mes mots
 |   |   |-- handout/               <- l'énoncé Caseine
 |   |   |-- solution/              <- le rendu : example.mod, configExe
-|   |   |-- solution-explained/    <- le livre, et check_example.py, le jumeau PuLP
 |   |-- 02-vegetables/ ... 26-toys/
 |-- Choco/
 |   |-- 01-toy-meeting/
 |   |   |-- handout/
 |   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
-|   |   |-- solution-explained/    <- le livre, et brute_force_check.py
 |   |-- 02-magic-square/ ... 09-warehouse-location/
 |   |-- 10-car-sequencing/
 |   |   |-- solution/              <- les scripts, configExe, lib/car_sequencing/*.car

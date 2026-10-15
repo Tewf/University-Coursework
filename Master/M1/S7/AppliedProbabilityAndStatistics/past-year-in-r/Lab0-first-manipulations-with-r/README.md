@@ -14,10 +14,7 @@ rather than `sample`, which is R's sampling function.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: the R Markdown subject completed in place, the PDF it knits to, and the two datasets beside it, where the code reads them.
-- `solution-explained/` holds the step-by-step notebook, [`Lab0-first-manipulations-with-r-explained.ipynb`](solution-explained/Lab0-first-manipulations-with-r-explained.ipynb): per question, what was asked, what was done and why, the chunk of the `.Rmd` shown where it answers it, and its run in the R kernel, the draws being those of the knit.
 
 ## What the handout provides
 
@@ -34,8 +31,6 @@ conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab0-first-manipulations-with-r.Rmd")'
 ```
-
-The notebook runs the same chunks: open it with the course's R kernel, or execute it with `jupyter nbconvert --to notebook --execute --inplace Lab0-first-manipulations-with-r-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 

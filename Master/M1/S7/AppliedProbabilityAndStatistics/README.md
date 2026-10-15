@@ -24,7 +24,7 @@ Each subject came first as a PDF and then as a notebook to complete; both are in
 ## Setting up
 
 The labs run in `m1ai`, the M1 environment, which is also the Jupyter kernel
-every notebook and book names. It is declared in
+every notebook names. It is declared in
 [`Master/M1/environment/`](../../environment/README.md), which builds it from locks,
 the same on every machine:
 
@@ -33,11 +33,10 @@ the same on every machine:
 conda activate m1ai
 ```
 
-The hand-in is the staff's notebook, completed and executed in place; Quarto renders the explained book:
+The hand-in is the staff's notebook, completed and executed in place:
 
 ```bash
 cd Lab1-descriptive-statistics-and-simulation/solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ../..   # the hand-in, executed
-cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # the book, in _book/, served by the site
 ```
 
 ## Folder Structure
@@ -46,7 +45,7 @@ Each lab keeps what the staff handed out in `handout/` (the PDF subject and the 
 `.txt` extraction so it greps, the command reference, the unpacked data). The
 datasets sit in `solution/`, where the code reads them. `.publishignore`
 withholds all of it, so what a folder shows on GitHub is my work and nothing
-else: a README saying what it asks, in my words, the hand-in and the book.
+else: a README saying what it asks, in my words, the hand-in.
 
 ```
 AppliedProbabilityAndStatistics/
@@ -55,7 +54,6 @@ AppliedProbabilityAndStatistics/
 |   |-- handout/                 <- the PDF subject and the two CSV
 |   |-- README.md                <- the ask in my words
 |   |-- solution/                <- the hand-in: TP0.ipynb completed, the lab0/ package it calls, the two CSV
-|   |-- solution-explained/      <- the Quarto book that solves it again, section by section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
@@ -65,10 +63,7 @@ AppliedProbabilityAndStatistics/
 `solution/` is what a teacher receives: the staff's notebook with every blank
 filled and every question answered, executed, and beside it the code in a small
 package (one module per exercise, each public function with its contract) that
-the notebook calls. `solution-explained/` is a Quarto book, laid out like a LaTeX report (one
-folder per section), that explains the same code to an early junior: what is
-asked, what is done and why, the function shown from the package and run, a
-figure that reads itself, and a last chapter copied from the course notes.
+the notebook calls.
 
 ## Where the explanations live
 
@@ -77,9 +72,7 @@ variables, simulation of random variables, random vectors and conditional
 expectation, parameter estimation, the law of large numbers and the central
 limit theorem — are written up in a separate Obsidian vault, one note per
 concept, alongside the lecture slides they come from, the exercise sheets, the
-tests and the textbooks. Each book names the note that owns an idea instead of
-re-teaching it, and its recap chapter copies the handful of pieces worth
-keeping at hand. A comment here that starts teaching theory belongs in that
+tests and the textbooks. A comment here that starts teaching theory belongs in that
 note instead.
 
 ## Source material

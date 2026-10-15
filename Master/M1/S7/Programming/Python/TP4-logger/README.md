@@ -20,29 +20,18 @@ The logged version of the TP3 command is a new driver here. TP3's
 
 ## Layout
 
-Two folders:
-
 - `solution/` holds what the handout asks for: the package `own_logger/`
   (`levels`, `writing`, `calls`, `logger`, `static_logger`, `singleton`), the
   driver `organise_images_logged.py` (TP3's command with standard or own logging),
   TP3's package `image_dataset/` and generator `sample_tree.py`, copied
   unchanged, and the tests in `tests/`. Everything runs from `solution/` with
   nothing outside it.
-- `solution-explained/` holds the explained Quarto book,
-  a lesson per question: what is asked, the plan, each step with its keywords, the code from `solution/` shown (never copied) and run. Its runs write into
-  `solution-explained/build/`, which git ignores.
 
 ## Running it
 
-Render the book with `quarto render` from `solution-explained/` (its code runs on
-the kernel "Python (m1ai)", and its output `_book/` is committed and served by the site); or
-from a shell:
-
 ```bash
 conda activate m1ai
-cd solution-explained
-quarto render
-cd ../solution
+cd solution
 python sample_tree.py build/sample-images
 python organise_images_logged.py build/sample-images build/dataset --log-level DEBUG
 python -m pytest -q

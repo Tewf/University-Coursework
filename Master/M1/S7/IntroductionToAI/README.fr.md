@@ -60,14 +60,6 @@ cd MachineLearning/Lab2-supervised-ml/solution
 jupyter lab Lab2-supervised-ml.ipynb
 ```
 
-L'explication de chaque TP est un livre Quarto dans `solution-explained/`, à
-rendre depuis ce dossier :
-
-```bash
-cd MachineLearning/Lab2-supervised-ml/solution-explained
-quarto render
-```
-
 Le sujet dans `handout/` appartient à l'équipe et reste tel qu'il a été donné.
 
 ## Structure du dossier
@@ -76,13 +68,12 @@ Chaque TP garde ce que l'équipe a distribué dans `handout/` : sujet, correctio
 officielle quand elle existe, une extraction `.txt` de tout PDF pour qu'il soit
 greppable, et les jeux de données et figures que lit le notebook. Le travail
 complété se trouve dans `solution/` : le sujet complété sous son propre nom,
-exécuté depuis là, avec `seed.py` et les données de l'équipe qu'il lit.
-`solution-explained/` contient le livre Quarto qui l'explique. Un TP pas encore
+exécuté depuis là, avec `seed.py` et les données de l'équipe qu'il lit. Un TP pas encore
 commencé ne garde que son sujet dans `handout/`.
 
 Ce qu'un dossier montre alors sur GitHub est mon travail et rien d'autre : un
 README qui dit, avec mes mots, ce qui est demandé, le notebook complété de
-`solution/`, et son livre `solution-explained/`.
+`solution/`.
 
 ```
 IntroductionToAI/
@@ -91,27 +82,23 @@ IntroductionToAI/
 |   |-- Lab1-performance-evaluation/
 |   |   |-- handout/             <- sujet, correction officielle
 |   |   |-- solution/            <- mon notebook, exécuté ; seed.py + données de l'équipe
-|   |   |-- solution-explained/  <- livre Quarto, rendu dans _book/
 |   |   |-- README.md            <- la demande avec mes mots
 |   |-- Lab2-supervised-ml/
 |   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
 |   |   |                           tout ce qui est fourni, déballé
 |   |   |-- solution/
-|   |   |-- solution-explained/
 |   |-- ... Lab7-recurrent-networks/
 |-- SymbolicAI/
 |   |-- Lab1-datalog/
 |   |   |-- handout/             <- sujet, Datalog-Rules.pdf, les deux en .txt aussi,
 |   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
 |   |   |-- solution/            <- un script par groupe de questions + fichiers de l'équipe
-|   |   |-- solution-explained/  <- livre Quarto, un chapitre par exercice
 |   |-- Lab2-constraint-programming/
 ```
 
 ## Où sont les explications
 
-Pas dans le code. Le livre de chaque TP, dans `solution-explained/`, explique
-ce TP ; les concepts dont chaque TP a besoin — métriques d'évaluation, SVM,
+Pas dans le code. Les concepts dont chaque TP a besoin — métriques d'évaluation, SVM,
 clustering, régularisation, descente de gradient et rétropropagation, réseaux
 récurrents, logique propositionnelle et du premier ordre, Datalog, propagation
 de contraintes — sont rédigés dans un coffre Obsidian séparé, une note par

@@ -4,12 +4,9 @@ Virtual environments with venv and pip, then uv, then notebooks running against 
 
 ## State
 
-All eight questions are done and verified. The work is in `solution/`; the
-step-by-step explanation is one Quarto book,
-[`solution-explained/`](solution-explained/),
-one section per question. Both exercises passed the checkers the
-handout recommends (`pylint` 10.00/10, `mypy` clean; recorded in the book)
-and carry 17 tests between them that run offline (in the projects and in the book), so the
+All eight questions are done and verified. The work is in `solution/`. Both exercises passed the checkers the
+handout recommends (`pylint` 10.00/10, `mypy` clean)
+and carry 17 tests between them that run offline, so the
 contracts hold without asking the API what today's weather is. The `uv` and
 network steps are shown as recorded output, since `uv` is not part of the
 course environment.
@@ -22,9 +19,8 @@ has `plot_temperature` implemented in it, which makes it derived work.
 
 ## Layout
 
-Two folders hold the practical. `solution/` holds what the handout asks for: the
-two projects, with their code, tests and environment files. `solution-explained/`
-holds the Quarto book, a lesson per question that states what is asked, lays out the plan, explains each step with its keywords, and imports the code of `solution/` to show and run it without keeping a second copy.
+`solution/` holds what the handout asks for: the
+two projects, with their code, tests and environment files.
 
 Inside `solution/`, one folder per exercise, because the practical is a comparison: the same weather
 API reached through two environment tools, kept side by side so the difference is
@@ -41,8 +37,7 @@ claim the practical asks you to verify, and it was verified by deleting one.
 
 ## Running it
 
-Render the book with `quarto render` from `solution-explained/`; its cells run on the
-kernel "Python (m1ai)", it needs no network, and its output `_book/` is committed and served by the site. To work on the projects themselves,
+To work on the projects themselves,
 exercise 1 uses `venv` and `pip` as the handout sets out, not the course's conda
 environment, since the tooling is the subject here. Exercise 2 uses `uv`, which
 needs no activation step.
@@ -60,7 +55,7 @@ Wikimedia Commons and caches it; every run after that is offline.
 
 ## References used
 
-Beyond the handout. Each is cited with its trail in the book section that used it.
+Beyond the handout.
 
 | Reference | What it settled | Step |
 |---|---|---|

@@ -4,14 +4,13 @@ Three classifiers (3 nearest neighbours, a decision tree, a logistic regression)
 
 ## State
 
-Done: the eleven questions of the subject, in the staff's notebook completed as the hand-in and executed, and an explained Quarto book of five chapters. Logistic regression wins with an AUC of 0.988, against 0.941 for 3-NN and 0.922 for the tree. The two constant baselines draw the same ROC curve, the diagonal, although "always 1" reaches an F1 of 0.756. Over ten seeded splits the logistic AUC moves by 0.0189, as much as the gap between 3-NN and the tree. Stratified folds cut the largest train-test gap in positive ratio from 0.112 to 0.015.
+Done: the eleven questions of the subject, in the staff's notebook completed as the hand-in and executed. Logistic regression wins with an AUC of 0.988, against 0.941 for 3-NN and 0.922 for the tree. The two constant baselines draw the same ROC curve, the diagonal, although "always 1" reaches an F1 of 0.756. Over ten seeded splits the logistic AUC moves by 0.0189, as much as the gap between 3-NN and the tree. Stratified folds cut the largest train-test gap in positive ratio from 0.112 to 0.015.
 
 Label 1 of this dataset is *benign*, not cancer (`target_names` is `['malignant' 'benign']`): no number changes, but the baseline the subject calls "always cancer" always answers benign. Every random draw takes the seed shared by the Machine Learning labs, so a rerun prints the same numbers.
 
 ## Layout
 
 - `solution/` holds the hand-in `Lab1-performance-evaluation.ipynb` (the staff's notebook, every blank filled and every question answered, executed) and `seed.py`, a link to the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
-- `solution-explained/` holds the Quarto book: five chapters following the subject (its figures are drawn from the hand-in's tagged cells, re-run with `run_cells` from the shared explained tools) and `recap.json`.
 
 ## What the handout provides
 
@@ -25,7 +24,6 @@ Every lab runs in `m1ai`, the M1 environment that
 ```bash
 conda activate m1ai
 cd solution && jupyter nbconvert --to notebook --execute --inplace Lab1-performance-evaluation.ipynb && cd ..   # the hand-in, executed
-cd solution-explained && quarto render                                                                        # the book, in _book/
 ```
 
 ## Where the explanation lives

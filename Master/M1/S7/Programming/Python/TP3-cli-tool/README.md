@@ -9,7 +9,7 @@ with the subject, so its expected 639 files and 191 duplicates are not
 reproduced. Every run uses a small tree that `sample_tree.py` generates instead:
 18 `.jpg` files, 4 of them copies, 2 broken. On it the command reports
 18 found and 4 duplicates, skips the 2 broken files with an error, and writes 12
-padded images and `mapping.json`. The 16 pytest tests pass (the book runs them).
+padded images and `mapping.json`. The 16 pytest tests pass.
 
 Two choices differ from the subject's wording. Images are copied, not moved, so
 the source survives a run. Numbering starts at `image_00001.jpg`, as the
@@ -17,12 +17,9 @@ question says, although the JSON example starts at zero.
 
 ## Layout
 
-Two folders:
-
 - `solution/` holds what the handout asks for: the click command `main.py`, the
   package `image_dataset/`, `sample_tree.py` and the pytest tests. Nothing was
   provided besides the handout.
-- `solution-explained/` holds the explained Quarto book, a lesson per question: what is asked, the plan, each step with its keywords, the code from `solution/` shown and what the real files print when run.
 
 | Path in `solution/` | Role |
 |------|------|
@@ -48,10 +45,6 @@ python sample_tree.py build/sample-images
 python main.py build/sample-images build/dataset
 python -m pytest -q
 ```
-
-The book runs the same commands: render it with `quarto render` from
-`solution-explained/`; its code runs on the kernel "Python (m1ai)",
-and its output `_book/` is committed and served by the site.
 
 ## Where the explanation lives
 

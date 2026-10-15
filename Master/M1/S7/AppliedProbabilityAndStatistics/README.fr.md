@@ -25,7 +25,7 @@ Chaque sujet est d'abord venu en PDF, puis en notebook à compléter ; les deux 
 ## Mise en place
 
 Les TP tournent dans `m1ai`, l'environnement du M1, qui est aussi le noyau
-Jupyter que nomment tous les notebooks et livres. Il est déclaré dans
+Jupyter que nomment tous les notebooks. Il est déclaré dans
 [`Master/M1/environment/`](../../environment/README.md), qui le construit à partir de
 verrous, à l'identique sur chaque machine :
 
@@ -34,11 +34,10 @@ verrous, à l'identique sur chaque machine :
 conda activate m1ai
 ```
 
-Le rendu est le notebook de l'équipe, complété et exécuté sur place ; Quarto produit le livre expliqué :
+Le rendu est le notebook de l'équipe, complété et exécuté sur place :
 
 ```bash
 cd Lab1-descriptive-statistics-and-simulation/solution && jupyter nbconvert --to notebook --execute --inplace TP1.ipynb && cd ../..   # le rendu, exécuté
-cd Lab1-descriptive-statistics-and-simulation/solution-explained && quarto render   # le livre, dans _book/, servi par le site
 ```
 
 ## Organisation
@@ -47,7 +46,7 @@ Chaque TP garde ce que l'équipe a distribué dans `handout/` (le sujet PDF, son
 extraction `.txt` pour grep, l'aide-mémoire, les données déballées). Les jeux de
 données sont dans `solution/`, là où le code les lit. `.publishignore` retient
 tout cela : ce qu'un dossier montre sur GitHub est mon travail et rien d'autre,
-un README qui dit ce qui est demandé, avec mes mots, le rendu et le livre.
+un README qui dit ce qui est demandé, avec mes mots, le rendu.
 
 ```
 AppliedProbabilityAndStatistics/
@@ -56,7 +55,6 @@ AppliedProbabilityAndStatistics/
 |   |-- handout/                 <- le sujet PDF et les deux CSV
 |   |-- README.md                <- la demande, avec mes mots
 |   |-- solution/                <- le rendu : TP0.ipynb complété, le paquet lab0/ qu'il appelle, les deux CSV
-|   |-- solution-explained/      <- le livre Quarto qui le refait, section par section
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
@@ -66,11 +64,7 @@ AppliedProbabilityAndStatistics/
 `solution/` est ce que reçoit l'enseignant : le notebook de l'équipe, chaque trou
 rempli et chaque question répondue, exécuté, et à côté le code dans un petit
 paquet (un module par exercice, chaque fonction publique avec son contrat) que
-le notebook appelle. `solution-explained/` est un livre Quarto, organisé comme un
-rapport LaTeX (un dossier par section), qui explique le même code à un junior
-débutant : ce qui est demandé, ce qui est fait et pourquoi, la fonction montrée
-depuis le paquet puis exécutée, une figure qui se lit seule, et un dernier
-chapitre copié des notes de cours.
+le notebook appelle.
 
 ## Où vivent les explications
 
@@ -79,9 +73,7 @@ aléatoires réelles, simulation de variables aléatoires, vecteurs aléatoires 
 espérance conditionnelle, estimation paramétrique, loi des grands nombres et
 théorème central limite — sont rédigés dans un coffre Obsidian séparé, une note
 par concept, à côté des diapositives de cours dont ils viennent, des feuilles
-d'exercices, des tests et des manuels. Chaque livre nomme la note qui porte une
-idée au lieu de la réexpliquer, et son chapitre de rappel en copie les quelques
-morceaux à garder sous la main. Un commentaire ici qui se met à enseigner la
+d'exercices, des tests et des manuels. Un commentaire ici qui se met à enseigner la
 théorie a sa place dans cette note.
 
 ## Sources

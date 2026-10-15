@@ -26,7 +26,6 @@ $C_0$ is not fitted, the variance is fixed at 16.2 as in the R lab.
 ## Layout
 
 - `solution/` holds the hand-in: `Lab3-kriging.qmd` and its executed `Lab3-kriging.ipynb`, the package `lab3/` (`data.py`, `gaussian_vector.py`, `kriging.py`, `maps.py`) and the three R workspaces it reads.
-- `solution-explained/` holds the Quarto book that solves the lab again step by step, one chapter per exercise.
 
 ## What the handout provides
 
@@ -39,7 +38,6 @@ workspaces `data_temperatures.Rdata`, `frontieres_france.Rdata` and
 ```bash
 conda activate m1ai
 python3 ../../../../explained/render_handin.py solution/Lab3-kriging.qmd   # the hand-in, executed
-cd solution-explained && quarto render                            # the book, in _book/
 ```
 
 ## Where the explanation lives

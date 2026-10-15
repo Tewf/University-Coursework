@@ -14,10 +14,7 @@ error.
 
 ## Layout
 
-Two folders hold the work:
-
 - `solution/` holds what the handout asks for: the R Markdown written for this lab, since no starter notebook was provided.
-- `solution-explained/` holds the step-by-step notebook, [`Lab2-estimators-exponential-model-explained.ipynb`](solution-explained/Lab2-estimators-exponential-model-explained.ipynb): per question, what was asked, what was done and why, the chunk or the derivation shown from the `.Rmd`, and its run in the R kernel with the knit's figures, the three drafted claims the runs overturned included.
 
 ## What the handout provides
 
@@ -32,8 +29,6 @@ conda activate m1ai
 cd solution
 Rscript -e 'rmarkdown::render("Lab2-estimators-exponential-model.Rmd")'
 ```
-
-The notebook runs the same chunks: open it with the course's R kernel, or execute it with `jupyter nbconvert --to notebook --execute --inplace Lab2-estimators-exponential-model-explained.ipynb` from `solution-explained/`.
 
 ## Where the explanation lives
 
