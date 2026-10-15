@@ -30,7 +30,6 @@ solution/                    what is handed in, and everything it reads or write
   data/                      never submitted, never published
     cache/                   one JSON per API response, 3 000
     raw/                     movies_raw_dataset.parquet, as pulled, never edited
-solution-explained/          a short Quarto book on what is done so far
 handout/                     the subject and the data card template
 ```
 
@@ -46,7 +45,6 @@ conda activate datacq               # the course env: ../Setup/handout/environme
 cd solution
 cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
 python acquire_movies.py            # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
-cd ../solution-explained && quarto render   # the book, in _book/; reads solution/, sends no request
 ```
 
 The script finds its files from its own location, so it runs from any folder.
@@ -124,9 +122,8 @@ out of the public copy. `.env` stays on disk only.
 
 ## Where the explanation lives
 
-`solution-explained/` explains, as a short book, what is done so far: how the
-pull is designed, what it returned, and what the data card says and still
-lacks. The concepts behind it (pagination, caching, retries with backoff,
+A project is homework: it has no explained book, and its README and data card
+say what it does. The concepts behind it (pagination, caching, retries with backoff,
 personal data) are notes in the Notes vault, under
 `S7/Data Acquisition, Processing and Mining for AI/Web APIs/`, with the
 project's own note in `Project - Acquire, Clean and Mine.md`.

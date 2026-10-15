@@ -51,9 +51,14 @@ redistributed here (see [NOTICE](../../../../NOTICE)); it sits in
 with pandas, NumPy, DuckDB, pyarrow, requests, BeautifulSoup, matplotlib,
 seaborn, scikit-learn, mlxtend and Jupyter.
 
+Here the M1-wide `m1ai` env stands in for it: it keeps every one of those pins,
+and it also registers the Jupyter kernel under the staff's name, `datacq`, so their
+notebooks and the shared project open unchanged. See
+[`Master/M1/environment/`](../../environment/README.md).
+
 ```bash
-conda env create -f Setup/handout/environment.yml
-conda activate datacq
+../../environment/install-environments.sh m1ai   # once per machine
+conda activate m1ai
 python Setup/handout/verify_setup.py   # prints SETUP OK when every import resolves
 ```
 
@@ -84,7 +89,6 @@ DataAcquisitionProcessingAndMiningForAI/
 |-- Project/
 |   |-- handout/               <- the project handout, the data card template
 |   |-- solution/              <- acquire_movies.py, its log and shapes, data_card.md, data/
-|   |-- solution-explained/    <- a short book on what the project has done so far
 |   |-- README.md
 ```
 

@@ -209,7 +209,6 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/.env.example
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/data_card.md
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/notebooks/**
-!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution-explained/**
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/handout/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat

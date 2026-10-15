@@ -55,9 +55,14 @@ l'archive de mise en place, et il épingle Python 3.12 avec pandas, NumPy,
 DuckDB, pyarrow, requests, BeautifulSoup, matplotlib, seaborn, scikit-learn,
 mlxtend et Jupyter.
 
+Ici, l'environnement `m1ai`, commun à tout le M1, le remplace : il garde chacune
+de ces versions, et il enregistre aussi le noyau Jupyter sous le nom de l'équipe,
+`datacq`, si bien que leurs notebooks et le projet partagé s'ouvrent sans
+changement. Voir [`Master/M1/environment/`](../../environment/README.md).
+
 ```bash
-conda env create -f Setup/handout/environment.yml
-conda activate datacq
+../../environment/install-environments.sh m1ai   # une fois par machine
+conda activate m1ai
 python Setup/handout/verify_setup.py   # affiche SETUP OK quand tous les imports passent
 ```
 
@@ -89,7 +94,6 @@ DataAcquisitionProcessingAndMiningForAI/
 |-- Project/
 |   |-- handout/               <- le sujet du projet, le modèle de fiche de données
 |   |-- solution/              <- acquire_movies.py, son journal et ses dimensions, data_card.md, data/
-|   |-- solution-explained/    <- un court livre sur ce que le projet a fait jusqu'ici
 |   |-- README.md
 ```
 
