@@ -27,14 +27,15 @@ Two folders hold the work:
 
 ## What the handout provides
 
-`main.c`, `maze.h`, `svg.c`, `svg.h` and `Makefile`, unpacked from
-`code-as-downloaded.tar.gz` and set up in place. They are consumed unchanged,
-not implemented into.
+A C skeleton, `handout/code-as-downloaded.tar.gz`, which unpacks to
+`maze/code/`: `main.c`, `maze.h`, `svg.c`, `svg.h` and a `Makefile`. It leaves
+`maze.c` to write. The implementation in `solution/implementation/` does not
+build on it: each version has its own `main`, header and SVG writer.
 
 ## Running it
 
 ```bash
-cd implementation/c && make     # or cpp/ the same way; python/ needs no build
+cd solution/implementation/c && make     # or cpp/ the same way; python/ needs no build
 ./maze 24 16 7 maze.svg   # width height seed output
 ./benchmark 200           # the report's measurements
 make test                 # 1121 assertions
@@ -42,9 +43,9 @@ make test                 # 1121 assertions
 
 The book imports the Python version and builds the C and C++ ones: render it with `quarto render` from `solution-explained/`; its cells run on the kernel "Python (m1ai-programming)", and its output `_book/` is committed and served by the site.
 
-The provided C skeleton is not built. It is kept as it was downloaded; the
-course [README](../README.md) says what keeps a first build of it from
-succeeding.
+The provided C skeleton is not built. It is kept in `handout/` as it was
+downloaded; the course [README](../README.md) says what keeps a first build of
+it from succeeding.
 
 ## Where the explanation lives
 
@@ -55,6 +56,6 @@ Not here. The concept note for it is in the Notes vault, under
 
 The subject, and the C skeleton listed above, are by Nguyen Kim Thang, Enikő
 Kevi and Lorena León (UGA) and are **not redistributed here**: see
-[NOTICE](../../../../../NOTICE). Both sit outside version control: the
-subject in `handout/`, PDF beside its `.txt` extraction, and the skeleton
-beside it, unchanged from how it was downloaded.
+[NOTICE](../../../../../NOTICE). Both sit in `handout/`, which this copy
+leaves out: the subject as a PDF beside its `.txt` extraction, and the
+skeleton as the archive it was downloaded as.

@@ -17,8 +17,8 @@ rendent rien, donc ils vivent dans le coffre de notes avec le reste du cours.
 
 | Dossier | Problème | Résolu avec | Code |
 |---|---|---|---|
-| [APP1-maze/](APP1-maze/) | Générer un labyrinthe aléatoire par division récursive, puis trouver l'unique chemin vers sa sortie | Diviser pour régner, arbres binaires, parcours | squelette fourni |
-| [APP2-candy-crush/](APP2-candy-crush/) | Candy Crush | Là où le glouton échoue, puis programmation dynamique | — |
+| [APP1-maze/](APP1-maze/) | Générer un labyrinthe aléatoire par division récursive, puis trouver l'unique chemin vers sa sortie | Diviser pour régner, arbres binaires, parcours | squelette fourni ; C, C++ et Python |
+| [APP2-candy-crush/](APP2-candy-crush/) | Candy Crush | Là où le glouton échoue, puis programmation dynamique | Python |
 | [APP3-scheduling/](APP3-scheduling/) | Emploi du temps scolaire | Flot maximum, coupe minimum, réduction | — |
 | [APP4-hole-drilling/](APP4-hole-drilling/) | Perçage de trous | Arbre couvrant minimum, 2-approximation du tour | — |
 
@@ -30,12 +30,15 @@ chaque moitié, est un arbre binaire — et c'est tout l'intérêt de l'exercice
 génération est un diviser pour régner, sa résolution un parcours d'arbre, et son
 analyse de coût la récurrence qui en découle.
 
-Le squelette fourni est `main.c`, `maze.h`, `svg.c/.h` et un `Makefile` qui
-compile avec `gcc -g -Wall -O0 -Werror`. Il est volontairement incomplet :
-`maze.c`, qui contient `maze_random()` et `maze_svg()`, est la partie à écrire.
+Le squelette fourni, gardé tel que téléchargé dans
+`APP1-maze/handout/code-as-downloaded.tar.gz`, est `main.c`, `maze.h`,
+`svg.c/.h` et un `Makefile` qui compile avec `gcc -g -Wall -O0 -Werror`. Il est
+volontairement incomplet : `maze.c`, qui contient `maze_random()` et
+`maze_svg()`, est la partie à écrire.
 
 ```bash
-cd APP1-maze && make      # échoue tant que maze.c n'existe pas
+(tar xzf APP1-maze/handout/code-as-downloaded.tar.gz -C /tmp && cd /tmp/maze/code && make)  # échoue tant que maze.c n'existe pas
+(cd APP1-maze/solution/implementation/c && make && make test)  # l'implémentation faite ici
 ```
 
 Deux choses à prévoir à la première compilation. `make` ne peut pas aboutir
@@ -55,18 +58,24 @@ code dès qu'il y en a.
 ```
 AlgorithmicProblemSolving/
 |-- APP1-maze/
-|   |-- handout/               <- le PDF du sujet à côté de son extraction .txt
-|   |-- README.md               <- la demande avec mes mots
+|   |-- handout/               <- le PDF du sujet à côté de son extraction .txt, et
+|   |                             code-as-downloaded.tar.gz, le squelette C fourni
+|   |-- README.md              <- la demande avec mes mots
+|   |-- solution/
+|   |   |-- report/            <- le livrable, un dossier LaTeX par section
+|   |   |-- implementation/    <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
+|   |   |-- animation/         <- le film Manim, cinq chapitres dans l'ordre du rapport
 |   |-- solution-explained/    <- le livre qui montre et exécute l'implémentation, pas à pas
-|   |-- report/                <- le livrable, un dossier LaTeX par section
-|   |-- implementation/        <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
-|   |-- main.c maze.h svg.c/.h Makefile   <- le squelette fourni, et mon maze.c
-|   |-- code-as-downloaded.tar.gz
 |-- APP2-candy-crush/
+|   |-- handout/  README.md
+|   |-- solution/
+|   |   |-- report/            <- le livrable, un dossier LaTeX par section
+|   |   |-- implementation/    <- chaque solveur, ses tests et ses mesures, en Python
+|   |   |-- animation/         <- le film Manim de la première version à cinq méthodes
+|   |   |-- animation-iterative/  <- deux films qui déroulent la DP itérative
 |   |-- solution-explained/    <- le livre, une section par approche
-|   |-- report/                <- le livrable, un dossier LaTeX par section
-|   |-- animation/             <- le film Manim, les cinq méthodes sur un même bâton
-|-- APP3-scheduling/ APP4-hole-drilling/
+|-- APP3-scheduling/           <- pas commencé : handout/ et README.md seulement, pas de solution/
+|-- APP4-hole-drilling/        <- pas commencé : handout/ et README.md seulement, pas de solution/
 ```
 
 ## Où sont les explications
