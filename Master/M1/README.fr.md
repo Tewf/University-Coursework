@@ -40,5 +40,8 @@ verrous, à l'identique sur le portable et sur les machines de l'Ensimag. `m1ai`
 garde les versions fixées par l'équipe de Data Acquisition et répond au nom de
 leur noyau, `datacq`. Le côté C++ prend Boost et Google Test dans `apt` ; voir
 [S7/Programming/README.fr.md](S7/Programming/README.fr.md). Algorithmic Problem
-Solving n'a besoin en plus que de `gcc` et `make`.
+Solving n'a besoin en plus que de `gcc` et `make`. Un rendu écrit en `.qmd` (le portage du
+Lab 3 de 2025 est le dernier) devient son notebook avec
+[render_handin.py](render_handin.py), qui retire aussi le chemin du noyau de
+cette machine.
 

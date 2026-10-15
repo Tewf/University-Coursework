@@ -39,5 +39,8 @@ locks, identically on the laptop and the Ensimag lab machines. `m1ai` keeps the
 Data Acquisition staff's version pins and answers to their kernel name, `datacq`.
 The C++ side takes Boost and Google Test from `apt`; see
 [S7/Programming/README.md](S7/Programming/README.md). Algorithmic Problem Solving
-needs only `gcc` and `make` beyond that.
+needs only `gcc` and `make` beyond that. A hand-in written as a `.qmd` (the 2025
+Lab 3 port is the last one) renders to its notebook with
+[render_handin.py](render_handin.py), which also drops this machine's kernel path
+from it.
 
