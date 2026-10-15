@@ -18,6 +18,7 @@ somebody can read.
 | [Lab3-web-api-open-library/](Lab3-web-api-open-library/) | Write a network-aware client that retries with backoff, paginate Open Library, and store the dataset with an acquisition log | requests, pandas, Parquet | subject notebook, recorded fixtures for offline |
 | [Lab4-web-scraping-books/](Lab4-web-scraping-books/) | Parse listing pages into rows, follow next-page links, fetch detail pages, and store both in Parquet | BeautifulSoup, pandas, Parquet | subject notebook, recorded fixtures for offline |
 | [Lab5-eda-taxi-data/](Lab5-eda-taxi-data/) | Back to the taxi sample: trace why five columns go blank on the same rows, sort impossible, extreme and ambiguous values, and write a ranked findings report | pandas, seaborn | subject notebook, findings template, the taxi sample |
+| [Lab6-cleaning-and-leakage/](Lab6-cleaning-and-leakage/) | Turn Lab 5's findings into a logged cleaning pipeline, then find and remove the three leaks behind a 0.996 AUC on a synthetic churn file | pandas, scikit-learn | subject notebook, the churn file (the taxi sample is Lab 1's) |
 
 ## The project
 
@@ -76,7 +77,7 @@ saying what it asks in my own words, the completed notebook.
 DataAcquisitionProcessingAndMiningForAI/
 |-- Setup/
 |   |-- handout/               <- setup guide, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/     (Lab2 to Lab5 alike; what their solution/ adds is below)
+|-- Lab1-pandas-taxi-data/     (Lab2 to Lab6 alike; what their solution/ adds is below)
 |   |-- handout/               <- the subject notebook lab1.ipynb, the bundle as downloaded
 |   |-- solution/              <- lab1.ipynb completed and executed, data/raw/ it reads
 |   |-- README.md
