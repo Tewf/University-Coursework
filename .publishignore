@@ -135,6 +135,7 @@ Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/saison_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-steps-in-python/solution/BreastCancer.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab3-kriging-surrogate-model/solution/out_py.csv
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab5-eda-taxi-data/solution/findings_template.md
 # where the same two files sat until 2026-10-13, so the history stays as published
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/saison_2022.csv
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab0-first-manipulations-with-r/solution/BreastCancer.csv
@@ -201,6 +202,11 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/*.py
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/.env.example
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/data_card.md
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/*.py
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/.env.example
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/data_card.md
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/notebooks/**
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution-explained/**
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/handout/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat

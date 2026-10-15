@@ -66,6 +66,8 @@ Master/M1/**/patterns_demo.png
 Master/M1/S7/Programming/Python/TP1-environments/solution/WeatherMapApp/france_map.png
 # The HTTP responses the acquisition labs cache on disk; running them fetches again
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/cache/
+# except the project's: its 3000 TMDB responses rebuild the dataset without the API key
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/data/cache/
 # What the acquisition labs write when run; the staff's data/raw/ stays tracked
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/solution/data/*
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab*/solution/data/raw/
