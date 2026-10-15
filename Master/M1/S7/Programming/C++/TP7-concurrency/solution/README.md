@@ -1,70 +1,41 @@
-# C++ project template
+# TP7 solution: concurrent programming
 
-The layout every C++ practical and project here starts from: a static library
-in `src/` with its headers in `include/`, one executable per file in `apps/`,
-Google Test in `tests/`. C++20, compiled under `-Wall -Wextra -Wpedantic
--Werror`. It is the course's skeleton reworked; [cmake/README.md](cmake/README.md)
-lists every option and the reason behind each choice. A project that must
-also be imported from Python starts from [../cpp-python/](../cpp-python/) instead.
+A CMake project in C++20, compiled under `-Wall -Wextra -Wpedantic -Werror`:
+threads, a shared counter protected three ways, a buffer that refuses when
+full or empty, a monitor buffer with condition variables, and the timing of
+each approach.
 
-## Layout
+## Contents
 
-| Path | Role |
+| Path | Holds |
 |---|---|
-| `CMakeLists.txt` | Names the project, declares the options, picks the pieces |
-| `CMakePresets.json` | Includes `cmake/base-presets.json`: `debug`, `asan`, `release` |
-| `cmake/` | The targets, the compiler flags and each optional dependency, one file each |
-| `include/` | Public headers, one per unit, a contract comment on every declaration |
-| `src/` | The library's sources; leave it empty for a header-only library |
-| `apps/` | One `.cpp` per executable, named after the file: `apps/main.cpp` builds `main` |
-| `tests/` | Google Test sources, one file per unit under test |
-| `build/<preset>/` | Generated, never committed |
-
-This folder is itself a worked example, the project `shortest-path`, read
-file by file in [worked-example.md](worked-example.md). The script below
-copies the skeleton only, with the four folders empty; a blank project
-configures and builds, the library header-only until `src/` has a file, the
-`tests` program appearing with the first file in `tests/`.
-
-## Start a project
-
-```bash
-../new-project.sh cpp ../../TP9-something   # any path outside template/
-cd ../../TP9-something
-cmake --preset debug && cmake --build --preset debug && ctest --preset debug
-```
-
-The script copies the CMake files, `cmake/`, the dotfiles and this README,
-creates the four folders empty, and names the CMake project after the
-destination folder. Each CMake file opens with what to edit for each kind
-of change.
+| `include/counting.hpp`, `src/counting.cpp` | the shared counter: unprotected, behind a mutex, atomic (Q4, Q5, Q9, Q10) |
+| `include/throwing_buffer.hpp`, `src/throwing_buffer.cpp` | the buffer that throws when it cannot serve (Q6, Q7) |
+| `include/buffer.hpp`, `src/buffer.cpp` | the monitor buffer, which waits instead (Q8) |
+| `include/producer_consumer.hpp` | the producer and consumer templates (Q6) |
+| `apps/` | one program per stage: `hello_threads` (Q1), `ten_threads` (Q2, Q3), `race` (Q4, Q5), `producer_consumer_throwing` (Q6, Q7), `producer_consumer` (Q8), `timing` (Q9, Q10) |
+| `tests/` | 15 Google Test cases, one file per unit; they check totals, never an ordering |
+| `CMakeLists.txt`, `CMakePresets.json`, `cmake/` | the build: every `.cpp` in `src/`, `apps/` and `tests/` is picked up without editing CMake |
 
 ## Build, run, test
 
-| Want | Run |
+Needs CMake 3.25 or later and a C++20 compiler. Google Test is the system
+package (`libgtest-dev`) when installed, otherwise CMake downloads it. Run
+the programs from the `debug` build: the subject asks for no optimisation,
+timings included.
+
+```bash
+cmake --preset debug && cmake --build --preset debug
+ctest --preset debug          # the 15 tests
+./build/debug/race            # one program per file in apps/
+./build/debug/timing
+```
+
+| Preset | Gives |
 |---|---|
-| Debug build with tests | `cmake --preset debug`, then `cmake --build --preset debug` |
-| Run | `./build/debug/<program>`, one per file in `apps/` |
-| Tests | `ctest --preset debug`, or `./build/debug/tests` for Google Test's own report |
-| Release (`-O3`) | the same with `release`; output lands in `build/release/` |
-| Memory errors | `cmake --preset asan`, then build and test as above; or `valgrind ./build/debug/main` |
-| Handout's form | `cmake -S . -B build && cmake --build build`: Release, no tests, output in `build/` |
-| Debugger | `gdb ./build/debug/main`, or VS Code's CMake Tools, which reads the presets |
+| `debug` | `-g`, tests on, output in `build/debug/` |
+| `release` | `-O3 -DNDEBUG`, tests on, output in `build/release/` |
+| `asan` | `debug` plus AddressSanitizer and UBSan, output in `build/asan/` |
 
-A file added to `src/`, `apps/` or `tests/` needs no CMake edit:
-the next build picks it up. So does an edit to `CMakeLists.txt` or `cmake/`.
-A concurrency exercise is observed in `debug` (no optimisation), a timing one in `release`.
-
-## From a handout's provided files
-
-| The handout gives | Put it in |
-|---|---|
-| `include/*.hpp`, `src/*.cpp`, `tests/*.cpp` | the same folders |
-| `src/main.cpp`, or any file that defines `main` | `apps/` |
-| its own `CMakeLists.txt` | nowhere: this one covers it; diff them when a flag differs |
-
-## What the code must look like
-
-A contract comment on every public declaration (what it takes, returns and
-guarantees, never how it works), no exercise-specific constant inside `src/`,
-and a test for anything meant to be reused. The example files show the register.
+Without presets, `cmake -S . -B build && cmake --build build` makes a Release
+build without the tests.
