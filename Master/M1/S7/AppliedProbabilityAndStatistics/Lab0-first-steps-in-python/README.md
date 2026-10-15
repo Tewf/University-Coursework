@@ -4,7 +4,7 @@ A warm-up for people who know R and now work in Python: one random generator pas
 
 ## State
 
-Done: every exercise of the handout, as a package `lab0`, the staff's notebook completed as the hand-in and an explained book. The hand-in notebook is rendered with its outputs. The book renders with every chapter executed. The handout numbers its last section's questions 1 to 5 in the text but 3, 4 and 6 in its table of contents; all five are answered. The generated recap chapter is not run here: only `recap.json` is provided.
+Done: every exercise of the handout, as a package `lab0`, the staff's notebook completed as the hand-in and an explained book. The hand-in notebook is rendered with its outputs. The book renders with every chapter executed. The handout numbers its last section's questions 1 to 5 in the text but 3, 4 and 6 in its table of contents; all five are answered. The recap chapter is generated from `recap.json` and rendered with the book.
 
 ## Layout
 

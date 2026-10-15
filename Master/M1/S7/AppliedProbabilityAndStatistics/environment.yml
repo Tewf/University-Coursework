@@ -18,7 +18,8 @@ dependencies:
   - pandas
   - matplotlib
 
-  # Lab 3's data are R workspaces (.Rdata); pyreadr reads them without R.
+  # The 2025 Lab 3, ported in past-year-in-r/, reads R workspaces (.Rdata);
+  # pyreadr reads them without R.
   - pyreadr
 
   # The hand-in is a notebook and the books execute on this kernel. ipykernel 7
