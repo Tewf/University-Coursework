@@ -41,6 +41,6 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 The handout is by the teaching staff of Applied Probability and Statistics
 (M1AM, UGA) and is **not redistributed here**: see
-[NOTICE](../../../../../NOTICE). It sits in `handout/`, and `.publishignore`
+[NOTICE](../../../../../../NOTICE). It sits in `handout/`, and `.publishignore`
 keeps that directory, along with the two datasets beside the solution, out of
 this copy.
