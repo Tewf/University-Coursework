@@ -19,30 +19,30 @@ Later sessions are added as they are taught.
 
 ## Setting up
 
-Each lab ships its own dependencies rather than sharing one course environment.
-Lab 3 uses a `.venv` built by the staff's own script, which installs
-`requirements.txt` and registers the Jupyter kernel `Python (S3 SAT)`:
+One conda environment for the course, `m1ai-logic`, described by
+[environment.yml](environment.yml); it registers the Jupyter kernel of the same
+name, which the notebooks and the books run on. It holds what Lab 3's staff
+`requirements.txt` lists, so the staff's `.venv` script is not needed:
 
 ```bash
-cd Lab3-sat-and-dpll
-bash handout/setup.sh        # .venv + z3-solver, matplotlib, jupyter, ipykernel
-source .venv/bin/activate
+conda env create -f environment.yml
+conda activate m1ai-logic
 ```
-
-`.venv/` is git-ignored repository-wide, so the environment is rebuilt from the
-script rather than committed.
 
 ## Folder structure
 
 Each lab keeps its own `handout/`: whatever the staff shipped for that piece of
 work sits beside the work itself. `.publishignore` withholds all of them, so what
-a folder shows is my work — a README saying what it asks in my own words, and
-the completed notebook once there is one.
+a folder shows is my work — a README saying what it asks in my own words, the
+completed notebook in `solution/`, and its explained book in `solution-explained/`.
 
 ```
 Logic/
+|-- environment.yml            <- the course env, m1ai-logic
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1
+|   |-- solution/              <- the subject notebook completed and executed, the hand-in
+|   |-- solution-explained/    <- the Quarto book that explains it, task by task
 |   |-- README.md
 ```
 

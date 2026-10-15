@@ -1,58 +1,37 @@
 # Lab3: SAT and DPLL
 
-The lecture's algorithms, built and measured: a DPLL solver checked against Z3,
-the random 3-SAT phase transition plotted, graph colouring encoded in CNF, and
-forward chaining instrumented so its derivation order can be read.
+Lecture 3's reasoning algorithms, built and measured: a DPLL satisfiability solver written from scratch and checked against Z3, a sweep of random 3-SAT formulas that locates where they turn unsatisfiable and where they are hardest, graph colouring turned into clauses, forward chaining over a rule base with an agenda and premise counters, and, as a bonus, both solvers timed on pigeonhole formulas.
 
 ## State
 
-Done: all four tasks and the bonus, in
-[Lab3-sat-and-dpll.ipynb](solution/Lab3-sat-and-dpll.ipynb), run top to bottom in the
-`m1ai-logic` conda env (its kernel of the same name) rather than the staff's
-`.venv`. The DPLL first typed into the handout is kept there, corrected in the
-lab-root copy: it crashed once pure literals emptied the formula, and its two
-branches shared one assignment dict. DPLL and Z3 agree on all 520 random
-formulas of the sweep, and every model DPLL returns is checked clause by clause.
+Done: the four tasks and the bonus, as the staff's notebook completed and executed in the `m1ai-logic` env, and an explained Quarto book of five chapters. DPLL and Z3 agree on all 520 random formulas of the sweep (n = 60, 40 per ratio) and none of the 244 models DPLL returns fails the model check. The satisfiable share crosses one half near r = 4.42 (the lecture's large-n value is 4.27); DPLL is slowest on a plateau from r = 4.25 to 5.25, 45 to 57 times slower than at r = 3, while Z3's measured time is over 90% solver construction through the Python API. The 5-cycle is not 2-colourable and is 3-colourable, so its chromatic number is 3. Without the fact B, forward chaining fires no rule and Q is not entailed. On PHP(n+1, n), Z3 overtakes DPLL after n = 6 and is 4.3 times faster at n = 8.
 
-## What it asks
+The first DPLL typed into the notebook had two bugs, both described in chapter 1 of the book: it crashed when pure literals emptied the formula, and its two branches shared one assignment dict.
 
-| Task | Budget | What it wants |
-|---|---|---|
-| 1 — DPLL | ≈40 min | `dpll(clauses, assignment)`: unit-propagate to a fixpoint, detect the empty clause, branch on a literal and recurse on `lit` then `-lit`, each branch on its own copy of the assignment. Pure-literal elimination is a bonus. Then a `check` that the returned model really satisfies the formula |
-| 2 — Phase transition | ≈25 min | Random 3-SAT over a range of ratios `r = m/n`: satisfiable fraction, DPLL runtime, Z3 runtime, all three plotted. Locate the 50% crossing and each solver's peak, and say whether the hard region sits on the transition |
-| 3 — Graph colouring | ≈20 min | Encode $k$-colourability with $X_{v,c}$ under `var(v,c) = (v-1)*k + c`: at least one colour, at most one colour, and no edge monochromatic. Count the variables and the clauses each constraint contributes, decode an assignment back to a colouring, and run $C_5$ at $k=2$ and $k=3$ |
-| 4 — Forward chaining | ≈15 min | Agenda-based forward chaining on a definite KB, indexed atom-to-rule rather than rescanning every rule, reporting entailment, derivation order and rule-firing count. Then re-run without the fact `B` and explain the result by least-model semantics |
-| Bonus | — | Encode the pigeonhole formula PHP(n+1, n) and plot DPLL against Z3 for n = 3..6 |
+## Layout
 
-Formulas are DIMACS-style throughout: a literal is a signed integer, a clause a
-list of them, a formula a list of clauses, an assignment a dict of the variables
-decided so far. `simplify` and the Z3 oracle are given and used as they are.
+- `solution/` holds the hand-in `logic-m1-ai-tutorial3.ipynb`: the staff's notebook under its own name, every blank filled, every question answered in a short **Answer.** cell, executed. Its code cells carry tags the book uses to show them.
+- `solution-explained/` holds the Quarto book: five chapters following the four tasks and the bonus, `handin_cells.py` (runs a tagged cell of the hand-in, or reads what it printed), and `recap.json`.
+
+## What the handout provides
+
+The subject as a notebook to complete, `logic-m1-ai-tutorial3.ipynb`, with its given helpers (`simplify`, `pure_literals`, a random 3-SAT generator, a Z3 oracle); a one-page setup guide as PDF with its text extraction; and the staff's `requirements.txt`, `setup.sh` and `setup.ps1`, which build a `.venv`. That `.venv` is not used here: the course's conda env `m1ai-logic` (`../environment.yml`) holds the same packages.
 
 ## Running it
 
-The staff ship their own environment, a `.venv` rather than a conda env:
-
 ```bash
-bash handout/setup.sh        # .venv + z3-solver, matplotlib, jupyter, ipykernel
-source .venv/bin/activate
+conda activate m1ai-logic
+cd solution && jupyter nbconvert --to notebook --execute --inplace logic-m1-ai-tutorial3.ipynb && cd ..   # the hand-in, about a minute
+cd solution-explained && quarto render                                                                  # the book, in _book/
 ```
 
-In VS Code, select the `.venv` interpreter and the `Python (S3 SAT)` kernel.
-
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
-
-```bash
-cp handout/logic-m1-ai-tutorial3.ipynb Lab3-sat-and-dpll.ipynb
-jupyter lab Lab3-sat-and-dpll.ipynb
-```
+Timings change from run to run; the numbers above and in the book are those of the run stored in the notebook.
 
 ## Where the explanation lives
 
-This folder holds code. The concepts it needs — the Horn fragment, forward
-chaining and its least model, DPLL's three moves, why CDCL beats plain DPLL on
-the pigeonhole family, and where the phase transition comes from — are notes in
-the Notes vault, one per concept.
+This folder holds code. The concepts it uses are in the Notes vault, under
+`S7/Logic/Labs/Lab 3 - SAT and DPLL.md` for the lab, and the concept notes
+`DPLL Algorithm`, `Random 3-SAT Phase Transition` and `Conflict-Driven Clause Learning`.
 
 ## Source material
 

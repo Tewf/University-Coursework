@@ -20,31 +20,32 @@ Les séances suivantes s'ajoutent au fur et à mesure.
 
 ## Mise en place
 
-Chaque TP déclare ses propres dépendances plutôt que de partager un
-environnement de cours. Le TP 3 utilise un `.venv` construit par le script des
-enseignants, qui installe `requirements.txt` et enregistre le noyau Jupyter
-`Python (S3 SAT)` :
+Un environnement conda pour tout le cours, `m1ai-logic`, décrit par
+[environment.yml](environment.yml) ; il enregistre le noyau Jupyter du même nom,
+sur lequel tournent les notebooks et les livres. Il contient ce que liste le
+`requirements.txt` des enseignants du TP 3, donc leur script `.venv` n'est pas
+nécessaire :
 
 ```bash
-cd Lab3-sat-and-dpll
-bash handout/setup.sh        # .venv + z3-solver, matplotlib, jupyter, ipykernel
-source .venv/bin/activate
+conda env create -f environment.yml
+conda activate m1ai-logic
 ```
-
-`.venv/` est ignoré par git dans tout le dépôt : l'environnement se reconstruit
-depuis le script au lieu d'être versionné.
 
 ## Structure des dossiers
 
 Chaque TP garde son propre `handout/` : ce que les enseignants ont distribué
 pour ce travail reste à côté du travail. `.publishignore` les retient tous, donc
 ce qu'un dossier montre est mon travail — un README qui dit ce qui est demandé
-avec mes mots, et le notebook complété une fois qu'il existe.
+avec mes mots, le notebook complété dans `solution/` et son livre expliqué dans
+`solution-explained/`.
 
 ```
 Logic/
+|-- environment.yml            <- l'environnement du cours, m1ai-logic
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1
+|   |-- solution/              <- le notebook sujet complété et exécuté, le rendu
+|   |-- solution-explained/    <- le livre Quarto qui l'explique, tâche par tâche
 |   |-- README.md
 ```
 
