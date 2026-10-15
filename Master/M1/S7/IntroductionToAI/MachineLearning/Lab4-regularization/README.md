@@ -1,88 +1,41 @@
-# Lab4: Regularized regression for IBD prediction
+# Lab4: A sparse logistic regression for IBD
 
-Predicting a patient's inflammatory-bowel-disease status from gut-microbe
-abundances, where descriptors outnumber patients roughly five to one.
+Guessing whether a patient has inflammatory bowel disease from the microbes found in a stool sample: 396 patients, 1939 abundance columns. The lab goes from a threshold on the single most correlated column, to a logistic regression on every column scored by cross-validation, to an L1-penalised one whose strength is tuned, and reads which microbes the final model keeps.
 
 ## State
 
-All nine graded questions are answered in `Lab4-regularization-solved.ipynb` at
-the root, committed with its output, plus a short optional tenth on other
-classifier families. Each question of the subject is answered in a short markdown cell
-under its code, the way the staff's Lab 2 solution answers them. Reviewed on
-3 October: the L1 models now ask for their penalty with `l1_ratio=1`, since
-`penalty="l1"` is deprecated in scikit-learn 1.9 and filled the output with
-warnings (same coefficients, checked), and the answers missing under questions
-1, 2, 3, 5, 8 and the optional tenth were added. Re-seeded on 4 October: every
-random draw now takes the `SEED` shared by all the Machine Learning labs
-(`../seed.py`, 2024) instead of the subject's 42, which moved the split, the
-cross-validation and the chosen C, and every answer was rewritten from the new
-run. Ran end to end in 12 s, twice, with identical output.
+Done: the nine questions and the optional tenth, answered in the staff's notebook completed as the hand-in, executed (about 10 s), and an explained Quarto book of six chapters. One column, *Actinobacteria*, thresholded at about 5 %, is right for 0.753 of the held-out half (AUC 0.794), against 0.621 for always answering control. A logistic regression on all 1671 columns of the training half scores 0.778 in cross-validation while fitting its training folds perfectly. With the L1 penalty and C tuned to 0.06, cross-validated accuracy reaches 0.798; refitted on every patient the model keeps 40 columns, butyrate producers (*Roseburia*, *Butyrivibrio*) towards health and *Actinobacteria* towards IBD. A tree, a linear SVM and a small network all stay below it (0.763 to 0.793).
 
-The root notebook is the same analysis rewritten to this repo's conventions:
-correlating a matrix against the target, sweeping a decision threshold, scoring a
-model in cross-validation and ranking coefficients are each a named function with
-a contract, so they lift into another project unchanged. The handout's solution
-keeps the subject's seed of 42, so its figures are the ones this notebook printed
-before the re-seeding, not the ones below.
+Every random draw takes the seed 2024 that all the Machine Learning labs share (`solution/seed.py`), not the subject's 42, so the split differs from the one the staff's code would draw.
 
-Three things the run settles:
+## Layout
 
-- **One species is already a strong baseline.** Thresholding *Actinobacteria*,
-  the species question 2 picks out, gives 0.753 accuracy and 0.794 AUC on the
-  held-out half, against 0.621 for always answering control. Question 3 has to
-  reuse that species: re-deriving the most correlated one on the train half
-  instead lands on *Dorea formicigenerans*, whose best cut fits that half at 0.768
-  but scores 0.682 on the held-out one. The baseline stays mildly optimistic even
-  so, because question 2 chose S while seeing every patient.
-- **Plain logistic regression barely beats it.** 0.778 in cross-validation and
-  0.768 on the held-out half against that 0.753, while scoring 1.000 on the
-  training folds. With p about eight times n on the train half, most of the 1671
-  descriptors are fitted noise.
-- **L1 is the result the lab is built around, once C is tuned.** At the default
-  C = 1 it keeps 105 descriptors but falls to 0.717 on the held-out half. Sweeping
-  C, cross-validated accuracy reaches 0.798 at C = 0.06, above the plain model; a
-  refit there on the full dataset keeps 40 descriptors, with *Actinobacteria* the
-  top weight towards IBD and butyrate producers (*Roseburia*, *Butyrivibrio*) the
-  top weights towards control.
+- `solution/` holds the hand-in `Lab4-regularization.ipynb` (the staff's notebook, every blank filled, every question answered under its code, executed), the two data files it reads, and `seed.py`.
+- `solution-explained/` holds the Quarto book: six chapters following the questions, plus `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook and, beside it, a solution written locally
-in the staff's idiom, since the teaching team distributed none for this lab. The
-lab root also carries the microbial-abundance table, the status labels, and the
-archive they were unpacked from.
+The subject notebook and `as-downloaded.zip`, the staff's archive: the subject again, the abundance table `gut_abundances.tsv` and the status list `ibd_status.lst`, both copied unchanged into `solution/`. No solution was distributed.
 
 ## Running it
 
-One conda environment serves every lab, declared in `../../environment.yml`:
-
 ```bash
-conda env create -f ../../environment.yml
-conda activate m1ai-intro-ai
+conda activate m1ai-intro-ai        # declared in ../../environment.yml
+cd solution && jupyter nbconvert --to notebook --execute --inplace Lab4-regularization.ipynb && cd ..
+cd solution-explained && quarto render                                                 # the book, in _book/
 ```
 
-The answered notebook is at the root, under the `-solved` suffix that tells it
-apart from the subject it was filled from:
-
-```bash
-jupyter lab Lab4-regularization-solved.ipynb
-```
-
-To start over from the blank subject, copy it out under that same suffix — the
-copy is what gets committed, `handout/` never changes:
-
-```bash
-cp handout/Lab4-regularization.ipynb Lab4-regularization-solved.ipynb
-```
+The book shows the notebook's cells with the outputs they stored, so run the notebook before rendering when it changes.
 
 ## Where the explanation lives
 
-This folder holds code. The concept note for it is in the Notes vault, under
-`S7/Introduction to AI/Labs - Machine Learning/Lab 4 - Regularization/Lab 4 - Regularization.md`.
+This folder holds code. The lab note is in the Notes vault, under
+`S7/Introduction to AI/Labs - Machine Learning/Lab 4 - Regularization/Lab 4 - Regularization.md`,
+and the concepts under `S7/Introduction to AI/Regularization/`.
 
 ## Source material
 
 The lab notebook and the dataset it loads are by Nguyen Kim Thang (UGA) and
-are not redistributed here: see [NOTICE](../../../../../../NOTICE). `handout/`
-and the dataset both stay with the work on the private side, and `.publishignore` keeps them out of
-this copy.
+are not redistributed here: see [NOTICE](../../../../../../NOTICE). The subject
+sits in `handout/` and the data in `handout/` and `solution/`; `.publishignore`
+keeps both out of this copy.
