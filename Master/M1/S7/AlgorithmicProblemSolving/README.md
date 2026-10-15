@@ -29,14 +29,14 @@ wall bearing one door, then recursing on each half, is a binary tree — which i
 the point of the exercise: its generation is divide and conquer, its solving is a
 tree traversal, and its cost analysis is the recurrence that falls out.
 
-The provided skeleton, kept as downloaded in
-`APP1-maze/handout/code-as-downloaded.tar.gz`, is `main.c`, `maze.h`,
+The provided skeleton, unpacked as downloaded in
+`APP1-maze/handout/code/`, is `main.c`, `maze.h`,
 `svg.c/.h` and a `Makefile` that compiles with `gcc -g -Wall -O0 -Werror`. It is
 deliberately incomplete: `maze.c`, holding `maze_random()` and `maze_svg()`, is
 the part to write.
 
 ```bash
-(tar xzf APP1-maze/handout/code-as-downloaded.tar.gz -C /tmp && cd /tmp/maze/code && make)  # fails until maze.c exists
+(cp -r APP1-maze/handout/code /tmp/maze-code && cd /tmp/maze-code && make)  # fails until maze.c exists
 (cd APP1-maze/solution/implementation/c && make && make test)  # the implementation done here
 ```
 
@@ -56,7 +56,7 @@ what it asks, in my words, and the code once there is some.
 AlgorithmicProblemSolving/
 |-- APP1-maze/
 |   |-- handout/               <- the subject PDF beside its .txt extraction, and
-|   |                             code-as-downloaded.tar.gz, the provided C skeleton
+|   |                             code/, the provided C skeleton, unpacked
 |   |-- README.md              <- the ask in my words
 |   |-- solution/
 |   |   |-- report/            <- the deliverable, one LaTeX folder per section

@@ -30,14 +30,14 @@ chaque moitié, est un arbre binaire — et c'est tout l'intérêt de l'exercice
 génération est un diviser pour régner, sa résolution un parcours d'arbre, et son
 analyse de coût la récurrence qui en découle.
 
-Le squelette fourni, gardé tel que téléchargé dans
-`APP1-maze/handout/code-as-downloaded.tar.gz`, est `main.c`, `maze.h`,
+Le squelette fourni, décompressé tel que téléchargé dans
+`APP1-maze/handout/code/`, est `main.c`, `maze.h`,
 `svg.c/.h` et un `Makefile` qui compile avec `gcc -g -Wall -O0 -Werror`. Il est
 volontairement incomplet : `maze.c`, qui contient `maze_random()` et
 `maze_svg()`, est la partie à écrire.
 
 ```bash
-(tar xzf APP1-maze/handout/code-as-downloaded.tar.gz -C /tmp && cd /tmp/maze/code && make)  # échoue tant que maze.c n'existe pas
+(cp -r APP1-maze/handout/code /tmp/maze-code && cd /tmp/maze-code && make)  # échoue tant que maze.c n'existe pas
 (cd APP1-maze/solution/implementation/c && make && make test)  # l'implémentation faite ici
 ```
 
@@ -59,7 +59,7 @@ code dès qu'il y en a.
 AlgorithmicProblemSolving/
 |-- APP1-maze/
 |   |-- handout/               <- le PDF du sujet à côté de son extraction .txt, et
-|   |                             code-as-downloaded.tar.gz, le squelette C fourni
+|   |                             code/, le squelette C fourni, décompressé
 |   |-- README.md              <- la demande avec mes mots
 |   |-- solution/
 |   |   |-- report/            <- le livrable, un dossier LaTeX par section
