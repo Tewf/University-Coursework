@@ -1,74 +1,37 @@
-# Lab3: Unsupervised learning on digit images
+# Lab3: Clustering and reducing handwritten digits
 
-k-means clustering on handwritten digits, then PCA and t-SNE, and why
-clustering noisy high-dimensional data needs dimensionality reduction first.
+k-means groups scikit-learn's 1797 handwritten digits (8 × 8 pixels, 64 dimensions) without their labels, and is judged with indices that use the labels and indices that do not. PCA and t-SNE draw the digits in two dimensions. A short computation shows why, with noise on every pixel, all distances become alike in high dimension, and noisy digits are then clustered directly and after a PCA projection.
 
 ## State
 
-All eight questions are answered in `Lab3-unsupervised-learning-solved.ipynb` at
-the root, committed with its output: 18 figures, one clean run top to bottom.
-Each question of the subject is followed by a markdown cell holding the answer,
-including the high-dimension proof, which is written out rather than sketched and
-checked by a simulation cell beside it. Reviewed on 3 October: the Calinski-Harabasz
-reading, the perplexity band and the sample count were corrected against the run, and
-an answer was added under the first question. Re-seeded on 4 October with the
-`SEED` shared by every Machine Learning lab (`../seed.py`), rerun twice with identical
-output, and every answer rechecked against the new numbers. Ran end to end in 27 s.
+Done: the eight questions of the subject, the proof included, in the staff's notebook completed as the hand-in and executed, and an explained Quarto book of three chapters. Over k = 2 to 20 the indices disagree: AMI peaks at k = 11 (0.773), the silhouette at 9, Calinski-Harabasz at 3. At k = 10 the purity is 0.794, with 3 and 9 sharing a cluster. 21 of the 64 components keep 90 % of the variance; t-SNE separates the ten digits from perplexity 10. With noise of standard deviation 13, k-means falls from AMI 0.7670 to 0.1454; PCA first raises it to 0.1949 at 4 components, an interior optimum that the computation of $\mathbb E\|X_i - \mu_j\|^2 = \Delta^2 + n\sigma^2$ explains.
 
-Three results worth the detour:
+The subject's last cell fails on the installed scikit-learn (`inverse_transform` on a 1-D centroid); the hand-in passes the block of centroids at once. The subject's opening calls the data MNIST; it is scikit-learn's `load_digits`. Every random draw takes the seed shared by the Machine Learning labs.
 
-- **The three cluster-quality criteria disagree, and that is the answer.** Over
-  k = 2…20, AMI peaks at 11, the silhouette at 9, and Calinski-Harabasz at 3, then
-  falling almost steadily to k = 20. No single number picks k; what
-  picks it is knowing which criterion answers which question.
-- **k-means fails on the digits in a specific, legible way.** Purity 0.794 at
-  k = 10: digits 0, 6 and 7 come back 97–99 % intact, while **3 and 9 share one
-  cluster** and the 1s are split across three. At 8×8 a 3 and a 9 differ by about one
-  stroke, so the clustering has found a real property of the data.
-- **PCA before k-means on noisy data has an interior optimum.** AMI goes 0.1454
-  with no reduction, 0.1949 at 4 components, back to 0.1666 at 10. That shape is
-  question 6's proof made visible: too few components cut into the class
-  separation, too many let the noise back in.
+## Layout
+
+- `solution/` holds the hand-in `Lab3-unsupervised-learning.ipynb` (the staff's notebook, every blank filled and every question answered, executed) and `seed.py`, a copy of the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution-explained/` holds the Quarto book: three chapters following the subject (its figures are drawn from the hand-in's tagged cells, re-run with `run_cells` from the shared explained tools) and `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook and the staff's own worked solution. The
-digit images are scikit-learn's bundled dataset, so nothing else is provided.
-
-Despite the subject's opening line, the data is **not** MNIST: it is sklearn's
-`load_digits`, 1797 images at 8×8, where MNIST is 70 000 at 28×28. The
-difference shows up directly in the answers.
+The subject as a notebook, `handout/Lab3-unsupervised-learning.ipynb`, and the staff's correction beside it, `handout/Lab3-unsupervised-learning-solution.ipynb`. The images are scikit-learn's bundled digits dataset, so nothing else is provided.
 
 ## Running it
 
 One conda environment serves every lab, declared in `../../environment.yml`:
 
 ```bash
-conda env create -f ../../environment.yml
 conda activate m1ai-intro-ai
+cd solution && jupyter nbconvert --to notebook --execute --inplace Lab3-unsupervised-learning.ipynb && cd ..   # the hand-in, executed (about 20 s)
+cd solution-explained && quarto render                                                                       # the book, in _book/
 ```
-
-The answered notebook is at the root, under the `-solved` suffix that tells it
-apart from the subject it was filled from:
-
-```bash
-jupyter lab Lab3-unsupervised-learning-solved.ipynb
-```
-
-To start over from the blank subject, copy it out under that same suffix — the
-copy is what gets committed, `handout/` never changes:
-
-```bash
-cp handout/Lab3-unsupervised-learning.ipynb Lab3-unsupervised-learning-solved.ipynb
-```
-
-Note that the subject's last cell no longer runs as distributed: it calls
-`inverse_transform` on a single 1-D centroid, which current scikit-learn rejects.
 
 ## Where the explanation lives
 
-This folder holds code. The concept note for it is in the Notes vault, under
-`S7/Introduction to AI/Labs - Machine Learning/Lab 3 - Unsupervised Learning.md`.
+This folder holds code. The note for this lab is in the Notes vault, under
+`S7/Introduction to AI/Labs - Machine Learning/Lab 3 - Unsupervised Learning.md`,
+and the concepts it uses under `S7/Introduction to AI/Unsupervised Learning/`.
 
 ## Source material
 
