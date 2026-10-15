@@ -8,7 +8,7 @@ from pyDatalog import pyDatalog
 
 pyDatalog.create_terms('mother, father, parent, grandParent, X, Y, Z')
 
-# Facts: mother(child, mother) and father(child, father), three generations.
+# Facts: mother(child, mother) and father(child, father), four generations (lina, ines, her parents, theirs).
 +mother('ines', 'sara')
 +father('ines', 'karim')
 +mother('adam', 'sara')
