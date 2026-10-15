@@ -35,8 +35,8 @@ Two folders:
 | `sample_tree.py` | build the test tree of images |
 | `tests/`, `pytest.ini` | pytest, on trees built in a temporary folder |
 
-The library prints nothing; only `main.py` talks to the user, so TP4 reuses the
-package as it is. Runs write into `solution/build/`, which git ignores.
+The library prints nothing; only `main.py` talks to the user, so TP4 copies the
+package unchanged into its own `solution/`. Runs write into `solution/build/`, which git ignores.
 
 ## Running it
 

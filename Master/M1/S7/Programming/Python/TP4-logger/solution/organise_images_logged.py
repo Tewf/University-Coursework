@@ -1,10 +1,9 @@
 """The TP3 command line again, now reporting through a logger instead of print.
 
-It imports the `image_dataset` package from TP3 unchanged; only the driver is
-rewritten here, so TP3 stays its own answer. Run it with TP3's solution folder
-on the path:
+The `image_dataset` package is TP3's, copied here unchanged so that this folder
+runs on its own; only the driver is rewritten. Run it from this folder:
 
-    PYTHONPATH=../../TP3-cli-tool/solution python organise_images_logged.py --help
+    python organise_images_logged.py --help
 
 By default it uses Python's logging module; --own-logger switches to the
 Logger class of `own_logger`, which also logs every call of the TP3 functions.
