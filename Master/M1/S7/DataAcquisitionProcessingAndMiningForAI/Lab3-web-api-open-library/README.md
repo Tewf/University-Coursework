@@ -1,69 +1,43 @@
 # Lab3: Acquiring data from a Web API
 
-A client that retries with backoff, paginates a real API to completion, and
-stores the dataset with an acquisition log. The source is Open Library,
-queried for machine-learning books from 2018 to 2024, 478 works.
+A dataset pulled from Open Library's search service, machine-learning books whose first edition appeared from 2018 to 2024, with everything that makes the pull dependable: a client that waits and retries on temporary failures, a disk cache keyed by request, a loop that pages through all results and checks the total, the nested JSON turned into a works table and a subjects table, GitHub's rate limits with and without a token and its `Link`-header paging, the Twitch token exchange written out, and the two tables stored as Parquet beside an acquisition log.
 
 ## State
 
-Done: all seven exercises and the extension, in
-[Lab3-web-api-open-library.ipynb](solution/Lab3-web-api-open-library.ipynb), run top to
-bottom in the `datacq` kernel against the live APIs on 3 October 2026, not from
-the fixtures: Open Library returned 477 works (the fixtures hold 478). Without a
-`GITHUB_TOKEN`, Exercise 6 ran only its unauthenticated half; the Twitch
-extension is written but was not run, for want of credentials. The run writes
-`data/works.parquet`, `data/subjects.parquet` and `acquisition_log.json`.
+Done: all seven exercises and the extension, in the staff's notebook completed as the hand-in, and an explained Quarto book of seven chapters. The hand-in is executed offline, on the staff's recorded answers (`OFFLINE=1`), so its outputs can be reproduced without the network: 478 works in five pages of 100, 478 distinct keys, 2 217 (work, subject) rows, 734 distinct subjects (698 once lowercased), 3 works without author and 88 without page count, all surviving the Parquet round-trip. A live run on 3 October 2026 found 477 works.
+
+Not measured: GitHub's limit with a token (no `GITHUB_TOKEN` was set; anonymously it is 60 requests an hour), and the Twitch exchange, which is written but was never run, for want of a registered application.
+
+## Layout
+
+- `solution/` holds the hand-in `lab3.ipynb` (the staff's notebook, every `...` filled and every question answered, executed) and the staff's recorded answers in `fixtures/`. Running it writes `cache/`, `data/works.parquet`, `data/subjects.parquet` and `acquisition_log.json` in `solution/`; they are outputs, regenerated at each run.
+- `solution-explained/` holds the Quarto book: seven chapters following the exercises, plus `recap.json`. It never sends a request: it shows the hand-in's cells with their stored outputs.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook, with the `...` placeholders left to fill.
-`fixtures/` at the lab root holds recorded HTTP responses (JSON) for offline
-replay when `OFFLINE=1`. The notebook creates `cache/` on first run; it is
-gitignored.
+The subject as a notebook, `handout/lab3.ipynb`, with `...` left to fill, and the staff's archive `handout/as-downloaded.zip`, which also holds the ten recorded answers. Those are copied, unchanged, into `solution/fixtures/`.
 
 ## Running it
 
-The course's one conda environment, declared in the staff's `environment.yml`
-in the setup bundle:
-
 ```bash
-conda env create -f ../Setup/handout/environment.yml
+conda env create -f ../Setup/handout/environment.yml   # once: the course's environment, datacq
 conda activate datacq
+cd solution && OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace lab3.ipynb && cd ..   # the hand-in, on the recordings
+cd solution-explained && quarto render                                                             # the book, in _book/
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
-
-```bash
-cp handout/lab3.ipynb Lab3-web-api-open-library.ipynb
-jupyter lab Lab3-web-api-open-library.ipynb
-```
-
-The notebook resolves `fixtures/` relative to its own location; a copy at the
-lab root runs unchanged. The `cache/` directory is created on first run
-and holds disk-cached API responses; it is gitignored.
-
-To replay the recorded fixtures without making live requests:
-
-```bash
-OFFLINE=1 jupyter lab Lab3-web-api-open-library.ipynb
-```
-
-The GitHub token for Exercise 6 comes from `GITHUB_TOKEN` in the environment,
-or from a `getpass` prompt; it never sits in a cell.
+Without `OFFLINE=1` the notebook queries Open Library and GitHub live, about ten requests with a polite delay of one second; the numbers then follow the live catalogue. The GitHub token is read from `GITHUB_TOKEN`, or asked for with `getpass`; it never sits in a cell.
 
 ## Where the explanation lives
 
-This folder holds code. The concepts it needs — retries with exponential
-backoff, reading Retry-After headers, pagination loops and the race condition
-when data changes mid-collection, disk caching with stable keys, parsing
-nested JSON into a flat table with explode, preserving and round-tripping
-missing values through Parquet, writing an acquisition log to reproduce the
-pull — are notes in the Notes vault, one per concept.
+This folder holds code. The concepts it uses are in the Notes vault, under
+`S7/Data Acquisition, Processing and Mining for AI/`: the lab note in `Labs/`,
+and the concept notes of `Web APIs/` (HTTP requests and responses, retry with
+backoff, caching, pagination, authentication and tokens).
 
 ## Source material
 
-The subject notebook is the course staff's and is not redistributed here: see
-[NOTICE](../../../../../NOTICE). It stays on disk in `handout/`, the
-recorded responses it replays in `fixtures/`, and `.publishignore` keeps both
-out of this copy.
+The subject notebook and the recorded answers are the course staff's and are
+not redistributed here: see [NOTICE](../../../../../NOTICE). They sit in
+`handout/` and `solution/fixtures/`, and `.publishignore` keeps them out of
+this copy.
