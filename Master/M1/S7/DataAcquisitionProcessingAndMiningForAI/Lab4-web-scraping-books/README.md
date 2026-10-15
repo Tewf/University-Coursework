@@ -6,60 +6,55 @@ books.toscrape.com, a bookshop built to be scraped.
 
 ## State
 
-Done: all eight exercises, the optional fifth, sixth and eighth included, in
-[Lab4-web-scraping-books.ipynb](solution/Lab4-web-scraping-books.ipynb), run top to
-bottom in the `datacq` kernel against the live site, not the fixtures. Three
-listing pages and ten detail pages were fetched; the tables and the acquisition
-log it writes land in `data/`.
+Done: all eight exercises, the optional fifth, sixth and eighth included, in the
+hand-in `solution/lab4.ipynb`, and an explained Quarto book of eight chapters.
+The notebook was first run against the live site (2026-10-03), then re-executed
+with `OFFLINE=1` from the staff's recorded responses, which give the same
+numbers: three listing pages, 60 books at 12.84 to 57.31 £ with a flat rating
+spread (mean 3.0), ten detail pages, a left join that keeps 60 rows, and a CSV
+of 8 477 bytes against a Parquet file of 8 548. A renamed price class returns 20
+rows priced `None` without an error, which `check_listing` catches. Nothing
+left.
+
+## Layout
+
+- `solution/` holds the hand-in `lab4.ipynb` (the staff's notebook, every
+  skeleton completed, every question answered, executed offline) and the staff's
+  `fixtures/`, the recorded HTTP responses it replays. When run, it writes
+  `cache/` (pages already fetched, git-ignored) and `data/` (`books.parquet`,
+  `books.csv`, `details.parquet`, `acquisition_log.json`).
+- `solution-explained/` holds the Quarto book: eight chapters following the
+  exercises, plus `recap.json`.
 
 ## What the handout provides
 
-`handout/` holds the subject notebook, with the `...` placeholders left to fill.
-`fixtures/` at the lab root holds recorded HTTP responses (raw HTML bytes)
-for offline replay when `OFFLINE=1`. The notebook creates `cache/` on first
-run; it is gitignored.
+`handout/` holds the subject notebook with its `...` skeletons and the bundle as
+downloaded, whose `fixtures/` (fifteen recorded responses, raw bytes, so the
+encoding bug reproduces) are copied unchanged into `solution/fixtures/`.
 
 ## Running it
 
-The course's one conda environment, declared in the staff's `environment.yml`
-in the setup bundle:
-
 ```bash
-conda env create -f ../Setup/handout/environment.yml
-conda activate datacq
+conda activate datacq                     # the course env: ../Setup/handout/environment.yml
+cd solution && OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace lab4.ipynb && cd ..   # replayed, seconds
+cd solution-explained && quarto render    # the book, in _book/; reads solution/data/
 ```
 
-Then copy the subject out of `handout/` and open the copy — the copy is what
-gets committed, `handout/` never changes:
-
-```bash
-cp handout/lab4.ipynb Lab4-web-scraping-books.ipynb
-jupyter lab Lab4-web-scraping-books.ipynb
-```
-
-The notebook resolves `fixtures/` and `cache/` relative to its own location;
-a copy at the lab root runs unchanged. The `cache/` directory is created on
-first run and holds disk-cached pages; it is gitignored.
-
-To replay the recorded fixtures without making live requests:
-
-```bash
-OFFLINE=1 jupyter lab Lab4-web-scraping-books.ipynb
-```
+Without `OFFLINE=1` the notebook fetches the same pages from the live site, one
+second apart, unless they are already in `cache/`.
 
 ## Where the explanation lives
 
-This folder holds code. The concepts it needs — reading and respecting
-`robots.txt`, encoding detection and fixing it when servers report wrong
-values, HTML parsing with BeautifulSoup and CSS selectors, finding data in
-attributes rather than text, pagination by following next-page links,
-fetching detail pages and joining them to a listing table by URL, using
-regular expressions to extract numbers from text, detecting data quality
-issues in parsed output — are notes in the Notes vault, one per concept.
+The book explains each step in place. The concepts it needs (reading and
+respecting `robots.txt`, encodings and how to fix a wrong one, HTML parsing with
+CSS selectors, values kept in attributes, pagination, joining detail pages to a
+listing, Parquet against CSV) are also notes in the Notes vault, under
+`S7/Data Acquisition, Processing and Mining for AI/Scraping, Ethics and Storage/`,
+with the lab's own note in `Labs/Lab 4 - Scraping a Site.md`.
 
 ## Source material
 
-The subject notebook is the course staff's and is not redistributed here: see
-[NOTICE](../../../../../NOTICE). It stays on disk in `handout/`, the
-recorded responses it replays in `fixtures/`, and `.publishignore` keeps both
-out of this copy.
+The subject notebook and the recorded responses are the course staff's and are
+not redistributed here: see [NOTICE](../../../../../NOTICE). They stay on disk
+in `handout/` and `solution/fixtures/`, and `.publishignore` keeps both out of
+this copy.
