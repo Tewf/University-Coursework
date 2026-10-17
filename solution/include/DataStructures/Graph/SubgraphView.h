@@ -1,5 +1,6 @@
-// virtual subgraph view that maps a subset of vertices without copying the parent graph data.
-// human-written, ai-augmented (dalia d2) with claude fable 5.1 
+// The subgraph induced by a subset of vertices, as a read-only view on the parent:
+// O(k) and no copy, so a solver can make one per subset.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -11,28 +12,30 @@
 
 class SubgraphView : public Graph {
 public:
-    // initializes a read-only view renumbering selected nodes from 0 to k-1; parent graph must outlive this view
+    // The view of `parent` on `vertices`, renumbered 0, 1, ... in increasing
+    // order. `parent` must outlive the view.
+    //   kept = the elements of vertices in increasing order (its iterator)
     SubgraphView(const Graph& parent, const subset::Subset& vertices);
 
     int vertexCount() const override;
-    
+    //   count the pairs a < b with edgeExists(a, b)
     int edgeCount() const override;
-
+    //   check both; return parent.edgeExists(kept[a], kept[b])
     bool edgeExists(int a, int b) const override;
+    //   check both; return parent.weight(kept[a], kept[b])
     int weight(int a, int b) const override;
-    
-    // returns the virtual neighbor nodes of a sorted in increasing order
+    //   the b != a with edgeExists(a, b), increasing
     std::vector<int> neighbours(int a) const override;
 
-    // views are immutable; all modification attempts throw std::logic_error
+    // A view cannot be changed: all three throw logic_error.
     int addVertex() override;
     void addEdge(int a, int b, int weight) override;
     void removeEdge(int a, int b) override;
 
-    // flattens and converts this transient view state into a concrete, standalone adjacency list instance
+    // As an AdjacencyListGraph: a view cannot be copied without its parent.
     std::unique_ptr<Graph> copy() const override;
 
-    // returns the original base city index associated with virtual node a
+    // The parent's number of the view's vertex a.
     int originalVertex(int a) const;
 
 private:

@@ -1,4 +1,5 @@
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 
+// The four-city instance of the subject's figure 2; the tour A B C D has length 18.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #include <gtest/gtest.h>
 
@@ -9,6 +10,7 @@
 
 namespace {
 
+// The four-city instance of the subject's figure 2; the tour A B C D has length 18.
 CompleteMatrixGraph figureTwo() {
     CompleteMatrixGraph graph(4);
     graph.addEdge(0, 1, 5);

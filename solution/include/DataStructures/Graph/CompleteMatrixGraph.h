@@ -1,5 +1,6 @@
-// complete graph implementation backed by a flattened adjacency matrix.
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1.
+// CompleteGraph with the weights stored in an AdjacencyMatrix: the storage for
+// EDGE_WEIGHT_SECTION instances, and the fastest to read (n(n+1)/2 ints).
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #pragma once
 
@@ -11,18 +12,22 @@
 
 class CompleteMatrixGraph : public CompleteGraph {
 public:
-    // initializes a complete graph with zero-weighted edges
+    // `vertexCount` vertices, every weight 0, to be filled with addEdge.
     explicit CompleteMatrixGraph(int vertexCount);
 
-    // creates a matrix-backed snapshot of another graph layout; throws std::invalid_argument if the input graph is incomplete
+    // A copy of `other` with every weight stored, so a solver that reads them
+    // many times (Held-Karp) computes each formula once. invalid_argument if
+    // `other` is not complete.
+    //   if not other.isComplete(): throw
+    //   for u < v: matrix.setWeight(u, v, other.weight(u, v))
     explicit CompleteMatrixGraph(const Graph& other);
 
     int vertexCount() const override;
-    // returns edge weight; throws std::invalid_argument if requested for a self-loop (u == v)
+    //   check both vertices; if u == v: std::invalid_argument; return matrix.weight(u, v)
     int weight(int u, int v) const override;
-    // pulls base class vertex addition blocks into scope to prevent symbol shadowing
+    // keeps the refusing addVertex() visible beside the overload
     using CompleteGraph::addVertex;
-    // expands the matrix by one row to accommodate a new vertex with its connections
+    //   check weightsToOthers; grow the matrix by one row; copy the row in
     int addVertex(const std::vector<int>& weightsToOthers) override;
     std::unique_ptr<Graph> copy() const override;
 

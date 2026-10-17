@@ -1,10 +1,15 @@
-// baseline placeholder solver visiting cities sequentially in index order.
-// human-written, ai-augmented (dalia d2) with claude fable 5.1
+// The trivial method (subject, 2.4.1): the cities in index order, so the chain
+// from .tsp to .tour can be checked before any real method exists.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
-// returns a standard unoptimized tour visiting nodes from 0 to n-1 sequentially; throws std::invalid_argument if the graph layout is incomplete
+// The tour 0, 1, ..., n-1; no attempt to be short.
+//   if not graph.isComplete(): std::invalid_argument
+//   tour = empty
+//   for city in 0 .. n-1: tour.append(city)
+//   return tour
 Tour solveTrivial(const Graph& graph);

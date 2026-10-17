@@ -1,33 +1,44 @@
-// structural wrapper for storing and validating a travelling salesman permutation path.
-// human-written, ai-augmented (dalia d2) with claude fable 5.1.
+// The order in which the cities are visited, closed by the return to the first one.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
+
 #include <ostream>
 #include <vector>
 
 class Tour {
 public:
-    // initializes an empty tour sequence container
+    // An empty tour, to be filled with append().
     Tour() = default;
 
-    // initializes a tour with a predefined sequence of city nodes
+    // A tour visiting `order` in that order; cities numbered from 0 like Graph.
     explicit Tour(std::vector<int> order);
 
-    // returns a read-only reference to the node sequence vector; return trip to node 0 is implied
+    // The cities in visiting order; the return to order()[0] is implied.
     const std::vector<int>& order() const;
 
-    // appends a city node to the end of the current tour path
+    // Adds `city` after the last one.
     void append(int city);
 
-    // validates that the tour visits every city in the graph layout exactly once
+    // True when the tour visits each of the `cityCount` cities exactly once.
+    //   if order.size() != cityCount: return false
+    //   seen = cityCount flags at false
+    //   for each city in order: if city out of range or seen[city]: return false
+    //                           seen[city] = true
+    //   return true
     bool visitsEveryCityOnce(int cityCount) const;
 
-    // computes the total round-trip distance of the closed tour layout using edge costs from the graph
+    // The length of the closed tour on `graph`; 0 below two cities;
+    // invalid_argument if two consecutive cities are not joined.
+    //   length = 0
+    //   for i in 0 .. n-2: length += graph.weight(order[i], order[i+1])
+    //   length += graph.weight(order[n-1], order[0])
+    //   return length
     long long length(const Graph& graph) const;
 
-    // streams the sequence of nodes separated by spaces, shifted to standard 1-based indexing
+    // Prints the cities separated by spaces, numbered from 1 as in the files.
     friend std::ostream& operator<<(std::ostream& out, const Tour& tour);
 
 private:

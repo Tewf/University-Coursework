@@ -1,5 +1,6 @@
-// centralized routing registry for managing command-line accessible tsp resolution algorithms.
-// human-written, ai-augmented (dalia d2) with claude fable 5.1
+// The methods -m accepts and the signature they share. To add one: a header under
+// SolvingMethods/, its .cpp, and one row in the table of src/SolvingMethods.cpp.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -11,14 +12,20 @@
 #include <string>
 #include <vector>
 
-// unified function pointer signature that all solver implementations must adhere to
+// A method takes a complete graph (invalid_argument otherwise) and returns a
+// tour visiting each city once. Cannot handle the instance: invalid_argument
+// saying why; not implemented yet: logic_error.
 using SolvingMethod = Tour (*)(const Graph& graph);
 
-// default fallback algorithm executed by the application driver when the -m flag is omitted
+// The method run when -m is not given. PROVISIONAL: "trivial" until a
+// heuristic that scales exists.
 inline const std::string defaultSolvingMethodName = "trivial";
 
-// gathers all currently registered solving method labels as string identifiers
+// The names -m accepts, in the order of the table in src/SolvingMethods.cpp.
+//   for each row of the table: append its name
 std::vector<std::string> solvingMethodNames();
 
-// resolves a text label into a concrete algorithm function pointer; throws std::invalid_argument on lookup miss
+// The method called `name`.
+//   for each row of the table: if its name == name: return its function
+//   otherwise: std::invalid_argument listing solvingMethodNames()
 SolvingMethod solvingMethodNamed(const std::string& name);

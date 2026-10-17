@@ -1,4 +1,4 @@
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "SolvingMethods.h"
 
@@ -7,6 +7,8 @@
 
 namespace {
 
+// The table: name on the command line, function that implements it. The two
+// names the subject requires come first.
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},

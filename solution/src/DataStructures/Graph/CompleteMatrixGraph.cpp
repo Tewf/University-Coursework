@@ -1,4 +1,4 @@
-// human-written, ai-augmented (dalia d2) with claude fable 5.1
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "DataStructures/Graph/CompleteMatrixGraph.h"
 

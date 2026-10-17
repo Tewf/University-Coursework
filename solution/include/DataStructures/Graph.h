@@ -1,5 +1,6 @@
-// base abstract interface representing an undirected graph with integer edge weights.
-// human-written, ai-augmented (dalia d2) with claude fable 5.1
+// Undirected graph with integer weights on vertices 0..n-1: what every storage
+// implements and every solver takes. Method names follow the Boost Graph Library's.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #pragma once
 
@@ -12,57 +13,58 @@ class SubgraphView;
 
 class Graph {
 public:
-    // virtual destructor to guarantee safe recursive deallocations in derived classes
     virtual ~Graph() = default;
 
-    //        virtual structural query interface 
+    // --- questions, answered by each storage ---
 
-    // returns total vertices (n) present inside the graph layout
+    // The number of vertices, n.
     virtual int vertexCount() const = 0;
 
-    // returns total distinct undirected edges present inside the layout
+    // The number of edges {u, v}, u != v, each counted once.
     virtual int edgeCount() const = 0;
 
-    // returns true if an edge exists between nodes u and v; throws std::invalid_argument if indices are out of bounds
+    // True if u and v are joined; invalid_argument if u or v is not a vertex.
     virtual bool edgeExists(int u, int v) const = 0;
 
-    // returns edge cost; throws std::invalid_argument if indices are bad or if no connection exists
+    // The weight of {u, v}; invalid_argument if it is not an edge (u == v included).
     virtual int weight(int u, int v) const = 0;
 
-    // returns neighbor vertex indices connected to u, guaranteed in increasing order
+    // The vertices joined to u, in increasing order.
     virtual std::vector<int> neighbours(int u) const = 0;
 
-    //          mutation interfaces
+    // --- changes ---
 
-    // appends an isolated vertex to the graph matrix buffer and returns its index identifier
+    // Adds a vertex joined to nothing and returns its number, n before the call.
     virtual int addVertex() = 0;
 
-    // establishes an edge or updates its weight; throws std::invalid_argument if inputs or weights are invalid
+    // Joins u and v, or changes the weight; invalid_argument if u == v or weight < 0.
     virtual void addEdge(int u, int v, int weight) = 0;
 
-    // removes connection between u and v safely; no-op if connection does not exist
+    // Removes {u, v}; nothing happens when there is none.
     virtual void removeEdge(int u, int v) = 0;
 
-    // duplication cloning interfaces
+    // --- copies ---
 
-    // clones the exact graph state using the same underlying storage layout
+    // A copy in the same storage, owned by the caller. For another storage,
+    // use that storage's constructor from a Graph.
     virtual std::unique_ptr<Graph> copy() const = 0;
 
-    //       concrete shared structural utilities
+    // --- answered here once, from the questions above ---
 
-    // returns true if vertex index u sits inside standard 0 to n-1 bounds
+    // Whether u is one of 0 .. n-1.
     bool hasVertex(int u) const;
 
-    // returns true if every distinct vertex pair is connected; can be overridden by subclasses for O(1) performance
+    //   return edgeCount() == n (n - 1) / 2   (CompleteGraph overrides with true)
     virtual bool isComplete() const;
 
-    // constructs a lightweight virtual subgraph window overlay mapped over a specific subset of nodes
+    // The subgraph on `vertices`, renumbered 0, 1, ... in increasing order.
+    // A view: it reads this graph and copies nothing, so it must not outlive it.
     SubgraphView inducedSubgraph(const subset::Subset& vertices) const;
 
 protected:
-    // centralized vertex index assertion checks shared across all concrete implementations
+    // invalid_argument naming `where` when u is not a vertex.
     void checkVertex(int u, const char* where) const;
 
-    // centralized validation constraints for edge parameters shared across implementations
+    // The three checks of addEdge.
     void checkEdgeArguments(int u, int v, int weight, const char* where) const;
 };

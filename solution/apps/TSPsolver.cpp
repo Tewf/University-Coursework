@@ -1,11 +1,6 @@
-/*
-Main executable entry point for the TSP Solver.
-Syntax: ./build/TSPsolver <instance_path> <output_path> [-m <method>]
-Loads the .tsp instance, computes the route via the specified method, 
-and exports a standard .tour solution file.
-Returns exit code 1 if parsing, file I/O, or method lookup fails.
-*/
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1
+// TSPsolver <instance_path> <output_path> [-m <method>]  (subject, section 2.1)
+// Reads the instance, solves it, writes the tour; exit 1 with the reason on stderr.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-04 and 2026-10-05. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "InstanceReaderWriter/TourWriter.h"
@@ -20,12 +15,14 @@ Returns exit code 1 if parsing, file I/O, or method lookup fails.
 
 namespace {
 
+// What the command line asked for.
 struct Arguments {
     std::string instancePath;
     std::string outputPath;
     std::string methodName = defaultSolvingMethodName;
 };
 
+// Parses the two positional arguments and the optional -m, in any order.
 // Throws std::invalid_argument with the usage line on anything else.
 Arguments parseArguments(const std::vector<std::string>& words) {
     const std::string usage = "usage: TSPsolver <instance_path> <output_path> [-m <method>]";

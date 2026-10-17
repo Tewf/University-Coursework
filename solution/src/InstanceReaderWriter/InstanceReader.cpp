@@ -1,4 +1,4 @@
-//Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 
+// AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
@@ -13,6 +13,9 @@
 #include <stdexcept>
 #include <vector>
 
+// Reads the weights of a LOWER_DIAG_ROW section: row 0 has 1 number, row 1
+// has 2, and so on. Line breaks fall anywhere, so the numbers are read one
+// at a time with >>, which skips them, and simply placed in reading order.
 std::unique_ptr<CompleteMatrixGraph> readLowerDiagonalRows(std::ifstream& file, int cityCount) {
     auto graph = std::make_unique<CompleteMatrixGraph>(cityCount);
     for (int row = 0; row < cityCount; row++) {
@@ -30,6 +33,8 @@ std::unique_ptr<CompleteMatrixGraph> readLowerDiagonalRows(std::ifstream& file, 
     return graph;
 }
 
+// Reads the `cityCount` lines of a NODE_COORD_SECTION. The index at the
+// start of each line is skipped: in the provided files it is always 1, 2, ...
 std::vector<City> readCities(std::ifstream& file, int cityCount) {
     std::vector<City> cities;
     for (int i = 0; i < cityCount; i++) {
@@ -49,12 +54,17 @@ std::unique_ptr<Graph> readGraph(const std::string& instancePath) {
         throw std::runtime_error("cannot open " + instancePath);
     }
 
-    int cityCount = 0;
+    // The specification part: one `KEYWORD : VALUE` line each, until the line
+    // naming the data section. Keywords not needed here (NAME, COMMENT, ...)
+    // are skipped.
+    int cityCount = 0; // the DIMENSION keyword
     std::string weightType;
     std::string weightFormat;
     std::string dataSection;
     std::string line;
     while (dataSection.empty() && std::getline(file, line)) {
+        // "DIMENSION: 17" and "DIMENSION : 17" both occur; with the colon
+        // turned into a space, >> reads them the same way.
         std::replace(line.begin(), line.end(), ':', ' ');
         std::stringstream words(line);
         std::string keyword;

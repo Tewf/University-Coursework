@@ -1,5 +1,6 @@
-// bitmask-based subset utility for mapping integer sets inside 64-bit strings.
-// human-written, ai-augmented (dalia d2).
+// Subsets of {0..n-1} as bit strings, with an iterator over all subsets of size k.
+// From our TP5; the two methods marked "added for the solver" are the only change.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -13,96 +14,109 @@ namespace subset {
 class ElementsIterator;
 class SubsetIterator;
 
+// A subset of {0, 1, ..., n-1}, stored as one integer used as a bit string:
+// bit i is 1 when i is in the subset. 01001 is {0, 3}.
 class Subset {
 public:
-    // maximum capacity bounded by the physical bit-width of an unsigned long long register
+    // One element per bit of the unsigned long long: read from the type rather
+    // than written as 64, and used by every size check below.
     static constexpr size_t MAX_SIZE = std::numeric_limits<unsigned long long>::digits;
 
-    // initializes an empty subset tracking an empty universe space
+    // The empty subset of an empty set: it holds nothing and accepts nothing.
     Subset();
 
-    // initializes the baseline contiguous subset {0, ..., k-1} bounded inside universe size n; throws std::invalid_argument if invalid
+    // The subset {0, ..., k-1} of {0, ..., n-1}; invalid_argument if k > n or n > MAX_SIZE.
     Subset(size_t k, size_t n);
 
     ~Subset();
 
-    // returns true if element i is flipped to 1 inside the bitmask; throws std::out_of_range if out of bounds
+    // True if i is in the subset; out_of_range if i >= n.
     bool contains(size_t i) const;
 
-    // explicitly inserts or removes element i from the underlying bitmask integer; throws std::out_of_range if out of bounds
+    // Puts i in, or takes it out (twice changes nothing); out_of_range if i >= n.
     void add(size_t i);
     void minus(size_t i);
 
-    // standard bitwise set operations evaluating membership checks, unions, and differences against an external subset
+    // Same three with a whole subset: superset test, union, difference.
+    // Both must come from the same {0, ..., n-1}, else invalid_argument.
     bool contains(const Subset& other) const;
     void add(const Subset& other);
     void minus(const Subset& other);
 
-    // standard stl-compliant iteration hooks to traverse active bits in increasing sequence order
+    // The elements in increasing order: {0, 3} gives 0, then 3. An iterator
+    // keeps walking the elements the subset had when it was created.
     ElementsIterator begin() const;
     ElementsIterator end() const;
 
-    // returns total set bits via hardware popcount, and the raw underlying integer value for table lookups
+    // Added for the solver: the number of elements, and the bit string itself,
+    // which Held-Karp uses as a table index (every proper subset has a smaller one).
+    //   size: count the bits at 1 (std::popcount)
+    //   bits: return the integer as it is
     size_t size() const;
     unsigned long long bits() const;
 
-    // prints the elements formatted inside curly braces, e.g., {0,3}
+    // Prints the elements in increasing order, like {0,3}; the empty subset is {}.
     friend std::ostream& operator<<(std::ostream& out, const Subset& s);
 
     friend class ElementsIterator;
     friend class SubsetIterator;
 
 private:
-    unsigned long long bitset;  
-    size_t universe_size;       
+    unsigned long long bitset;  // bit i is 1 when i is in the subset
+    size_t universe_size;       // n: the elements go from 0 to n-1
 };
 
-// structural iterator to scan active set elements from smallest bit index to largest
+// Walks the elements of one Subset, smallest first; get it from Subset::begin().
 class ElementsIterator {
 public:
-    // initializes a trailing sentinel marker indicating iteration bounds are completed
+    // The end sentinel.
     ElementsIterator();
 
-    // initializes an iterator pointing to the lowest active bit of the target subset
+    // An iterator on the smallest element of s, or the end sentinel if s is empty.
     explicit ElementsIterator(const Subset& s);
 
     ~ElementsIterator();
 
-    // returns the numeric index position of the current active bit slot
+    // The element the iterator is on; not on the end sentinel.
     size_t operator*() const;
 
-    // jumps directly to the next active bit slot by clearing the lowest set bit position
+    // Moves to the next bigger element, or to the end sentinel after the last one.
     ElementsIterator& operator++();
 
+    // Equal when the same elements are left to visit; two end sentinels are equal.
     bool operator==(const ElementsIterator& other) const;
     bool operator!=(const ElementsIterator& other) const;
 
 private:
-    unsigned long long bits_left;  
+    unsigned long long bits_left;  // the elements not visited yet, current one included
 };
 
-// combinations generator to loop through all unique size-k sub-selections within a universe of size n
+// Walks every subset of size k of {0, 1, ..., n-1} in increasing bit-string
+// order (n = 5, k = 3: 00111, 01011, 01101, ...). Careful: (n, k) here as in
+// the handout, (k, n) in Subset's constructor, both size_t. An STL input
+// iterator, so std::for_each works on it.
 class SubsetIterator {
 public:
-    // explicit trait definitions ensuring compliance with standard stl algorithm utilities
+    // What std::iterator_traits looks for; const, the subset belongs to the iterator.
     using value_type = Subset;
     using difference_type = std::ptrdiff_t;
     using pointer = const Subset*;
     using reference = const Subset&;
     using iterator_category = std::input_iterator_tag;
 
-    // generates an iterator sitting at the initial bit combination lexicographically
+    // On the first subset of size k, {0, ..., k-1}; invalid_argument if k > n or n > MAX_SIZE.
     SubsetIterator(size_t n, size_t k);
 
     ~SubsetIterator();
 
-    // returns the trailing loop boundary marker indicating all combinations have been visited
+    // The end sentinel, what an iterator becomes after the last subset.
     static SubsetIterator end();
 
+    // The current subset; not on the end sentinel.
     reference operator*() const;
     pointer operator->() const;
 
-    // shifts the active register to the next sequential k-sized combination using integer bit-manipulation steps
+    // The next subset of size k, or the end sentinel after the last one.
     SubsetIterator& operator++();
     SubsetIterator operator++(int);
 
@@ -110,10 +124,11 @@ public:
     bool operator!=(const SubsetIterator& other) const;
 
 private:
+    // only end() uses it: an iterator already finished
     SubsetIterator();
 
-    Subset current;  
-    bool finished;   
+    Subset current;  // the subset the iterator is on
+    bool finished;   // true once we went past the last subset: then current means nothing
 };
 
 }  // namespace subset

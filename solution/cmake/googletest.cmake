@@ -9,7 +9,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-# compile test suite 
+# compile test suite
 file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
 if(NOT TEST_SOURCES)
   message(STATUS "tests/ holds no .cpp file yet: no tests target")

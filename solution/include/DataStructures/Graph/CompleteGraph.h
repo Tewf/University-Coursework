@@ -1,38 +1,47 @@
-// base class for graphs where every distinct vertex pair is connected.
-// human-written, AI-augmented (DALIA D2) with Claude Fable 5.1.
+// A graph where every two distinct vertices are joined, as every instance is:
+// isComplete() is true by construction and the changes that would break it throw.
+// From our TP4 CompleteGraph.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
+
 #include <vector>
 
 class CompleteGraph : public Graph {
 public:
-    // always returns true since completeness is guaranteed by this class
+    // Always true, and final.
     bool isComplete() const final;
 
-    // returns total edges computed directly using the clique formula n * (n - 1) / 2
+    // n (n - 1) / 2.
     int edgeCount() const final;
 
-    // returns true as long as u != v, since all distinct nodes connect
+    // True when u != v.
+    //   check both vertices; return u != v
     bool edgeExists(int u, int v) const final;
 
-    // gathers every vertex except u itself, sorted in increasing order
+    // Every vertex but u, in increasing order.
     std::vector<int> neighbours(int u) const final;
 
-    // refused: adding a disconnected vertex would break completeness; throws std::logic_error
+    // Refused (logic_error): a vertex joined to nothing is not complete.
+    // Use addVertex(weightsToOthers).
     int addVertex() final;
 
-    // pure virtual function to add a vertex while providing its edge weights to all existing nodes
+    // Adds a vertex joined to every existing one, weightsToOthers[v] its weight
+    // to v; returns its number. invalid_argument if not n weights or one < 0.
+    //   check the size and the signs
+    //   number = storage's new vertex; set each weight; return number
     virtual int addVertex(const std::vector<int>& weightsToOthers) = 0;
 
-    // updates an existing edge weight; throws an exception if the edge values are invalid
+    // The edge exists already, so this only changes its weight.
+    //   checkEdgeArguments; setWeight(u, v, weight)
     void addEdge(int u, int v, int weight) final;
 
-    // refused: removing edges would break completeness; throws std::logic_error
+    // Refused (logic_error): a complete graph keeps its edges.
     void removeEdge(int u, int v) final;
 
 protected:
-    // low-level backing write routine that sub-classes must implement to store edge values
+    // The write behind addEdge, arguments already checked.
     virtual void setWeight(int u, int v, int weight) = 0;
 };

@@ -6,7 +6,7 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-include(${CMAKE_CURRENT_LIST_DIR}/compiler-options.cmake) 
+include(${CMAKE_CURRENT_LIST_DIR}/compiler-options.cmake)
 find_package(Threads REQUIRED)
 
 file(GLOB_RECURSE LIBRARY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
@@ -17,7 +17,7 @@ if(LIBRARY_SOURCES)
   set_target_properties(project_library PROPERTIES
     OUTPUT_NAME ${PROJECT_NAME} POSITION_INDEPENDENT_CODE ON)
 else()
-  add_library(project_library INTERFACE) 
+  add_library(project_library INTERFACE)
   set(library_scope INTERFACE)
 endif()
 target_include_directories(project_library ${library_scope} "${CMAKE_CURRENT_SOURCE_DIR}/include")
