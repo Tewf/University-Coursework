@@ -45,7 +45,7 @@ sections/01-chronology/   the git history as three timeline rows (timeline.tex),
 
 ## Conventions inside the sections
 
-Each bubble of the chronology carries its date and the short hashes of the commits it stands on, so the document and the history can be checked against each other. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used, and no other emphasis:
+Each bubble of the chronology carries its date and the short hashes of the commits it stands on, so the document and the history can be checked against each other. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used; the only other emphasis is a bold lead-in to a paragraph:
 
 - **decision** (green): a choice made and acted on, that a later paragraph can point back to.
 
