@@ -192,6 +192,17 @@ default method writes a valid tour for every instance of the archive,
 \texttt{pr1002} included; and \texttt{-m held-karp} refuses with a clear
 message, as its contract says, until it is written.
 
+\textbf{What was handed in.} One archive, \texttt{TSPsolver-midterm.zip},
+made by \texttt{zip-midterm.sh} from the committed state of \texttt{main}:
+\texttt{build-TSPsolver.sh} at its root, then \texttt{solution/} with
+\texttt{CMakeLists.txt}, \texttt{cmake/}, \texttt{apps/}, \texttt{include/},
+\texttt{src/} and \texttt{tests/}, 44 files in all. Nothing else: no
+instance (the tests do not read them), no handout, no README, and not this
+report, which is due with the final submission. Before writing the archive
+the script unpacks it in an empty folder, builds it with \texttt{bash
+build-TSPsolver.sh} and runs \texttt{build/tests}, so what leaves our hands
+is known to build and to pass its 35 tests.
+
 \timelinerow{Row 3 \quad 18 October to 23 November: what remains, in order}
 
 \subsection{Planned: Held-Karp}
