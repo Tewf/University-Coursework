@@ -1,3 +1,4 @@
+// Implements include/DistanceFunctions.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
 
 #include "DistanceFunctions.h"
@@ -15,7 +16,7 @@ int euclideanDistance(City a, City b) {
 // A GEO coordinate, DDD.MM, converted to radians. The spec takes the degrees
 // with nint(), which would read 39.57 as 40 degrees minus 43 minutes; the
 // integer part is what reproduces the published optima of burma14 and
-// ulysses16 (the commit that added GEO has the comparison).
+// ulysses16 ; tests/test_distance_functions.cpp checks burma14.
 double geographicalToRadians(double degreesAndMinutes) {
     const double pi = 3.141592; // the spec's value, not M_PI
     int degrees = static_cast<int>(degreesAndMinutes);
