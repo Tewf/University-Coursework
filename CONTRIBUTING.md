@@ -52,17 +52,15 @@ remote history, and the other side's clone would have to be thrown away.
   deadline. Nothing lands on it that is not meant for the jury: no note to
   each other, no hash in the report, no half-done method. It always builds,
   and it only moves by a fast-forward or a merge from a working branch.
-- **`tewfik`** is Mohamed's working branch and keeps the full documentation:
-  the long header comments with their provenance, and the report whose
-  entries name the commits they stand on. His subtree syncs with it.
+- **`tewfik`** is Mohamed's working branch: `main` plus what is held back
+  from the hand-in (the heuristic's files) plus `workbench/`, his tooling,
+  which `main` ignores. His subtree syncs with it.
 - **`yousra`** is Yousra's working branch; anything goes there.
 
-When a hand-in is due, `main` is rebuilt from the working branch: each
-source file's header cut to one line of purpose, one dated AI line and the
-pseudocode; the report's entries kept with their dates and without their
-hashes. The mechanical part is scripted outside the repository; the report
-edits are by hand. Work that must not reach the jury yet stays on the
-working branch until it is ready.
+Work reaches `main` through `workbench/sync-to-main.sh`, which cherry-picks
+every commit of `tewfik` that touches no held-back path and pushes `main`;
+keep held-back work in commits of its own. `main` comes back into `tewfik`
+by a merge, or by the subtree pull in the coursework tree.
 
 ## Commits
 
