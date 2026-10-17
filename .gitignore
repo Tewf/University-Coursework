@@ -32,6 +32,5 @@ __pycache__/
 .vscode/*.local.json
 .DS_Store
 
-# Editor index and an unpacked hand-in, never sources.
-/.cache/
-/TSPsolver-midterm/
+# A tour a quick run of the solver leaves at the root.
+/*.tour

@@ -1,8 +1,5 @@
-// The result every solving method returns: the order in which the cities are
-// visited, closed by the return to the first one.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from the placeholder notes of 2026-10-05.
+// The order in which the cities are visited, closed by the return to the first one.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -19,7 +16,7 @@ public:
     // A tour visiting `order` in that order; cities numbered from 0 like Graph.
     explicit Tour(std::vector<int> order);
 
-    // The cities in visiting order. The return to order()[0] is implied.
+    // The cities in visiting order; the return to order()[0] is implied.
     const std::vector<int>& order() const;
 
     // Adds `city` after the last one.
@@ -33,8 +30,8 @@ public:
     //   return true
     bool visitsEveryCityOnce(int cityCount) const;
 
-    // The length of the closed tour on `graph`; 0 for fewer than two cities.
-    // Throws std::invalid_argument if two consecutive cities are not joined.
+    // The length of the closed tour on `graph`; 0 below two cities;
+    // invalid_argument if two consecutive cities are not joined.
     //   length = 0
     //   for i in 0 .. n-2: length += graph.weight(order[i], order[i+1])
     //   length += graph.weight(order[n-1], order[0])

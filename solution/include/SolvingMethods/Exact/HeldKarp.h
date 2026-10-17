@@ -1,17 +1,6 @@
-// The Held-Karp dynamic programme (subject, section 2.4.2): the exact method
-// the subject requires. With city 0 fixed as the start, c(S, k) is the length
-// of the shortest path from 0 through every city of S ending at k in S; the
-// table is filled by increasing subsets and the optimal tour read back from
-// it. Time O(n^2 2^n), memory O(n 2^n).
-//
-// Source: Held and Karp, "A dynamic programming approach to sequencing
-// problems", J. SIAM 10(1), 1962; the same recurrence appears independently
-// in Bellman, "Dynamic programming treatment of the travelling salesman
-// problem", J. ACM 9(1), 1962.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from the placeholder notes of 2026-10-05; the size limit made to
-// follow the machine with Claude Opus 5.5 on 2026-10-13.
+// Held-Karp dynamic programming (subject, 2.4.2): the exact method. Time O(n^2 2^n),
+// memory O(n 2^n). Held and Karp, J. SIAM 10(1), 1962.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D2, see the report.
 
 #pragma once
 
@@ -20,42 +9,31 @@
 
 #include <cstdint>
 
-// How many cities Held-Karp takes is decided by the memory its two tables
-// need, measured against the machine it runs on rather than fixed for one.
-//   heldKarpBytesPerState: one state is a cost and a parent, one int each;
-//     change it along with the table types in HeldKarp.cpp.
-//   heldKarpMemoryFraction: the share of physical memory the tables may take,
-//     leaving the rest to the system and to the graph. PROVISIONAL.
-//   heldKarpFallbackMaxCities: the limit when the machine cannot report its
-//     memory, so it cannot follow the machine and must be safe on any: at 24
-//     the tables take 1.5 GB, within half of a 4 GB machine.
+// The size limit follows the memory of the machine, not a fixed n.
+//   bytes per state: a cost and a parent, one int each (the tables in HeldKarp.cpp)
+//   memory fraction: the share of physical memory the tables may take. PROVISIONAL.
+//   fallback: when the memory cannot be read; 24 is 1.5 GB, safe on a 4 GB machine
 inline constexpr std::uint64_t heldKarpBytesPerState = 2 * sizeof(int);
 inline constexpr double heldKarpMemoryFraction = 0.5;
 inline constexpr int heldKarpFallbackMaxCities = 24;
 
-// The bytes of the two tables for `cityCount` cities: (n-1) 2^(n-1) states of
-// heldKarpBytesPerState each. Saturates at the largest std::uint64_t instead
-// of overflowing. At n = 24 that is 1.5 GB, at n = 27 14 GB.
+// The bytes of the two tables: (n-1) 2^(n-1) states of heldKarpBytesPerState
+// each; saturates instead of overflowing. n = 24: 1.5 GB, n = 27: 14 GB.
 std::uint64_t heldKarpTableBytes(int cityCount);
 
-// The largest n whose tables fit in `memoryBytes`, never more than
-// subset::Subset can index (MAX_SIZE + 1: city 0 is outside the subsets) and
-// never less than 1.
+// The largest n whose tables fit in `memoryBytes`; at most Subset::MAX_SIZE + 1
+// (city 0 is outside the subsets), at least 1.
 int heldKarpMaxCitiesFor(std::uint64_t memoryBytes);
 
-// The largest instance Held-Karp accepts on this machine:
-// heldKarpMaxCitiesFor(heldKarpMemoryFraction x physical memory), or
-// heldKarpFallbackMaxCities when the memory cannot be read. Computed once.
-// It was the constant 24 until 2026-10-13; on Mohamed's machine (i5-12450H,
-// 31 GiB, see reference-machines.md at the project root) it is now 27.
+// The largest instance accepted on this machine: heldKarpMaxCitiesFor(fraction
+// x physical memory), or the fallback when the memory cannot be read. Computed
+// once; 27 on the reference machine (reference-machines.md).
 int heldKarpMaxCities();
 
-// An optimal tour of `graph`, starting at city 0. Throws std::invalid_argument
-// when the graph has more than heldKarpMaxCities() cities. Among equally short
-// tours, which one is returned is unspecified.
+// An optimal tour starting at city 0; invalid_argument above heldKarpMaxCities().
+// Which of several optimal tours is returned is unspecified.
 //   not complete, or n > heldKarpMaxCities(): std::invalid_argument; n == 1: {0}
-//   w = CompleteMatrixGraph(graph): n is a few dozen at most so the matrix is tiny, and the
-//       inner loop reads it n^2 2^n times, so no formula or list scan is paid twice
+//   w = CompleteMatrixGraph(graph): the inner loop reads it n^2 2^n times
 //   S: a subset::Subset of {1 .. n-1}, indexed by S.bits(); k: a city of S
 //   cost[S][k] = "unreached", parent[S][k] = -1, for all S, k
 //   base: for k in 1 .. n-1: cost[{k}][k] = w(0, k); parent = 0

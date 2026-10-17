@@ -12,8 +12,8 @@
 # or an uncommitted edit. Before it is written, the archive is unpacked into a
 # temporary folder, built there and its tests run: one that fails is refused.
 #
-# Written with Claude (Anthropic) on 2026-10-14, at our direction.
-# Tooling for the hand-in, not part of the solver.
+# AI-assisted with Claude Code (Anthropic) on 2026-10-14. Tooling for the
+# hand-in, not part of the solver.
 set -euo pipefail
 cd "$(dirname "$0")"
 

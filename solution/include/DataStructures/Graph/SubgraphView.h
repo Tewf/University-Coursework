@@ -1,11 +1,6 @@
-// The subgraph of a Graph induced by a subset of its vertices, as a view:
-// it keeps the kept vertices' numbers and reads the parent, so it costs
-// O(k) and copies nothing. Built by Graph::inducedSubgraph(); a method that
-// looks at many subsets makes one per subset, which is why it must not
-// allocate k^2 ints each time. Read-only: the changes throw.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05.
+// The subgraph induced by a subset of vertices, as a read-only view on the parent:
+// O(k) and no copy, so a solver can make one per subset.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -18,7 +13,7 @@
 class SubgraphView : public Graph {
 public:
     // The view of `parent` on `vertices`, renumbered 0, 1, ... in increasing
-    // order of the original numbers. `parent` must outlive the view.
+    // order. `parent` must outlive the view.
     //   kept = the elements of vertices in increasing order (its iterator)
     SubgraphView(const Graph& parent, const subset::Subset& vertices);
 
@@ -32,13 +27,12 @@ public:
     //   the b != a with edgeExists(a, b), increasing
     std::vector<int> neighbours(int a) const override;
 
-    // A view cannot be changed: all three throw std::logic_error.
+    // A view cannot be changed: all three throw logic_error.
     int addVertex() override;
     void addEdge(int a, int b, int weight) override;
     void removeEdge(int a, int b) override;
 
-    // A copy of the view as an AdjacencyListGraph: the view itself cannot be
-    // copied without its parent, and a copy is what one wants to keep.
+    // As an AdjacencyListGraph: a view cannot be copied without its parent.
     std::unique_ptr<Graph> copy() const override;
 
     // The parent's number of the view's vertex a.

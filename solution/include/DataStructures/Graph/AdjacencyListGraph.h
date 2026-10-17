@@ -1,11 +1,6 @@
-// The general storage: one list of (neighbour, weight) per vertex, O(n + m)
-// space, which is what a graph that is not complete should cost. Boost's
-// adjacency_list with an undirected, weighted edge. Reading a weight scans
-// one list, O(degree), so the solvers copy a complete graph of this storage
-// into a CompleteMatrixGraph before their inner loops.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06.
+// General storage, one (neighbour, weight) list per vertex: O(n + m) space, but
+// weight() scans a list, so solvers copy a complete graph into a CompleteMatrixGraph first.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #pragma once
 

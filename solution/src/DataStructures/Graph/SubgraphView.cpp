@@ -1,7 +1,5 @@
-// The contract and the pseudocode are in include/DataStructures/Graph/SubgraphView.h.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05.
+// Implements include/DataStructures/Graph/SubgraphView.h.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "DataStructures/Graph/SubgraphView.h"
 #include "DataStructures/Graph/AdjacencyListGraph.h"
