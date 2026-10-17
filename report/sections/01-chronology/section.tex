@@ -1,17 +1,13 @@
 % Section 1: the chronological documentation the handout asks for (3.2).
-% Gathered from the git history; each bubble names the commits it stands on
-% by their short hash, so document and history can be checked against each
-% other. Only what the handout asks about is kept: the process, the team
+% Told in dated entries, one per step. Only what the handout asks about is kept: the process, the team
 % organisation, the challenges, the tools, the use of AI.
 \section{Chronological documentation}
 \label{sec:chronology}
 
-The git history is the project's record: one commit is one subject, its
-subject line says what changed and its body says why. This section gathers
-it into the three rows of Figure~\ref{fig:timeline}, one bubble per
-subsection, one green box per deadline of the handout. Each bubble gives the
-idea behind a step and where to see it in the code, not the detail of the
-change, which the commits it names already hold.
+This section goes through the project in the order it happened, in the three rows of Figure~\ref{fig:timeline}: one bubble per subsection, one green box per
+deadline of the handout. Each bubble gives the idea behind a step, the
+challenge it met and where to see the result in the code, not the detail of
+the change.
 
 \input{timeline.tex}
 
@@ -30,9 +26,9 @@ one until it built and passed its tests.
 
 \textbf{Decisions are written where both of us will find them.} A question
 neither of us can settle alone becomes an issue on the repository (issue~\#1,
-\S\ref{sec:distance}). A decision taken is recorded in the body of the commit
-that applies it, so the history explains the code; this report gathers the
-history and adds nothing the commits do not say.
+\S\ref{sec:distance}). A decision taken is written down with the change that
+applies it; this report gathers those decisions and the measurements behind
+them.
 
 \textbf{The design is written before the code.} Every public declaration
 carries a comment with its contract, what it takes, returns and guarantees,
@@ -47,7 +43,7 @@ than rewritten. Everything compiles under \texttt{-Wall -Wextra -Wpedantic
 
 \subsection{The opening plan}
 \label{sec:plan}
-\entrydate{14 September 2026}{\texttt{7989bed3}, \texttt{383cb1f7}}
+\entrydate{14 September 2026}
 
 With the subject in hand and nothing written, the first decision was how to organise a two-month project for two people whose deliverable is an archive that must build with one command on a machine we do not control. That argued for a shared repository from the first line, since a one-command build has to be tried from a clean checkout, and for settling before we started what AI tools would be allowed to do (\S\ref{sec:ai-use}). The plan missed one thing: the
 fifteen instance files had not been read closely, and that is where the real
@@ -55,7 +51,7 @@ design question of the first month was.
 
 \subsection{The skeleton and a first reader}
 \label{sec:skeleton}
-\entrydate{21 September 2026}{\texttt{8b4f3d11}, \texttt{8452acb1}, \texttt{d1e69ae5}, \texttt{687ed6fe}}
+\entrydate{21 September 2026}
 
 The C++ project comes from our rework of the course's template, the one
 every practical of the semester starts from: a library in
@@ -77,7 +73,7 @@ knowing nothing of file formats. Where to see it:
 
 \subsection{Issue \#1: which distance function}
 \label{sec:distance}
-\entrydate{21 to 28 September 2026}{\texttt{d093213f}, \texttt{f18fcfbb}, \texttt{029e23fb}, \texttt{eb0cefcf}, \texttt{bb47549a}, \texttt{f30c856c}}
+\entrydate{21 to 28 September 2026}
 
 The first version of the subject described the two data layouts but not how
 a pair of coordinates becomes a distance, while the archive declares four
@@ -101,14 +97,13 @@ function follows.
 
 One point where the printed specification and the published optima disagree
 (the rounding of the degrees in \texttt{GEO}) was settled by measuring both
-readings against the optima; the one that reproduces them is used, and the
-table is in commit \texttt{eb0cefcf}.
+readings against the optima; the one that reproduces them is used.
 
 \timelinerow{Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint}
 
 \subsection{One storage, and a build that links end to end}
 \label{sec:matrix}
-\entrydate{4 October 2026}{\texttt{151643e8}, \texttt{43e6ad13}}
+\entrydate{4 October 2026}
 
 The distance matrix became one flat vector of $n(n+1)/2$ integers, the lower
 triangle of a symmetric matrix: one allocation, rows next to each other in
@@ -119,20 +114,19 @@ solver existed.
 
 \subsection{The subject's command line}
 \label{sec:cli}
-\entrydate{5 October 2026}{\texttt{e7a529d1}, \texttt{d5cb215e}, \texttt{e016c573}, \texttt{bf674dc0}}
+\entrydate{5 October 2026}
 
 In one day the whole chain the checkpoint asks for was in place:
 \texttt{TSPsolver <instance> <output> [-m <method>]}, the tour written in
 the \texttt{TOUR} format of the subject, the length printed, exit status 1
 with the reason on a bad argument. Each method got a header holding its contract, under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
-name \texttt{-m} takes to the function, so adding a method touches four known places (\texttt{include/SolvingMethods.h}). The trivial method was
-written; the others hold their plan as pseudocode and throw until written.
+name \texttt{-m} takes to the function, so adding a method touches four known places (\texttt{include/SolvingMethods.h}). The trivial method was written; Held-Karp holds its plan as pseudocode and throws until written.
 The flag is parsed by hand rather than with a library, because three options
 do not justify a dependency the grader's machine may lack.
 
 \subsection{Graph}
 \label{sec:graph}
-\entrydate{5 to 6 October 2026}{\texttt{d5ff766e}, \texttt{0496ad4d}, \texttt{db7361f0}, \texttt{3df73a01}}
+\entrydate{5 to 6 October 2026}
 
 A \texttt{Graph} type with the Boost Graph Library's concepts as its model had
 been planned from the start; the bare matrix of the day before was replaced
@@ -152,12 +146,12 @@ Where to see it: \texttt{include/DataStructures/Graph.h} and the
 
 The same step settled which three methods the project keeps: the trivial one,
 Held-Karp, and our own heuristic (\S\ref{sec:plan-heuristic}); the
-nearest-neighbour and 2-opt headers were removed and stay in the history as
-a possible baseline.
+nearest-neighbour and 2-opt headers were removed; nearest-neighbour remains
+a possible baseline for the evaluation.
 
 \subsection{Held-Karp sized by the machine}
 \label{sec:limit}
-\entrydate{13 October 2026}{\texttt{15c4091f}, \texttt{2d665e81}}
+\entrydate{13 October 2026}
 
 Held-Karp's tables take $O(n\,2^n)$ memory, so the largest instance it can
 take depends on the machine, and a limit fixed in the code is only true of
@@ -169,7 +163,7 @@ instances within reach of the exact method.
 
 \subsection{The mid-term checkpoint}
 \label{sec:midterm}
-\entrydate{due 18 October 2026}{state of the trunk on 13 October}
+\entrydate{due 18 October 2026}
 
 The checkpoint asks for a working version supporting the trivial method.
 From a clean checkout, \texttt{bash build-TSPsolver.sh} builds
@@ -198,6 +192,7 @@ Turn the pseudocode of the header into code, and add the published optima of the
 exact method must reproduce them or the build fails. Then measure the size
 at which it stops being runnable rather than predict it.
 
+\subsection{Planned: our own heuristic}
 \label{sec:plan-heuristic}
 
 A heuristic built on Held-Karp's dynamic programme that does not enumerate every subset: two subsets whose induced subgraphs are alike enough, by a similarity
@@ -278,11 +273,11 @@ Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\
 
 \textbf{Correctness and completeness (40\%).} Of what section 2 of the subject asks for, the build script, the command line, the two data formats with every weight
 type of the archive, the \texttt{TOUR} output and the trivial method are in
-place and tested; Held-Karp and the third method are declared with their contracts and are the next two steps.
+place and tested; Held-Karp is declared with its contract; it and our own heuristic are the next two steps.
 
 \textbf{Quality and design (50\%).} The design is in the headers, as
-contract and pseudocode, and the reasons are in the commits this section
-cites; \S\ref{sec:design} will gather them.
+contract and pseudocode, and the reasons are in this section;
+\S\ref{sec:design} will gather them.
 
 \textbf{Performance evaluation (10\%).} The protocol is fixed
 (\S\ref{sec:plan-evaluation}); the measurements come once the two methods exist.
@@ -291,5 +286,4 @@ cites; \S\ref{sec:design} will gather them.
 
 AI tools were used under rules fixed on the first day and declared per
 component in \S\ref{sec:ai-use}: the code at D2, with the tool and the date
-at the top of every file; this report generated from our commits, declared
-at D4.
+at the top of every file; this report was written from our outline, with the AI producing the \LaTeX{}, and is declared at D3.
