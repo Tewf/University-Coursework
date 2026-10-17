@@ -1,55 +1,38 @@
-// A graph with an edge between every two distinct vertices: what every
-// instance of the subject is, and what every solver requires. Being complete
-// is a property of the class, not something to recompute: isComplete() is
-// true, the edge questions follow from vertexCount() alone, and the changes
-// that would break completeness are refused. Our TP4 CompleteGraph, with the
-// refusals added.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06, from TP4.
+// base class for graphs where every distinct vertex pair is connected.
+// human-written, AI-augmented (DALIA D2) with Claude Fable 5.1.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
-
 #include <vector>
 
 class CompleteGraph : public Graph {
 public:
-    // Always true, and final: no storage below can lose an edge.
+    // always returns true since completeness is guaranteed by this class
     bool isComplete() const final;
 
-    // n (n - 1) / 2.
+    // returns total edges computed directly using the clique formula n * (n - 1) / 2
     int edgeCount() const final;
 
-    // True when u != v.
-    //   check both vertices; return u != v
+    // returns true as long as u != v, since all distinct nodes connect
     bool edgeExists(int u, int v) const final;
 
-    // Every vertex but u, in increasing order.
+    // gathers every vertex except u itself, sorted in increasing order
     std::vector<int> neighbours(int u) const final;
 
-    // Refused: a vertex joined to nothing would make the graph incomplete.
-    // Throws std::logic_error. Use addVertex(weightsToOthers) instead.
+    // refused: adding a disconnected vertex would break completeness; throws std::logic_error
     int addVertex() final;
 
-    // Adds a vertex joined to every existing one, weightsToOthers[v] being
-    // its weight to v; returns its number. Throws std::invalid_argument when
-    // the vector has not exactly n weights or holds a negative one.
-    //   check the size and the signs
-    //   number = storage's new vertex; set each weight; return number
+    // pure virtual function to add a vertex while providing its edge weights to all existing nodes
     virtual int addVertex(const std::vector<int>& weightsToOthers) = 0;
 
-    // Changes the weight of {u, v}: the edge exists already, so this can
-    // only change its weight (the Graph contract, minus the joining).
-    //   checkEdgeArguments; setWeight(u, v, weight)
+    // updates an existing edge weight; throws an exception if the edge values are invalid
     void addEdge(int u, int v, int weight) final;
 
-    // Refused: throws std::logic_error. A complete graph keeps its edges.
+    // refused: removing edges would break completeness; throws std::logic_error
     void removeEdge(int u, int v) final;
 
 protected:
-    // What a complete storage must provide besides the Graph questions: the
-    // write behind addEdge, arguments already checked.
+    // low-level backing write routine that sub-classes must implement to store edge values
     virtual void setWeight(int u, int v, int weight) = 0;
 };

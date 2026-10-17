@@ -1,47 +1,33 @@
-// The result every solving method returns: the order in which the cities are
-// visited, closed by the return to the first one.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from the placeholder notes of 2026-10-05.
+// structural wrapper for storing and validating a travelling salesman permutation path.
+// human-written, ai-augmented (dalia d2) with claude fable 5.1.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
-
 #include <ostream>
 #include <vector>
 
 class Tour {
 public:
-    // An empty tour, to be filled with append().
+    // initializes an empty tour sequence container
     Tour() = default;
 
-    // A tour visiting `order` in that order; cities numbered from 0 like Graph.
+    // initializes a tour with a predefined sequence of city nodes
     explicit Tour(std::vector<int> order);
 
-    // The cities in visiting order. The return to order()[0] is implied.
+    // returns a read-only reference to the node sequence vector; return trip to node 0 is implied
     const std::vector<int>& order() const;
 
-    // Adds `city` after the last one.
+    // appends a city node to the end of the current tour path
     void append(int city);
 
-    // True when the tour visits each of the `cityCount` cities exactly once.
-    //   if order.size() != cityCount: return false
-    //   seen = cityCount flags at false
-    //   for each city in order: if city out of range or seen[city]: return false
-    //                           seen[city] = true
-    //   return true
+    // validates that the tour visits every city in the graph layout exactly once
     bool visitsEveryCityOnce(int cityCount) const;
 
-    // The length of the closed tour on `graph`; 0 for fewer than two cities.
-    // Throws std::invalid_argument if two consecutive cities are not joined.
-    //   length = 0
-    //   for i in 0 .. n-2: length += graph.weight(order[i], order[i+1])
-    //   length += graph.weight(order[n-1], order[0])
-    //   return length
+    // computes the total round-trip distance of the closed tour layout using edge costs from the graph
     long long length(const Graph& graph) const;
 
-    // Prints the cities separated by spaces, numbered from 1 as in the files.
+    // streams the sequence of nodes separated by spaces, shifted to standard 1-based indexing
     friend std::ostream& operator<<(std::ostream& out, const Tour& tour);
 
 private:

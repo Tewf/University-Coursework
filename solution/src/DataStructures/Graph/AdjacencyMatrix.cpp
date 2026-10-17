@@ -1,7 +1,4 @@
-// The contract and the pseudocode are in include/DataStructures/Graph/AdjacencyMatrix.h.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
-// 2026-09-28; renamed with Claude Fable 5.1 on 2026-10-05.
+// human-written, ai-augmented (dalia d2) with claude opus 5.5 and claude fable 5.1
 
 #include "DataStructures/Graph/AdjacencyMatrix.h"
 

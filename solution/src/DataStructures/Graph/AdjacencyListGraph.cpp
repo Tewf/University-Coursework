@@ -1,8 +1,4 @@
-// The contract and the pseudocode are in
-// include/DataStructures/Graph/AdjacencyListGraph.h.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06.
+// human-written, ai-augmented (dalia d2) with claude fable 5.1.
 
 #include "DataStructures/Graph/AdjacencyListGraph.h"
 

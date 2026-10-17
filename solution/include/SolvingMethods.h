@@ -1,14 +1,5 @@
-// The solving methods TSPsolver offers, under the names its -m flag accepts,
-// and the one signature they all share. One header per method sits in
-// SolvingMethods/, grouped by nature: Exact/ for methods that return an
-// optimal tour, Heuristics/ for methods that return a tour fast.
-//
-// Adding a method: declare it in a header under SolvingMethods/, implement it
-// in the matching src/ file, include the header below and add one row to the
-// table in src/SolvingMethods.cpp. Nothing else changes.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from the placeholder notes of 2026-10-05.
+// centralized routing registry for managing command-line accessible tsp resolution algorithms.
+// human-written, ai-augmented (dalia d2) with claude fable 5.1
 
 #pragma once
 
@@ -20,23 +11,14 @@
 #include <string>
 #include <vector>
 
-// Every solving method takes the graph of an instance, which must be
-// complete (std::invalid_argument otherwise), and returns a tour that visits
-// each of its cities exactly once (Tour::visitsEveryCityOnce). A method that
-// cannot handle the instance throws std::invalid_argument saying why; one not
-// implemented yet throws std::logic_error.
+// unified function pointer signature that all solver implementations must adhere to
 using SolvingMethod = Tour (*)(const Graph& graph);
 
-// The method TSPsolver runs when -m is not given. PROVISIONAL: "trivial" until
-// a heuristic that scales to the largest instances is in place.
+// default fallback algorithm executed by the application driver when the -m flag is omitted
 inline const std::string defaultSolvingMethodName = "trivial";
 
-// The names -m accepts, in the order of the table in src/SolvingMethods.cpp;
-// "trivial" and "held-karp" are the two the subject requires.
-//   for each row of the table: append its name
+// gathers all currently registered solving method labels as string identifiers
 std::vector<std::string> solvingMethodNames();
 
-// The method called `name`.
-//   for each row of the table: if its name == name: return its function
-//   otherwise: std::invalid_argument listing solvingMethodNames()
+// resolves a text label into a concrete algorithm function pointer; throws std::invalid_argument on lookup miss
 SolvingMethod solvingMethodNamed(const std::string& name);

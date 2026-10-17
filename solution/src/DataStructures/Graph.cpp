@@ -1,7 +1,4 @@
-// The contract and the pseudocode are in include/DataStructures/Graph.h.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from TP4.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1
 
 #include "DataStructures/Graph.h"
 #include "DataStructures/Graph/SubgraphView.h"

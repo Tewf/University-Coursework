@@ -1,8 +1,4 @@
-// The contract and the pseudocode are in include/SolvingMethods/Exact/HeldKarp.h.
-// The size limit is computed; the solver itself is not implemented yet.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05; the size limit with Claude Opus 5.5 on 2026-10-13.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 the size limit with Claude Opus 5.5
 
 #include "SolvingMethods/Exact/HeldKarp.h"
 
@@ -19,11 +15,6 @@
 
 namespace {
 
-// The machine's physical memory in bytes, or 0 when it cannot be read.
-// POSIX sysconf (_SC_PHYS_PAGES is not in POSIX itself but Linux, macOS and
-// the BSDs provide it: man 3 sysconf) and, on Windows, GlobalMemoryStatusEx.
-// Total rather than currently free memory, so the limit is the same on every
-// run of one machine.
 std::uint64_t physicalMemoryBytes() {
 #ifdef _WIN32
     MEMORYSTATUSEX status{};
@@ -71,8 +62,6 @@ int heldKarpMaxCitiesFor(std::uint64_t memoryBytes) {
 }
 
 int heldKarpMaxCities() {
-    // static: kept between calls, so the memory is read at the first call
-    // only. 0 means "not computed yet", since every real limit is at least 1.
     static int limit = 0;
     if (limit == 0) {
         const std::uint64_t memory = physicalMemoryBytes();

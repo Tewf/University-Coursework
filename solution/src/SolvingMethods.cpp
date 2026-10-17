@@ -1,9 +1,4 @@
-// The contract is in include/SolvingMethods.h. This file holds the one table
-// that maps a -m name to a method; everything else about a method lives in
-// its own pair of files.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1
 
 #include "SolvingMethods.h"
 
@@ -12,8 +7,6 @@
 
 namespace {
 
-// The table: name on the command line, function that implements it. The two
-// names the subject requires come first.
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},

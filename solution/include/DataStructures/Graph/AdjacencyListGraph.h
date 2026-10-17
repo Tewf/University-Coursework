@@ -1,11 +1,5 @@
-// The general storage: one list of (neighbour, weight) per vertex, O(n + m)
-// space, which is what a graph that is not complete should cost. Boost's
-// adjacency_list with an undirected, weighted edge. Reading a weight scans
-// one list, O(degree), so the solvers copy a complete graph of this storage
-// into a CompleteMatrixGraph before their inner loops.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06.
+// Undirected graph implementation using adjacency lists for space-efficient storage.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 
 
 #pragma once
 
@@ -17,23 +11,20 @@
 
 class AdjacencyListGraph : public Graph {
 public:
-    // `vertexCount` vertices and no edge.
+    // initializes a graph with V vertices and zero edges
     explicit AdjacencyListGraph(int vertexCount);
 
-    // A copy of `other`, whatever its storage.
-    //   lists = other.vertexCount() empty lists
-    //   for u in 0 .. n-1, for v in other.neighbours(u) with v > u:
-    //     addEdge(u, v, other.weight(u, v))
+    // deep-copies an existing graph layout regardless of its underlying storage format
     explicit AdjacencyListGraph(const Graph& other);
 
     int vertexCount() const override;
-    //   sum of the list sizes, divided by 2 (each edge sits in two lists)
+    // total edges is the sum of all neighbor list sizes divided by 2 (since graph is undirected)
     int edgeCount() const override;
     //   check both vertices; return whether v is in u's list
     bool edgeExists(int u, int v) const override;
-    //   check both vertices; find v in u's list; std::invalid_argument if absent
+    // returns edge weight; throws std::invalid_argument if the edge does not exist
     int weight(int u, int v) const override;
-    //   the first members of u's list, sorted
+    // gathers neighbor IDs for vertex u, guaranteed to be sorted in increasing order
     std::vector<int> neighbours(int u) const override;
 
     //   append an empty list; return its index

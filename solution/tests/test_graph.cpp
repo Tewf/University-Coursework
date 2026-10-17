@@ -1,5 +1,4 @@
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05; made general on 2026-10-06.
+// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 
 
 #include <gtest/gtest.h>
 
@@ -12,8 +11,7 @@
 
 namespace {
 
-// The four-city instance of the subject's figure 2: A B C D with
-// AB 5, AC 8, AD 6, BC 4, BD 7, CD 3.
+// four-city reference graph instance used to validate weights and paths    
 CompleteMatrixGraph figureTwo() {
     CompleteMatrixGraph graph(4);
     graph.addEdge(0, 1, 5);
