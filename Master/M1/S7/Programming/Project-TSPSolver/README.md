@@ -43,8 +43,7 @@ under `solution/build/<preset>/`, with sanitizers and tests on demand.
 ## The record of how it was built
 
 Decisions, dated, with what was measured and what is still open:
-[`report/`](report/) — `make` there builds `main.pdf`. The commits carry the
-same reasoning one change at a time.
+[`report/`](report/) — `make` there builds `main.pdf`.
 
 ## Where the explanation lives
 
