@@ -42,18 +42,18 @@ sections/01-chronology/   the project as three timeline rows (timeline.tex), one
 
 ## Conventions inside the sections
 
-Each bubble of the chronology carries its date. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used, and no other emphasis:
+Each bubble of the chronology carries its date. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used; the only other emphasis is a bold lead-in to a paragraph:
 
 - **decision** (green): a choice made and acted on, that a later paragraph can point back to.
 
 ## Declared use of AI
 
-Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as the handout permits; the full statement is `sections/05-ai-use/`.
+Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as the scale allows; the full statement is `sections/05-ai-use/`.
 
 | Component | Level | |
 |---|---|---|
 | `solution/` (the solver) | **D2** AI-augmented | the ideas, the design and the final call are ours; the AI wrote named elements, and every file says which tool, on which dates |
-| `report/` (this report) | **D3** guided creation | the outline, the sections and what each rests on are ours; the AI turned it into LaTeX and we edited the result against the history |
+| `report/` (this report) | **D3** guided creation | the outline, the sections and what each rests on are ours; the AI turned it into LaTeX and we edited the result against what was actually done |
 
 ## Where the numbers come from
 

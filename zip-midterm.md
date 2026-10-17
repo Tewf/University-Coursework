@@ -27,7 +27,7 @@ receives exactly what both of us have on the trunk.
 
 ## What goes in, and what stays out
 
-| In (44 files today) | Out |
+| In (45 files today) | Out |
 |---|---|
 | `build-TSPsolver.sh` | `report/`: due at the final submission |
 | `solution/CMakeLists.txt` | `handout/`, `provided-files/`: the teacher's own |
