@@ -1,3 +1,4 @@
+// Implements include/DataStructures/Subset.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #include "DataStructures/Subset.h"
@@ -27,8 +28,8 @@ Subset::Subset(size_t k, size_t n) {
     // (1ULL << k) - 1 does it: for k = 3, 1ULL << 3 is 1000, minus 1 is 0111.
     //
     // The k == 64 case is written apart because shifting a 64 bit number by 64
-    // is undefined behaviour in C++: the compiler may return anything, and on
-    // this machine it returns 1, so (1ULL << 64) - 1 would give 0 -- the full
+    // is undefined behaviour in C++: the compiler may return anything, and in
+    // practice it returned 1 here, so (1ULL << 64) - 1 would give 0 -- the full
     // set would come out empty.
     if (k == MAX_SIZE) {
         bitset = ~0ULL;  // every bit at 1
@@ -187,7 +188,7 @@ SubsetIterator& SubsetIterator::operator++() {
         return *this;
     }
 
-    // Gosper's hack, as the handout gives it, on unsigned long long instead of
+    // Gosper's hack, as TP5's handout gives it, on unsigned long long instead of
     // int so that 64 bits fit. -x on an unsigned number is well defined (it
     // wraps around), and x & -x keeps only the lowest 1 bit of x.
     unsigned long long c = x & -x;

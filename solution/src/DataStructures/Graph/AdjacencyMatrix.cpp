@@ -1,3 +1,4 @@
+// Implements include/DataStructures/Graph/AdjacencyMatrix.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28 and 2026-10-05. DALIA D2, see the report.
 
 #include "DataStructures/Graph/AdjacencyMatrix.h"

@@ -1,3 +1,4 @@
+// Implements include/SolvingMethods.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "SolvingMethods.h"

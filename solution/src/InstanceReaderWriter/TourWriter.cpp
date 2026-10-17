@@ -1,3 +1,4 @@
+// Implements include/InstanceReaderWriter/TourWriter.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/TourWriter.h"

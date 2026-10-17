@@ -12,6 +12,4 @@ what they keep in memory, so the reader picks the cheapest one for the file.
 | `SubgraphView.h` | the subgraph of another graph on a subset of its vertices, read through it, copying nothing | k |
 | `AdjacencyMatrix.h` | the lower-triangle matrix `CompleteMatrixGraph` stores its weights in | n² / 2 |
 
-Every storage has `copy()`, and a constructor from any other `Graph`; both
-copy deeply, except that copying a `SubgraphView` gives another view of the
-same parent.
+Every storage has `copy()`, which copies deeply; `AdjacencyListGraph` and `CompleteMatrixGraph` also have a constructor from any other `Graph`. Copying a `SubgraphView` gives an `AdjacencyListGraph`, since a view cannot be copied without its parent.

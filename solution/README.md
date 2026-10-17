@@ -80,4 +80,4 @@ follow, is in [`include/`](include/). No instance-specific constant inside
 `src/`. A test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
-[`../report/`](../report/) is for, and the commits that go with it.
+[`../report/`](../report/) is for.

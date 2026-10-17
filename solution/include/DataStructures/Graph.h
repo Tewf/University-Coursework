@@ -1,5 +1,5 @@
 // Undirected graph with integer weights on vertices 0..n-1: what every storage
-// implements and every solver takes. Method names follow the Boost Graph Library's.
+// implements and every solver takes. The interface follows the Boost Graph Library's concepts, in this project's names.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #pragma once

@@ -1,3 +1,4 @@
+// Implements include/InstanceReaderWriter/InstanceReader.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/InstanceReader.h"

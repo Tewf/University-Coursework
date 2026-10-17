@@ -1,3 +1,4 @@
+// Implements include/DataStructures/Graph/CompleteGraph.h.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #include "DataStructures/Graph/CompleteGraph.h"

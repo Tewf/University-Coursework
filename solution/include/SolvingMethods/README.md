@@ -9,4 +9,5 @@ the method's function with its contract and plans it in pseudocode.
 | `Heuristics/Trivial.h` | the cities in index order, to test the chain from file to file |
 
 Adding a method: its header here, its `.cpp` under `src/SolvingMethods/`, and
-one row in the table of `src/SolvingMethods.cpp`. Nothing else changes.
+one row in the table of `src/SolvingMethods.cpp`, plus its `#include` in
+`SolvingMethods.h`. Nothing else changes.

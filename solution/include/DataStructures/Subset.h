@@ -93,7 +93,7 @@ private:
 
 // Walks every subset of size k of {0, 1, ..., n-1} in increasing bit-string
 // order (n = 5, k = 3: 00111, 01011, 01101, ...). Careful: (n, k) here as in
-// the handout, (k, n) in Subset's constructor, both size_t. An STL input
+// TP5's handout, (k, n) in Subset's constructor, both size_t. An STL input
 // iterator, so std::for_each works on it.
 class SubsetIterator {
 public:

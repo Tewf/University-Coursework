@@ -1,5 +1,5 @@
 // The methods -m accepts and the signature they share. To add one: a header under
-// SolvingMethods/, its .cpp, and one row in the table of src/SolvingMethods.cpp.
+// SolvingMethods/, its .cpp, its #include here and one row in the table of src/SolvingMethods.cpp.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
