@@ -1,6 +1,8 @@
 # workbench/: Mohamed's branch tooling
 
 Tracked on `tewfik`, ignored on `main`: nothing here reaches the hand-in.
+Because the folder is ignored, a new or changed file here is staged with
+`git add -f workbench/<file>`.
 
 ## The branches
 

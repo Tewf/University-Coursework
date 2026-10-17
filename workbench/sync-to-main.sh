@@ -40,7 +40,7 @@ done
 WORK="$(mktemp -d)"
 git worktree add -q --detach "$WORK" "$MAIN"
 for c in ${PICK[@]+"${PICK[@]}"}; do
-  git -C "$WORK" cherry-pick -q "$c" || { echo "sync-to-main: conflict on $(git log -1 --format='%h %s' "$c"); resolve in $WORK, then push $REMOTE HEAD:main and move the tag by hand." >&2; exit 1; }
+  git -C "$WORK" cherry-pick "$c" >/dev/null || { echo "sync-to-main: conflict on $(git log -1 --format='%h %s' "$c"); resolve in $WORK, then push $REMOTE HEAD:main and move the tag by hand." >&2; exit 1; }
 done
 git -C "$WORK" push -q "$REMOTE" HEAD:main
 git worktree remove --force "$WORK"
