@@ -7,28 +7,30 @@ the only place both of us can see each other's work.
 
 That asymmetry is the one thing worth understanding before pushing anything.
 
-**Yousra** clones the repository and works in it normally. The project is the
-repository: `README.md`, `solution/` and `report/` sit at the root.
+**Yousra** clones the repository and works in it normally, on her branch
+`yousra`. The project is the repository: `README.md`, `solution/` and
+`report/` sit at the root.
 
 ```bash
 git clone git@github.com:Tewf/TSP.git
 cd TSP
+git switch yousra
 ```
 
 **Mohamed** has this folder as a *subtree* inside a larger private repository
 of coursework, so the same files live under a long prefix and ordinary
-`git push` would send the wrong thing. Two commands do the syncing, both run
-from the root of the coursework repository:
+`git push` would send the wrong thing. His subtree syncs with his branch
+`tewfik`, never with `main`. Two commands do it, both run from the root of
+the coursework repository:
 
 ```bash
 PREFIX=Master/M1/S7/Programming/Project-TSPSolver
 
-git subtree pull --prefix=$PREFIX tsp main -m "Merge the partner's work on the TSP solver"
-git subtree push --prefix=$PREFIX tsp main
+git subtree pull --prefix=$PREFIX tsp tewfik -m "Merge the TSP solver's branch"
+git subtree push --prefix=$PREFIX tsp tewfik
 ```
 
-The net effect is identical from Yousra's side: commits arrive on `main` with
-their messages and authors intact.
+Commits arrive on `tewfik` with their messages and authors intact.
 
 ## Pull before you push — this is the rule that keeps it painless
 
@@ -44,19 +46,31 @@ makes subtree merges ugly; short ones are invisible.
 Never force-push `main`. The subtree machinery cannot recover from a rewritten
 remote history, and the other side's clone would have to be thrown away.
 
-## Branches
+## Three branches, one job each
 
-`main` is shared and stays buildable. Anything that might be abandoned, or
-that will take more than a sitting, goes on a branch first — Yousra can open
-one directly; Mohamed pushes a branch by naming it in place of `main` in the
-subtree push.
+- **`main` is the hand-in**: what the teacher receives, as it is, at each
+  deadline. Nothing lands on it that is not meant for the jury: no note to
+  each other, no hash in the report, no half-done method. It always builds,
+  and it only moves by a fast-forward or a merge from a working branch.
+- **`tewfik`** is Mohamed's working branch and keeps the full documentation:
+  the long header comments with their provenance, and the report whose
+  entries name the commits they stand on. His subtree syncs with it.
+- **`yousra`** is Yousra's working branch; anything goes there.
+
+When a hand-in is due, `main` is rebuilt from the working branch: each
+source file's header cut to one line of purpose, one dated AI line and the
+pseudocode; the report's entries kept with their dates and without their
+hashes. The mechanical part is scripted outside the repository; the report
+edits are by hand. Work that must not reach the jury yet stays on the
+working branch until it is ready.
 
 ## Commits
 
 One commit is one subject: the thing you could title without an "and".
 Subject line 72 characters or fewer, then a blank line, then **why** it
-changed — the diff already shows what. The reasoning in the commits is the
-project's record, and the logbook in `report/` gathers it into dated entries.
+changed — the diff already shows what. The reasoning in the commits is the project's record; on `main` the logbook in
+`report/` tells the same steps in dated entries without naming a commit,
+since the jury reads `main` without the repository.
 
 Never commit build output, generated tours or editor state. `.gitignore` at
 this level covers the project's own output; `solution/.gitignore` covers the
