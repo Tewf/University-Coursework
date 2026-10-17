@@ -1,9 +1,5 @@
-// The contract is in include/SolvingMethods.h. This file holds the one table
-// that maps a -m name to a method; everything else about a method lives in
-// its own pair of files.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05.
+// Implements include/SolvingMethods.h.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "SolvingMethods.h"
 

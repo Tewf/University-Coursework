@@ -1,7 +1,5 @@
-// The contract and the pseudocode are in include/DataStructures/Graph/CompleteGraph.h.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06, from TP4.
+// Implements include/DataStructures/Graph/CompleteGraph.h.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #include "DataStructures/Graph/CompleteGraph.h"
 

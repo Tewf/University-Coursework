@@ -1,5 +1,4 @@
-// Human-written, AI-augmented (DALIA D2) with Claude Opus 5.5 (Anthropic) on
-// 2026-10-13.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-13. DALIA D2, see the report.
 
 #include <gtest/gtest.h>
 

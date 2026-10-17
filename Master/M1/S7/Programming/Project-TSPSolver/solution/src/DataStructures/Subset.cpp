@@ -1,5 +1,5 @@
-// Human-written, AI-augmented (DALIA D2): TP5's code, adapted with
-// Claude Fable 5.1 (Anthropic) on 2026-10-05; MAX_SIZE derived on 2026-10-06.
+// Implements include/DataStructures/Subset.h.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #include "DataStructures/Subset.h"
 

@@ -1,14 +1,6 @@
-// The TSPsolver program, as the subject specifies it (section 2.1):
-//
-//     TSPsolver <instance_path> <output_path> [-m <method>]
-//
-// Reads the instance, solves it with the method named by -m (or the default,
-// SolvingMethods.h), writes the tour to the output file in TOUR format, and
-// prints the method and the tour length. Exit status 1, with the reason on
-// stderr, when the arguments, the instance or the method are not usable.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05, from the reader-only main of 2026-10-04.
+// TSPsolver <instance_path> <output_path> [-m <method>]  (subject, section 2.1)
+// Reads the instance, solves it, writes the tour; exit 1 with the reason on stderr.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-04 and 2026-10-05. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "InstanceReaderWriter/TourWriter.h"

@@ -1,8 +1,5 @@
-// The contract and the pseudocode are in include/SolvingMethods/Exact/HeldKarp.h.
-// The size limit is computed; the solver itself is not implemented yet.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-05; the size limit with Claude Opus 5.5 on 2026-10-13.
+// Implements include/SolvingMethods/Exact/HeldKarp.h.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D2, see the report.
 
 #include "SolvingMethods/Exact/HeldKarp.h"
 

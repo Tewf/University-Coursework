@@ -1,12 +1,7 @@
-// A graph with an edge between every two distinct vertices: what every
-// instance of the subject is, and what every solver requires. Being complete
-// is a property of the class, not something to recompute: isComplete() is
-// true, the edge questions follow from vertexCount() alone, and the changes
-// that would break completeness are refused. Our TP4 CompleteGraph, with the
-// refusals added.
-//
-// Human-written, AI-augmented (DALIA D2) with Claude Fable 5.1 (Anthropic) on
-// 2026-10-06, from TP4.
+// A graph where every two distinct vertices are joined, as every instance is:
+// isComplete() is true by construction and the changes that would break it throw.
+// From our TP4 CompleteGraph.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #pragma once
 
@@ -16,7 +11,7 @@
 
 class CompleteGraph : public Graph {
 public:
-    // Always true, and final: no storage below can lose an edge.
+    // Always true, and final.
     bool isComplete() const final;
 
     // n (n - 1) / 2.
@@ -29,27 +24,24 @@ public:
     // Every vertex but u, in increasing order.
     std::vector<int> neighbours(int u) const final;
 
-    // Refused: a vertex joined to nothing would make the graph incomplete.
-    // Throws std::logic_error. Use addVertex(weightsToOthers) instead.
+    // Refused (logic_error): a vertex joined to nothing is not complete.
+    // Use addVertex(weightsToOthers).
     int addVertex() final;
 
-    // Adds a vertex joined to every existing one, weightsToOthers[v] being
-    // its weight to v; returns its number. Throws std::invalid_argument when
-    // the vector has not exactly n weights or holds a negative one.
+    // Adds a vertex joined to every existing one, weightsToOthers[v] its weight
+    // to v; returns its number. invalid_argument if not n weights or one < 0.
     //   check the size and the signs
     //   number = storage's new vertex; set each weight; return number
     virtual int addVertex(const std::vector<int>& weightsToOthers) = 0;
 
-    // Changes the weight of {u, v}: the edge exists already, so this can
-    // only change its weight (the Graph contract, minus the joining).
+    // The edge exists already, so this only changes its weight.
     //   checkEdgeArguments; setWeight(u, v, weight)
     void addEdge(int u, int v, int weight) final;
 
-    // Refused: throws std::logic_error. A complete graph keeps its edges.
+    // Refused (logic_error): a complete graph keeps its edges.
     void removeEdge(int u, int v) final;
 
 protected:
-    // What a complete storage must provide besides the Graph questions: the
-    // write behind addEdge, arguments already checked.
+    // The write behind addEdge, arguments already checked.
     virtual void setWeight(int u, int v, int weight) = 0;
 };
