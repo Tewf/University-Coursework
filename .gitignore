@@ -31,3 +31,7 @@ __pycache__/
 # launch and CMake settings -- so only the per-user files are ignored.
 .vscode/*.local.json
 .DS_Store
+
+# Editor index and an unpacked hand-in, never sources.
+/.cache/
+/TSPsolver-midterm/
