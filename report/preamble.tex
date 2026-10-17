@@ -65,11 +65,10 @@
   attach title to upper=\par}
 
 % --- Entry heading -------------------------------------------------------
-% Every entry carries the date it was written and the commits that came out
-% of it, so the document and the history can be checked against each other.
-\newcommand{\entrydate}[2]{%
+% Every entry carries the date of the step it tells.
+\newcommand{\entrydate}[1]{%
   \par\smallskip\noindent
-  {\small\textcolor{keyink}{\textbf{#1}}\quad\textcolor{black!55}{commits: #2}}\par\smallskip}
+  {\small\textcolor{keyink}{\textbf{#1}}}\par\smallskip}
 
 % --- Code ----------------------------------------------------------------
 \lstset{basicstyle=\ttfamily\footnotesize, breaklines=true,
@@ -104,7 +103,7 @@
   carried/.style={font=\scriptsize, text=black!60, above=1pt, align=center},
   rowtitle/.style={font=\small\bfseries, text=stepink, anchor=south west, inner sep=0pt}
 }
-% The date of a bubble and the commits it stands on, printed in the node.
+% The date of a bubble, printed in the node.
 \newcommand{\bubbledate}[1]{{\scriptsize\textcolor{black!55}{#1}}}
 
 % --- Timeline rows in the text -------------------------------------------

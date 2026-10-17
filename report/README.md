@@ -1,20 +1,17 @@
 # Project report, LaTeX source
 
-The report the handout asks for (section 3.2): a chronological documentation of the project gathered from the git history, then the features, the design and the performance evaluation, and finally the declaration of AI use. Only the chronology and the AI declaration are written at the mid-term state; the three other sections are in place and empty until the final submission.
+The report the handout asks for (section 3.2): a chronological documentation of the project in dated entries, then the features, the design and the performance evaluation, and finally the declaration of AI use. Only the chronology and the AI declaration are written at the mid-term state; the three other sections are in place and empty until the final submission.
 
-## The git history is the record; this gathers it
+## Dated entries that read without the repository
 
-Commits are the fine-grained log. One commit is one subject, its subject line
-says what changed and its body says **why**, since the diff already shows the
-what. Each bubble of the chronology names the commits it stands on, so document and history
-can be checked against each other. Anything with no commit behind it did not
-happen, and where the two disagree the history wins.
+Each entry of the chronology is dated and tells the idea behind a step, the
+challenge it met and where the result is in the code, plus what a change
+alone cannot say: the measurements behind a choice and the questions still
+open when it was made. No hash and no branch name appears: `main` is handed
+to the teacher as it is, and the jury reads the report without the
+repository.
 
-This document adds only what a commit message has no room for: the
-measurements behind a choice, and the questions that were still open when it
-was made.
-
-**Left out on purpose:** `zip-midterm.sh`, `zip-midterm.md` and the commits
+**Left out on purpose:** `zip-midterm.sh`, `zip-midterm.md` and the changes
 that touch them. Packing the hand-in is not work on the solver; see
 [`../zip-midterm.md`](../zip-midterm.md).
 
@@ -45,7 +42,7 @@ sections/01-chronology/   the git history as three timeline rows (timeline.tex),
 
 ## Conventions inside the sections
 
-Each bubble of the chronology carries its date and the short hashes of the commits it stands on, so the document and the history can be checked against each other. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used, and no other emphasis:
+Each bubble of the chronology carries its date. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used, and no other emphasis:
 
 - **decision** (green): a choice made and acted on, that a later paragraph can point back to.
 
