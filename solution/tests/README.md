@@ -13,3 +13,5 @@ Google Test, one file per unit under test; every `.cpp` here joins the
 | `test_instance_reader.cpp` | reading explicit and coordinate instances, refusing missing or short files |
 | `test_tour_writer.cpp` | the TOUR output format |
 | `test_solving_methods.cpp` | the method table and the trivial method |
+| `test_held_karp.cpp` | the memory-sized limit of Held-Karp |
+| `test_distance_functions.cpp` | the three distance functions against the specification, GEO against burma14's published optimum |
