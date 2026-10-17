@@ -1,9 +1,8 @@
 # Packing the mid-term hand-in
 
-> **Not part of the report.** `zip-midterm.sh` and this page are tooling for
-> handing the code in, not work on the solver. The report leaves them out of
-> its chronology, its features and its design, and the commits that add or
-> change them are not gathered into it.
+> **Tooling, not work on the solver.** The report's mid-term entry says what
+> the archive holds and how it is checked; the script and this page are not
+> steps of its chronology.
 
 ## What the checkpoint wants
 

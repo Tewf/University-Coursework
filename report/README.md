@@ -11,9 +11,9 @@ open when it was made. No hash and no branch name appears: `main` is handed
 to the teacher as it is, and the jury reads the report without the
 repository.
 
-**Left out on purpose:** `zip-midterm.sh`, `zip-midterm.md` and the changes
-that touch them. Packing the hand-in is not work on the solver; see
-[`../zip-midterm.md`](../zip-midterm.md).
+**The hand-in is described, not the packing:** the mid-term entry says what
+the archive holds; `zip-midterm.sh` and `zip-midterm.md` are tooling and not
+steps of the chronology; see [`../zip-midterm.md`](../zip-midterm.md).
 
 ## Building it
 
