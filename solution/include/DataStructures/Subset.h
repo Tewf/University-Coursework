@@ -121,7 +121,7 @@ private:
 // order of their bit strings (for n = 5, k = 3: 00111, 01011, 01101, ...):
 //   for (SubsetIterator it(n, k); it != SubsetIterator::end(); ++it) { Subset s = *it; }
 //
-// Careful: the arguments are (n, k) here, as in the handout's example, while
+// Careful: the arguments are (n, k) here, as in TP5's handout's example, while
 // the Subset constructor takes (k, n). Both are size_t, so swapping them is
 // not a compile error.
 //

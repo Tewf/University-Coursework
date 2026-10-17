@@ -11,7 +11,7 @@
 #   an on/off feature          an option() below, then if(...) include(cmake/<feature>.cmake)
 # Nothing above needs a configure step: the next `cmake --build` sees it.
 cmake_minimum_required(VERSION 3.24)  # FetchContent's FIND_PACKAGE_ARGS
-project(solution LANGUAGES CXX)  # new-project.sh renames this
+project(solution LANGUAGES CXX)
 
 option(BUILD_TESTS "Build the Google Test executable from tests/" OFF)
 option(ENABLE_SANITIZERS "Compile with AddressSanitizer and UBSan" OFF)
