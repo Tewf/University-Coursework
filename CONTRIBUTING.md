@@ -59,8 +59,9 @@ Mohamed pushes his by naming it in place of `main` in the subtree push.
 
 One commit is one subject: the thing you could title without an "and".
 Subject line 72 characters or fewer, then a blank line, then **why** it
-changed — the diff already shows what. The reasoning in the commits is the
-project's record, and the logbook in `report/` gathers it into dated entries.
+changed — the diff already shows what. The reasoning in the commits is the project's record; the logbook in
+`report/` tells the same steps in dated entries without naming a commit,
+since the jury reads `main` without the repository.
 
 Never commit build output, generated tours or editor state. `.gitignore` at
 this level covers the project's own output; `solution/.gitignore` covers the

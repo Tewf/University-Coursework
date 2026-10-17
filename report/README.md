@@ -32,7 +32,7 @@ Live, the packages used are `algorithm2e`, `float`, `import`, `pgfplots`,
 
 ```
 main.tex  preamble.tex  references.bib  Makefile
-sections/01-chronology/   the git history as three timeline rows (timeline.tex), one subsection per bubble;
+sections/01-chronology/   the project as three timeline rows (timeline.tex), one subsection per bubble;
                           how we work, challenges, reflections, tools and libraries
          02-features/     the implemented features                      [empty until the final submission]
          03-design/       the design choices and the code structure     [empty until the final submission]
