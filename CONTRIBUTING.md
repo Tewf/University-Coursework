@@ -46,10 +46,14 @@ remote history, and the other side's clone would have to be thrown away.
 
 ## Branches
 
-`main` is shared and stays buildable. Anything that might be abandoned, or
-that will take more than a sitting, goes on a branch first — Yousra can open
-one directly; Mohamed pushes a branch by naming it in place of `main` in the
-subtree push.
+`main` is the hand-in: what the teacher receives, as it is, at each deadline.
+Nothing lands on it that is not meant for the jury: no note to each other,
+no hash in the report, no half-done method. It always builds.
+
+Everything else lives on one branch per person, `tewfik` and `yousra`, where
+anything goes. `main` is merged into it when `main` moves, and a finished
+piece is merged back into `main`. Yousra opens and pushes hers directly;
+Mohamed pushes his by naming it in place of `main` in the subtree push.
 
 ## Commits
 
