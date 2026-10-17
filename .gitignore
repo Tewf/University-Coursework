@@ -31,3 +31,6 @@ __pycache__/
 # launch and CMake settings -- so only the per-user files are ignored.
 .vscode/*.local.json
 .DS_Store
+
+# A tour a quick run of the solver leaves at the root.
+/*.tour
