@@ -20,8 +20,9 @@ left-recursive `ancestor(ann, X)` does not return within two seconds untabled
 and returns five answers tabled; materialised, `ancestor/2` holds nine pairs and
 `descendant/2` the same nine reversed; dan and evan are childless.
 
-The explained Quarto book (`solution-explained/`) is not written yet; the written
-answers the handout asks for are in the vault note for now.
+The explained Quarto book in `solution-explained/` solves the five exercises again
+chapter by chapter, every query rerun at render time, with the written answers the
+handout asks for; it closes on a recap pulled from the vault notes.
 
 ## Layout
 
