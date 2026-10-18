@@ -1,3 +1,5 @@
+# The library from src/ with its headers in include/, and one executable per
+# file in apps/; sources are found by folder and re-read at each build.
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
