@@ -11,9 +11,8 @@ open when it was made. No hash and no branch name appears: `main` is handed
 to the teacher as it is, and the jury reads the report without the
 repository.
 
-**The hand-in is described, not the packing:** the mid-term entry says what
-the archive holds; `zip-midterm.sh` and `zip-midterm.md` are tooling and not
-steps of the chronology; see [`../zip-midterm.md`](../zip-midterm.md).
+**The hand-in is described, not the packing:** section 3 lists what the
+archive holds; `handin/` is tooling and not a step of the chronology.
 
 ## Building it
 
@@ -35,7 +34,7 @@ main.tex  preamble.tex  references.bib  Makefile
 sections/01-chronology/   the project as three timeline rows (timeline.tex), one subsection per bubble;
                           how we work, challenges, reflections, tools and libraries
          02-features/     the implemented features                      [empty until the final submission]
-         03-design/       the design choices and the code structure     [empty until the final submission]
+         03-design/       what is handed in (production) and the repository behind it (development)
          04-evaluation/   the performance evaluation                    [empty until the final submission]
          05-ai-use/       the declaration of AI use, per component, on the DALIA scale
 ```

@@ -1,33 +1,29 @@
-# Packing the mid-term hand-in
+# The mid-term checkpoint, 18 October 2026
 
-> **Tooling, not work on the solver.** The report's mid-term entry says what
-> the archive holds and how it is checked; the script and this page are not
-> steps of its chronology.
+> Tooling, not work on the solver. The report's section on the code
+> structure describes the archive; this page is the working note behind it.
 
 ## What the checkpoint wants
 
-By 18 October: one `.zip` or `.tar.gz` of code that builds with
-`bash build-TSPsolver.sh` and solves an instance with the trivial method. No
-report is due at this stage; it comes with the final submission.
+One `.zip` or `.tar.gz` of code that builds with `bash build-TSPsolver.sh`
+and solves an instance with the trivial method. No report is due at this
+stage; it comes with the final submission.
 
 ## Making the archive
 
 ```bash
-bash zip-midterm.sh                          # in a clone of TSP: packs HEAD
-git fetch tsp && bash zip-midterm.sh tsp/main  # in the coursework clone: packs the shared trunk
+bash handin/pack.sh midterm            # in a clone of TSP: packs HEAD
+bash handin/pack.sh midterm tsp/main   # in the coursework clone: packs the trunk
 ```
 
 It writes `TSPsolver-midterm.zip` at the project root, ignored by git. The
 files sit at the top of the archive, with no enclosing folder, so
 `build-TSPsolver.sh` is at its root. Commit first: only committed files are
-packed.
-
-In the coursework clone, pack `tsp/main` rather than `HEAD`, so the teacher
-receives exactly what both of us have on the trunk.
+packed, and pack from `main`, so the teacher receives exactly the trunk.
 
 ## What goes in, and what stays out
 
-| In (45 files today) | Out |
+| In (45 files) | Out |
 |---|---|
 | `build-TSPsolver.sh` | `report/`: due at the final submission |
 | `solution/CMakeLists.txt` | `handout/`, `provided-files/`: the teacher's own |
