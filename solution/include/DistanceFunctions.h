@@ -1,5 +1,5 @@
 // Integer distances between cities for EUC_2D, GEO and ATT, as TSPLIB 95 defines
-// them (handout/tsplib95.pdf, section 2). Integers, so the lengths match the published optima.
+// them (TSPLIB 95 specification, section 2). Integers, so the lengths match the published optima.
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
 
 #pragma once
