@@ -66,7 +66,7 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 | Component | Level | |
 |---|---|---|
 | `solution/` (the solver) | **D2** AI-augmented | the ideas, the design and the final call are ours; the AI wrote named elements, and every file says which tool, on which dates |
-| `report/` (this report) | **D3** guided creation | the outline, the sections and what each rests on are ours; the AI turned it into LaTeX and we edited the result against what was actually done |
+| `report/` (this report) | **D2** AI-augmented | the outline and the words (header comments, commit messages) are ours; the AI assembled them into LaTeX and we corrected the result. The whole project was run through the scale's questionnaire, which returned D2 |
 
 ## Where the numbers come from
 
