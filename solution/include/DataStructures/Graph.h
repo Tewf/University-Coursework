@@ -15,8 +15,6 @@ class Graph {
 public:
     virtual ~Graph() = default;
 
-    // --- read-only queries: pure virtual, every storage implements them ---
-
     // The number of vertices, n.
     virtual int vertexCount() const = 0;
 
@@ -32,8 +30,6 @@ public:
     // The vertices joined to u, in increasing order.
     virtual std::vector<int> neighbours(int u) const = 0;
 
-    // --- changes: pure virtual ---
-
     // Adds a vertex joined to nothing and returns its number, n before the call.
     virtual int addVertex() = 0;
 
@@ -43,13 +39,9 @@ public:
     // Removes {u, v}; nothing happens when there is none.
     virtual void removeEdge(int u, int v) = 0;
 
-    // --- copy: pure virtual ---
-
     // A copy in the same storage, owned by the caller. For another storage,
     // use that storage's constructor from a Graph.
     virtual std::unique_ptr<Graph> copy() const = 0;
-
-    // --- implemented here once, from the queries above ---
 
     // Whether u is one of 0 .. n-1.
     bool hasVertex(int u) const;
