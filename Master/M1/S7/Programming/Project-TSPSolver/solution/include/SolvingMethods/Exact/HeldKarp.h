@@ -27,7 +27,7 @@ int heldKarpMaxCitiesFor(std::uint64_t memoryBytes);
 
 // The largest instance accepted on this machine: heldKarpMaxCitiesFor(fraction
 // x physical memory), or the fallback when the memory cannot be read. Computed
-// once; 27 on the reference machine (reference-machines.md).
+// once; 27 on a laptop with 31 GiB.
 int heldKarpMaxCities();
 
 // An optimal tour starting at city 0; invalid_argument above heldKarpMaxCities().
