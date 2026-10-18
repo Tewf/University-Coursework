@@ -38,16 +38,16 @@ solution/
     DistanceFunctions.h        EUC_2D, GEO and ATT between two cities, as TSPLIB 95 defines them
     SolvingMethods.h           the table behind -m, and the signature every method shares
     SolvingMethods/
-      Exact/HeldKarp.h         the exact method, its size limit computed from the machine's memory
+      Exact/HeldKarp.h         the exact method; its size limit follows the machine's memory
       Heuristics/Trivial.h     the cities in index order
     DataStructures/
-      Graph.h                  any undirected weighted graph: the interface every storage implements
+      Graph.h                  any undirected weighted graph: the interface of every storage
       Graph/                   the storages: CompleteGraph (complete by construction),
                                CompleteMatrixGraph (n^2/2 ints), CoordinatesGraph (n cities),
                                AdjacencyListGraph (n+m), SubgraphView (k, copies nothing),
                                AdjacencyMatrix (the lower triangle behind CompleteMatrixGraph)
       Tour.h                   the order in which the cities are visited: every method's result
-      Subset.h                 subsets of the cities as bit strings, and an iterator over those of size k
+      Subset.h                 subsets as bit strings, with an iterator over those of size k
     InstanceReaderWriter/
       InstanceReader.h         a .tsp file into the cheapest Graph storage for it
       TourWriter.h             a Tour into a .tour file in the subject's format
