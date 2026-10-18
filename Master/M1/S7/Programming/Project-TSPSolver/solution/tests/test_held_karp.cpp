@@ -1,3 +1,4 @@
+// The memory-sized limit of Held-Karp: the formula, its saturation, the bound.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-13. DALIA D2, see the report.
 
 #include <gtest/gtest.h>
