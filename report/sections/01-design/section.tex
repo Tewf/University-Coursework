@@ -1,13 +1,14 @@
-% Section 3: the code structure the handout asks for (3.2): what is handed in,
+% Section 1: the code structure the handout asks for (3.2): what is handed in,
 % then the repository it comes from. The reasons stay in the chronology; the
 % READMEs are not handed in, so what they say is here.
 % AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
 \section{Design choices and code structure}
 \label{sec:design}
 
-The reasons behind each design choice are in the chronology, at the step
-where the choice was made (\S\ref{sec:skeleton}, \S\ref{sec:distance},
-\S\ref{sec:graph}, \S\ref{sec:limit}). This section gives the structure: first
+The reasons behind the big choices, the graph, the distance functions and
+the size limit, are in the chronology, at the step where each was made
+(\S\ref{sec:distance}, \S\ref{sec:graph}, \S\ref{sec:limit}). This
+section gives the structure, and the reasons of the layout itself: first
 what is handed in, which is all the jury receives, then the repository it is
 cut from, which is how we work. Every folder of the repository carries a
 README of one line per file; the READMEs are not part of the hand-in, so the
@@ -58,8 +59,14 @@ A header sits beside the folder it introduces, \texttt{SolvingMethods.h}
 next to \texttt{SolvingMethods/}, the way Boost lays out \texttt{graph.hpp}
 and \texttt{graph/}. Adding a method touches four known places: its header
 under \texttt{SolvingMethods/}, its \texttt{.cpp}, its include and one row in
-the table. A file added to \texttt{src/}, \texttt{apps/} or \texttt{tests/}
-needs no build edit: the next build finds it.
+the table. The layout's choices, each with its reason:
+\begin{itemize}
+  \item one program per file in \texttt{apps/}, no \texttt{main} in the library: the tests and any other program link the library unchanged;
+  \item \texttt{CMakeLists.txt} plus \texttt{cmake/}, one file per concern: a flag, a dependency or a target is edited in one place;
+  \item the warning flags on our code only: a compiler upgrade cannot break the build inside code that is not ours, such as a fetched Google Test;
+  \item three presets, \texttt{debug}, \texttt{asan} and \texttt{release}: the same build on both machines, sanitizers by name;
+  \item sources found by folder, re-read at each build: \texttt{include/} and \texttt{src/} mirror the design's tree, and a file added to \texttt{src/}, \texttt{apps/} or \texttt{tests/} is built at the next build with no edit.
+\end{itemize}
 
 The final archive adds \texttt{report/main.pdf}, the methods written by then
 with their tests, and the instances generated for the evaluation, so that
@@ -85,23 +92,20 @@ build/, out/           generated: the build and the tours written; never committ
 \end{lstlisting}
 
 \textbf{The header is written before the code.} Work goes from the goal
-down to the machine in three steps. The program in \texttt{apps/} says what
-the project does in the words of the problem: read an instance, solve it,
-write the tour. The headers in \texttt{include/} say what each thing
-\emph{is} before what it holds, then, under each declaration, the claim it
-rests on, its cost, and its steps as pseudocode that names only things
-declared in headers; nothing of the machine yet. Only then is a
-\texttt{.cpp} written in \texttt{src/}, and it is close to mechanical: each
-step becomes the lines under it, and the machine's facts enter here. When a
-fact of the machine decides a contract, it is a named constant in the header,
-like the Held-Karp size limit, never a number in a \texttt{.cpp}. Until a
-header's pseudocode is settled, its \texttt{.cpp} throws
+down to the machine in three steps:
+\begin{enumerate}
+  \item \textbf{the goal, in \texttt{apps/}}: the program says what the project does in the words of the problem, read an instance, solve it, write the tour;
+  \item \textbf{the design, in \texttt{include/}}: each header says what a thing \emph{is} before what it holds, then, under each declaration, the claim it rests on, its cost, and its steps as pseudocode that names only things declared in headers, nothing of the machine yet;
+  \item \textbf{the lines, in \texttt{src/}}: only then is a \texttt{.cpp} written, close to mechanically, each step becoming the lines under it; the machine's facts enter here, and when one of them decides a contract it becomes a named constant in the header, like the Held-Karp size limit, never a number in a \texttt{.cpp}.
+\end{enumerate}
+Until a header's pseudocode is settled, its \texttt{.cpp} throws
 \texttt{std::logic\_error}.
 
-\textbf{What the code must look like.} Every public declaration carries its
-contract and its steps. No instance-specific constant inside \texttt{src/}.
-A test for anything meant to be reused, in the file named after the unit.
-Everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror}, and
-the \texttt{asan} preset runs the tests under the sanitizers. Timings are
-taken from the \texttt{release} build; the \texttt{debug} one is unoptimised
-and its numbers mean nothing.
+\textbf{What the code must look like.}
+\begin{itemize}
+  \item every public declaration carries its contract and its steps;
+  \item no instance-specific constant inside \texttt{src/};
+  \item a test for anything meant to be reused, in the file named after the unit;
+  \item everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror}, and the \texttt{asan} preset runs the tests under the sanitizers;
+  \item timings come from the \texttt{release} build; the \texttt{debug} one is unoptimised and its numbers mean nothing.
+\end{itemize}

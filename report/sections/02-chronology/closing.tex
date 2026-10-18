@@ -28,12 +28,14 @@ A size limit that was true of one machine only
 \subsection{Reflections}
 \label{sec:reflections}
 
-Three things we would do again: read the data before designing, since the
-one real design question of the first month was in the instance files and
-not in the subject; settle arguments with evidence, the published optima
-having decided every question about the distance; and write a question down
-while it is open, as an issue, so that the answer has somewhere to land. One
-thing we would do earlier: start from Yousra's plan for the graph, which would have spared us the first design.
+Three things we would do again:
+\begin{itemize}
+  \item read the data before designing: the one real design question of the first month was in the instance files, not in the subject;
+  \item settle arguments with evidence: the published optima decided every question about the distance;
+  \item write a question down while it is open, as an issue, so that the answer has somewhere to land.
+\end{itemize}
+One thing we would do earlier: start from Yousra's plan for the graph, which
+would have spared us the first design.
 
 \subsection{Tools and libraries}
 \label{sec:tools}
@@ -62,12 +64,21 @@ Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\
 \subsection{Against the assessment criteria}
 \label{sec:assessment}
 
-\textbf{Correctness and completeness (40\%).} Of what section 2 of the subject asks for, the build script, the command line, the two data formats with every weight
-type of the archive, the \texttt{TOUR} output and the trivial method are in
-place and tested; Held-Karp is declared with its contract; it and our own heuristic are the next two steps.
+\textbf{Correctness and completeness (40\%).} Of what section 2 of the
+subject asks for, in place and tested:
+\begin{itemize}
+  \item the build script;
+  \item the command line;
+  \item the two data formats, with every weight type of the archive;
+  \item the \texttt{TOUR} output;
+  \item the trivial method.
+\end{itemize}
+Held-Karp is declared with its contract; it and our own heuristic are the
+next two steps.
 
-\textbf{Quality and design (50\%).} The design is in the headers, as contract and pseudocode; its structure is
-\S\ref{sec:design} and the reasons are in this section.
+\textbf{Quality and design (50\%).} The design is in the headers, as contract and pseudocode; the structure and
+the layout's reasons are \S\ref{sec:design}, the reasons of the big choices
+in this section.
 
 \textbf{Performance evaluation (10\%).} The protocol is fixed
 (\S\ref{sec:plan-evaluation}); the measurements come once the two methods exist.

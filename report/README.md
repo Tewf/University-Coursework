@@ -1,6 +1,6 @@
 # Project report, LaTeX source
 
-The report the handout asks for (section 3.2): a chronological documentation of the project in dated entries, then the features, the design and the performance evaluation, and finally the declaration of AI use. Only the chronology and the AI declaration are written at the mid-term state; the three other sections are in place and empty until the final submission.
+The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. Only the chronology and the AI declaration are written at the mid-term state; the three other sections are in place and empty until the final submission.
 
 ## Dated entries that read without the repository
 
@@ -28,23 +28,24 @@ Live, the packages used are `algorithm2e`, `float`, `import`, `pgfplots`,
 ## Layout
 
 `main.tex` holds no prose: it sets the title and pulls in `preamble/`, then
-one folder per section with `\subimport`, in the order the handout lists
-them. One file has one role, and no file passes about eighty statements.
+one folder per section with `\subimport`: the structure first, so a reader
+has the map before the journey, then the chronology, then the handout's
+remaining headings. One file has one role, and no file passes about eighty statements.
 
 ```
 main.tex  references.bib  Makefile
 preamble/packages.tex         the packages and the page setup
          styles.tex           the palette, the emphasis devices, the entry heading, the code style, the notation
          timeline-styles.tex  the TikZ styles of the figure and the row lead-ins
-sections/01-chronology/
-         section.tex          the opening, how we work as a team, then one \input per row
-         timeline.tex         the figure: three rows, one bubble per subsection
-         row1-reader.tex      14 to 28 September: the plan, the skeleton, the distance question
-         row2-chain.tex       4 to 18 October: from instance file to tour file, the mid-term
-         row3-planned.tex     18 October to 23 November: what remains, planned
-         closing.tex          challenges, reflections, tools, the assessment criteria
-         02-features/         the implemented features                      [empty until the final submission]
-         03-design/           what is handed in (production) and the repository behind it (development)
+sections/01-design/           what is handed in (production) and the repository behind it (development)
+         02-chronology/
+           section.tex        the opening, how we work as a team, then one \input per row
+           timeline.tex       the figure: three rows, one bubble per subsection
+           row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
+           row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
+           row3-planned.tex   18 October to 23 November: what remains, planned
+           closing.tex        challenges, reflections, tools, the assessment criteria
+         03-features/         the implemented features                      [empty until the final submission]
          04-evaluation/       the performance evaluation                    [empty until the final submission]
          05-ai-use/           the declaration of AI use, per component, on the DALIA scale
 ```
@@ -54,7 +55,7 @@ knows which file to open.
 
 ## Conventions inside the sections
 
-Each bubble of the chronology carries its date. Lists of ideas are written inline, or as a numbered or bulleted list when longer than a line, never with dashes. One callout is used; the only other emphasis is a bold lead-in to a paragraph:
+Each bubble of the chronology carries its date. Anything enumerated or explained in parts is a list, numbered when the order matters, or a tree when it is a layout; never a sentence of commas. One callout is used; the only other emphasis is a bold lead-in to a paragraph:
 
 - **decision** (green): a choice made and acted on, that a later paragraph can point back to.
 

@@ -16,15 +16,11 @@ design question of the first month was.
 \label{sec:skeleton}
 \entrydate{21 September 2026}
 
-The C++ project is laid out as a library in \texttt{src/} and
-\texttt{include/}, one program per file in \texttt{apps/} so that the
-library holds no \texttt{main} and the tests link it unchanged, Google Test
-in \texttt{tests/}, the build split into one CMake file per concern, the
-warning flags applied to our code only so that a fetched Google Test cannot
-break the build, three presets, \texttt{debug}, \texttt{asan} and
-\texttt{release}, and sources found by folder so that a file added is built
-at the next build. The instances live under
-\texttt{solution/}, so that every path the program uses stays inside the project tree.
+The C++ project got its layout on the first day, a library with its
+headers, one program per file and the tests beside them, with a build that
+finds sources by folder; what it is and why each choice was made is
+\S\ref{sec:production}. The instances live under \texttt{solution/}, so
+that every path the program uses stays inside the project tree.
 
 \begin{decision}[Normalise every instance to one representation]
 The fifteen files are not uniform: ten give coordinates, five give the lower
