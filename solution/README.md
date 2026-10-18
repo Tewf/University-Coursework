@@ -27,6 +27,7 @@ writer and the method table.
 | [`src/`](src/) | the library, one `.cpp` per header |
 | [`apps/`](apps/) | one `.cpp` per program: `TSPsolver` |
 | [`tests/`](tests/) | Google Test, one file per unit under test |
+| [`third_party/`](third_party/googletest/) | Google Test, vendored so the build needs no network and no package |
 | [`TSP-instances/`](TSP-instances/) | the provided instances, `coord/` and `lower_diag/` |
 | `build/<preset>/` | generated, never committed |
 

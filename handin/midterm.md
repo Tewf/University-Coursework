@@ -23,12 +23,13 @@ packed, and pack from `main`, so the teacher receives exactly the trunk.
 
 ## What goes in, and what stays out
 
-| In (45 files) | Out |
+| In (88 files) | Out |
 |---|---|
 | `build-TSPsolver.sh` | `report/`: due at the final submission |
 | `solution/CMakeLists.txt` | `handout/`, `provided-files/`: the teacher's own |
 | `solution/cmake/*.cmake` | `solution/TSP-instances/`: the tests do not read them |
 | `solution/apps/`, `include/`, `src/`, `tests/` sources | every `README.md`, `CMakePresets.json`, `.vscode/`, dotfiles |
+| `solution/third_party/googletest/`, with its licence | |
 
 CMake finds sources by folder, so `apps/`, `include/`, `src/` and `tests/`
 go whole: leaving out one `.cpp` would change what is built, not shrink it.
@@ -41,5 +42,5 @@ nothing is written and the logs are kept for reading. In a clone that sets
 `git config scrub.pattern`, an archive holding anything the pattern matches
 is refused too.
 
-It needs `git`, `unzip`, CMake 3.24 or later and a C++20 compiler. The build
-also needs network access to fetch GoogleTest, unless GTest is installed.
+It needs `git`, `unzip`, CMake 3.16 or later and a C++20 compiler. Google
+Test is vendored, so the build needs neither network nor a package.

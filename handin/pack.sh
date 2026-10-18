@@ -21,7 +21,7 @@ cd "$(dirname "$0")/.."
 DEADLINE="${1:-}"; REF="${2:-HEAD}"
 # What build-TSPsolver.sh reads, from the project root. Docs and presets are
 # filtered out below: the build does not read them.
-NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake
+NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
   midterm) ;;
