@@ -1,0 +1,82 @@
+% Row 2 of the timeline, 4 to 18 October: the chain from instance file to tour
+% file, up to the mid-term checkpoint. One subsection per bubble.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
+
+\timelinerow{Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint}
+
+\subsection{One storage, and a build that links end to end}
+\label{sec:matrix}
+\entrydate{4 October 2026}
+
+The distance matrix became one flat vector of $n(n+1)/2$ integers, the lower
+triangle of a symmetric matrix: one allocation, rows next to each other in
+memory, and one accessor that orders its two arguments so that no caller can
+read the missing half. A first \texttt{main} that reads an instance made the
+project build and run from the script the subject asks for, before any
+solver existed.
+
+\subsection{The subject's command line}
+\label{sec:cli}
+\entrydate{5 October 2026}
+
+In one day the whole chain the checkpoint asks for was in place:
+\texttt{TSPsolver <instance> <output> [-m <method>]}, the tour written in
+the \texttt{TOUR} format of the subject, the length printed, exit status 1
+with the reason on a bad argument. Each method got a header holding its contract, under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
+name \texttt{-m} takes to the function, so adding a method touches four known places (\texttt{include/SolvingMethods.h}). The trivial method was written; Held-Karp holds its plan as pseudocode and throws until written.
+The flag is parsed by hand rather than with a library, because three options
+do not justify a dependency the grader's machine may lack.
+
+\subsection{Graph}
+\label{sec:graph}
+\entrydate{5 to 6 October 2026}
+
+A \texttt{Graph} type with the Boost Graph Library's concepts as its model had
+been planned from the start; the bare matrix of the day before was replaced
+by it after discussion.
+
+\begin{decision}[The instance is a graph, with the cheapest storage for the file]
+\texttt{Graph} is abstract, with the method set of TP4's graph, modelled on Boost's concepts. Behind it, a matrix storage keeps the explicit weights that nothing
+can recompute, and a coordinates storage keeps one city per vertex and
+computes distances on demand, $O(n)$ memory instead of $O(n^2)$, which is
+what \texttt{pr1002} needs. The reader returns whichever fits the file, and
+a solver that reads every weight many times copies into the matrix first.
+\texttt{CompleteGraph} is the subclass that cannot be made incomplete; every
+instance is complete, and every method checks that on entry.
+Where to see it: \texttt{include/DataStructures/Graph.h} and the
+\texttt{Graph/} folder beside it.
+\end{decision}
+
+The same step settled which three methods the project keeps: the trivial one,
+Held-Karp, and our own heuristic (\S\ref{sec:plan-heuristic}); the
+nearest-neighbour and 2-opt headers were removed; nearest-neighbour remains
+a possible baseline for the evaluation.
+
+\subsection{Held-Karp sized by the machine}
+\label{sec:limit}
+\entrydate{13 October 2026}
+
+Held-Karp's tables take $O(n\,2^n)$ memory, so the largest instance it can
+take depends on the machine, and a limit fixed in the code is only true of
+the machine it was chosen on. The limit is now computed at run time: the
+largest $n$ whose tables fit in a set fraction of the physical memory, with
+a conservative fallback when the memory cannot be read. On the laptop used for the measurements it gives 27 cities, which puts five of the fifteen
+instances within reach of the exact method.
+The machine behind every figure in this report is a laptop with an Intel
+i5-12450H, 31~GiB of usable memory, Ubuntu 24.04 and g++ 13.3. Where to see it: \texttt{include/SolvingMethods/Exact/HeldKarp.h}.
+
+\subsection{The mid-term checkpoint}
+\label{sec:midterm}
+\entrydate{due 18 October 2026}
+
+The checkpoint asks for a working version supporting the trivial method.
+From a clean checkout, \texttt{bash build-TSPsolver.sh} builds
+\texttt{build/TSPsolver} and \texttt{build/tests}; the 39 tests pass; the
+default method writes a valid tour for every instance provided,
+\texttt{pr1002} included; and \texttt{-m held-karp} refuses with a clear
+message, as its contract says, until it is written.
+
+\textbf{What was handed in.} One archive, \texttt{TSPsolver-midterm.zip},
+made from the committed state of \texttt{main} and built and tested in an
+empty folder before it was written; what it holds, file by file, is
+\S\ref{sec:production}.

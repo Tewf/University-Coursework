@@ -1,0 +1,67 @@
+% Row 1 of the timeline, 14 to 28 September: the opening plan, the skeleton and
+% the first reader, the distance question. One subsection per bubble.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
+
+\timelinerow{Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances}
+
+\subsection{The opening plan}
+\label{sec:plan}
+\entrydate{14 September 2026}
+
+With the subject in hand and nothing written, the first decision was how to organise a two-month project for two people whose deliverable is an archive that must build with one command on a machine we do not control. That argued for a shared repository from the first line, since a one-command build has to be tried from a clean checkout, and for settling before we started what AI tools would be allowed to do (\S\ref{sec:ai-use}). The plan missed one thing: the
+fifteen instance files had not been read closely, and that is where the real
+design question of the first month was.
+
+\subsection{The skeleton and a first reader}
+\label{sec:skeleton}
+\entrydate{21 September 2026}
+
+The C++ project comes from our rework of the course's template, the one
+every practical of the semester starts from: a library in
+\texttt{src/} and \texttt{include/}, one program per file in
+\texttt{apps/}, Google Test in \texttt{tests/}, and three presets,
+\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from the course's skeleton: one program per file in \texttt{apps/}
+instead of a \texttt{main.cpp} inside the library, the build split into one
+CMake file per concern, the warning flags applied to our code only so that a
+fetched Google Test cannot break the build, presets instead of a hand-typed
+\texttt{cmake} line, and sources found by folder so that a file added is built
+at the next build. The instances live under
+\texttt{solution/}, so that every path the program uses stays inside the project tree.
+
+\begin{decision}[Normalise every instance to one representation]
+The fifteen files are not uniform: ten give coordinates, five give the lower
+triangle of the weight matrix, and the keyword lines are not written the same way in every file. A solver needs one
+thing from an instance, the distance between two cities, so reading and
+solving are separated: one reader turns any supported file into one
+in-memory graph, and every method is written against that graph alone,
+knowing nothing of file formats. Where to see it:
+\texttt{include/InstanceReaderWriter/InstanceReader.h}.
+\end{decision}
+
+\subsection{Issue \#1: which distance function}
+\label{sec:distance}
+\entrydate{21 to 28 September 2026}
+
+The first version of the subject described the two data layouts but not how
+a pair of coordinates becomes a distance, while the archive declares four
+\weighttype{} values: \texttt{EXPLICIT}, \texttt{EUC\_2D}, \texttt{GEO} and
+\texttt{ATT}. The question matters because solution quality is graded
+against the published optima, and those are only comparable to our lengths
+if the distance is the one TSPLIB defines: read as plane coordinates,
+\texttt{burma14} has an optimum of $30.88$; read as degrees and minutes, as its
+\texttt{GEO} type requires, the published optimal tour has length $3323$, the
+published value.
+
+\begin{decision}[Raised with the teacher, then followed to the letter]
+The choice belonged to the teacher, so it was opened as issue~\#1 on the
+repository. The revised subject of 28 September answered it: follow each
+file's \weighttype{} as TSPLIB~95~\cite{reinelt1991tsplib} defines it. All
+four types are implemented, every distance is an integer as the optima are,
+and each function was checked distance by distance against an independent Python implementation on all fifteen instances, and the test suite keeps hand cases from the formulas and, for GEO, the published optimum of burma14. Where to see it:
+\texttt{include/DistanceFunctions.h}, with the specification section each
+function follows.
+\end{decision}
+
+One point where the printed specification and the published optima disagree
+(the rounding of the degrees in \texttt{GEO}) was settled by measuring both
+readings against the optima; the one that reproduces them is used.

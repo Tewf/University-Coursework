@@ -1,0 +1,30 @@
+% The styles of the timeline figure and of its rows in the text: bubbles,
+% milestones, arrows, and the lead-in that names a row before its subsections.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
+
+% --- Timeline ------------------------------------------------------------
+% The chronology opens on three pipeline rows: one bubble per subsection,
+% one milestone per deadline of the handout. Done is solid, planned is dashed.
+\definecolor{stepink}{HTML}{37474F}       % a bubble: work done
+\definecolor{milestoneink}{HTML}{2E7D32}  % a deadline of the handout
+\tikzset{
+  bubble/.style={draw=stepink!70, fill=stepink!5, rounded corners=5pt,
+    line width=0.7pt, text width=2.3cm, minimum height=2.4cm, align=center,
+    inner sep=4pt, font=\footnotesize},
+  planned/.style={bubble, dashed, fill=white},
+  milestone/.style={draw=milestoneink!80, fill=milestoneink!9, rounded corners=1pt,
+    line width=0.9pt, text width=1.6cm, minimum height=2.4cm, align=center,
+    inner sep=4pt, font=\footnotesize},
+  flow/.style={-{Stealth[length=5pt]}, line width=0.7pt, draw=black!60},
+  plannedflow/.style={flow, dashed},
+  carried/.style={font=\scriptsize, text=black!60, above=1pt, align=center},
+  rowtitle/.style={font=\small\bfseries, text=stepink, anchor=south west, inner sep=0pt}
+}
+% The date of a bubble, printed in the node.
+\newcommand{\bubbledate}[1]{{\scriptsize\textcolor{black!55}{#1}}}
+
+% --- Timeline rows in the text -------------------------------------------
+% A row of the timeline is a group of subsections; its name is printed as an
+% unnumbered lead-in so the subsections keep the numbering of the bubbles.
+\newcommand{\timelinerow}[1]{%
+  \par\bigskip\noindent{\large\bfseries\textcolor{stepink}{#1}}\par\medskip}

@@ -27,17 +27,30 @@ Live, the packages used are `algorithm2e`, `float`, `import`, `pgfplots`,
 
 ## Layout
 
-`main.tex` holds no prose: it sets the title and pulls in one folder per section with `\subimport`, in the order the handout lists them. Shared setup, packages, colours, the callout boxes, the timeline styles and the notation, lives once in `preamble.tex`.
+`main.tex` holds no prose: it sets the title and pulls in `preamble/`, then
+one folder per section with `\subimport`, in the order the handout lists
+them. One file has one role, and no file passes about eighty statements.
 
 ```
-main.tex  preamble.tex  references.bib  Makefile
-sections/01-chronology/   the project as three timeline rows (timeline.tex), one subsection per bubble;
-                          how we work, challenges, reflections, tools and libraries
-         02-features/     the implemented features                      [empty until the final submission]
-         03-design/       what is handed in (production) and the repository behind it (development)
-         04-evaluation/   the performance evaluation                    [empty until the final submission]
-         05-ai-use/       the declaration of AI use, per component, on the DALIA scale
+main.tex  references.bib  Makefile
+preamble/packages.tex         the packages and the page setup
+         styles.tex           the palette, the emphasis devices, the entry heading, the code style, the notation
+         timeline-styles.tex  the TikZ styles of the figure and the row lead-ins
+sections/01-chronology/
+         section.tex          the opening, how we work as a team, then one \input per row
+         timeline.tex         the figure: three rows, one bubble per subsection
+         row1-reader.tex      14 to 28 September: the plan, the skeleton, the distance question
+         row2-chain.tex       4 to 18 October: from instance file to tour file, the mid-term
+         row3-planned.tex     18 October to 23 November: what remains, planned
+         closing.tex          challenges, reflections, tools, the assessment criteria
+         02-features/         the implemented features                      [empty until the final submission]
+         03-design/           what is handed in (production) and the repository behind it (development)
+         04-evaluation/       the performance evaluation                    [empty until the final submission]
+         05-ai-use/           the declaration of AI use, per component, on the DALIA scale
 ```
+
+A row of the figure is a file of the chronology, so a reader of the figure
+knows which file to open.
 
 ## Conventions inside the sections
 

@@ -1,0 +1,30 @@
+% Row 3 of the timeline, 18 October to 23 November: what remains, planned,
+% one subsection per dashed bubble.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
+
+\timelinerow{Row 3 \quad 18 October to 23 November: what remains, in order}
+
+\subsection{Planned: Held-Karp}
+\label{sec:plan-heldkarp}
+
+Turn the pseudocode of the header into code, and add the published optima of the five reachable instances to the test suite as assertions, so that the
+exact method must reproduce them or the build fails. Then measure the size
+at which it stops being runnable rather than predict it.
+
+\subsection{Planned: our own heuristic}
+\label{sec:plan-heuristic}
+
+A heuristic built on Held-Karp's dynamic programme that does not enumerate every subset: two subsets whose induced subgraphs are alike enough, by a similarity
+score, are treated as one state, and the solution of one is carried to the
+other through the permutation that maps the subgraphs
+(Umeyama's weighted graph matching~\cite{umeyama1988eigendecomposition}). Its
+two knobs, the threshold and the width of a layer, are to be set from
+measurement, against plain Held-Karp on the instances small enough for it. As the subject asks, the idea will be discussed with the teacher before it is coded.
+
+\subsection{Planned: the evaluation, then the final report and the defense}
+\label{sec:plan-evaluation}
+
+Timings from the \texttt{release} build; quality as the gap above the
+published optimum in percent; scaling on the provided instances and on
+generated ones, which the subject allows. Sections~\ref{sec:features}
+to~\ref{sec:evaluation} are then written for 15 November, and the program is demonstrated at the defense on 23 November.
