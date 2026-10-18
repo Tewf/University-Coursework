@@ -36,7 +36,7 @@ been planned from the start; the bare matrix of the day before was replaced
 by it after discussion.
 
 \begin{decision}[The instance is a graph, with the cheapest storage for the file]
-\texttt{Graph} is abstract, with the method set of TP4's graph, modelled on Boost's concepts. Behind it, a matrix storage keeps the explicit weights that nothing
+\texttt{Graph} is abstract, modelled on the Boost Graph Library's concepts. Behind it, a matrix storage keeps the explicit weights that nothing
 can recompute, and a coordinates storage keeps one city per vertex and
 computes distances on demand, $O(n)$ memory instead of $O(n^2)$, which is
 what \texttt{pr1002} needs. The reader returns whichever fits the file, and

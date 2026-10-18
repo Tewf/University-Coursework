@@ -16,15 +16,13 @@ design question of the first month was.
 \label{sec:skeleton}
 \entrydate{21 September 2026}
 
-The C++ project comes from our rework of the course's template, the one
-every practical of the semester starts from: a library in
-\texttt{src/} and \texttt{include/}, one program per file in
-\texttt{apps/}, Google Test in \texttt{tests/}, and three presets,
-\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from the course's skeleton: one program per file in \texttt{apps/}
-instead of a \texttt{main.cpp} inside the library, the build split into one
-CMake file per concern, the warning flags applied to our code only so that a
-fetched Google Test cannot break the build, presets instead of a hand-typed
-\texttt{cmake} line, and sources found by folder so that a file added is built
+The C++ project is laid out as a library in \texttt{src/} and
+\texttt{include/}, one program per file in \texttt{apps/} so that the
+library holds no \texttt{main} and the tests link it unchanged, Google Test
+in \texttt{tests/}, the build split into one CMake file per concern, the
+warning flags applied to our code only so that a fetched Google Test cannot
+break the build, three presets, \texttt{debug}, \texttt{asan} and
+\texttt{release}, and sources found by folder so that a file added is built
 at the next build. The instances live under
 \texttt{solution/}, so that every path the program uses stays inside the project tree.
 
@@ -53,8 +51,8 @@ if the distance is the one TSPLIB defines: read as plane coordinates,
 published value.
 
 \begin{decision}[Raised with the teacher, then followed to the letter]
-The choice belonged to the teacher, so it was opened as issue~\#1 on the
-repository. The revised subject of 28 September answered it: follow each
+The choice belonged to the teacher, so it was put to him in writing, as an
+issue on the repository. The revised subject of 28 September answered it: follow each
 file's \weighttype{} as TSPLIB~95~\cite{reinelt1991tsplib} defines it. All
 four types are implemented, every distance is an integer as the optima are,
 and each function was checked distance by distance against an independent Python implementation on all fifteen instances, and the test suite keeps hand cases from the formulas and, for GEO, the published optimum of burma14. Where to see it:

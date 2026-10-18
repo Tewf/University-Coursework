@@ -18,7 +18,7 @@ tables below say what they say.
 
 The archive holds what \texttt{bash build-TSPsolver.sh} needs and nothing
 else: no README, no editor or preset file, no instance (the tests carry their
-own data), none of the course's files. It is packed from the committed state
+own data), none of the files provided with the subject. It is packed from the committed state
 of the shared trunk, unpacked in an empty folder, built there and its tests
 run before it is written, so what the jury receives is known to build. At
 the mid-term it is 45 files:
@@ -73,7 +73,7 @@ needs more than running does:
 
 \begin{lstlisting}
 handout/               the subject and the TSPLIB 95 specification, each with a plain-text extraction
-provided-files/        the course's files as downloaded: the generator, the checker, the instances
+provided-files/        the subject's files as downloaded: the generator, the checker, the instances
 solution/TSP-instances/   the fifteen instances unpacked, coord/ and lower_diag/
 solution/CMakePresets.json, cmake/base-presets.json   the debug, asan and release presets
 README.md              in every folder: one line per file, the tables of the section above
@@ -83,14 +83,6 @@ CONTRIBUTING.md        the two routes to one trunk and the three branches
 .vscode/               the editor settings both of us share
 build/, out/           generated: the build and the tours written; never committed
 \end{lstlisting}
-
-\textbf{Three branches.} The trunk is the hand-in and only moves by a
-fast-forward or a merge: nothing lands on it that is not meant for the jury.
-Each of us has a working branch where anything goes, and a finished piece is
-carried to the trunk commit by commit, by a script that refuses a commit
-mixing finished and unfinished work. The trunk comes back into the working
-branches by a merge. The rules that keep this painless are in
-\S\ref{sec:howwework}.
 
 \textbf{The header is written before the code.} Work goes from the goal
 down to the machine in three steps. The program in \texttt{apps/} says what
@@ -113,7 +105,3 @@ Everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror}, and
 the \texttt{asan} preset runs the tests under the sanitizers. Timings are
 taken from the \texttt{release} build; the \texttt{debug} one is unoptimised
 and its numbers mean nothing.
-
-\textbf{The build.} The course's skeleton, reworked as \S\ref{sec:skeleton}
-says: one program per file, one CMake file per concern, the warning flags on
-our code only, presets, and sources found by folder.
