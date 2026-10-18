@@ -8,8 +8,8 @@
 
 namespace {
 
-// The table: name on the command line, function that implements it. The two
-// names the subject requires come first.
+// The table: name on the command line, function that implements it. trivial
+// and held-karp are the names the subject requires; any other row is ours.
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},
