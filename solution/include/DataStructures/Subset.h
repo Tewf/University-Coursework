@@ -1,5 +1,5 @@
 // Subsets of {0..n-1} as bit strings, with an iterator over all subsets of size k.
-// From our TP5; the two methods marked "added for the solver" are the only change.
+// The two methods marked "added for the solver" are what Held-Karp needs beyond the set operations.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
@@ -92,8 +92,8 @@ private:
 };
 
 // Walks every subset of size k of {0, 1, ..., n-1} in increasing bit-string
-// order (n = 5, k = 3: 00111, 01011, 01101, ...). Careful: (n, k) here as in
-// TP5's handout, (k, n) in Subset's constructor, both size_t. An STL input
+// order (n = 5, k = 3: 00111, 01011, 01101, ...). Careful: (n, k) here,
+// (k, n) in Subset's constructor, both size_t. An STL input
 // iterator, so std::for_each works on it.
 class SubsetIterator {
 public:

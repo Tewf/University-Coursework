@@ -1,6 +1,5 @@
 // A graph where every two distinct vertices are joined, as every instance is:
 // isComplete() is true by construction and the changes that would break it throw.
-// From our TP4 CompleteGraph.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-06. DALIA D2, see the report.
 
 #pragma once
