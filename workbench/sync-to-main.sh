@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Carries the commits of tewfik that belong on main across, one by one, then
-# pushes main. Held back: anything under workbench/ and the heuristic's files
-# (the paths HELD_BACK matches). A commit that mixes held-back and shared
+# pushes main. Held back: anything under workbench/ or .cache/ and the
+# heuristic's files (the paths HELD_BACK matches). A commit that mixes held-back and shared
 # paths is refused, so keep held-back work in commits of its own.
 #
 # Usage, from a clone of TSP or from the root of the coursework tree:
@@ -14,7 +14,7 @@
 #
 # AI-assisted with Claude Code (Anthropic) on 2026-10-18. Tooling, not part of the solver.
 set -euo pipefail
-HELD_BACK='^workbench/|[Ii]somorphic'
+HELD_BACK='^workbench/|^\.cache/|[Ii]somorphic'
 REMOTE="${TSP_REMOTE:-$(git remote | grep -x tsp || echo origin)}"
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 git fetch -q "$REMOTE" --tags --force
