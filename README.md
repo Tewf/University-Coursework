@@ -45,7 +45,7 @@ under `solution/build/<preset>/`, with sanitizers and tests on demand.
 
 [`report/`](report/) holds the project report the handout asks for; `make`
 there builds `main.pdf`. What is handed in at each deadline, and how the
-archive is made: [`zip-midterm.md`](zip-midterm.md).
+archive is made: [`handin/`](handin/).
 
 ## Working on it
 
