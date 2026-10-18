@@ -8,7 +8,7 @@
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm, y=1cm]
   % --- Row 1: from nothing to a reader -----------------------------------
-  \node[rowtitle] at (-1.3, 1.45) {Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances};
+  \node[rowtitle] at (-1.3, 1.65) {Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances};
   \node[bubble] (plan) at (0, 0)
     {\hyperref[sec:plan]{\textbf{Opening plan}}\\[2pt] \bubbledate{14 Sept}\\[2pt] shared repository before any code};
   \node[milestone] (start) at (3.55, 0)
@@ -16,21 +16,21 @@
   \node[bubble] (skeleton) at (6.8, 0)
     {\hyperref[sec:skeleton]{\textbf{Skeleton, first reader}}\\[2pt] \bubbledate{21 Sept}\\[2pt] the layout; one matrix for every instance};
   \node[bubble] (distance) at (10.5, 0)
-    {\hyperref[sec:distance]{\textbf{Issue \#1: distance}}\\[2pt] \bubbledate{21 to 28 Sept}\\[2pt] four weight types; settled by the published optima};
+    {\hyperref[sec:distance]{\textbf{Issue \#1: distance}}\\[2pt] \bubbledate{21 to 28 Sept}\\[2pt] four weight types; the optima decide};
   \draw[flow] (plan) -- node[carried] {plan} (start);
   \draw[flow] (start) -- node[carried] {repository} (skeleton);
   \draw[flow] (skeleton) -- node[carried] {question} (distance);
 
   % --- Row 2: the chain end to end, for the checkpoint --------------------
-  \node[rowtitle] at (-1.3, -3.25) {Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint};
+  \node[rowtitle] at (-1.3, -3.1) {Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint};
   \node[bubble] (matrix) at (0, -4.7)
     {\hyperref[sec:matrix]{\textbf{Flat triangle, a main}}\\[2pt] \bubbledate{4 Oct}\\[2pt] one storage; the build links end to end};
   \node[bubble] (cli) at (3.7, -4.7)
     {\hyperref[sec:cli]{\textbf{Subject's command line}}\\[2pt] \bubbledate{5 Oct}\\[2pt] writer, trivial, method table, build script};
   \node[bubble] (graph) at (7.4, -4.7)
-    {\hyperref[sec:graph]{\textbf{Graph}}\\[2pt] \bubbledate{5 to 6 Oct}\\[2pt] classes, on the teacher's feedback; 3 storages};
+    {\hyperref[sec:graph]{\textbf{Graph}}\\[2pt] \bubbledate{5 to 6 Oct}\\[2pt] the teacher's feedback: classes};
   \node[bubble] (limit) at (11.1, -4.7)
-    {\hyperref[sec:limit]{\textbf{Held-Karp limit by machine}}\\[2pt] \bubbledate{13 Oct}\\[2pt] sized by the machine's memory; 24 if unread};
+    {\hyperref[sec:limit]{\textbf{Held-Karp limit by machine}}\\[2pt] \bubbledate{13 Oct}\\[2pt] sized by the machine's memory};
   \node[milestone] (midterm) at (14.55, -4.7)
     {\hyperref[sec:midterm]{\textbf{Mid-term checkpoint}}\\[2pt] \bubbledate{18 Oct}\\[2pt] trivial, end to end};
   \draw[flow] (matrix) -- node[carried] {matrix} (cli);
@@ -39,7 +39,7 @@
   \draw[flow] (limit) -- node[carried] {limit} (midterm);
 
   % --- Row 3: what remains, planned ---------------------------------------
-  \node[rowtitle] at (-1.3, -7.95) {Row 3 \quad 18 October to 23 November: what remains, in order (planned, dashed)};
+  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad 18 October to 23 November: what remains, in order (planned, dashed)};
   \node[planned] (hk) at (0, -9.4)
     {\hyperref[sec:plan-heldkarp]{\textbf{Held-Karp body}}\\[2pt] \bubbledate{next}\\[2pt] fill, walk back; optima as tests};
   \node[planned] (iso) at (3.7, -9.4)
