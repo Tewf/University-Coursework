@@ -42,6 +42,10 @@ dependencies:
   - tensorboard
   - networkx
 
+  # Logic, session 6: Clingo runs the Answer Set Programming examples of the lecture
+  # (the choice-rule scheduling program) so the vault note quotes a real run.
+  - clingo
+
   # Programming: Pillow for TP2's images, click and tqdm for TP3's tool, pytest
   # beside Google Test, pybind11 for TP8's bindings.
   - pillow

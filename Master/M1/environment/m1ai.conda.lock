@@ -1,4 +1,4 @@
-# m1ai, locked 2026-10-15 from m1ai.yml. Rebuild: ./install-environments.sh m1ai
+# m1ai, locked 2026-10-18 from m1ai.yml. Rebuild: ./install-environments.sh m1ai
 # This file may be used to create an environment using:
 # $ conda create --name <env> --file <this file>
 # platform: linux-64
@@ -301,6 +301,7 @@ https://conda.anaconda.org/conda-forge/linux-64/argon2-cffi-bindings-26.1.0-py31
 https://conda.anaconda.org/conda-forge/noarch/arrow-1.4.0-pyhcf101f3_0.conda#85c4f19f377424eafc4ed7911b291642
 https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda#3b261da3fe9b4168738712832410b022
 https://conda.anaconda.org/conda-forge/noarch/bleach-with-css-6.4.0-hac0b51c_0.conda#5f710eab1f3c4e773c75686f5e8e6481
+https://conda.anaconda.org/conda-forge/linux-64/clingo-5.8.2-py312ha6a3dbb_1.conda#5a62c02f1e99d55dce440e3c376b176c
 https://conda.anaconda.org/conda-forge/linux-64/grpcio-1.83.1-py312h5612a4c_1.conda#c878a75943ec57e4035e3a0593647e7f
 https://conda.anaconda.org/conda-forge/noarch/httpcore-1.0.9-pyh29332c3_0.conda#4f14640d58e2cc0aa0819d9d8ba125bb
 https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda#439cd0f567d697b20a8f45cb70a1005a
