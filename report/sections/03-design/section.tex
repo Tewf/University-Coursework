@@ -1,6 +1,120 @@
-% Design choices and code structure: asked for by the handout (section 3.2), left for the final
-% submission. The heading stays so the report keeps the handout's shape.
+% Section 3: the code structure the handout asks for (3.2), in two halves:
+% what is handed in, then the repository it comes from. The design reasons
+% stay in the chronology, where they were taken; this section says what
+% exists and what each piece is for. The repository has a README in every
+% folder, one line per file; they are not handed in, so their content is here.
 \section{Design choices and code structure}
 \label{sec:design}
 
-\tobewritten{To be written for the final submission of 15 November 2026.}
+The reasons behind each design choice are in the chronology, at the step
+where the choice was made (\S\ref{sec:skeleton}, \S\ref{sec:distance},
+\S\ref{sec:graph}, \S\ref{sec:limit}). This section gives the structure: first
+what is handed in, which is all the jury receives, then the repository it is
+cut from, which is how we work. Every folder of the repository carries a
+README of one line per file; the READMEs are not part of the hand-in, so the
+tables below say what they say.
+
+\subsection{What is handed in: production}
+\label{sec:production}
+
+The archive holds what \texttt{bash build-TSPsolver.sh} needs and nothing
+else: no README, no editor or preset file, no instance (the tests carry their
+own data), none of the course's files. It is packed from the committed state
+of the shared trunk, unpacked in an empty folder, built there and its tests
+run before it is written, so what the jury receives is known to build. At
+the mid-term it is 45 files:
+
+\begin{lstlisting}
+build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
+solution/
+  CMakeLists.txt       names the project, declares the options, includes cmake/
+  cmake/
+    targets.cmake              the library from src/, one executable per file in apps/
+    compiler-options.cmake     -Wall -Wextra -Wpedantic -Werror, applied to our code only
+    googletest.cmake           Google Test, system package or pinned release; the tests program
+  apps/
+    TSPsolver.cpp      TSPsolver <instance> <tour> [-m <method>], the subject's command line
+  include/             the design: the contract and the pseudocode of every declaration
+    DistanceFunctions.h        EUC_2D, GEO and ATT between two cities, as TSPLIB 95 defines them
+    SolvingMethods.h           the table behind -m, and the signature every method shares
+    SolvingMethods/
+      Exact/HeldKarp.h         the exact method, its size limit computed from the machine's memory
+      Heuristics/Trivial.h     the cities in index order
+    DataStructures/
+      Graph.h                  any undirected weighted graph: the interface every storage implements
+      Graph/                   the storages: CompleteGraph (complete by construction),
+                               CompleteMatrixGraph (n^2/2 ints), CoordinatesGraph (n cities),
+                               AdjacencyListGraph (n+m), SubgraphView (k, copies nothing),
+                               AdjacencyMatrix (the lower triangle behind CompleteMatrixGraph)
+      Tour.h                   the order in which the cities are visited: every method's result
+      Subset.h                 subsets of the cities as bit strings, and an iterator over those of size k
+    InstanceReaderWriter/
+      InstanceReader.h         a .tsp file into the cheapest Graph storage for it
+      TourWriter.h             a Tour into a .tour file in the subject's format
+  src/                 one .cpp per header, in the same folders; a method not written yet throws
+  tests/               Google Test, one file per unit under test: nine files, 39 tests
+\end{lstlisting}
+
+A header sits beside the folder it introduces, \texttt{SolvingMethods.h}
+next to \texttt{SolvingMethods/}, the way Boost lays out \texttt{graph.hpp}
+and \texttt{graph/}. Adding a method touches four known places: its header
+under \texttt{SolvingMethods/}, its \texttt{.cpp}, its include and one row in
+the table. A file added to \texttt{src/}, \texttt{apps/} or \texttt{tests/}
+needs no build edit: the next build finds it.
+
+The final archive adds \texttt{report/main.pdf}, the methods written by then
+with their tests, and the instances generated for the evaluation, so that
+every figure of this report can be reproduced from the archive alone.
+
+\subsection{The repository behind it: development}
+\label{sec:development}
+
+The archive is cut from a repository that holds more, because developing
+needs more than running does:
+
+\begin{lstlisting}
+handout/               the subject and the TSPLIB 95 specification, each with a plain-text extraction
+provided-files/        the course's files as downloaded: the generator, the checker, the instances
+solution/TSP-instances/   the fifteen instances unpacked, coord/ and lower_diag/
+solution/CMakePresets.json, cmake/base-presets.json   the debug, asan and release presets
+README.md              in every folder: one line per file, the tables of the section above
+report/                this document, one folder per section; make builds the PDF
+handin/                one page per deadline saying what is packed, and the script that packs and checks it
+CONTRIBUTING.md        the two routes to one trunk and the three branches
+.vscode/               the editor settings both of us share
+build/, out/           generated: the build and the tours written; never committed
+\end{lstlisting}
+
+\textbf{Three branches.} The trunk is the hand-in and only moves by a
+fast-forward or a merge: nothing lands on it that is not meant for the jury.
+Each of us has a working branch where anything goes, and a finished piece is
+carried to the trunk commit by commit, by a script that refuses a commit
+mixing finished and unfinished work. The trunk comes back into the working
+branches by a merge. The rules that keep this painless are in
+\S\ref{sec:howwework}.
+
+\textbf{The header is written before the code.} Work goes from the goal
+down to the machine in three steps. The program in \texttt{apps/} says what
+the project does in the words of the problem: read an instance, solve it,
+write the tour. The headers in \texttt{include/} say what each thing
+\emph{is} before what it holds, then, under each declaration, the claim it
+rests on, its cost, and its steps as pseudocode that names only things
+declared in headers; nothing of the machine yet. Only then is a
+\texttt{.cpp} written in \texttt{src/}, and it is close to mechanical: each
+step becomes the lines under it, and the machine's facts enter here. When a
+fact of the machine decides a contract, it is a named constant in the header,
+like the Held-Karp size limit, never a number in a \texttt{.cpp}. Until a
+header's pseudocode is settled, its \texttt{.cpp} throws
+\texttt{std::logic\_error}.
+
+\textbf{What the code must look like.} Every public declaration carries its
+contract and its steps. No instance-specific constant inside \texttt{src/}.
+A test for anything meant to be reused, in the file named after the unit.
+Everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror}, and
+the \texttt{asan} preset runs the tests under the sanitizers. Timings are
+taken from the \texttt{release} build; the \texttt{debug} one is unoptimised
+and its numbers mean nothing.
+
+\textbf{The build.} The course's skeleton, reworked as \S\ref{sec:skeleton}
+says: one program per file, one CMake file per concern, the warning flags on
+our code only, presets, and sources found by folder.
