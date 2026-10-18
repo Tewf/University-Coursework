@@ -7,7 +7,8 @@
 #include <cstddef>
 #include <vector>
 
-// A symmetric matrix of integer weights over vertices 0 .. n-1.
+// A symmetric matrix of integer weights over vertices 0 .. n-1. Neither accessor
+// checks its arguments: the Graph around it does, and the storage stays fast.
 class AdjacencyMatrix {
 public:
     // `vertexCount` vertices, every weight 0 until set.
