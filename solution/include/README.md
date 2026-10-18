@@ -48,4 +48,5 @@ The payoff is that a header reads like a query and `src/` like its plan: once
 the design is settled, writing the implementation can be handed over, to a
 partner or to an AI on named elements. Here it stayed D2 by choice: the
 pseudocode is written by hand, the AI turns it into lines, and every line is
-reviewed before it is committed, as the report's AI-use section declares.
+reviewed before it is committed, as the report's AI-use section declares. A
+file that carries no such line was written without AI: D0 by default.
