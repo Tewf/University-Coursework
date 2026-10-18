@@ -188,8 +188,7 @@ SubsetIterator& SubsetIterator::operator++() {
         return *this;
     }
 
-    // Gosper's hack, as TP5's handout gives it, on unsigned long long instead of
-    // int so that 64 bits fit. -x on an unsigned number is well defined (it
+    // Gosper's hack (HAKMEM item 175), on unsigned long long so that 64 bits fit. -x on an unsigned number is well defined (it
     // wraps around), and x & -x keeps only the lowest 1 bit of x.
     unsigned long long c = x & -x;
     unsigned long long r = x + c;
