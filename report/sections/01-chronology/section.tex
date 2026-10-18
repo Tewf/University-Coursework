@@ -15,9 +15,10 @@ the change.
 \label{sec:howwework}
 
 \textbf{One repository, from the first line.} The project is a private
-repository on GitHub, \texttt{Tewf/TSP}, shared by the two of us and
+repository on GitHub, shared by the two of us and
 reached from two clones, one of them a subtree of a larger coursework
-repository that syncs with two commands. The rules that keep two routes to one trunk from colliding are written in \texttt{CONTRIBUTING.md}: pull at the
+repository. Three rules, written down at the root of the repository, keep two
+routes to one trunk from colliding: pull at the
 start of a session, push at the end, never force-push \texttt{main}.
 
 \textbf{The trunk always builds.} Anything unfinished or that might be
@@ -57,8 +58,12 @@ The C++ project comes from our rework of the course's template, the one
 every practical of the semester starts from: a library in
 \texttt{src/} and \texttt{include/}, one program per file in
 \texttt{apps/}, Google Test in \texttt{tests/}, and three presets,
-\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from
-the course's skeleton is listed in \texttt{solution/README.md}. The instances live under
+\texttt{debug}, \texttt{asan} and \texttt{release}; what changed from the course's skeleton: one program per file in \texttt{apps/}
+instead of a \texttt{main.cpp} inside the library, the build split into one
+CMake file per concern, the warning flags applied to our code only so that a
+fetched Google Test cannot break the build, presets instead of a hand-typed
+\texttt{cmake} line, and sources found by folder so that a file added is built
+at the next build. The instances live under
 \texttt{solution/}, so that every path the program uses stays inside the project tree.
 
 \begin{decision}[Normalise every instance to one representation]
@@ -159,7 +164,8 @@ the machine it was chosen on. The limit is now computed at run time: the
 largest $n$ whose tables fit in a set fraction of the physical memory, with
 a conservative fallback when the memory cannot be read. On the laptop used for the measurements it gives 27 cities, which puts five of the fifteen
 instances within reach of the exact method.
-\texttt{reference-machines.md} lists the machines our figures come from. Where to see it: \texttt{include/SolvingMethods/Exact/HeldKarp.h}.
+The machine behind every figure in this report is a laptop with an Intel
+i5-12450H, 31~GiB of usable memory, Ubuntu 24.04 and g++ 13.3. Where to see it: \texttt{include/SolvingMethods/Exact/HeldKarp.h}.
 
 \subsection{The mid-term checkpoint}
 \label{sec:midterm}
@@ -173,7 +179,7 @@ default method writes a valid tour for every instance provided,
 message, as its contract says, until it is written.
 
 \textbf{What was handed in.} One archive, \texttt{TSPsolver-midterm.zip},
-made by \texttt{zip-midterm.sh} from the committed state of \texttt{main}:
+made by a script from the committed state of \texttt{main}:
 \texttt{build-TSPsolver.sh} at its root, then \texttt{solution/} with
 \texttt{CMakeLists.txt}, \texttt{cmake/}, \texttt{apps/}, \texttt{include/},
 \texttt{src/} and \texttt{tests/}, 45 files in all. Nothing else: no
