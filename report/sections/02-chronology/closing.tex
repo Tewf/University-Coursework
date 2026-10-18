@@ -16,7 +16,7 @@ The subject did not say which distance function to use; the archive needs four
 Two people, two routes to one trunk
   & Written rules: pull before push, no force-push, a branch for anything unfinished (\S\ref{sec:howwework}) \\
 A design replaced in week three
-  & Yousra's planned \texttt{Graph} replaced the first matrix design; the change was made on a branch, with the trunk kept building (\S\ref{sec:graph}) \\
+  & Functions over one matrix gave way to classes after the teacher's feedback; the change was made on a branch, with the trunk kept building (\S\ref{sec:graph}) \\
 A size limit that was true of one machine only
   & Computed from the machine at run time, with a fallback (\S\ref{sec:limit}) \\
 
@@ -28,14 +28,41 @@ A size limit that was true of one machine only
 \subsection{Reflections}
 \label{sec:reflections}
 
-Three things we would do again:
-\begin{itemize}
-  \item read the data before designing: the one real design question of the first month was in the instance files, not in the subject;
-  \item settle arguments with evidence: the published optima decided every question about the distance;
-  \item write a question down while it is open, as an issue, so that the answer has somewhere to land.
-\end{itemize}
-One thing we would do earlier: start from Yousra's plan for the graph, which
-would have spared us the first design.
+Three things we would do again.
+
+\textbf{Read the data before designing.} The plan of 14 September organised
+the repository before anyone had read the fifteen files closely. The reader
+started on 21 September with the Euclidean distance for every coordinate
+file, and then had to wait: which distance each file calls for was issue \#1,
+the answer changed the reader, and it was not worth polishing until the
+answer came on 28 September. A week of the first month went to a question
+that an hour with the files would have raised on the first day, and the
+reader was written twice.
+
+\textbf{Settle arguments with evidence.} The distance question could have
+been argued from the texts: the subject implied the plane, the files declared
+\texttt{GEO}. It was measured instead. An exact solver was run on
+\texttt{burma14} both ways: read as plane coordinates its optimum is $30.88$;
+read as degrees and minutes it is $3323$, the published optimum, and the
+permutation found is the published tour, city for city. The same test
+decided the one point where the printed specification and the published
+optima disagree, the rounding of the degrees: the integer part gives $3323$
+and $6859$ on \texttt{burma14} and \texttt{ulysses16}, the published values;
+\texttt{nint()} gives $3454$ and $6809$. Then every distance of all fifteen
+instances was compared with a separate implementation of the specification,
+and none differed. A number the other side can recompute ends a discussion;
+a reading of a text does not, and a wrong distance would have made every
+later comparison meaningless while the program kept running.
+
+\textbf{Write a question down while it is open}, as an issue on the
+repository, so that the answer has somewhere to land where both of us will
+find it.
+
+One thing we would do earlier: put the design in front of the teacher. The
+first design, functions over one matrix, was defensible and its defence was
+written (\S\ref{sec:graph}); the teacher's feedback asked for classes, and
+the redesign took the fifth and the sixth of October. Shown a week earlier,
+the design would have gone straight to its second form.
 
 \subsection{Tools and libraries}
 \label{sec:tools}
