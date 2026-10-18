@@ -27,8 +27,7 @@ This report (\texttt{report/}) & Human, the outline & AI, from our outline and o
 \textbf{The tool.} Claude Code, by Anthropic, inside VS Code; each file
 names the tool and the dates it was used on.
 
-\textbf{The code, D2.} Every file under \texttt{include/}, \texttt{src/},
-\texttt{apps/} and \texttt{tests/}, and \texttt{build-TSPsolver.sh}, carries, in its header comment, a line of the form the handout asks for:
+\textbf{The code, D2.} Every file an AI touched carries, in its header comment, a line of the form the handout asks for; a file without that line was written without AI, D0 by default:
 
 \begin{lstlisting}
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
@@ -44,6 +43,17 @@ each carrying the dated line:
   \item reading the code back and reporting defects.
 \end{itemize} The final call on every line is ours, in
 the review before each change lands.
+
+\subsection{How we work with it}
+\label{sec:ai-conventions}
+
+Four rules, so that the declaration above can be checked against the code:
+\begin{itemize}
+  \item the header comes first: the contract and the pseudocode of each declaration are written by hand, before any line of code, and they are what the AI receives;
+  \item the AI's work is a named element: a function body turned from the pseudocode above it, a test case, a port to the project's names, a read-back for defects; it does not choose what the code does;
+  \item every line it writes is read, and changed where needed, before it is committed;
+  \item one dated line per touched file, naming the tool; no line means no AI.
+\end{itemize}
 
 \textbf{This report, D3.} The architecture of the report is ours: the
 sections, what each one says and which steps and measurements it rests
