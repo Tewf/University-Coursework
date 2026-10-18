@@ -59,7 +59,7 @@ std::unique_ptr<Graph> readGraph(const std::string& instancePath) {
     // naming the data section. Keywords not needed here (NAME, COMMENT, ...)
     // are skipped.
     int cityCount = 0; // the DIMENSION keyword
-    std::string weightType;
+    std::string weightType = "EUC_2D"; // the default for coordinates (subject, section 2.2)
     std::string weightFormat;
     std::string dataSection;
     std::string line;
