@@ -33,5 +33,8 @@ __pycache__/
 # A tour a quick run of the solver leaves at the root.
 /*.tour
 
+# clangd's index, written beside the sources by the editor.
+/.cache/
+
 # Branch tooling, tracked on tewfik only (git add -f); never on main.
 /workbench/
