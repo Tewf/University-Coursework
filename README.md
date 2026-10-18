@@ -36,8 +36,9 @@ bash build-TSPsolver.sh                       # -> build/TSPsolver and build/tes
 ./build/tests
 ```
 
-`-m` picks the method; without it the default in `solution/include/SolvingMethods.h`
-runs. An unknown name is refused with the list of known ones. During
+CMake 3.16 or later and a C++20 compiler are all it needs: Google Test is
+vendored under `solution/third_party/`. `-m` picks the method; without it the
+default in `solution/include/SolvingMethods.h` runs. An unknown name is refused with the list of known ones. During
 development the presets in [`solution/`](solution/) build the same targets
 under `solution/build/<preset>/`, with sanitizers and tests on demand.
 

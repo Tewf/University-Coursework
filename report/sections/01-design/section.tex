@@ -22,7 +22,7 @@ else: no README, no editor or preset file, no instance (the tests carry their
 own data), none of the files provided with the subject. It is packed from the committed state
 of the shared trunk, unpacked in an empty folder, built there and its tests
 run before it is written, so what the jury receives is known to build. At
-the mid-term it is 45 files:
+the mid-term it is 88 files, 43 of them the vendored Google Test:
 
 \begin{lstlisting}
 build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
@@ -31,7 +31,9 @@ solution/
   cmake/
     targets.cmake              the library from src/, one executable per file in apps/
     compiler-options.cmake     -Wall -Wextra -Wpedantic -Werror, applied to our code only
-    googletest.cmake           Google Test, system package or pinned release; the tests program
+    googletest.cmake           Google Test from third_party/, and the tests program
+  third_party/
+    googletest/        Google Test v1.17.0, vendored: the build needs no network and no package
   apps/
     TSPsolver.cpp      TSPsolver <instance> <tour> [-m <method>], the subject's command line
   include/             the design: the contract and the pseudocode of every declaration
@@ -52,7 +54,7 @@ solution/
       InstanceReader.h         a .tsp file into the cheapest Graph storage for it
       TourWriter.h             a Tour into a .tour file in the subject's format
   src/                 one .cpp per header, in the same folders; a method not written yet throws
-  tests/               Google Test, one file per unit under test: nine files, 39 tests
+  tests/               Google Test, one file per unit under test: nine files, 40 tests
 \end{lstlisting}
 
 A header sits beside the folder it introduces, \texttt{SolvingMethods.h}

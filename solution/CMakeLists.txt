@@ -5,12 +5,12 @@
 #   an executable              drop <name>.cpp in apps/; it becomes the program <name>
 #   library code               a .cpp in src/ and its header in include/
 #   a test                     a .cpp in tests/; the tests program and CTest pick it up
-#   a system library (Boost)   cmake/targets.cmake, the "External dependencies" block
+#   a library                  vendored under third_party/, added in a cmake/<name>.cmake
 #   a compiler flag            cmake/compiler-options.cmake
 #   a build configuration      cmake/base-presets.json
 #   an on/off feature          an option() below, then if(...) include(cmake/<feature>.cmake)
 # Nothing above needs a configure step: the next `cmake --build` sees it.
-cmake_minimum_required(VERSION 3.24)  # FetchContent's FIND_PACKAGE_ARGS
+cmake_minimum_required(VERSION 3.16)  # what the vendored Google Test asks for; Ubuntu 22.04 ships 3.22
 project(solution LANGUAGES CXX)
 
 option(BUILD_TESTS "Build the Google Test executable from tests/" OFF)
