@@ -15,6 +15,7 @@ livre du code.
 | Dossier | Problème | Résolu avec | Fourni |
 |---|---|---|---|
 | [Lab3-sat-and-dpll/](Lab3-sat-and-dpll/) | Écrire un solveur DPLL, le confronter à Z3, retrouver la transition de phase du 3-SAT, encoder la coloration de graphe en CNF, instrumenter le chaînage avant | Python, Z3, matplotlib | notebook sujet, `requirements.txt`, les deux scripts d'installation |
+| [Lab6-prolog-and-datalog/](Lab6-prolog-and-datalog/) | Interroger un arbre généalogique par SLD-résolution et lire la trace, écrire des prédicats sur les listes, faire terminer l'accessibilité sur un graphe cyclique, utiliser la négation par l'échec, rendre une règle récursive à gauche Datalog par tabulation | SWI-Prolog | le PDF du TP |
 
 Les séances suivantes s'ajoutent au fur et à mesure.
 
@@ -44,6 +45,10 @@ Logic/
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- le notebook sujet complété et exécuté, le rendu
+|   |-- README.md
+|-- Lab6-prolog-and-datalog/
+|   |-- handout/               <- le PDF du TP et son texte
+|   |-- solution/              <- un fichier Prolog par exercice
 |   |-- README.md
 ```
 

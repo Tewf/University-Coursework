@@ -14,6 +14,7 @@ to run; this folder starts at session 3, the first one that ships code.
 | Folder | Problem | Solved with | Provided |
 |---|---|---|---|
 | [Lab3-sat-and-dpll/](Lab3-sat-and-dpll/) | Write a DPLL solver, check it against Z3, find the 3-SAT phase transition, encode graph colouring in CNF, instrument forward chaining | Python, Z3, matplotlib | subject notebook, `requirements.txt`, the two setup scripts |
+| [Lab6-prolog-and-datalog/](Lab6-prolog-and-datalog/) | Query a family tree by SLD-resolution and read its tracer, write list predicates, make reachability terminate on a cyclic graph, use negation as failure, turn a left-recursive rule into Datalog with tabling | SWI-Prolog | the lab PDF |
 
 Later sessions are added as they are taught.
 
@@ -43,6 +44,10 @@ Logic/
 |-- Lab3-sat-and-dpll/
 |   |-- handout/               <- subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1
 |   |-- solution/              <- the subject notebook completed and executed, the hand-in
+|   |-- README.md
+|-- Lab6-prolog-and-datalog/
+|   |-- handout/               <- the lab PDF and its text
+|   |-- solution/              <- one Prolog file per exercise
 |   |-- README.md
 ```
 
