@@ -19,8 +19,7 @@ A design replaced in week three
   & Yousra's planned \texttt{Graph} replaced the first matrix design; the change was made on a branch, with the trunk kept building (\S\ref{sec:graph}) \\
 A size limit that was true of one machine only
   & Computed from the machine at run time, with a fallback (\S\ref{sec:limit}) \\
-Code drifting above the level of the course
-  & Rewritten with the tools of the course, so that every line can be defended (\S\ref{sec:howwework}) \\
+
 \bottomrule
 \end{tabular}
 \caption{Each row points at the subsection where the detail is.}
@@ -46,12 +45,12 @@ thing we would do earlier: start from Yousra's plan for the graph, which would h
 Tool & Used for \\
 \midrule
 git, GitHub & the shared repository, the branches, the issues \\
-CMake, presets & the build, from our rework of the course's template; \texttt{build-TSPsolver.sh} drives it \\
+CMake, presets & the build; \texttt{build-TSPsolver.sh} drives it \\
 g++ 13.3, C++20 & the compiler, under \texttt{-Wall -Wextra -Wpedantic -Werror} \\
 Google Test, CTest & the tests, one file per unit \\
 AddressSanitizer, UBSan & the \texttt{asan} preset, run on the reader over all fifteen instances \\
 clang-format, VS Code & one style and one editor for both of us \\
-Python 3 & an independent implementation of the TSPLIB distances to check the reader; the course's generator and tour checker \\
+Python 3 & an independent implementation of the TSPLIB distances to check the reader; the generator and the tour checker provided with the subject \\
 TSPLIB 95~\cite{reinelt1991tsplib} & the format and the distance definitions \\
 LaTeX, TikZ & this report \\
 Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\

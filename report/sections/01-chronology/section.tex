@@ -16,30 +16,26 @@ the change.
 \label{sec:howwework}
 
 \textbf{One repository, from the first line.} The project is a private
-repository on GitHub, shared by the two of us and
-reached from two clones, one of them a subtree of a larger coursework
-repository. Three rules, written down at the root of the repository, keep two
-routes to one trunk from colliding: pull at the
-start of a session, push at the end, never force-push \texttt{main}.
+repository on GitHub, shared by the two of us and reached from two clones. Three rules,
+written down at the root of the repository, keep two routes to one trunk
+from colliding: pull at the start of a session, push at the end, never
+force-push \texttt{main}.
 
-\textbf{The trunk always builds.} Anything unfinished or that might be
-abandoned goes to a branch; the Graph redesign of \S\ref{sec:graph} lived on
-one until it built and passed its tests.
+\textbf{The trunk is the hand-in, and it always builds.} Nothing lands on
+it that is not meant for the jury. Each of us has a working branch where
+anything goes; a finished piece is carried to the trunk commit by commit, by
+a script that refuses a commit mixing finished and unfinished work, and the
+trunk is merged back. The Graph redesign of \S\ref{sec:graph} lived on a
+branch until it built and passed its tests.
 
 \textbf{Decisions are written where both of us will find them.} A question
-neither of us can settle alone becomes an issue on the repository (issue~\#1,
-\S\ref{sec:distance}). A decision taken is written down with the change that
+neither of us can settle alone is written down as an issue on the repository, where the answer lands
+(\S\ref{sec:distance}). A decision taken is written down with the change that
 applies it; this report gathers those decisions and the measurements behind
 them.
 
-\textbf{The design is written before the code.} Every public declaration
-carries a comment with its contract, what it takes, returns and guarantees,
-followed by its steps as pseudocode, so the headers alone read as the design
-and are what we review together. Each folder has a README of one line per
-file. The code is kept at the level of the course, so that either of us can
-defend every line in the lab session, and the course's practicals supply the building blocks: the graph of TP4 and the subset class of TP5 were copied in rather
-than rewritten. Everything compiles under \texttt{-Wall -Wextra -Wpedantic
--Werror}, and anything meant to be reused has a test.
+How the code itself is written, header first and under which rules, is
+\S\ref{sec:development}.
 
 \input{row1-reader.tex}
 \input{row2-chain.tex}
