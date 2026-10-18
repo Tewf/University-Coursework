@@ -1,4 +1,5 @@
-# project compiler warnings and sanitizers configuration
+# The warning flags and the sanitizers, on an INTERFACE target linked to our
+# code only, so a fetched or vendored library is not held to -Werror.
 add_library(project_warnings INTERFACE)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

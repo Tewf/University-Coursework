@@ -1,3 +1,4 @@
+// The method table behind -m, and the trivial method.
 // AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
 
 #include <gtest/gtest.h>
