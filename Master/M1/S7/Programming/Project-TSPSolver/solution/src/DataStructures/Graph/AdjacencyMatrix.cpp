@@ -26,9 +26,9 @@ std::size_t AdjacencyMatrix::positionOf(int row, int column) const {
 
 void AdjacencyMatrix::setWeight(int a, int b, int weight) {
     if (a >= b) {
-        lowerTriangle.at(positionOf(a, b)) = weight;
+        lowerTriangle[positionOf(a, b)] = weight;
     } else {
-        lowerTriangle.at(positionOf(b, a)) = weight;
+        lowerTriangle[positionOf(b, a)] = weight;
     }
 }
 
