@@ -34,9 +34,17 @@ do not justify a dependency the grader's machine may lack.
 \label{sec:graph}
 \entrydate{5 to 6 October 2026}
 
-A \texttt{Graph} type with the Boost Graph Library's concepts as its model had
-been planned from the start; the bare matrix of the day before was replaced
-by it after discussion.
+The design of the day before was imperative on purpose: one flat
+lower-triangle matrix and functions over it, nothing else. The argument was
+written down with it and the history keeps that version:
+\begin{itemize}
+  \item $n(n+1)/2$ integers are quadratic, but next to the $n\,2^n$ tables of Held-Karp that cost does not matter;
+  \item functions over one structure are easier to maintain and to extend than a class hierarchy, and there is no inheritance to get wrong, no diamond.
+\end{itemize}
+The teacher's feedback asked for classes, for pedagogical reasons, and an
+improvement offered is worth taking: the matrix became one storage behind an
+abstract \texttt{Graph}, and the redesign bought what the matrix could not,
+linear space for the coordinate instances.
 
 \begin{decision}[The instance is a graph, with the cheapest storage for the file]
 \texttt{Graph} is abstract, modelled on the Boost Graph Library's concepts. Behind it, a matrix storage keeps the explicit weights that nothing
