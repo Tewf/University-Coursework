@@ -20,9 +20,12 @@ solver existed.
 \entrydate{5 October 2026}
 
 In one day the whole chain the checkpoint asks for was in place:
-\texttt{TSPsolver <instance> <output> [-m <method>]}, the tour written in
-the \texttt{TOUR} format of the subject, the length printed, exit status 1
-with the reason on a bad argument. Each method got a header holding its contract, under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
+\begin{itemize}
+  \item the command line, \texttt{TSPsolver <instance> <output> [-m <method>]};
+  \item the tour written in the \texttt{TOUR} format of the subject;
+  \item the length printed;
+  \item exit status 1, with the reason, on a bad argument.
+\end{itemize} Each method got a header holding its contract, under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
 name \texttt{-m} takes to the function, so adding a method touches four known places (\texttt{include/SolvingMethods.h}). The trivial method was written; Held-Karp holds its plan as pseudocode and throws until written.
 The flag is parsed by hand rather than with a library, because three options
 do not justify a dependency the grader's machine may lack.
