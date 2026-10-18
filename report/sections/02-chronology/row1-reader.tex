@@ -47,11 +47,17 @@ if the distance is the one TSPLIB defines: read as plane coordinates,
 published value.
 
 \begin{decision}[Raised with the teacher, then followed to the letter]
-The choice belonged to the teacher, so it was put to him in writing, as an
-issue on the repository. The revised subject of 28 September answered it: follow each
-file's \weighttype{} as TSPLIB~95~\cite{reinelt1991tsplib} defines it. All
-four types are implemented, every distance is an integer as the optima are,
-and each function was checked distance by distance against an independent Python implementation on all fifteen instances, and the test suite keeps hand cases from the formulas and, for GEO, the published optimum of burma14. Where to see it:
+The choice belonged to the teacher. We wrote the question down as an issue
+on our repository and asked; the revised subject of 28 September answered
+it: follow each file's \weighttype{} as TSPLIB~95~\cite{reinelt1991tsplib}
+defines it. What following it means:
+\begin{itemize}
+  \item the three computed types, EUC\_2D, GEO and ATT, have one function each; EXPLICIT weights are read as given;
+  \item every distance is an integer, as the published optima are;
+  \item each function was compared value by value with a separate Python implementation on all fifteen instances;
+  \item the test suite keeps hand cases from the formulas and, for GEO, burma14's published optimum.
+\end{itemize}
+Where to see it:
 \texttt{include/DistanceFunctions.h}, with the specification section each
 function follows.
 \end{decision}
