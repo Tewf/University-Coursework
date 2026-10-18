@@ -117,8 +117,6 @@ std::ostream& operator<<(std::ostream& out, const Subset& s) {
     return out;
 }
 
-// ---------------------------------------------------------------- ElementsIterator
-
 ElementsIterator::ElementsIterator() {
     bits_left = 0;
 }
@@ -151,8 +149,6 @@ bool ElementsIterator::operator==(const ElementsIterator& other) const {
 bool ElementsIterator::operator!=(const ElementsIterator& other) const {
     return !(*this == other);
 }
-
-// ---------------------------------------------------------------- SubsetIterator
 
 SubsetIterator::SubsetIterator(size_t n, size_t k) {
     current = Subset(k, n);  // throws for us if k > n or n > 64
