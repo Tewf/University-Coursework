@@ -40,7 +40,20 @@ done
 WORK="$(mktemp -d)"
 git worktree add -q --detach "$WORK" "$MAIN"
 for c in ${PICK[@]+"${PICK[@]}"}; do
-  git -C "$WORK" cherry-pick "$c" >/dev/null || { echo "sync-to-main: conflict on $(git log -1 --format='%h %s' "$c"); resolve in $WORK, then push $REMOTE HEAD:main and move the tag by hand." >&2; exit 1; }
+  if ! git -C "$WORK" cherry-pick "$c" >/dev/null 2>&1; then
+    # The committed PDF is rebuilt on each branch, so it conflicts on every
+    # carry that touches the report: keep main's and rebuild it below.
+    if [ "$(git -C "$WORK" diff --name-only --diff-filter=U)" = "report/main.pdf" ]; then
+      git -C "$WORK" checkout HEAD -- report/main.pdf
+      git -C "$WORK" -c core.editor=true cherry-pick --continue >/dev/null
+    else
+      echo "sync-to-main: conflict on $(git log -1 --format='%h %s' "$c"); resolve in $WORK, then push $REMOTE HEAD:main and move the tag by hand." >&2; exit 1
+    fi
+  fi
+  if git -C "$WORK" diff --name-only HEAD~1 HEAD | grep -q '^report/'; then
+    (cd "$WORK/report" && make clean >/dev/null 2>&1 && make >/dev/null 2>&1) || { echo "sync-to-main: the report does not build on main after $(git log -1 --format='%h' "$c"); see $WORK/report/main.log" >&2; exit 1; }
+    git -C "$WORK" add report/main.pdf && git -C "$WORK" commit -q --amend --no-edit
+  fi
 done
 git -C "$WORK" push -q "$REMOTE" HEAD:main
 git worktree remove --force "$WORK"
