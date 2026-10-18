@@ -179,15 +179,9 @@ default method writes a valid tour for every instance provided,
 message, as its contract says, until it is written.
 
 \textbf{What was handed in.} One archive, \texttt{TSPsolver-midterm.zip},
-made by a script from the committed state of \texttt{main}:
-\texttt{build-TSPsolver.sh} at its root, then \texttt{solution/} with
-\texttt{CMakeLists.txt}, \texttt{cmake/}, \texttt{apps/}, \texttt{include/},
-\texttt{src/} and \texttt{tests/}, 45 files in all. Nothing else: no
-instance (the tests do not read them), no handout, no README, and not this
-report, which is due with the final submission. Before writing the archive
-the script unpacks it in an empty folder, builds it with \texttt{bash
-build-TSPsolver.sh} and runs \texttt{build/tests}, so what leaves our hands
-is known to build and to pass its 39 tests.
+made from the committed state of \texttt{main} and built and tested in an
+empty folder before it was written; what it holds, file by file, is
+\S\ref{sec:production}.
 
 \timelinerow{Row 3 \quad 18 October to 23 November: what remains, in order}
 
@@ -281,9 +275,8 @@ Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\
 type of the archive, the \texttt{TOUR} output and the trivial method are in
 place and tested; Held-Karp is declared with its contract; it and our own heuristic are the next two steps.
 
-\textbf{Quality and design (50\%).} The design is in the headers, as
-contract and pseudocode, and the reasons are in this section;
-\S\ref{sec:design} will gather them.
+\textbf{Quality and design (50\%).} The design is in the headers, as contract and pseudocode; its structure is
+\S\ref{sec:design} and the reasons are in this section.
 
 \textbf{Performance evaluation (10\%).} The protocol is fixed
 (\S\ref{sec:plan-evaluation}); the measurements come once the two methods exist.
