@@ -1,0 +1,33 @@
+# The final submission, 15 November 2026
+
+> Planned. PROVISIONAL until the methods exist and the evaluation is run.
+
+## What the submission wants
+
+The final version of the code and a report detailing the features of the
+project (handout, section 3). The defense follows on 23 November.
+
+## Making the archive
+
+```bash
+bash handin/pack.sh final tsp/main
+```
+
+`TSPsolver-final.zip`, built and tested the same way as the mid-term one.
+`report/main.pdf` must be committed at the packed ref, rebuilt from the
+sources that are handed in: the script refuses otherwise.
+
+## What goes in, beyond the mid-term archive
+
+| Added | Why |
+|---|---|
+| `report/main.pdf` | the report, as the handout asks; the PDF only, not the LaTeX |
+| the methods written by then: Held-Karp's body and our own heuristic, with their tests | they are the features |
+| the instances we generate for the evaluation, if the report quotes them | so every figure can be reproduced from the archive |
+
+Still out: every `README.md` and the presets (the build does not read them),
+`handout/` and `provided-files/` (the teacher's own), the provided instances
+(the teacher has them).
+
+Before packing, remove `scrub.pattern` from the clone's git config: the
+heuristic is handed in at this stage, and the pattern would refuse it.
