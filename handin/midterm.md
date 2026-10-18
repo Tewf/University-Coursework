@@ -23,7 +23,7 @@ packed, and pack from `main`, so the teacher receives exactly the trunk.
 
 ## What goes in, and what stays out
 
-| In (88 files) | Out |
+| In (87 files) | Out |
 |---|---|
 | `build-TSPsolver.sh` | `report/`: due at the final submission |
 | `solution/CMakeLists.txt` | `handout/`, `provided-files/`: the teacher's own |
