@@ -16,6 +16,6 @@
 //     EDGE_WEIGHT_TYPE and EDGE_WEIGHT_FORMAT
 //   EDGE_WEIGHT_SECTION, LOWER_DIAG_ROW: n(n+1)/2 ints into a CompleteMatrixGraph
 //   NODE_COORD_SECTION: n "index x y" lines into a CoordinatesGraph with the
-//     function EDGE_WEIGHT_TYPE names
+//     function EDGE_WEIGHT_TYPE names, EUC_2D when the entry is absent
 //   anything else, or fewer numbers than DIMENSION needs: std::runtime_error
 std::unique_ptr<Graph> readGraph(const std::string& instancePath);
