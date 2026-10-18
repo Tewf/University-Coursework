@@ -8,7 +8,7 @@ Each entry of the chronology is dated and tells the idea behind a step, the
 challenge it met and where the result is in the code, plus what a change
 alone cannot say: the measurements behind a choice and the questions still
 open when it was made. No hash and no branch name appears: `main` is handed
-to the teacher as it is, and the jury reads the report without the
+to the teacher as it is, and the teacher reads the report without the
 repository.
 
 **The hand-in is described, not the packing:** section 3 lists what the
