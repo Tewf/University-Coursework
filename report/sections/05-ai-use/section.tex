@@ -1,6 +1,6 @@
 % Section 5: the declaration of AI use the handout requires (section 4),
 % on the DALIA scale, per component.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D3, see section 5.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D2, see section 5.
 \section{Use of AI tools}
 \label{sec:ai-use}
 
@@ -18,10 +18,10 @@ components of one work to carry different levels.
 Component & Ideation & Execution & Final call & Level \\
 \midrule
 The solver (\texttt{solution/}) & Human & Human, AI on named elements & Human & \textbf{D2}, AI-augmented \\
-This report (\texttt{report/}) & Human, the outline & AI, from our outline and our commit messages; then us & Human & \textbf{D3}, guided creation \\
+This report (\texttt{report/}) & Human, the outline & Human, the words; AI, their assembly into \LaTeX{}; then us & Human & \textbf{D2}, AI-augmented \\
 \bottomrule
 \end{tabular}
-\caption{Declared per component.}
+\caption{Declared per component; one level for the whole project. At the end, the whole project was run through the scale's own questionnaire on daliascale.org, which placed it at D2.}
 \end{table}
 
 \textbf{The tool.} Claude Code, by Anthropic, inside VS Code; each file
@@ -55,7 +55,7 @@ Four rules, so that the declaration above can be checked against the code:
   \item one dated line per touched file, naming the tool; no line means no AI.
 \end{itemize}
 
-\textbf{This report, D3.} The words the report is made of are ours before
+\textbf{This report, D2.} The words the report is made of are ours before
 the AI sees them: the outline of the sections and what each one rests on; the
 header comments of the code, the contract and the pseudocode written by hand
 (\S\ref{sec:ai-conventions}); and the commit messages, written in our own
@@ -65,7 +65,9 @@ order and the phrasing of sentences whose content we had already written, and
 it writes nothing we have not recorded. We then read every section against
 what was actually done and change what does not match, so the text handed in
 has passed through our hands twice, before as the record and after as the
-correction. Ideation and the final call are ours and the execution is shared
-and edited: that is what the scale calls D3, guided creation, and that is
-what we declare. Each \LaTeX{} file of the report opens, like the source
-files, with its purpose and a dated line naming the tool, at D3.
+correction. Ideation and the final call are ours, and the execution is ours
+in substance and the AI's in assembly, a named element like a function body
+turned from its pseudocode: that is what the scale calls D2, AI-augmented,
+the level the code carries, and what the scale's questionnaire returned for
+the whole project. Each \LaTeX{} file of the report opens, like the source
+files, with its purpose and a dated line naming the tool, at D2.
