@@ -6,7 +6,9 @@ import unittest
 
 import numpy as np
 
-from lab3 import covariance, likelihood, sequential_design
+import pandas as pd
+
+from lab3 import covariance, likelihood, sequential_design, simulations
 from lab3.kriging import KrigingModel
 
 
@@ -56,6 +58,17 @@ class DesignProperties(unittest.TestCase):
         pool = np.array([[0.0, 0.0], [1.0, 0.0], [5.0, 5.0]])
         self.assertEqual(sequential_design.nearest_unused(np.zeros((3, 2)), pool), [0, 1, 2])
 
+
+
+class CorrelationRatio(unittest.TestCase):
+    def test_sees_a_hump_that_the_correlation_misses(self):
+        x = np.linspace(-1, 1, 400)
+        frame = pd.DataFrame({"x": x, "noise": np.random.default_rng(0).permutation(x), "y": 1 - x**2})
+        shares = simulations.correlation_ratios(frame, "y", inputs=["x", "noise"])
+        self.assertLess(abs(np.corrcoef(frame["x"], frame["y"])[0, 1]), 0.05)
+        self.assertGreater(shares["x"], 0.9)
+        self.assertLess(shares["noise"], 0.1)
+        self.assertEqual(shares.index[0], "x")
 
 if __name__ == "__main__":
     unittest.main()

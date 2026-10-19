@@ -1,4 +1,4 @@
-"""The table of EnergyPlus runs: its column groups, loading it, and ranking inputs by correlation."""
+"""The table of EnergyPlus runs: its column groups, loading it, and ranking inputs by how much they move an output."""
 import pandas as pd
 
 DECISION_VARIABLES = [
@@ -34,3 +34,22 @@ def correlations_with(frame, target, inputs=INPUTS):
 def most_correlated_inputs(frame, target, count=2, inputs=INPUTS):
     """Return the names of the `count` columns of `inputs` most correlated with `target`, in absolute value."""
     return correlations_with(frame, target, inputs).index[:count].tolist()
+
+
+def correlation_ratios(frame, target, inputs=INPUTS, slices=10):
+    """Return, for each column of `inputs`, the share of the variance of `target` explained by its mean within `slices` slices of that column, largest first.
+
+    This is the correlation ratio, eta squared: between-slice variance over
+    total variance, in [0, 1]. Unlike a Pearson correlation it sees any change
+    of the mean, so an output that rises then falls with an input scores high
+    here and near 0 there. The slices hold equal counts (cut on ranks), so none
+    is empty whatever the column's distribution. Added when the thermal comfort,
+    correlated at most 0.25 with any input, turned out to be predicted with
+    R^2 0.93; the measure is Pearson's (1905), as in Fisher's analysis of variance.
+    """
+    shares = {}
+    for column in inputs:
+        slice_of_row = pd.qcut(frame[column].rank(method="first"), slices, labels=False)
+        slice_means = frame[target].groupby(slice_of_row).transform("mean")
+        shares[column] = slice_means.var(ddof=0) / frame[target].var(ddof=0)
+    return pd.Series(shares).sort_values(ascending=False)
