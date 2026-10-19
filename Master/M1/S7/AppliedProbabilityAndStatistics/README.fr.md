@@ -58,7 +58,7 @@ AppliedProbabilityAndStatistics/
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- le rendu TP3.ipynb, le paquet lab3/, ses tests et out_py.csv
+|   |-- solution/                <- un rendu par sortie, TP3-*.ipynb, le paquet lab3/, ses tests, out_py.csv
 ```
 
 `solution/` est ce que reçoit l'enseignant : le notebook de l'équipe, chaque trou

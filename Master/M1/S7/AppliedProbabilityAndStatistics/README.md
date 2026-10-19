@@ -57,7 +57,7 @@ AppliedProbabilityAndStatistics/
 |-- Lab1-descriptive-statistics-and-simulation/
 |-- Lab2-estimators-exponential-model/
 |-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- the hand-in TP3.ipynb, the lab3/ package, its tests and out_py.csv
+|   |-- solution/                <- one hand-in per output, TP3-*.ipynb, the lab3/ package, its tests, out_py.csv
 ```
 
 `solution/` is what a teacher receives: the staff's notebook with every blank

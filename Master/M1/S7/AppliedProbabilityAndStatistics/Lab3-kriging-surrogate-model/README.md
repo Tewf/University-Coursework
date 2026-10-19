@@ -1,16 +1,16 @@
 # Lab3: A kriging surrogate of a building energy simulator
 
-A thousand annual EnergyPlus runs of one small cabin, each a configuration of eight inputs and three outputs, stand in for an expensive simulator. The lab builds a kriging surrogate of one output from the two inputs most correlated with it: a distance on standardised inputs, an exponential covariance with a nugget fitted by maximum likelihood, predictions checked on held-out runs, a response surface, and a sequential design that picks each new run where the kriging variance is largest.
+A thousand annual EnergyPlus runs of one small cabin, each a configuration of eight inputs and three outputs, stand in for an expensive simulator. The lab builds a kriging surrogate of one output, chosen among the three, from the two inputs most correlated with it: a distance on standardised inputs, an exponential covariance with a nugget fitted by maximum likelihood, predictions checked on held-out runs, a response surface, and a sequential design that picks each new run where the kriging variance is largest.
 
 ## State
 
-Done: the nine exercises of the subject for the life-cycle cost, as a package, the staff's notebook completed as the hand-in, with seven tests of the kriging code. From 150 runs the surrogate predicts 850 unseen runs with RMSE 826 and R² 0.904. The likelihood puts the nugget ratio near 0.011, four orders above a regularising one: the six omitted inputs behave like a noise of standard deviation about 670. Picking runs by largest variance beats random picks in 18 of 20 repetitions after 20 runs (median RMSE 926 against 1004).
+Done: the nine exercises of the subject for each of the three outputs, as a package shared by three hand-ins, one per output, each the staff's notebook completed and able to stand alone, with eight tests. From 150 runs the surrogate predicts 850 unseen runs with R² 0.904 for the life-cycle cost (RMSE 826), 0.908 for the life-cycle assessment, which moves with the cost (correlation 0.9999), and 0.928 for the thermal comfort. The comfort is the instructive branch: no input is correlated with it above 0.25, yet the daytime setpoint alone explains 90 % of its variance, through a hump peaking near 20.5 °C that a correlation cannot see. For the cost the likelihood puts the nugget ratio near 0.011, four orders above a regularising one: the six omitted inputs behave like a noise of standard deviation about 670.
 
 Three departures from the corrected notebook the staff handed out: the likelihood is the concentrated one its text describes, not the fixed-variance one its code computes; the active-learning loop keeps its scoring runs out of its candidates, and is repeated 20 times because one repetition can give either verdict; the initial design is a maximin Latin hypercube, where the code's `random-cd` minimises a discrepancy. The handout's expectation that the zero-nugget matrix becomes singular does not hold for the exponential kernel on this design (condition number at most 2 x 10^5).
 
 ## Layout
 
-- `solution/` holds the hand-in `TP3.ipynb` (the staff's notebook, every question answered, executed), the dataset `out_py.csv`, the tests in `tests/`, and the package `lab3/`: `simulations.py` (the table and its column groups), `design_space.py` (split, standardisation, grid), `covariance.py`, `likelihood.py`, `kriging.py` (fit and predict), `validation.py`, `sequential_design.py` (maximin hypercube, the growing loop), `plots.py`.
+- `solution/` holds the three hand-ins `TP3-life-cycle-cost.ipynb`, `TP3-life-cycle-assessment.ipynb` and `TP3-thermal-comfort.ipynb` (the staff's notebook, every question answered for that output, executed; the code cells differ only in the output's name), the dataset `out_py.csv`, the tests in `tests/`, and the package `lab3/` they share: `simulations.py` (the table, its column groups, ranking inputs by correlation and by correlation ratio), `design_space.py` (split, standardisation, grid), `covariance.py`, `likelihood.py`, `kriging.py` (fit and predict), `validation.py`, `sequential_design.py` (maximin hypercube, the growing loop), `plots.py`.
 
 ## What the handout provides
 
@@ -21,7 +21,7 @@ The subject as a notebook, `TP3.ipynb`, already corrected by the staff, and the 
 ```bash
 conda activate m1ai
 cd solution && python -m unittest discover tests && cd ..
-cd solution && jupyter nbconvert --to notebook --execute --inplace TP3.ipynb && cd ..   # the hand-in, executed
+cd solution && jupyter nbconvert --to notebook --execute --inplace TP3-*.ipynb && cd ..  # the three hand-ins, executed
 ```
 
 ## Where the explanation lives
