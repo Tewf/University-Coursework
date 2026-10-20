@@ -24,26 +24,16 @@
 <main class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">Université Grenoble Alpes</p>
-    <div class="hero-grid">
+    <div class="hero-grid wide-map">
       <div>
+        <p class="context">Université Grenoble Alpes</p>
         <h1>Coursework, with the numbers still attached.</h1>
         <p class="lede">
           The Licence MIASHS and the M1 Artificial Intelligence, end to end. Every figure on
           this site names the file it came from, so none of it has to be taken on trust.
         </p>
-        <p>
-          On the right, a Battleship bot playing a game that actually happened: both the shots
-          and the probability grid behind them were recorded out of the Java run.
-          <a href="Bachelor/Java/BattleshipAI/">Open the demo</a>.
-        </p>
       </div>
-      <div>
-        <a href="Bachelor/Java/BattleshipAI/" style="text-decoration:none">
-          <div id="board"></div>
-        </a>
-        <p class="num" id="status" style="color:var(--muted);font-size:.82rem;margin-top:.6rem"></p>
-      </div>
+      <div class="site-map" data-map="all"></div>
     </div>
   </section>
 
@@ -65,35 +55,49 @@
     </div>
   </div>
 
+  <div class="demo">
+    <div>
+      <p>
+        Here, a Battleship bot playing a game that actually happened: both the shots
+        and the probability grid behind them were recorded out of the Java run.
+        <a href="Bachelor/Java/BattleshipAI/">Open the demo</a>.
+      </p>
+      <p class="num" id="status" style="color:var(--muted);font-size:.85rem"></p>
+    </div>
+    <a href="Bachelor/Java/BattleshipAI/" style="text-decoration:none" aria-label="Battleship AI, the recorded game">
+      <div id="board"></div>
+    </a>
+  </div>
+
   <h2>Projects</h2>
   <p>Graded work that runs end to end and reports a measured result.</p>
   <div class="cards">
     <a class="card" href="Bachelor/L3/S6/ComplementMath2/">
-      <span class="tag">R &middot; Quarto &middot; group</span>
+      <span class="tag">R, Quarto, group</span>
       <span class="t">Perfume satisfaction</span>
       <span class="d">Binary classification over 24 000 fragrances. Five model families compared
         on ROC and confusion matrices, one rejected for a sensitivity that collapses to 0.20.</span>
     </a>
     <a class="card" href="Bachelor/L3/S5/Econometrie1/">
-      <span class="tag">R &middot; Python &middot; group</span>
+      <span class="tag">R, Python, group</span>
       <span class="t">Grenoble housing prices</span>
       <span class="d">Hedonic pricing on DVF open data. The log transform is what makes the
         linear model work; the random forest wins by giving up interpretability.</span>
     </a>
     <a class="card" href="Bachelor/Java/BattleshipAI/">
-      <span class="tag">Java &middot; pair</span>
+      <span class="tag">Java, pair</span>
       <span class="t">Battleship AI</span>
       <span class="d">Four targeting strategies benchmarked head to head. The cheap
         probabilistic model beats the expensive simulation.</span>
     </a>
     <a class="card" href="Bachelor/SecondSemestreLanguage/Prolog/StrategyTournament/">
-      <span class="tag">Prolog &middot; game theory &middot; pair</span>
+      <span class="tag">Prolog, game theory, pair</span>
       <span class="t">Strategy tournament</span>
       <span class="d">Two agents entered against the year, 7th and 8th of 16. The champion
         won 6 of its 15 matches, and both entrants beat it head to head.</span>
     </a>
     <a class="card" href="Bachelor/L3/S6/WebDev/">
-      <span class="tag">Node &middot; Express &middot; SQLite</span>
+      <span class="tag">Node, Express, SQLite</span>
       <span class="t">Full-stack web</span>
       <span class="d">Nine practicals from a first HTML page to a server with a database,
         password hashing and sessions. Five of them run right here.</span>
@@ -164,6 +168,7 @@
 </main>
 
 <script type="module" src="site/nav.js"></script>
+<script type="module" src="site/map.js"></script>
 <script type="module">
 import { loadReplays, Replay } from './site/replay.js';
 
@@ -175,8 +180,8 @@ const status = document.getElementById('status');
 player.onchange = () => {
   const shot = player.game.shots[player.turn];
   status.textContent = shot
-    ? `${player.hits()}/19 hit · ${player.turn} shots`
-    : `fleet sunk in ${player.total} shots · random fire needs 94`;
+    ? `${player.hits()}/19 hit, ${player.turn} shots`
+    : `fleet sunk in ${player.total} shots, random fire needs 94`;
 };
 player.load(game);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) player.play({ loop: true });

@@ -2,13 +2,14 @@
    repeats them. Each page declares its depth with <body data-base="../../">;
    guessing it from the URL would break the moment the repo is served from a
    different prefix. Content links live in the pages themselves, so the site
-   still reads with JavaScript off. */
+   still reads with JavaScript off. map.js imports the exports below rather
+   than reading the manifest a second time. */
 
-const base = document.body.dataset.base || './';
+export const base = document.body.dataset.base || './';
 const rootUrl = new URL(base, location.href);
 
 /** Path of the current page relative to the repo root, e.g. "Bachelor/Java/". */
-function currentPath() {
+export function currentPath() {
   let rel = location.href.slice(rootUrl.href.length);
   rel = decodeURIComponent(rel.split('#')[0].split('?')[0]);
   return rel.replace(/index\.html$/, '');
@@ -25,7 +26,7 @@ function el(tag, attrs = {}, ...kids) {
 }
 
 /** Every manifest page that is an ancestor of `path`, shortest first. */
-function trail(pages, path) {
+export function trail(pages, path) {
   return pages
     .filter(p => path === p.path || path.startsWith(p.path))
     .sort((a, b) => a.path.length - b.path.length);
@@ -72,7 +73,9 @@ function render(manifest) {
   document.body.append(foot);
 }
 
-fetch(base + 'site/manifest.json')
-  .then(r => r.json())
+/** The parsed manifest, fetched once and shared with map.js. */
+export const manifest = fetch(base + 'site/manifest.json').then(r => r.json());
+
+manifest
   .then(render)
   .catch(() => { /* no chrome is better than a broken page */ });

@@ -24,6 +24,7 @@
     { "path": "Master/M1/S7/AppliedProbabilityAndStatistics/",                                         "title": "Applied Probability and Statistics", "short": "Applied Probability and Statistics" },
     { "path": "Master/M1/S7/IntroductionToAI/",                                                        "title": "Introduction to AI", "short": "Introduction to AI" },
     { "path": "Master/M1/S7/IntroductionToAI/MachineLearning/",                                        "title": "Machine learning: Introduction to AI", "short": "Machine learning" },
+    { "path": "Master/M1/S7/Logic/",                                                                "title": "Logic for Artificial Intelligence", "short": "Logic" },
     { "path": "Master/M1/S7/IntroductionToAI/SymbolicAI/",                                             "title": "Symbolic AI: Introduction to AI", "short": "Symbolic AI" },
     { "path": "Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/",                       "title": "Data Acquisition, Processing and Mining for AI", "short": "Data Acquisition" },
     { "path": "Master/M1/S7/OperationsResearch/",                                                      "title": "Operations Research", "short": "Operations Research" },

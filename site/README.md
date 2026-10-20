@@ -7,10 +7,12 @@ folder holds everything they would otherwise repeat.
 |---|---|
 | [manifest.json](manifest.json) | the list of pages, and the only source of the breadcrumb |
 | [nav.js](nav.js) | builds the header, breadcrumb and footer from that list |
+| [map.js](map.js) | draws that list as a tree, the current page marked, into a page's `<div class="site-map" data-map></div>` |
 | [style.css](style.css) | the whole visual design |
 | [chart.js](chart.js) | draws results from the data files that produced them |
 | [replay.js](replay.js) | replays a recorded Battleship game |
 | favicon.svg · og.png | the tab icon and the social preview |
+| fonts/ | Source Sans 3 (variable woff2, upright and italic) and its OFL licence, served by both the pages and the books |
 
 ## Adding a page
 
@@ -27,6 +29,19 @@ goes through it:
 
 `nav.js` uses it instead of guessing from the URL, so the site still works
 served from a different prefix.
+
+Load both scripts as modules, and put the map's mount point after the hero:
+
+```html
+  <div class="site-map" data-map></div>       <!-- the current branch -->
+<script type="module" src="../../../../site/nav.js"></script>
+<script type="module" src="../../../../site/map.js"></script>
+```
+
+`data-map` alone draws the page's branch (ancestors, siblings, children);
+`data-map="all"` draws every page, which only the root wants. `map.js` imports
+`nav.js`, so the manifest is fetched once; a page that forgets `map.js` simply
+has no map, and a page that loads `nav.js` as a plain script loses the header.
 
 **2. Add the page to [manifest.json](manifest.json).**
 
