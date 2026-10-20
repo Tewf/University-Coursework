@@ -10,7 +10,7 @@
 
 namespace generic {
 
-// The larger of x and y; y when they compare equal. T must have operator>=.
+// The larger of x and y; x when they compare equal. T must have operator>=.
 // Both arguments must already be the same type: max(2, 3.3) does not compile.
 template <typename T>
 T max(const T& x, const T& y) {
