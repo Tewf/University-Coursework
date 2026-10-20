@@ -106,7 +106,11 @@ def cached_get(url, params=None):
     global requests_made
     path = CACHE / f"{cache_key(url, params)}.json"
     if path.exists():
-        return json.loads(path.read_text())
+        try:
+            return json.loads(path.read_text())
+        except json.JSONDecodeError:
+            print(f"Removing corrupted cache file: {path.name}")
+            path.unlink()  #deletes the broken file to allow a fresh download
 
     requests_made += 1
     body = http_get(url, params)
@@ -193,6 +197,15 @@ def main():
     print(df.head())
     print(df.info())
 
+    ########################### duplicated rows check: 
+    print ("Duplicated rows check :")
+
+    duplicates = int(df["id"].duplicated().sum())    
+    print("The number of duplicates is : ", duplicates)
+
+    ########################### Missing values check:
+    print ("Missing values check :") 
+
     missing_counts = df.isna().sum()
     print("The number of missing values per column is : ",missing_counts)
 
@@ -208,24 +221,68 @@ def main():
     invalid_dates_count = invalid_dates.sum()
     print("Movies with missing or broken release dates:", invalid_dates_count)
 
+    #empty title
+    blank_titles = (df["title"].isna()) | (df["title"].str.strip() == "")
+    print("Blank Titles: " ,blank_titles.sum())
+
+
+    ######################## checking anomalies : 
+    print ("Anomalies check :")
+
+    title_lengths = df["title"].str.len()
+    mean_len = title_lengths.mean()
+    std_len = title_lengths.std()
+
+    # An anomaly is any title longer than the mean + 3 standard deviations
+    cutoff = mean_len + (3 * std_len)
+    extreme_long_titles = (title_lengths > cutoff).sum()
+
+    print(f"Average title length: {mean_len:.1f} characters")
+    print(f"Dynamic cutoff for unusual length: {cutoff:.1f} characters")
+    print(f"Number of unusually long titles: {extreme_long_titles}")
+
+    #if any ID is less than or equal to 0
+    invalid_ids = (df["id"] <= 0).sum()
+    print("Number of negative IDs:" , invalid_ids)
+
+
+    #shape = f"{OUTPUT_FILE.relative_to(PROJECT)}: {df.shape[0]} rows x {df.shape[1]} columns"
+    #SHAPES_FILE.write_text(shape + "\n")
+    write_log(df, per_year)
+    #print(shape, f"({requests_made} requests made)")
+
+
+    ####################### dropping title and id :
+    df = df.drop(columns=["title", "id", "overview"])
+
+    ####################### columns values counts : 
+    print("Count values of categorical features and statistical summary of numerical ones.")
+    adult_count = df["adult"].sum()
+    print("The number of adult movies is : ", adult_count)
+
     # Count the unique language distribution (because maybe english is dominant since we sorted by popularity)
     language_counts = df["original_language"].value_counts()
     english_pct = (df["original_language"] == "en").sum() / len(df) * 100
     print(f"Percentage of English movies: {english_pct:.1f}%")
     print("Top 3 languages in dataset:\n", language_counts.head(3))
 
+    exploded_genres = df["genre_ids"].explode()
+    print("Total appearances of each individual movie genre id : ")
+    print(exploded_genres.value_counts())
 
-    duplicates = int(df["id"].duplicated().sum())    
-    print("The number of duplicates is : ", duplicates)
+    numerical_features = ["popularity", "vote_average", "vote_count"]
+    categorical_features = ["adult", "original_language", "release_date"]
 
-    adult_count = df["adult"].sum()
-    print("The number of adult movies is : ", adult_count)
+    pd.set_option('display.width', 1000)
 
+    for col in numerical_features:
+        print(f"\nFeature: {col}")
+        print(df[[col]].describe())
 
-    #shape = f"{OUTPUT_FILE.relative_to(PROJECT)}: {df.shape[0]} rows x {df.shape[1]} columns"
-    #SHAPES_FILE.write_text(shape + "\n")
-    write_log(df, per_year)
-    print(shape, f"({requests_made} requests made)")
+    for col in categorical_features:
+        print(f"\nFeature: {col}")
+        print(df[[col]].value_counts().head(10))
+
 
 
 if __name__ == "__main__":
