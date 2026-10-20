@@ -30,64 +30,77 @@
 
   <div class="site-map" data-map></div>
 
-  <h2>Puzzles and combinatorial problems</h2>
+  <h2>The practicals</h2>
+<!-- practicals -->
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/01-toy-meeting">
       <span class="tag">01</span>
-      <span class="t">Toy meeting</span>
-      <span class="d">Scheduling a toy meeting under time and resource constraints.</span>
+      <span class="t">Toy meeting scheduling</span>
+      <span class="d">Look at the CP model already built for this problem in OPL, then run the given pychoco version to see the same model in pychoco&#x27;s syntax: four one-hour meetings scheduled between…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/02-magic-square">
       <span class="tag">02</span>
       <span class="t">Magic square</span>
-      <span class="d">A magic square, filled so every row, column and diagonal matches.</span>
+      <span class="d">Write a CP model in pychoco that finds an order-n magic square in standard form — every row, column and both diagonals summing to the same value, with the smallest corner cell…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/03-abcde">
       <span class="tag">03</span>
-      <span class="t">ABCDE &times; 4</span>
-      <span class="d">Finding digits A&ndash;E such that ABCDE &times; 4 = EDCBA.</span>
+      <span class="t">Find digits where ABCDE*4=EDCBA</span>
+      <span class="d">Write a CP model in pychoco for the digit puzzle ABCDE×4=EDCBA: five different digits satisfying that scalar relation.</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/04-birthday">
       <span class="tag">04</span>
-      <span class="t">Birthday puzzle</span>
-      <span class="d">Guessing a birth year from a handful of clues.</span>
+      <span class="t">Guess a birth year from clues</span>
+      <span class="d">Write a CP model in pychoco for the puzzle: in 2021 a person&#x27;s age equalled the sum of their birth year&#x27;s digits, and they were under 100; find the possible birth years.</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/05-sujiko">
       <span class="tag">05</span>
-      <span class="t">Sujiko</span>
-      <span class="d">A Sujiko puzzle: numbers placed in a grid to match the corner sums.</span>
+      <span class="t">Sujiko puzzle</span>
+      <span class="d">Write a CP model in pychoco that places 1 to 9 once each on a 3×3 grid so the four overlapping 2×2 quadrants sum to given clue values.</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/06-heterosquare">
       <span class="tag">06</span>
-      <span class="t">Heterosquare</span>
-      <span class="d">A heterosquare puzzle, where every row, column and diagonal sum differs.</span>
+      <span class="t">Heterosquare puzzle</span>
+      <span class="d">Write a CP model in pychoco that finds order-3 heterosquares in standard form — every row, column and diagonal summing to a different value — and use it to check the claim that…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/07-magic-series">
       <span class="tag">07</span>
       <span class="t">Magic series</span>
-      <span class="d">A magic series, the self-referential counterpart to the magic square.</span>
+      <span class="d">Write a CP model in pychoco that finds a magic series of a given length n — a sequence of n values between 0 and n−1 where each value i occurs exactly as many times as the…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/08-n-queens">
       <span class="tag">08</span>
       <span class="t">N-queens</span>
-      <span class="d">The classic N-queens puzzle, placing queens so that none attacks another.</span>
+      <span class="d">Write a CP model in pychoco that places n queens on an n×n board with no two sharing a row, column or diagonal, for any given n.</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/09-warehouse-location">
       <span class="tag">09</span>
-      <span class="t">Warehouse location</span>
-      <span class="d">The warehouse location problem: which warehouses to open to serve demand.</span>
+      <span class="t">Warehouse location problem</span>
+      <span class="d">Write a CP model in pychoco for the CSPLib warehouse-location problem: which candidate warehouses to open and which store connects to which, each warehouse capped in how many…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
-    <a class="card" href="10-car-sequencing">
+    <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/10-car-sequencing">
       <span class="tag">10</span>
-      <span class="t">Car sequencing</span>
-      <span class="d">Car sequencing on an assembly line, across several instance sizes.</span>
+      <span class="t">Car sequencing, several instance sizes</span>
+      <span class="d">Solve the car-sequencing instances Caseine provides, sequencing cars on a line so that no option&#x27;s per-window occupancy ratio is exceeded, comparing a reified-IfThen formulation…</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
-    <a class="card" href="11-steel-production">
+    <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco/11-steel-production">
       <span class="tag">11</span>
-      <span class="t">Steel production</span>
-      <span class="d">Steel production planning, across several instance sizes.</span>
+      <span class="t">Steel production, several instance sizes</span>
+      <span class="d">Solve the steel-production instances Caseine provides, with the &#x27;M2&#x27; CP model, over instances from 10 up to 111 orders, each run under a 5-second time limit.</span>
+      <span class="state"><span class="chip">solution</span></span>
     </a>
   </div>
+<!-- /practicals -->
 
   <h2>Reading it</h2>
   <div class="cards">

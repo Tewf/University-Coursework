@@ -221,6 +221,21 @@ a.card:hover .t { color: var(--accent-text); }
 .card .t { font-weight: 600; display: block; margin-bottom: .2rem; line-height: 1.3; }
 .card .d { color: var(--muted); font-size: .92rem; line-height: 1.45; }
 .card .tag { font-size: .82rem; color: var(--muted); display: block; margin-bottom: .35rem; }
+.card .state { display: block; margin-top: .5rem; } /* the chip on its own line, under the description */
+
+/* A chip is one word of state. Plain is the ordinary case, .off the absent
+   one (no book, handout only), .on the one the accent marks: a book written
+   to the standard. A row of them (.books) is the private line under a list
+   of practicals, one chip per explained book. */
+.chip { display: inline-block; font-size: .8rem; line-height: 1.45; padding: 0 .5rem; border-radius: var(--r-chip);
+        border: 1px solid var(--line); color: var(--muted); background: var(--surface); text-decoration: none; white-space: nowrap; }
+.chip.off { border-style: dashed; }
+.chip.on { border-color: var(--accent); color: var(--accent-text); background: var(--accent-lo); }
+a.chip:hover { border-color: var(--accent); color: var(--accent-text); text-decoration: none; }
+.books { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: -.2rem 0 1.6rem;
+         font-size: .92rem; color: var(--muted); max-width: none; }
+.books .k { margin-right: .3rem; }
+.cards + .books { margin-top: -.2rem; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.3rem 1.4rem; }
 .panel.quiet { background: var(--sunken); }
@@ -331,6 +346,53 @@ p.pending { color: var(--muted); font-style: italic; }
 @media (max-width: 620px) {
   .steps dl, .trail { grid-template-columns: 1fr; gap: .1rem; }
   .steps dt, .trail dt { margin-top: .55rem; }
+}
+
+/* ---------- navigator: Master/M1/index.html, the private list of explained books ---------- */
+
+/* Written by Master/M1/explained/build_index.py. One <details class="course">
+   per course, its summary a row: title, progress bar (books rendered over
+   practicals, the accent over the muted line), the count in mono. Inside,
+   one <li> per practical: folder name in mono, the book's title, a state
+   chip, the links, and the chapters folded under a second <details>. */
+.filter { width: 100%; max-width: 28rem; padding: .45rem .7rem; margin-top: .4rem; font: inherit;
+          border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.filter::placeholder { color: var(--muted); }
+.courses { margin: 0 0 2rem; border-bottom: 1px solid var(--line); }
+.course { border-top: 1px solid var(--line); }
+.course > summary { display: flex; align-items: center; gap: .9rem; padding: .85rem 0; cursor: pointer; list-style: none; }
+.course > summary::-webkit-details-marker { display: none; }
+.course > summary::before {
+  content: ""; flex: none; width: .45rem; height: .45rem; margin: 0 .2rem 0 .1rem;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg); transition: transform .15s;
+}
+.course[open] > summary::before { transform: rotate(45deg); }
+.course h3 { margin: 0; font-size: 1.1rem; flex: 1; min-width: 0; }
+.course > summary:hover h3 { color: var(--accent-text); }
+.course .num { color: var(--muted); font-size: .9rem; flex: none; min-width: 3.4em; text-align: right; }
+.progress { flex: none; width: 120px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); }
+.course[open] { padding-bottom: 1rem; }
+.course h4 { margin: .9rem 0 .1rem; font-size: .95rem; color: var(--muted); }
+.practicals { list-style: none; padding: 0; margin: 0; }
+.practicals > li { padding: .55rem 0; border-top: 1px solid var(--line); max-width: none; }
+.practicals > li:first-child { border-top: 0; }
+.practicals .row { display: flex; flex-wrap: wrap; gap: .25rem .7rem; align-items: baseline; }
+.practicals .p { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.practicals .book { font-weight: 600; }
+.practicals .none .book { font-weight: 400; }
+.practicals .why { font-size: .88rem; color: var(--muted); }
+.practicals .extras { font-size: .88rem; color: var(--muted); margin-top: .1rem; }
+.practicals details { margin-top: .15rem; font-size: .92rem; }
+.practicals summary { cursor: pointer; color: var(--muted); width: max-content; }
+.practicals summary:hover { color: var(--accent-text); }
+.practicals ol { margin: .3rem 0 .2rem 1.2rem; }
+.practicals ol li { margin: .1rem 0; }
+@media (max-width: 480px) {
+  .course > summary { flex-wrap: wrap; row-gap: .35rem; }
+  .course h3 { flex-basis: calc(100% - 2.2rem); }
+  .progress { flex: 1; margin-left: 1.65rem; }
 }
 
 /* ---------- charts ---------- */

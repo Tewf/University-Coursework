@@ -35,6 +35,11 @@ export function trail(pages, path) {
 function render(manifest) {
   const path = currentPath();
   const crumbs = trail(manifest.pages, path);
+  /* A page the manifest does not list (a private page the public manifest
+     must not link) names its own crumb with <body data-crumb="...">; it is
+     appended as the current page after the deepest manifest ancestor. */
+  const own = document.body.dataset.crumb;
+  if (own && !(crumbs.length && crumbs[crumbs.length - 1].path === path)) crumbs.push({ path, short: own });
   const here = crumbs[crumbs.length - 1];
 
   const nav = el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' });

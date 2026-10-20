@@ -55,7 +55,9 @@ current one, shortest first, so a page missing from the list does not merely
 lose its own crumb: **it renders its parent as the current page**, and points
 "Source on GitHub" at the parent's folder. Directories with no page of their
 own are simply absent, which is why `Bachelor/L3/` and `Master/M1/` never
-appear.
+appear. A page kept out of the manifest on purpose can still end the breadcrumb
+on itself: `<body data-crumb="Explained books">` appends that label as the
+current crumb after its deepest listed ancestor.
 
 **3. Add the page to [.gitattributes](../.gitattributes).**
 
