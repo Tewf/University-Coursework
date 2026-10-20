@@ -19,6 +19,9 @@ dependencies:
   - pyyaml
   - nbformat
   - nbclient
+  # The explained books draw their figures (a feasible region, a search tree) with
+  # matplotlib under Master/M1/explained/figures.mplstyle; the same pin as m1ai.
+  - matplotlib=3.11.1
 
   - pip
   - pip:
