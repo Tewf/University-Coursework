@@ -221,6 +221,7 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat
 # here. The public copy holds the homework; its own navigation is separate.
 Master/**/solution-explained/
 Master/M1/explained/
+Master/M1/index.html
 Master/M1/recap/
 site/quarto-libs/
 site/share_quarto_libs.py
