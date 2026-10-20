@@ -23,7 +23,7 @@
 <main class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">Licence MIASHS &middot; Java &middot; pair project</p>
+    <p class="context">Licence MIASHS, Java, pair project</p>
     <div class="hero-grid">
       <div>
         <h1>The bot shoots where the ships still fit.</h1>
@@ -61,6 +61,8 @@
       </div>
     </div>
   </section>
+
+  <div class="site-map" data-map></div>
 
   <h2>How the heatmap is built</h2>
   <p>
@@ -166,6 +168,7 @@
 </main>
 
 <script type="module" src="../../../site/nav.js"></script>
+<script type="module" src="../../../site/map.js"></script>
 <script type="module">
 import { parseCsv, barChart, matrixChart } from '../../../site/chart.js';
 import { loadReplays, Replay, race } from '../../../site/replay.js';
@@ -219,7 +222,7 @@ const picker = document.getElementById('game');
 markov.forEach((g, i) => {
   const o = document.createElement('option');
   o.value = i;
-  o.textContent = `Game ${i + 1} · ${g.shots_to_sink} shots`;
+  o.textContent = `Game ${i + 1}, ${g.shots_to_sink} shots`;
   picker.append(o);
 });
 
@@ -237,9 +240,9 @@ function sync() {
   playBtn.setAttribute('aria-pressed', String(player.playing));
   const shot = player.game.shots[player.turn];
   status.textContent = shot
-    ? `${player.hits()}/19 hit · next ${String.fromCharCode(65 + shot.c)}${shot.r + 1}` +
-      (shot.t ? ' · finishing a ship' : ' · searching')
-    : `${player.hits()}/19 hit · fleet sunk in ${player.total} shots`;
+    ? `${player.hits()}/19 hit, next ${String.fromCharCode(65 + shot.c)}${shot.r + 1}` +
+      (shot.t ? ', finishing a ship' : ', searching')
+    : `${player.hits()}/19 hit, fleet sunk in ${player.total} shots`;
 }
 
 player.onchange = sync;
@@ -282,8 +285,8 @@ function raceSync(t) {
   duel.seek(t);
   raceScrub.value = t;
   const [a, b] = duel.players;
-  cA.textContent = `${Math.min(t, a.total)} shots${t >= a.total ? ' · sunk' : ''}`;
-  cB.textContent = `${Math.min(t, b.total)} shots${t >= b.total ? ' · sunk' : ''}`;
+  cA.textContent = `${Math.min(t, a.total)} shots${t >= a.total ? ', sunk' : ''}`;
+  cB.textContent = `${Math.min(t, b.total)} shots${t >= b.total ? ', sunk' : ''}`;
 }
 function raceStop() {
   clearInterval(raceTimer); raceTimer = null;

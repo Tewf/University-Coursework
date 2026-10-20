@@ -23,10 +23,12 @@
 <main class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">Licence 3 MIASHS &middot; semester 5 &middot; R, Python</p>
+    <p class="context">Licence 3 MIASHS, semester 5, R and Python</p>
     <h1>What is a Grenoble flat worth?</h1>
     <p class="lede">A hedonic pricing study on DVF open data: what property characteristics are implicitly priced, and what happens when you stop insisting the model be linear.</p>
   </section>
+
+  <div class="site-map" data-map></div>
   <h2>Results</h2>
   <figure><div id="r2"></div><figcaption>Explained variance by specification. The log transform is the whole story: prices are right-skewed and multiplicative in their characteristics, which is exactly what the log-linear hedonic form assumes. Source: <code>ProjetEconometrie/results.json</code>.</figcaption></figure>
   <figure><div id="rmse"></div><figcaption>Prediction error, euro-denominated models only. The two log-price specifications are deliberately absent: their RMSE is in log units and does not belong on this axis. Source: <code>ProjetEconometrie/results.json</code>.</figcaption></figure>
@@ -49,6 +51,7 @@
 </main>
 
 <script type="module" src="../../../../site/nav.js"></script>
+<script type="module" src="../../../../site/map.js"></script>
 <script type="module">
 import { barChart } from '../../../../site/chart.js';
 const d = await (await fetch('ProjetEconometrie/results.json')).json();
