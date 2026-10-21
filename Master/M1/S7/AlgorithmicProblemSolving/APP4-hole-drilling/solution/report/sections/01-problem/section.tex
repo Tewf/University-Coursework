@@ -1,0 +1,50 @@
+% Section 1: the drilling order as a closed tour through points of the plane,
+% why the exact optimum is out of reach, and the plan of the report.
+\section{The drilling order is a tour}
+\label{sec:problem}
+
+A board carries a set $\holes$ of $n$ holes, each a point $(x, y)$ of the
+plane; $y$ grows downward, so the holes near the top edge have the smallest
+$y$. The head moves in a straight line between two holes, so the cost of a
+move is the Euclidean distance $\dist{a}{b} = \lVert a - b \rVert_2$. An
+\keyterm{order} is a permutation $h_1, \dots, h_n$ of the holes; since the
+same programme runs again on the next board, the head returns from $h_n$ to
+$h_1$, and the time the order costs is the length of the closed tour
+\[
+  \len(h_1, \dots, h_n) \;=\; \sum_{i=1}^{n} \dist{h_i}{h_{i+1}}, \qquad h_{n+1} = h_1 .
+\]
+$\OPT$ denotes the length of a shortest tour.
+
+\begin{keypoint}
+Two properties of $d$ carry every proof below. It is \keyterm{symmetric},
+$\dist{a}{b} = \dist{b}{a}$, so a tour read backwards costs the same; and it
+obeys the \keyterm{triangle inequality}, $\dist{a}{c} \le \dist{a}{b} +
+\dist{b}{c}$ for all holes $a, b, c$, since a norm does (Minkowski's
+inequality): a detour through a third hole is never shorter than the direct
+move. A tour problem with these two properties is a \emph{metric} travelling
+salesman problem.
+\end{keypoint}
+
+Trying every order is not an option. Fixing the first hole and identifying a
+tour with its reverse leaves $(n-1)!/2$ distinct tours; at $n = 100$ this is
+about $4.7 \times 10^{155}$. The problem is NP-hard, so no known method finds
+$\OPT$ in polynomial time; an exact dynamic programme (Held and Karp) runs in
+$\Theta(n^2 2^n)$ and serves here only to measure, on boards of ten holes, how
+far each order is from the optimum.
+
+The report follows the sessions of the practical:
+\begin{enumerate}[nosep]
+  \item the order in use costs an unbounded multiple of $\OPT$
+        (Section~\ref{sec:current});
+  \item the nearest-hole rule is not optimal (Section~\ref{sec:greedy});
+  \item a minimum spanning tree of the holes, by Prim's algorithm, with the
+        proof that it is minimum (Section~\ref{sec:tree});
+  \item the tree walked and shortcut is a 2-approximation
+        (Section~\ref{sec:doubletree});
+  \item a perfect matching on the odd holes brings the factor to $3/2$
+        (Section~\ref{sec:belowtwo});
+  \item the four orders measured (Section~\ref{sec:comparison}).
+\end{enumerate}
+Every length and ratio quoted is produced by the Python in
+\texttt{implementation/} (\texttt{tests.py} checks each claim, \texttt{benchmark.py}
+prints the tables).

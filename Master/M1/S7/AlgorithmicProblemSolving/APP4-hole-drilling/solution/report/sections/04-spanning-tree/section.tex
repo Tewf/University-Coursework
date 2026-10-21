@@ -1,0 +1,80 @@
+% Section 4: the minimum spanning tree of the holes, Prim's algorithm on the
+% complete graph, and the cut property that proves the tree minimum.
+\section{The minimum spanning tree of the holes}
+\label{sec:tree}
+
+The holes with every pairwise distance form a complete weighted graph $K =
+(\holes, E)$ with $\weight(a, b) = \dist{a}{b}$. A \keyterm{spanning tree} of
+$K$ is a set $\tree$ of $n - 1$ edges that connects every hole without a
+cycle; its weight is $\weight(\tree) = \sum_{e \in \tree} \weight(e)$, and a
+\keyterm{minimum spanning tree} (MST) is a spanning tree of least weight.
+
+\subsection{Prim's algorithm}
+
+Prim grows one tree from a root: at each step it adds the hole closest to the
+tree, through the edge that realises that distance. Each hole $v$ outside the
+tree keeps $\mathit{key}[v]$, the shortest edge from $v$ to the tree, and
+$\mathit{parent}[v]$, its other end. On a complete graph a scan of the keys
+costs the same as a heap would save, so the array version suffices
+(Algorithm~\ref{alg:prim}): $n$ extractions of $\Theta(n)$ and $n$ update
+sweeps of $\Theta(n)$, hence $\Theta(n^2)$ time and $\Theta(n)$ space, against
+$O(n^2 \log n)$ for the binary-heap version on $n^2$ edges.
+
+\begin{algorithm}[H]
+\caption{Prim's algorithm on the complete graph of the holes.}
+\label{alg:prim}
+\KwIn{the holes $\holes$, a root $r$}
+\KwOut{$\mathit{parent}$, the tree as the edge $(\mathit{parent}[v], v)$ for each $v \ne r$}
+\ForEach{hole $v$}{$\mathit{key}[v] \leftarrow \infty$;\ $\mathit{parent}[v] \leftarrow \mathrm{nil}$;\ $\mathit{in}[v] \leftarrow \mathrm{false}$\;}
+$\mathit{key}[r] \leftarrow 0$\;
+\For{$n$ times}{
+  $u \leftarrow$ a hole with $\mathit{in}[u] = \mathrm{false}$ and $\mathit{key}[u]$ minimum\;
+  $\mathit{in}[u] \leftarrow \mathrm{true}$\;
+  \ForEach{hole $v$ with $\mathit{in}[v] = \mathrm{false}$ and $\dist{u}{v} < \mathit{key}[v]$}{
+    $\mathit{key}[v] \leftarrow \dist{u}{v}$;\ $\mathit{parent}[v] \leftarrow u$\;
+  }
+}
+\Return $\mathit{parent}$\;
+\end{algorithm}
+
+\subsection{Why the tree is minimum}
+
+Prim is greedy, and this is one of the cases where greed is optimal. The
+argument is the \keyterm{cut property} (Cormen et al., Theorem 23.1).
+A \emph{cut} $(S, \holes \setminus S)$ is a partition of the holes; an edge
+\emph{crosses} it when its ends are on both sides; a crossing edge is
+\emph{light} when no crossing edge is lighter.
+
+\begin{theorem}[Cut property]
+\label{thm:cut}
+Let $A$ be a set of edges contained in some minimum spanning tree, $(S,
+\holes \setminus S)$ a cut that no edge of $A$ crosses, and $e = (u, v)$ a light
+edge crossing it. Then $A \cup \{e\}$ is contained in some minimum spanning
+tree.
+\end{theorem}
+
+\begin{proof}
+Let $\tree^\ast$ be a minimum spanning tree containing $A$. If $e \in
+\tree^\ast$ there is nothing to prove. Otherwise $\tree^\ast \cup \{e\}$ has a
+cycle through $e$; the cycle goes from $u$ to $v$ and back, so it crosses the
+cut on some other edge $f$. The edge $f$ is not in $A$, since no edge of $A$
+crosses the cut. Then $\tree' = \tree^\ast \setminus \{f\} \cup \{e\}$ is again a
+spanning tree: removing $f$ splits $\tree^\ast$ into two parts, one per side of
+the cut, and $e$ joins them. Its weight is $\weight(\tree^\ast) - \weight(f) +
+\weight(e) \le \weight(\tree^\ast)$, because $e$ is light and $f$ crosses the
+same cut. So $\tree'$ is minimum, and it contains $A \cup \{e\}$.
+\end{proof}
+
+\begin{keypoint}
+At every step of Algorithm~\ref{alg:prim}, the edges added so far form a tree
+on the holes with $\mathit{in} = \mathrm{true}$, and the key of each outside
+hole is the lightest edge from it to that tree. The hole $u$ extracted has the
+minimum key, so $(\mathit{parent}[u], u)$ is a light edge crossing the cut
+(tree, rest), which no added edge crosses. By Theorem~\ref{thm:cut}, by
+induction from $A = \emptyset$, the $n - 1$ edges returned lie in one minimum
+spanning tree, and being $n - 1$ edges of a spanning tree, they are it.
+\end{keypoint}
+
+The tests check this on every random board through the equivalent cut
+condition: for each tree edge, no edge across the cut obtained by removing it
+from the tree is lighter.

@@ -1,0 +1,26 @@
+% The same seven holes: the tree with its odd holes ringed and the matching
+% added (dashed), then the Christofides tour. Orders as printed by the code.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=8mm, y=8mm]
+      \sevenholes \seventree
+      \foreach \o in {0,2,3,5} \draw[matchviolet, line width=0.8pt] (h\o) circle (5pt);
+      \draw[matching] (h0) -- (h2);
+      \draw[matching] (h3) -- (h5);
+    \end{tikzpicture}
+    \caption{The tree, its four odd holes ringed, and the matching $\{0\,2, 3\,5\}$, weight $2.24 + 2.24$.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=8mm, y=8mm]
+      \sevenholes
+      \foreach \a/\b in {0/2,2/3,3/5,5/6,6/4,4/1,1/0} \draw[tour] (h\a) -- (h\b);
+    \end{tikzpicture}
+    \caption{The tour $0\,2\,3\,5\,6\,4\,1$, length $14.57$.}
+  \end{subfigure}
+  \caption{Algorithm~\ref{alg:christofides} on the seven holes of Figure~\ref{fig:double-tree}. The tree plus the matching has every degree even; its Euler tour from $0$, shortcut, is $1.03$ times the shortest tour where the double tree was $1.25$.}
+  \label{fig:christofides}
+\end{figure}

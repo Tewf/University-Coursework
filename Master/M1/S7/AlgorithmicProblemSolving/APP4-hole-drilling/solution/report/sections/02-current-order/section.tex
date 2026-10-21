@@ -1,0 +1,41 @@
+% Section 2: the order in use, and a family of boards on which its cost over
+% the shortest tour grows without bound -- so it is no alpha-approximation.
+\section{The order in use is not an \texorpdfstring{$\alpha$}{alpha}-approximation}
+\label{sec:current}
+
+The machine takes the holes by increasing $y$, from left to right within a
+row. Call this the \keyterm{row order}. For a constant $\alpha$, an algorithm is
+an $\alpha$-approximation when its tour is at most $\alpha \cdot \OPT$ on every
+board; to rule this out for every $\alpha$ it is not enough to exhibit one bad
+board, since any one board has a finite ratio. We need a family of boards on
+which the ratio grows without bound.
+
+\begin{proposition}[The row order has no constant factor]
+\label{prop:row}
+For every $m \ge 2$ there is a board of $m$ holes on which the row order costs
+at least $\frac{m-1}{4}$ times the shortest tour.
+\end{proposition}
+
+\begin{proof}
+Take two columns $m$ apart, $x = 0$ and $x = m$, and $m$ rows $y = 0, 1,
+\dots, m-1$; put the hole of row $i$ in the left column when $i$ is even and in
+the right one when $i$ is odd (Figure~\ref{fig:two-columns}). The row order
+visits the rows in sequence, so each of its $m - 1$ moves between consecutive
+rows changes column and is at least $m$ long: $\len(\text{row}) \ge (m-1)\,m$.
+
+For the shortest tour we only need an upper bound, and any tour gives one.
+Run down the left column from its top hole to its bottom hole, cross to the
+bottom hole of the right column, run up that column, and cross back. Each
+column run is at most $m - 1$ long, each crossing at most $\sqrt{m^2 + 1} \le
+m + 1$, so $\OPT \le 2(m-1) + 2(m+1) = 4m$. Hence
+$\len(\text{row}) / \OPT \ge (m-1)m / (4m) = (m-1)/4$, which exceeds any
+constant for $m$ large enough.
+\end{proof}
+
+\input{figure-two-columns.tex}
+
+The measured ratios between the row order and the column tour on this family
+are $1.42$, $2.38$, $4.37$, $8.36$ and $16.36$ for $m = 4, 8, 16, 32, 64$,
+above the bound $(m-1)/4$ and doubling with $m$ as the proof predicts. On
+random boards of a hundred holes the row order is already about five times the
+tree bound of Section~\ref{sec:doubletree} (Table~\ref{tab:large}).

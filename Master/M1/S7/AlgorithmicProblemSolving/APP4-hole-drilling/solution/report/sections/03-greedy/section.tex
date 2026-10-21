@@ -1,0 +1,70 @@
+% Section 3: the nearest-hole rule, the greedy the dialogue suggests, and a
+% family on which it loses -- so it is not optimal, though far better than the
+% row order.
+\section{A greedy rule: the nearest hole next}
+\label{sec:greedy}
+
+The natural improvement is to keep the head close to where it is: start
+anywhere and move each time to the nearest hole not yet drilled, breaking a
+tie by the lowest index (Algorithm~\ref{alg:nearest}). Each step scans the
+remaining holes, so the rule runs in $\Theta(n^2)$ time.
+
+\begin{algorithm}[H]
+\caption{Nearest hole next.}
+\label{alg:nearest}
+\KwIn{the holes $\holes$, a start hole $s$}
+\KwOut{an order of $\holes$}
+$\mathit{order} \leftarrow [s]$;\ $R \leftarrow \holes \setminus \{s\}$\;
+\While{$R \ne \emptyset$}{
+  $h \leftarrow$ the hole of $R$ nearest to the last hole of $\mathit{order}$\;
+  append $h$ to $\mathit{order}$;\ remove $h$ from $R$\;
+}
+\Return $\mathit{order}$\;
+\end{algorithm}
+
+The rule is greedy: it commits to the cheapest move now and never revisits a
+choice. It fails for the usual reason, a cheap move now that leaves an
+expensive one for later. The board of Figure~\ref{fig:doubling} makes the
+expensive move unavoidable and repeated.
+
+\begin{proposition}[The nearest-hole rule is not optimal]
+\label{prop:nearest}
+For every $k \ge 4$ there is a board of $k$ holes on a line on which the
+nearest-hole rule costs $2^{k+1} - 2k - 2$ while a tour of length
+$3 \cdot 2^{k-1} - 4$ exists. The ratio tends to $4/3$.
+\end{proposition}
+
+\begin{proof}
+Put the holes in one column at heights $p_i = (-1)^{i+1} (2^i - 1)$ for $i =
+0, \dots, k-1$, that is $0$, $1$, $-3$, $7$, $-15$ and so on, and start at
+$p_0 = 0$. From $p_{i}$
+the unvisited holes are $p_{i+1}, p_{i+2}, \dots$; the first lies across the
+start, the second on the same side as $p_i$, at distances
+\[
+  |p_{i+1} - p_i| = (2^{i+1} - 1) + (2^i - 1) = 3 \cdot 2^i - 2
+  \;<\;
+  |p_{i+2} - p_i| = (2^{i+2} - 1) - (2^i - 1) = 3 \cdot 2^i ,
+\]
+and the later holes are farther still. So the rule visits the holes
+in the order of their indices, paying $1$ for the first move, $3 \cdot 2^{i-1}
+- 2$ for the move into $p_i$ with $i \ge 2$, and $2^{k-1} - 1$ to return from
+$p_{k-1}$ to $0$; the sum is $2^{k+1} - 2k - 2$.
+
+On a line every closed tour covers the segment between the two extreme holes
+twice, and the tour that sweeps the holes from the lowest to the highest and
+back covers it exactly twice: $\OPT = 2\,(|p_{k-1}| + |p_{k-2}|) = 2\,\bigl((2^{k-1}
+- 1) + (2^{k-2} - 1)\bigr) = 3 \cdot 2^{k-1} - 4$. The ratio is
+$\frac{2^{k+1} - 2k - 2}{3 \cdot 2^{k-1} - 4} \to \frac{4}{3}$.
+\end{proof}
+
+\input{figure-doubling-column.tex}
+
+The measured lengths on this family are $22$ against $20$ at $k = 4$, $494$
+against $380$ at $k = 8$ and $8166$ against $6140$ at $k = 12$, ratios $1.10$,
+$1.30$ and $1.33$. So the rule is not optimal, and no bounded family of this
+shape makes it arbitrarily bad; on random boards it is in fact a good
+heuristic, about $1.4$ times the tree bound (Table~\ref{tab:large}). Whether
+its ratio is bounded by a constant at all is answered in the negative by
+Rosenkrantz, Stearns and Lewis (1977), who build metric instances where it
+grows like $\log n$; the point for the manufacturer is that the rule comes with
+no guarantee, which the next sections supply.

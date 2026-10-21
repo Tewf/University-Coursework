@@ -1,0 +1,39 @@
+% The two-column family for m = 6 rows: the row order zigzags across the gap at
+% every move (red), the column tour crosses it twice (blue). The gap is drawn
+% shorter than m for the page; the argument needs only that it is at least m.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=9mm, y=6mm]
+      \foreach \i in {0,...,5} {
+        \pgfmathparse{int(mod(\i,2))}
+        \ifnum\pgfmathresult=0 \node[hole] (h\i) at (0,-\i) {}; \else \node[hole] (h\i) at (4,-\i) {}; \fi
+      }
+      \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5} \draw[current] (h\i) -- (h\j);
+      \draw[current] (h5) to[bend left=20] (h0);
+      \node[hole label, left=2pt of h0] {row 0};
+      \node[hole label, right=2pt of h5] {row 5};
+      \draw[<->, gray] (0,0.7) -- node[above, font=\scriptsize] {gap $m$} (4,0.7);
+    \end{tikzpicture}
+    \caption{The row order: every move crosses the gap.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=9mm, y=6mm]
+      \foreach \i in {0,...,5} {
+        \pgfmathparse{int(mod(\i,2))}
+        \ifnum\pgfmathresult=0 \node[hole] (h\i) at (0,-\i) {}; \else \node[hole] (h\i) at (4,-\i) {}; \fi
+      }
+      \draw[tour] (h0) -- (h2); \draw[tour] (h2) -- (h4);
+      \draw[tour] (h4) -- (h5); \draw[tour] (h5) -- (h3); \draw[tour] (h3) -- (h1);
+      \draw[tour] (h1) -- (h0);
+      \node[hole label, left=2pt of h0] {row 0};
+      \node[hole label, right=2pt of h5] {row 5};
+    \end{tikzpicture}
+    \caption{The column tour: down one side, up the other.}
+  \end{subfigure}
+  \caption{The family of Proposition~\ref{prop:row} with $m = 6$ holes. The row order pays the gap $m - 1$ times, the column tour twice; with the gap equal to $m$ the ratio grows like $m/4$.}
+  \label{fig:two-columns}
+\end{figure}

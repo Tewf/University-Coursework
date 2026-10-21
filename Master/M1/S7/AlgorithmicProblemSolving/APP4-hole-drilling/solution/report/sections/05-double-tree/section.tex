@@ -1,0 +1,79 @@
+% Section 5: the tree walked around and shortcut into a tour, and the proof
+% that the tour is at most twice the shortest -- the 2-approximation asked for.
+\section{The double-tree order: a 2-approximation}
+\label{sec:doubletree}
+
+A tree is not a tour: a hole of degree three cannot be left on one edge and
+entered on another. But a tree can be walked around: double every edge and the
+multigraph has every degree even, hence an \keyterm{Euler tour}, a closed walk
+using each edge exactly once. On a doubled tree this walk is a depth-first
+traversal from the root, which goes down each edge once and comes back up it
+once. The walk visits holes several times; dropping every visit but the first
+gives a tour, the \keyterm{shortcut} of the walk.
+
+\begin{algorithm}[H]
+\caption{Double tree.}
+\label{alg:doubletree}
+\KwIn{the holes $\holes$, a root $r$}
+\KwOut{a tour of $\holes$}
+$\tree \leftarrow$ Prim$(\holes, r)$\;
+$W \leftarrow$ the depth-first walk of $\tree$ from $r$, listing each hole on entry and on every return\;
+\Return the holes of $W$ in order of first appearance\;
+\end{algorithm}
+
+Figure~\ref{fig:double-tree} runs it on a board of seven holes: the tree weighs
+$11.73$, the walk $23.46$, the shortcut tour $17.70$, and the shortest tour
+$14.20$. The proof is two inequalities around the tree.
+
+\begin{lemma}[The tree is a lower bound]
+\label{lem:lower}
+$\weight(\tree) \le \OPT$ for every minimum spanning tree $\tree$.
+\end{lemma}
+
+\begin{proof}
+Take a shortest tour and remove one of its $n$ edges. What remains is a path
+through all the holes: $n - 1$ edges, connected, no cycle, hence a spanning
+tree. Its weight is at most $\OPT$, and $\tree$ weighs no more than any
+spanning tree.
+\end{proof}
+
+\begin{lemma}[Shortcutting never lengthens]
+\label{lem:shortcut}
+Under the triangle inequality, the tour obtained by keeping the first visit of
+each hole of a closed walk $W$ is no longer than $W$.
+\end{lemma}
+
+\begin{proof}
+Let $h, h'$ be two consecutive holes of the shortcut tour. Between them, $W$
+visits only holes already seen, through a sub-walk $h = v_0, v_1, \dots, v_j =
+h'$. Applying the triangle inequality $j - 1$ times, $\dist{h}{h'} \le
+\sum_{i=0}^{j-1} \dist{v_i}{v_{i+1}}$, the length of that sub-walk. The
+sub-walks of consecutive pairs partition $W$, including the return to the
+first hole, so summing over the pairs gives $\len(\text{tour}) \le \len(W)$.
+\end{proof}
+
+\begin{theorem}[Double tree is a 2-approximation]
+\label{thm:two}
+Algorithm~\ref{alg:doubletree} returns a tour of length at most $2 \cdot
+\OPT$, in $\Theta(n^2)$ time.
+\end{theorem}
+
+\begin{proof}
+The walk uses each edge of $\tree$ twice, so $\len(W) = 2\,\weight(\tree)$. By
+Lemma~\ref{lem:shortcut}, the tour is at most $\len(W)$; by
+Lemma~\ref{lem:lower}, $2\,\weight(\tree) \le 2 \cdot \OPT$. Prim costs
+$\Theta(n^2)$ and the walk and the shortcut $\Theta(n)$.
+\end{proof}
+
+\input{figure-double-tree.tex}
+
+\begin{remark}
+The bound is a worst case, not a prediction: on the board of
+Figure~\ref{fig:double-tree} the tour is $1.25$ times the optimum, and on
+random boards of a hundred holes about $1.6$ times the tree bound
+(Table~\ref{tab:large}). The factor $2$ is nonetheless the best this analysis
+gives: Vazirani (Example 3.9) builds metric instances on which the shortcut
+tour costs $2n - 2$ against an optimum of $n$. Without the triangle inequality
+Lemma~\ref{lem:shortcut} fails, and no constant factor is possible for the
+general problem unless $\mathrm{P} = \mathrm{NP}$.
+\end{remark}

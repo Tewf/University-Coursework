@@ -1,0 +1,64 @@
+% Section 6: below the factor 2 -- Christofides' algorithm, which replaces the
+% doubling of the whole tree by a perfect matching of its odd holes, and the
+% outline of its 3/2 bound.
+\section{Below two: Christofides' algorithm}
+\label{sec:belowtwo}
+
+Doubling every edge is more than an Euler tour needs. A connected multigraph
+has one as soon as every degree is even, and the tree only offends at its
+\keyterm{odd holes}, the holes of odd degree. There is an even number of them,
+since the degrees add up to twice the number of edges, so they can be paired:
+a \keyterm{perfect matching} of the odd holes is a set of edges that touches
+each of them exactly once. Adding a matching to the tree raises each odd
+degree by one and leaves the others, so the sum is Eulerian.
+
+\begin{algorithm}[H]
+\caption{Christofides.}
+\label{alg:christofides}
+\KwIn{the holes $\holes$, a root $r$}
+\KwOut{a tour of $\holes$}
+$\tree \leftarrow$ Prim$(\holes, r)$;\ $O \leftarrow$ the holes of odd degree in $\tree$\;
+$M \leftarrow$ a perfect matching of $O$ of minimum total distance\;
+$W \leftarrow$ an Euler tour of the multigraph $\tree \cup M$ from $r$\;
+\Return the holes of $W$ in order of first appearance\;
+\end{algorithm}
+
+On the seven-hole board the odd holes are $0, 2, 3, 5$, the matching pairs $0$
+with $2$ and $3$ with $5$, and the tour $0\,2\,3\,5\,6\,4\,1$ is $14.57$ long,
+against $14.20$ for the shortest (Figure~\ref{fig:christofides}).
+
+\begin{lemma}[The matching is at most half a tour]
+\label{lem:matching}
+$\weight(M) \le \OPT / 2$.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+Shortcut a shortest tour to the holes of $O$ only: by
+Lemma~\ref{lem:shortcut} the result is a tour of $O$ of length at most $\OPT$.
+It has an even number of edges, so taking every other edge splits it into two
+perfect matchings of $O$; the lighter weighs at most $\OPT/2$, and $M$ weighs
+no more than it.
+\end{proof}
+
+\begin{theorem}[Christofides is a $3/2$-approximation]
+\label{thm:christofides}
+Algorithm~\ref{alg:christofides} returns a tour of length at most
+$\tfrac{3}{2} \OPT$.
+\end{theorem}
+
+\begin{proof}
+$\len(W) = \weight(\tree) + \weight(M) \le \OPT + \OPT/2$ by
+Lemmas~\ref{lem:lower} and~\ref{lem:matching}; the shortcut is no longer than
+$W$ by Lemma~\ref{lem:shortcut}.
+\end{proof}
+
+The only step beyond this report is the matching: a minimum-weight perfect
+matching of a general graph is found in polynomial time by Edmonds' blossom
+algorithm, which the implementation takes from the \texttt{networkx} library;
+the Euler tour is Hierholzer's algorithm, written by hand. The factor $3/2$ is
+tight for the algorithm (Vazirani, Example 3.13) and was the best known
+constant for forty years; the bound's two halves, tree and matching, are the
+reason the measured tours sit at $1.3$ times the tree bound rather than $1.6$
+(Table~\ref{tab:large}).
+
+\input{figure-christofides.tex}

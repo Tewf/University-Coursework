@@ -1,0 +1,86 @@
+% Everything the document needs before the first section: packages, page setup,
+% the theorem and pseudocode environments, the drawing styles shared by every
+% figure, and the notation macros. Sections and figures declare nothing of their
+% own, so one edit here restyles the whole report.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+% Short paragraphs read badly with first-line indents: space them instead.
+\usepackage{parskip}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{import}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% --- Shared palette ------------------------------------------------------
+% Named by the role each colour plays in a figure, not by the colour itself.
+\definecolor{linkblue}{HTML}{1F4E79}
+\definecolor{holeink}{HTML}{263238}      % a hole
+\definecolor{treegreen}{HTML}{2E7D32}    % an edge of the spanning tree
+\definecolor{walkorange}{HTML}{EF6C00}   % the walk around the tree
+\definecolor{tourblue}{HTML}{1565C0}     % a tour
+\definecolor{wastered}{HTML}{C62828}     % the current order, or length lost
+\definecolor{matchviolet}{HTML}{6A1B9A}  % an edge of the matching
+
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+
+% --- Shared drawing styles ----------------------------------------------
+\tikzset{
+  hole/.style       = {circle, fill=holeink, inner sep=0pt, minimum size=4.5pt},
+  hole label/.style = {font=\scriptsize, text=holeink!80},
+  tree edge/.style  = {treegreen, line width=1.4pt},
+  walk/.style       = {walkorange, line width=0.8pt, -{Stealth[length=1.8mm]}},
+  tour/.style       = {tourblue, line width=1pt, -{Stealth[length=1.8mm]}},
+  current/.style    = {wastered, line width=0.8pt, -{Stealth[length=1.6mm]}},
+  matching/.style   = {matchviolet, line width=1.4pt, dashed},
+}
+
+% --- Emphasis ------------------------------------------------------------
+% Two levels and no more, so that emphasis keeps meaning something:
+%   \keyterm  a term at the point it is defined, or the load-bearing word of a
+%             sentence -- bold, dark, never more than one per paragraph;
+%   keypoint  a boxed claim the rest of the section leans on.
+\newcommand{\keyterm}[1]{\textbf{\textcolor{holeink}{#1}}}
+
+\newtcolorbox{keypoint}{%
+  enhanced, breakable, colback=linkblue!4, colframe=linkblue!65,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}
+
+% --- Theorem-like environments ------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Notation ------------------------------------------------------------
+% The same symbols in prose, in displays and in pseudocode.
+\newcommand{\holes}{H}                  % the set of holes
+\newcommand{\dist}[2]{d(#1,#2)}         % the distance between two holes
+\newcommand{\len}{\ell}                 % the length of a tour or a walk
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\tree}{T}
+\newcommand{\weight}{w}
+\SetKwProg{Fn}{Function}{:}{}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}

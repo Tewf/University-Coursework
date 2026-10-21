@@ -1,0 +1,73 @@
+% Section 7: the four orders measured on random boards, against the tree
+% bound at a hundred holes and against the optimum at ten, and the conclusion.
+\section{The four orders measured}
+\label{sec:comparison}
+
+\texttt{benchmark.py} draws random boards on the unit square (seed $2025$) and
+runs every order on each. At a hundred holes, the handout's order of
+magnitude, the optimum is out of reach, and each tour is compared with the tree
+bound of Lemma~\ref{lem:lower}: the ratio shown is an upper bound on the true
+ratio to $\OPT$ (Table~\ref{tab:large}). At ten holes the Held--Karp programme
+gives $\OPT$ in a few milliseconds and the ratio is exact
+(Table~\ref{tab:small}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    order & mean length & length / tree, mean & worst & seconds \\
+    \midrule
+    row order (in use)      & $34.15$ & $5.03$ & $5.88$ & $0.0000$ \\
+    nearest hole            & $9.59$  & $1.41$ & $1.53$ & $0.0007$ \\
+    double tree             & $10.72$ & $1.58$ & $1.68$ & $0.0010$ \\
+    Christofides            & $8.85$  & $1.30$ & $1.34$ & $0.042$ \\
+    \midrule
+    tree bound              & $6.80$  & $1$    & --     & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Twenty random boards of $100$ holes. The guaranteed orders stay well inside their factors ($2$ and $3/2$ of the bound); the row order is five times the bound, and the gap widens with the board, as Proposition~\ref{prop:row} says it must on the worst boards.}
+  \label{tab:large}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    order & length / $\OPT$, mean & worst & optimal boards \\
+    \midrule
+    row order (in use)      & $1.45$ & $1.86$ & $0$ \\
+    nearest hole            & $1.09$ & $1.31$ & $2$ \\
+    double tree             & $1.21$ & $1.34$ & $0$ \\
+    Christofides            & $1.05$ & $1.15$ & $4$ \\
+    \midrule
+    tree bound              & $0.72$ & --     & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Twenty random boards of $10$ holes, where the optimum is known. The tree bound is about $0.72\,\OPT$ here, so a ratio to the bound overstates the ratio to $\OPT$ by about a third on such boards.}
+  \label{tab:small}
+\end{table}
+
+Three things stand out. The nearest-hole rule, which has no guarantee, beats
+the double tree on random boards; the guarantee is about the worst board, not
+the usual one. Christofides is the shortest of the four on every board tried,
+at the price of the matching, forty times the cost of the others but still
+under a tenth of a second. And the tree bound itself is loose by a quarter to
+a third on random boards, so the measured ratios of $1.3$ and $1.6$ say more
+about the bound than about the tours.
+
+\subsection*{Conclusion}
+
+The manufacturer asked for an order that is never worse than twice the best.
+The double-tree order gives exactly that: a minimum spanning tree by Prim
+(Section~\ref{sec:tree}), walked and shortcut (Section~\ref{sec:doubletree}),
+with the factor $2$ proved from two inequalities, tree below the optimum and
+shortcut below the doubled tree, the second resting on the triangle inequality
+that the plane's distance satisfies. The order in use has no such factor
+(Section~\ref{sec:current}); the nearest-hole rule is good in practice and
+proven for nothing (Section~\ref{sec:greedy}); Christofides' matching brings the
+factor to $3/2$ (Section~\ref{sec:belowtwo}) and the shortest tours of the
+measurement. What is left undone: the family on which the nearest-hole rule
+grows like $\log n$ is cited, not reconstructed, and the two tight examples are
+Vazirani's rather than boards of the plane.

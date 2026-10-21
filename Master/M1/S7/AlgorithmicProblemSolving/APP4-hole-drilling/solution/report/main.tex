@@ -1,0 +1,39 @@
+% APP4 deliverable -- Algorithmic Problem Solving, M1 AI, UGA.
+% Skeleton only: each section lives in its own folder under sections/.
+\documentclass[11pt,a4paper]{article}
+\input{preamble.tex}
+
+\title{Ordering the Holes of a Circuit Board:\\
+       From a Spanning Tree to a Tour at Most Twice the Shortest}
+\author{Mohamed Ali Tewfik Hamlil\\[6pt]
+  \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
+  \small Algorithmic Problem Solving --- APP4}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A drill visits every hole of a printed circuit board and comes back to its
+first hole; the time it spends moving is the length of a closed tour through
+points of the plane. We show that the order in use, row by row from the top,
+can cost any multiple of the shortest tour, and that the natural rule, next
+the nearest hole, is not optimal either. A minimum spanning tree of the holes,
+computed by Prim's algorithm and proved minimum by the cut property, gives both
+a lower bound on the shortest tour and, once walked and shortcut, a tour at most
+twice that bound: a 2-approximation, since the plane's distance satisfies the
+triangle inequality. Christofides' algorithm lowers the factor to $3/2$ with a
+perfect matching on the odd holes of the tree. Measurements on random boards of
+a hundred holes put the three orders at about $5$, $1.6$ and $1.3$ times the
+tree bound.
+\end{abstract}
+
+\subimport{sections/01-problem/}{section.tex}
+\subimport{sections/02-current-order/}{section.tex}
+\subimport{sections/03-greedy/}{section.tex}
+\subimport{sections/04-spanning-tree/}{section.tex}
+\subimport{sections/05-double-tree/}{section.tex}
+\subimport{sections/06-below-two/}{section.tex}
+\subimport{sections/07-comparison/}{section.tex}
+
+\end{document}
