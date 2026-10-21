@@ -1,0 +1,68 @@
+% Section 3: the copies of one course are interchangeable, so the network keeps
+% one node pair per course and puts the multiplicities on the capacities.
+\section{Capacities instead of copies}
+\label{sec:capacities}
+
+Building the split graph of $\cdag^{k}$ literally is out of reach at the
+statement's bounds. With $N=100$ courses of $10\,000$ students in rooms of
+one seat, $\slotsum=10^6$, so the graph has two million vertices, and a
+single compatible pair of such courses contributes $10^8$ edges. The copies
+of one course, however, are indistinguishable: every copy of $i$ has the
+same neighbours. This is the situation Erickson's vertex capacities handle
+(§11.2): instead of splitting a vertex into $c(v)$ copies, let $c(v)$ units
+of flow pass through it.
+
+\begin{definition}[The network]
+\label{def:network}
+The network $\mathcal N$ has the nodes $s$, $t$, $\outc{i}$ and $\inc{i}$ for
+every course $i$, and the arcs
+\[
+  s\to\outc{i} \text{ with capacity } \slotsof{i}, \qquad
+  \inc{i}\to t \text{ with capacity } \slotsof{i}, \qquad
+  \outc{i}\to\inc{j} \text{ with capacity } \infty \text{ for every } i\compat j .
+\]
+\end{definition}
+
+It has $2N+2$ nodes and at most $2N+N(N-1)/2$ arcs, since an arc joins
+courses whose start times are in strict order; nothing in it depends on
+$\slotsum$ except two numbers per course.
+
+\begin{proposition}[Capacities are enough]
+\label{prop:capacities}
+The maximum flow value of $\mathcal N$ equals the size of a maximum matching
+of the split graph of $\cdag^{k}$. Hence the fewest rooms is
+$\slotsum-\max\text{-flow}(\mathcal N)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Matching to flow.} Let $M$ be a matching of the split graph of
+$\cdag^{k}$. For every compatible pair $i\compat j$ set
+$f(\outc{i}\to\inc{j})$ to the number of edges of $M$ between a copy of $i$
+and a copy of $j$, and fill $f(s\to\outc{i})$ and $f(\inc{j}\to t)$ by
+conservation. The edges of $M$ leaving copies of $i$ have distinct left
+endpoints, so there are at most $\slotsof{i}$ of them and
+$f(s\to\outc{i})\le\slotsof{i}$; the same holds on the right. The flow is
+feasible and its value is $|M|$.
+
+\emph{Flow to matching.} Capacities are integers or infinite, so the
+integrality theorem gives an integer maximum flow $f$. For each course $i$
+the units $f(\outc{i}\to\inc{j})$, summed over $j$, are at most
+$\slotsof{i}$: hand them one by one to distinct copies of $i$. Do the same on
+the right side for the units entering $\inc{j}$. Every unit now joins one
+copy of $i$ to one copy of $j$, no copy is used twice, and $i\compat j$ makes
+the pair an edge of the split graph: a matching of $|f|$ edges.
+\end{proof}
+
+\input{figure-network-sample.tex}
+
+Figure~\ref{fig:network-sample} is $\mathcal N$ for the second sample, with a
+maximum flow and the cut certifying it. The arcs $s\to\outc{1}$ and
+$s\to\outc{2}$ are saturated by $10+3=13$ units into $\inc{3}$, whose
+$15$ seats of capacity leave room for more; nothing else can reach $t$, since
+courses 3 and 4 precede no one. The cut $\{s, \outc{3}, \outc{4}\}$ has
+capacity $10+3=13$, equal to the flow, and the day needs $35-13=22$ rooms.
+
+The flow is computed by the Edmonds--Karp rule, an augmenting path with the
+fewest arcs at each step (Erickson, §10.6): its number of augmentations is
+bounded by the size of the network alone, which matters when the flow value
+itself can reach $10^6$ (Section~\ref{sec:complexity}).

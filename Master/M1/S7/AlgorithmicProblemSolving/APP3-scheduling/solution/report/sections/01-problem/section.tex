@@ -1,0 +1,85 @@
+% Section 1: the statement in our words, the rule deciding when a room can be
+% reused, why that rule draws a DAG, and how headcounts become room-slots.
+\section{The problem and its model}
+\label{sec:problem}
+
+A school teaches $N$ courses every day. Course $i$ runs over the closed
+interval $[A_i, B_i]$ and gathers $S_i$ students; every room seats $M$ of them.
+A room that has just held course $i$ is not available at once for course $j$:
+the staff need a preparation time $P_{ij}$ that depends on the ordered pair,
+with $P_{ii}=0$. The school wants the smallest number of rooms with which the
+whole day can be run. Three sample days come with the statement and are our
+first checks: a lone course of $12$ students in rooms of $5$ needs $3$ rooms;
+two short courses of one student, ten units apart with a preparation time of
+$2$, need $2$ rooms; a day of four overlapping courses with headcounts $10$,
+$3$, $15$ and $7$ in rooms of one seat needs $22$.
+
+\subsection{When a room can be reused}
+
+The whole difficulty sits in one inequality. Course $i$ holds its room up to
+and including unit $B_i$, so the room is empty from unit $B_i+1$; the
+preparation then takes $P_{ij}$ units, and the room is ready for $j$ from
+unit $B_i+1+P_{ij}$.
+
+\begin{definition}[Compatibility]
+\label{def:compat}
+Course $j$ \keyterm{can follow} course $i$ in the same room, written
+$i\compat j$, when
+\[
+  B_i + 1 + P_{ij} \;\le\; A_j .
+\]
+\end{definition}
+
+The third sample is the test of the $+1$: the first course ends at $10$, the
+room is free at $11$, the preparation of $2$ ends at $13$, and the second
+course starts at $12$, one unit too early; the two courses need two rooms,
+as the statement says. Dropping the $+1$ gives $12\le12$ and the wrong
+answer $1$. The relation is not symmetric, since $P_{ij}$ and $P_{ji}$
+differ, and it is not transitive either: $i\compat j$ and $j\compat l$ say
+nothing about $P_{il}$. Only consecutive pairs matter, because a room is
+prepared between the two courses it actually holds one after the other.
+
+\begin{proposition}[The compatibility graph is acyclic]
+\label{prop:dag}
+The directed graph $\cdag$ on the courses with an arc $i\to j$ for every
+$i\compat j$ has no directed cycle, and no arc joins two overlapping courses.
+\end{proposition}
+
+\begin{proof}
+From $A_i\le B_i$ and the definition, $i\compat j$ gives
+$A_i\le B_i<B_i+1+P_{ij}\le A_j$, so start times strictly increase along an
+arc; a cycle would force $A_i<A_i$. The same chain gives $B_i<A_j$, so the
+two intervals are disjoint.
+\end{proof}
+
+Figure~\ref{fig:dag-sample} draws the second sample: $12$ ordered pairs, two
+of which pass the test.
+
+\input{figure-compatibility-dag.tex}
+
+\subsection{Headcounts become room-slots}
+
+A room seats $M$ students and course $i$ gathers $S_i$, so the course needs
+$\slotsof{i}=\lceil S_i/M\rceil$ rooms at the same time; the first sample is
+this count alone, $\lceil 12/5\rceil=3$. We call each of these a
+\keyterm{room-slot} of course $i$ and write $\slotsum=\sum_i \slotsof{i}$ for
+their total. A day never needs more than $\slotsum$ rooms, one per slot, and
+the question is how many of those rooms can be the same physical room.
+
+The statement's remark that no student attends two overlapping courses
+plays no part beyond this: a headcount is the only thing about the students
+the model keeps, and the courses as listed can all be held.
+
+\begin{keypoint}
+A \keyterm{room's day} is a sequence of room-slots $i_1, i_2, \dots, i_r$ with
+$i_1\compat i_2\compat\dots\compat i_r$; a slot can appear in only one room.
+The answer is the smallest number of such sequences that together use every
+slot of every course exactly once.
+\end{keypoint}
+
+Two slots of the same course can never share a room, since $i\compat i$
+would need $B_i+1\le A_i$. The plan is then: see the question as covering the
+vertices of $\cdag$ by as few paths as possible (Section~\ref{sec:reduction}),
+compute that cover as a maximum flow whose capacities are the $\slotsof{i}$
+(Section~\ref{sec:capacities}), and compare the exact answer with the
+heuristic a scheduler would try first (Section~\ref{sec:greedy}).

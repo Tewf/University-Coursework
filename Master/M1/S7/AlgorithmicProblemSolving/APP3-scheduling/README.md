@@ -6,7 +6,20 @@ rooms that can run them all.
 
 ## State
 
-Not started.
+Written: [report/](solution/report), eight pages, one LaTeX folder per section —
+the compatibility rule and why it draws a directed acyclic graph, the reduction
+to a minimum path cover and then to a maximum flow with its two-way proof, why
+capacities replace one node per room-slot, the first-fit heuristic as an
+approximation algorithm with its peak lower bound, its exactness without
+preparation times, its $(T+\mathrm{OPT})/2$ bound and the family on which its
+ratio grows with $N$, a measured comparison, and the complexities. Every number
+in it comes from [implementation/](solution/implementation), which holds the
+exact answer to the three samples against an exhaustive search on tiny days.
+The group's co-authors are not recorded; the report is signed by one author.
+
+## Layout
+
+- `solution/` holds the deliverable: `report/`, and `implementation/`, the solvers with their tests and benchmark.
 
 ## What the handout provides
 
@@ -15,8 +28,9 @@ practical.
 
 ## Running it
 
-Nothing to run yet: the deliverable is worked out algorithmically on paper,
-not implemented in code.
+The report builds with `cd solution/report && make`. The numbers come from
+`cd solution/implementation && python tests.py && python benchmark.py`
+(Python ≥ 3.10, standard library only; about half a minute for the benchmark).
 
 ## Where the explanation lives
 

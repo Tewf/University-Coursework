@@ -1,0 +1,33 @@
+% The second sample as intervals on a time axis and as the DAG of Definition 1.
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.56\textwidth}
+\centering
+\begin{tikzpicture}[x=0.024cm, y=0.75cm]
+  \draw[axis line] (0,0) -- (215,0) node[right, font=\scriptsize] {time};
+  \foreach \t in {0,50,100,150,200} {
+    \draw[timeink] (\t,0.1) -- (\t,-0.1) node[below, font=\scriptsize] {\t};
+  }
+  \draw[interval] (1,1) -- (100,1) node[midway, above, font=\scriptsize] {course 1, $k_1=10$};
+  \draw[interval] (50,2) -- (130,2) node[midway, above, font=\scriptsize] {course 2, $k_2=3$};
+  \draw[interval] (80,3) -- (170,3) node[midway, above, font=\scriptsize] {course 4, $k_4=7$};
+  \draw[interval] (150,4) -- (200,4) node[midway, above, font=\scriptsize] {course 3, $k_3=15$};
+\end{tikzpicture}
+\caption{The four intervals, ends included, and the room-slots each needs with $M=1$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.40\textwidth}
+\centering
+\begin{tikzpicture}[node distance=14mm]
+  \node[course] (c1) {1};
+  \node[course, right=of c1] (c2) {2};
+  \node[course, below=of c1] (c4) {4};
+  \node[course, below=of c2] (c3) {3};
+  \draw[dag edge] (c1) -- node[arclabel] {$104\le150$} (c3);
+  \draw[dag edge] (c2) -- node[arclabel, right] {$138\le150$} (c3);
+\end{tikzpicture}
+\caption{The compatibility DAG: $1\compat3$ and $2\compat3$ only; $4\compat3$ fails since $170+1+15>150$.}
+\end{subfigure}
+\caption{The second sample. Its $35$ room-slots need $22$ rooms: $13$ rooms stay on from course 1 or 2 to course 3, and no other reuse exists.}
+\label{fig:dag-sample}
+\end{figure}

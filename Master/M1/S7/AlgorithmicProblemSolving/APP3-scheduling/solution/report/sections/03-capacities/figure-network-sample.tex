@@ -1,0 +1,32 @@
+% The network of Definition 3 on the second sample, with the maximum flow of
+% value 13 and the cut {s, 3out, 4out} that certifies it.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=9mm and 24mm]
+  \node[outcopy] (o1) {$\outc{1}$};
+  \node[outcopy, below=of o1] (o2) {$\outc{2}$};
+  \node[outcopy, below=of o2] (o3) {$\outc{3}$};
+  \node[outcopy, below=of o3] (o4) {$\outc{4}$};
+  \node[incopy, right=of o1] (i1) {$\inc{1}$};
+  \node[incopy, right=of o2] (i2) {$\inc{2}$};
+  \node[incopy, right=of o3] (i3) {$\inc{3}$};
+  \node[incopy, right=of o4] (i4) {$\inc{4}$};
+  \node[terminal, left=of o3, yshift=-8mm] (s) {$s$};
+  \node[terminal, right=of i3, yshift=-9mm] (t) {$t$};
+  \draw[cut edge] (s) -- node[arclabel] {$10/10$} (o1);
+  \draw[cut edge] (s) -- node[arclabel] {$3/3$} (o2);
+  \draw[idle edge] (s) -- node[arclabel] {$0/15$} (o3);
+  \draw[idle edge] (s) -- node[arclabel] {$0/7$} (o4);
+  \draw[flow edge] (o1) -- node[arclabel] {$10/\infty$} (i3);
+  \draw[flow edge] (o2) -- node[arclabel] {$3/\infty$} (i3);
+  \draw[idle edge] (i1) -- node[arclabel] {$0/10$} (t);
+  \draw[idle edge] (i2) -- node[arclabel] {$0/3$} (t);
+  \draw[flow edge] (i3) -- node[arclabel] {$13/15$} (t);
+  \draw[idle edge] (i4) -- node[arclabel] {$0/7$} (t);
+  \begin{scope}[on background layer]
+    \node[draw=cutred, dashed, rounded corners, fit=(s) (o3) (o4), inner sep=3pt, label={[cutred, font=\scriptsize]below:source side $S$}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{The network of the second sample, each arc labelled flow/capacity: a flow of $13$ in green, the two saturated arcs leaving the source side in red, unused arcs in grey. The cut's capacity is $13$, so $35-13=22$ rooms is optimal.}
+\label{fig:network-sample}
+\end{figure}

@@ -1,0 +1,144 @@
+% Section 4: the scheduler's first idea, first fit, as an approximation
+% algorithm: the peak lower bound, exactness without preparation times, the
+% maximal-matching bound, and the family on which the ratio grows with N.
+\section{First fit as an approximation algorithm}
+\label{sec:greedy}
+
+Before any flow, a scheduler would fill a timetable by hand: take the courses
+in order of start time, and put each room-slot into a room that is already
+free, opening a room only when none is. We fix the choice among free rooms to
+the one idle for longest and call the rule \keyterm{first fit}; its number of
+rooms is $\greedy$.
+
+\begin{algorithm}[H]
+\caption{First fit.}
+\label{alg:first-fit}
+\KwIn{the courses, sorted by $A_j$; the room-slots $\slotsof{j}$; the relation $\compat$}
+\KwOut{a number of rooms, $\greedy\ge\OPT$}
+$\mathit{tails}\leftarrow$ empty multiset of courses \tcp*{one entry per room: its last course}
+\ForEach{course $j$ in order of start time}{
+  \For{each of the $\slotsof{j}$ slots of $j$}{
+    \eIf{some $i\in\mathit{tails}$ has $i\compat j$}{
+      replace, in $\mathit{tails}$, the such $i$ with the smallest $B_i$ by $j$\;
+    }{
+      add $j$ to $\mathit{tails}$ \tcp*{open a room}
+    }
+  }
+}
+\Return $|\mathit{tails}|$\;
+\end{algorithm}
+
+Since the tails are grouped by course, a course of ten thousand slots costs
+one pass over at most $N$ distinct tails, and the whole rule runs in
+$O(N^2\log N)$ time. It is a feasible schedule, so $\greedy\ge\OPT$; the
+question of this section is how far above.
+
+\subsection{A lower bound that needs no flow}
+
+\begin{proposition}[Peak bound]
+\label{prop:peak}
+Let $\peak=\max_t \sum_{i:\,A_i\le t\le B_i}\slotsof{i}$ be the largest number
+of room-slots in use at one instant. Then $\peak\le\OPT$, and the maximum is
+reached at some start time $A_i$.
+\end{proposition}
+
+\begin{proof}
+At instant $t$ every slot in use occupies a distinct room, since two courses
+sharing a room are disjoint in time by Proposition~\ref{prop:dag}; so any
+schedule has at least as many rooms as slots in use at $t$. The count only
+changes when a course starts or ends, and it is largest just as a course
+starts.
+\end{proof}
+
+On the first sample $\peak=3=\OPT$; on the second $\peak=22=\OPT$, reached at
+$t=150$ with courses 3 and 4 running and $15+7$ slots in use; on the
+third $\peak=1<2=\OPT$, the preparation time keeping the rooms apart although
+the courses are not simultaneous. The bound is the quantity an algorithm's
+output is compared with when $\OPT$ is not at hand (Vazirani,
+\emph{Approximation Algorithms}, §1.1), and here it is exact in the one case
+where the problem is the classical interval colouring.
+
+\begin{proposition}[Exact without preparation]
+\label{prop:no-prep}
+If $P_{ij}=0$ for every pair, then $\greedy=\peak=\OPT$.
+\end{proposition}
+
+\begin{proof}
+Consider the moment first fit opens a room for a slot of course $j$. Every
+room's tail $i$ failed the test, so $B_i+1>A_j$, and $i$ was placed earlier,
+so $A_i\le A_j$: every tail is running at instant $A_j$, as are the slots of
+$j$ already placed and the one being placed. The number of rooms after the
+opening is thus at most the number of slots in use at $A_j$, at most $\peak$.
+Rooms are only ever opened, so $\greedy\le\peak\le\OPT\le\greedy$.
+\end{proof}
+
+\subsection{What first fit can lose}
+
+First fit is a matching built greedily. Giving a slot of $j$ to the room
+whose tail is a slot of $i$ is choosing the edge $\outc{i}\inc{j}$ of the
+split graph of $\cdag^{k}$; the tails are exactly the left copies not yet
+matched, and every course able to precede $j$ starts before $j$ and has
+already been placed. So when a room is opened, the right copy of that slot
+has no free neighbour: the matching first fit ends with is \keyterm{maximal},
+no edge can be added to it. A maximal matching has at least half the edges
+of a maximum one, since each of its edges blocks at most two edges of the
+maximum matching.
+
+\begin{proposition}[Upper bound]
+\label{prop:half}
+For every instance, $\greedy\le\dfrac{\slotsum+\OPT}{2}$, hence
+$\dfrac{\greedy}{\OPT}\le\dfrac12\Bigl(1+\dfrac{\slotsum}{\OPT}\Bigr)$.
+\end{proposition}
+
+\begin{proof}
+With $M^\ast$ a maximum matching and $M$ the one first fit builds,
+$\greedy=\slotsum-|M|\le\slotsum-|M^\ast|/2$, and
+$|M^\ast|=\slotsum-\OPT$ by Theorem~\ref{thm:cover}.
+\end{proof}
+
+This is not a constant ratio, and no constant exists: the bound is reached by
+a family of days on which two rooms suffice while first fit opens about half
+as many rooms as there are courses.
+
+\begin{proposition}[A family with unbounded ratio]
+\label{prop:family}
+For every $k\ge1$ there is an instance with $N=2k+2$ courses, all of one
+slot, on which $\OPT=2$ and $\greedy=k+2$.
+\end{proposition}
+
+\begin{proof}
+Course $c$ runs over $[c,c]$, so $c\compat c'$ for $c<c'$ exactly when
+$P_{cc'}=0$; set $P_{cc'}=0$ for the pairs $(2m-1,2m+1)$, $(2m-1,2m+2)$ and
+$(2m,2m+1)$ with $1\le m\le k$, and $P_{cc'}=N$, a time beyond the day, for
+every other pair (Figure~\ref{fig:family}). Two paths cover every course:
+from $1$, the arcs $(2m-1,2m+2)$ and $(2m,2m+1)$ alternate as
+$1\to4\to5\to8\to9\to\cdots$, and from $2$ as $2\to3\to6\to7\to\cdots$; every
+course lies on one of them, so $\OPT\le2$, and $\OPT\ge2$ since $1\compat2$
+fails. First fit puts course $1$ in room $r_1$ and opens $r_2$ for course
+$2$. By induction on $m$, when course $2m+1$ arrives the tails are $2m-1$ in
+$r_1$ and $2m$ in a later room: both can precede it, and $2m-1$ has been idle
+longer, so $2m+1$ takes $r_1$. Course $2m+2$ then finds the tails $2m+1$ and
+$2m$, neither of which can precede it, and opens a room. Each of the $k$
+pairs opens one room, $k+2$ in all.
+\end{proof}
+
+\input{figure-first-fit-family.tex}
+
+The family also shows Proposition~\ref{prop:half} tight: $\slotsum=2k+2$ and
+$\OPT=2$ give the bound $k+2$ exactly. Two remarks complete the picture.
+The tie-break does not rescue the rule: the room idle for shortest is
+defeated by the mirror family, with the trap moved to the pair $(2m,2m+1)$
+and the chains rewired accordingly. And on the other end, when one room
+suffices first fit finds it: a single path through every course lists them
+in start order, so each course's predecessor on the path is the only tail
+and can precede it.
+
+\begin{keypoint}
+First fit is exact when preparation times vanish and whenever one room is
+enough, never worse than $(\slotsum+\OPT)/2$, and at that bound on the
+family above: as an approximation algorithm its ratio is $\Theta(N)$ in the
+worst case, not a constant. The exact answer of Section~\ref{sec:capacities}
+costs a flow on a network of $2N+2$ nodes, which is cheap enough to make the
+heuristic pointless for the statement's bounds; its value is to make the
+lower bound and the loss visible.
+\end{keypoint}

@@ -1,0 +1,100 @@
+% Everything the document needs before the first section: packages, page setup,
+% the theorem and pseudocode environments, the drawing styles shared by every
+% figure, and the notation macros. Sections and figures declare nothing of their
+% own, so one edit here restyles the whole report.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+% Short paragraphs read badly with first-line indents: space them instead.
+\usepackage{parskip}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\usepackage{import}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% --- Shared palette ------------------------------------------------------
+% Named by the role each colour plays in a figure, not by the colour itself.
+\definecolor{linkblue}{HTML}{1F4E79}
+\definecolor{courseink}{HTML}{2A78D6}    % a course, or its "out" copy
+\definecolor{nextink}{HTML}{EB6834}      % the "in" copy: a course as a successor
+\definecolor{flowgreen}{HTML}{1BAF7A}    % an arc carrying flow, a room staying on
+\definecolor{cutred}{HTML}{C62828}       % an arc of the minimum cut, a wasted room
+\definecolor{idlegrey}{HTML}{B0BEC5}     % an arc left unused
+\definecolor{timeink}{HTML}{263238}      % the time axis
+
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+
+% --- Shared drawing styles ----------------------------------------------
+\tikzset{
+  course/.style     = {circle, draw=courseink, fill=courseink!15, thick, inner sep=0pt,
+                       minimum size=7mm, font=\small},
+  outcopy/.style    = {course},
+  incopy/.style     = {circle, draw=nextink, fill=nextink!15, thick, inner sep=0pt,
+                       minimum size=7mm, font=\small},
+  terminal/.style   = {circle, draw=timeink, fill=timeink!10, thick, inner sep=0pt,
+                       minimum size=7mm, font=\small\bfseries},
+  dag edge/.style   = {-{Stealth[length=2mm]}, thick, courseink!80!black},
+  flow edge/.style  = {-{Stealth[length=2mm]}, thick, flowgreen},
+  idle edge/.style  = {-{Stealth[length=2mm]}, thick, idlegrey},
+  cut edge/.style   = {-{Stealth[length=2mm]}, very thick, cutred},
+  trap edge/.style  = {-{Stealth[length=2mm]}, thick, cutred, dashed},
+  arclabel/.style   = {font=\scriptsize, fill=white, inner sep=1pt},
+  interval/.style   = {line width=3pt, courseink},
+  axis line/.style  = {-{Stealth[length=2mm]}, timeink},
+}
+
+% --- Emphasis ------------------------------------------------------------
+% Two levels and no more, so that emphasis keeps meaning something:
+%   \keyterm  a term at the point it is defined, or the load-bearing word of a
+%             sentence -- bold, dark, never more than one per paragraph;
+%   keypoint  a boxed claim the rest of the section leans on.
+\definecolor{keyink}{HTML}{263238}
+\newcommand{\keyterm}[1]{\textbf{\textcolor{keyink}{#1}}}
+
+\newtcolorbox{keypoint}{%
+  enhanced, breakable, colback=linkblue!4, colframe=linkblue!65,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}
+
+% --- Theorem-like environments ------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Notation ------------------------------------------------------------
+% The same symbols in prose, in displays and in pseudocode.
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\slotsof}[1]{k_{#1}}           % room-slots of course #1
+\newcommand{\slotsum}{T}                   % total number of room-slots
+\newcommand{\compat}{\rightarrow}          % i -> j: j can follow i
+\newcommand{\cdag}{D}                      % the compatibility DAG
+\newcommand{\outc}[1]{#1^{\mathrm{out}}}   % the copy of a course as a predecessor
+\newcommand{\inc}[1]{#1^{\mathrm{in}}}     % the copy of a course as a successor
+\newcommand{\greedy}{\mathit{FF}}          % first fit's number of rooms
+\newcommand{\peak}{L}                      % the peak number of simultaneous slots
+\SetKwProg{Fn}{Function}{:}{}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}
