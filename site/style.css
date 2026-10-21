@@ -53,7 +53,10 @@
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
 
   --w: 1080px;
-  --measure: 70ch;
+  /* 60ch of Source Sans 3 is about 74 characters a line, inside the 55 to 75
+     that reads best (Dyson 2004, Bringhurst); at 18px the body is read as
+     better understood than at 17 (Rello, Pielot and Marcos 2016). */
+  --measure: 60ch;
   --r: 6px;      /* cards, panels, consoles */
   --r-chip: 3px; /* chips, cells, buttons */
 }
@@ -92,7 +95,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -137,11 +140,11 @@ code, .num { font-family: var(--mono); font-size: .92em; }
   display: flex; align-items: center; gap: 1.1rem;
   min-height: 52px; flex-wrap: wrap;
 }
-.site-head a { text-decoration: none; }
+.site-head a { text-decoration: none; display: inline-block; min-height: 24px; }
 .site-head a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .brand { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .crumbs { font-size: .95rem; color: var(--muted); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-.crumbs a { color: var(--muted); }
+.crumbs a { color: var(--muted); display: inline-block; min-height: 24px; }
 .crumbs a:hover { color: var(--accent-text); }
 .crumbs [aria-current] { color: var(--ink); }
 .crumbs .sep { opacity: .45; padding: 0 .4rem; }
@@ -156,6 +159,7 @@ code, .num { font-family: var(--mono); font-size: .92em; }
   margin-top: 4rem; border-top: 1px solid var(--line);
   padding: 1.4rem 0 3rem; color: var(--muted); font-size: .9rem;
 }
+.site-foot a { display: inline-block; min-height: 24px; }
 
 /* ---------- hero ---------- */
 
@@ -171,8 +175,10 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 
 /* ---------- the map: where this page sits in the site ---------- */
 
-/* map.js fills .site-map with an SVG tree of manifest.json; with JavaScript
-   off the element stays empty and the page's own links still carry it. */
+/* map.js fills .site-map with an SVG tree of manifest.json, or under 600px
+   with the same tree as a nested list (.map-list), where SVG labels would be
+   cut and nodes too small to tap; with JavaScript off the element stays empty
+   and the page's own links still carry it. */
 .site-map { margin: 1.4rem 0 .5rem; min-width: 0; font-size: 12.5px; }
 .site-map .map-label { font-size: .95rem; color: var(--muted); margin: 0 0 .3rem; }
 .site-map .map-scroll { overflow-x: auto; }
@@ -189,6 +195,14 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 .site-map a.node:hover text { fill: var(--accent-text); text-decoration: underline; }
 .site-map a.node:focus-visible { outline: none; }
 .site-map a.node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.site-map .map-list, .site-map .map-list ul { list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+.site-map .map-list ul { margin: 0 0 0 .3rem; padding-left: .9rem; border-left: 1px solid var(--line); }
+.site-map .map-list li { max-width: none; }
+.site-map .map-list a, .site-map .map-list span { display: inline-block; min-height: 24px; padding: .25rem 0; color: var(--muted); text-decoration: none; }
+.site-map .map-list .on > a { color: var(--ink); }
+.site-map .map-list .here > a { color: var(--accent-text); font-weight: 600; }
+.site-map .map-list .here > ul { border-left-color: var(--accent); }
+.site-map .map-list a:hover { color: var(--accent-text); text-decoration: underline; }
 .hero-grid .site-map { margin: .2rem 0 0; }
 
 /* ---------- stat strip: every number names its source ---------- */
@@ -227,8 +241,9 @@ a.card:hover .t { color: var(--accent-text); }
    one (no book, handout only), .on the one the accent marks: a book written
    to the standard. A row of them (.books) is the private line under a list
    of practicals, one chip per explained book. */
-.chip { display: inline-block; font-size: .8rem; line-height: 1.45; padding: 0 .5rem; border-radius: var(--r-chip);
+.chip { display: inline-block; font-size: .8rem; line-height: 1.35; min-height: 24px; padding: .15rem .55rem; border-radius: var(--r-chip);
         border: 1px solid var(--line); color: var(--muted); background: var(--surface); text-decoration: none; white-space: nowrap; }
+.state { display: inline-block; min-height: 24px; }
 .chip.off { border-style: dashed; }
 .chip.on { border-color: var(--accent); color: var(--accent-text); background: var(--accent-lo); }
 a.chip:hover { border-color: var(--accent); color: var(--accent-text); text-decoration: none; }
@@ -385,7 +400,7 @@ p.pending { color: var(--muted); font-style: italic; }
 .practicals .why { font-size: .88rem; color: var(--muted); }
 .practicals .extras { font-size: .88rem; color: var(--muted); margin-top: .1rem; }
 .practicals details { margin-top: .15rem; font-size: .92rem; }
-.practicals summary { cursor: pointer; color: var(--muted); width: max-content; }
+.practicals summary { cursor: pointer; color: var(--muted); width: max-content; min-height: 24px; }
 .practicals summary:hover { color: var(--accent-text); }
 .practicals ol { margin: .3rem 0 .2rem 1.2rem; }
 .practicals ol li { margin: .1rem 0; }

@@ -7,7 +7,7 @@ folder holds everything they would otherwise repeat.
 |---|---|
 | [manifest.json](manifest.json) | the list of pages, and the only source of the breadcrumb |
 | [nav.js](nav.js) | builds the header, breadcrumb and footer from that list |
-| [map.js](map.js) | draws that list as a tree, the current page marked, into a page's `<div class="site-map" data-map></div>` |
+| [map.js](map.js) | draws that list as a tree, the current page marked, into a page's `<div class="site-map" data-map></div>`; under 600px it writes the same tree as a nested list of links instead of the SVG |
 | [style.css](style.css) | the whole visual design |
 | [chart.js](chart.js) | draws results from the data files that produced them |
 | [replay.js](replay.js) | replays a recorded Battleship game |

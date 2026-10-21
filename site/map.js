@@ -3,13 +3,16 @@
    branches, every page a link. A page mounts it with
    <div class="site-map" data-map></div>, which draws the current branch only
    (ancestors, siblings, children) under a "Where this is" label, or with
-   data-map="all", which draws every page and no label. With JavaScript off
-   the element stays empty; the page's own links carry the structure. */
+   data-map="all", which draws every page and no label. Under 600px the same
+   nodes are written as a nested list of links instead, since the SVG's labels
+   would be cut and its nodes too small to tap. With JavaScript off the element
+   stays empty; the page's own links carry the structure. */
 
 import { base, currentPath, manifest, trail } from './nav.js';
 
 const ROW = 22, R = 3.5, LABEL_GAP = 7, COL_GAP = 18, PAD = 6;
 const SVG = 'http://www.w3.org/2000/svg';
+const PHONE = window.matchMedia('(max-width: 599px)');
 
 /* Folders between two listed pages (Bachelor/L3/S5/) have no page of their
    own; they are drawn as unlinked group nodes so semesters still read as
@@ -91,14 +94,44 @@ function svgEl(tag, attrs, text) {
 
 function draw(mount, tree, here, all) {
   const keep = visible(tree.root, here, all);
+  const onPath = new Set();
+  for (let n = here; n; n = n.parent) onPath.add(n);
+  mount.append(PHONE.matches ? drawList(tree.root, keep, here, onPath) : drawSvg(mount, tree.root, keep, here, onPath));
+}
+
+/* The phone form: the same nodes as a nested list, one <li> per node, the
+   folders as plain text, the current page marked aria-current. */
+function drawList(root, keep, here, onPath) {
+  const item = n => {
+    const li = document.createElement('li');
+    li.className = n === here ? 'here' : onPath.has(n) ? 'on' : '';
+    const label = n.page
+      ? Object.assign(document.createElement('a'), { href: base + n.path, textContent: n.label })
+      : Object.assign(document.createElement('span'), { textContent: n.label });
+    if (n === here) label.setAttribute('aria-current', 'page');
+    li.append(label);
+    const kids = n.children.filter(c => keep.has(c));
+    if (kids.length) {
+      const ul = document.createElement('ul');
+      kids.forEach(c => ul.append(item(c)));
+      li.append(ul);
+    }
+    return li;
+  };
+  const list = document.createElement('ul');
+  list.className = 'map-list';
+  list.setAttribute('aria-label', 'Site map');
+  list.append(item(root));
+  return list;
+}
+
+function drawSvg(mount, root, keep, here, onPath) {
   const canvas = document.createElement('canvas').getContext('2d');
   const style = getComputedStyle(mount);
   canvas.font = `600 ${style.fontSize} ${style.fontFamily}`;
-  const { colX, width, height } = layout(tree.root, keep, s => canvas.measureText(s).width);
+  const { colX, width, height } = layout(root, keep, s => canvas.measureText(s).width);
 
   const svg = svgEl('svg', { width, height, viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': 'Site map' });
-  const onPath = new Set();
-  for (let n = here; n; n = n.parent) onPath.add(n);
 
   const edges = [...keep].filter(n => n.parent).sort((a, b) => onPath.has(a) - onPath.has(b));
   for (const n of edges) {
@@ -118,18 +151,26 @@ function draw(mount, tree, here, all) {
     svg.append(g);
   }
 
-  if (!all) mount.append(Object.assign(document.createElement('p'), { className: 'map-label', textContent: 'Where this is' }));
   const scroll = document.createElement('div');
   scroll.className = 'map-scroll';
   scroll.append(svg);
-  mount.append(scroll);
+  return scroll;
+}
+
+/* Every mount is drawn afresh, and again when the width crosses 600px. */
+function render(tree, here) {
+  for (const mount of document.querySelectorAll('[data-map]')) {
+    const all = mount.dataset.map === 'all';
+    mount.replaceChildren();
+    if (!all) mount.append(Object.assign(document.createElement('p'), { className: 'map-label', textContent: 'Where this is' }));
+    draw(mount, tree, here, all);
+  }
 }
 
 Promise.all([manifest, document.fonts.ready]).then(([m]) => {
   const tree = buildTree(m.pages);
   const crumbs = trail(m.pages, currentPath());
   const here = tree.byPath.get(crumbs[crumbs.length - 1].path);
-  for (const mount of document.querySelectorAll('[data-map]')) {
-    draw(mount, tree, here, mount.dataset.map === 'all');
-  }
+  render(tree, here);
+  PHONE.addEventListener('change', () => render(tree, here));
 }).catch(() => { /* an empty mount is better than a broken page */ });
