@@ -20,6 +20,7 @@ un résultat de fouille lisible par quelqu'un d'autre.
 | [Lab4-web-scraping-books/](Lab4-web-scraping-books/) | Analyser les pages de listing en lignes, suivre les liens de page suivante, récupérer les pages détail, et stocker les deux en Parquet | BeautifulSoup, pandas, Parquet | notebook sujet, enregistrements HTML pour mode hors ligne |
 | [Lab5-eda-taxi-data/](Lab5-eda-taxi-data/) | Retour à l'échantillon taxi : trouver pourquoi cinq colonnes se vident sur les mêmes courses, trier les valeurs impossibles, extrêmes et ambiguës, et rédiger un rapport de constats classés | pandas, seaborn | notebook sujet, modèle de rapport, l'échantillon taxi |
 | [Lab6-cleaning-and-leakage/](Lab6-cleaning-and-leakage/) | Transformer les constats du Lab 5 en pipeline de nettoyage journalisé, puis trouver et retirer les trois fuites derrière une AUC de 0,996 sur un fichier de churn synthétique | pandas, scikit-learn | notebook sujet, le fichier churn (l'échantillon taxi est celui du Lab 1) |
+| [Lab7-kmeans-clustering/](Lab7-kmeans-clustering/) | Écrire les k-moyennes de Lloyd en NumPy et les vérifier contre scikit-learn, puis partitionner 50 000 courses de taxi, nommer les quatre groupes et y trouver les compteurs restés allumés | NumPy, scikit-learn | notebook sujet (l'échantillon taxi est celui du Lab 1, la table des zones celle du Lab 2) |
 
 ## Le projet
 
@@ -82,7 +83,7 @@ README qui dit ce qui est demandé avec mes mots, le notebook complété.
 DataAcquisitionProcessingAndMiningForAI/
 |-- Setup/
 |   |-- handout/               <- guide de mise en place, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/     (Lab2 à Lab6 de même ; ce que leur solution/ ajoute est plus bas)
+|-- Lab1-pandas-taxi-data/     (Lab2 à Lab7 de même ; ce que leur solution/ ajoute est plus bas)
 |   |-- handout/               <- le notebook sujet lab1.ipynb et l'échantillon de taxis, déballé
 |   |-- solution/              <- lab1.ipynb complété et exécuté, le data/raw/ qu'il lit
 |   |-- README.md
