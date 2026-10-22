@@ -57,12 +57,10 @@ cd solution-explained && quarto render    # the book, in _book/
 ## Where the explanation lives
 
 The book explains each step in place, from the broadcast that builds the
-distance table to the silhouette and DBSCAN's core points. The Notes vault has
-no week 7 chapter yet: k-means and its convergence are owned by the
-Introduction to AI note `S7/Introduction to AI/Unsupervised Learning/K-Means Convergence.md`
-and the L3 note `S6/Complement Maths 2 - Machine Learning/K-Moyennes (K-Means).md`;
-the profile table leans on week 1's `Split-Apply-Combine with groupby` and the
-broken meters on week 5's `Impossible, Extreme and Ambiguous Values`.
+distance table to the silhouette and DBSCAN's core points. The Notes vault
+holds the week 7 chapter, `S7/Data Acquisition, Processing and Mining for AI/Clustering/`,
+and this lab's note beside the others, in `Labs/`; k-means itself, which
+Introduction to AI also teaches, is the shared note `S7/Shared - Clustering/K-Means.md`.
 
 ## Source material
 
