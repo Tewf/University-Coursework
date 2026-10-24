@@ -8,14 +8,16 @@ const path = require("path");
 const virtualMachine = require("vm");
 
 const projectRoot = path.resolve(__dirname, "..");
+const graphWriter = path.join(projectRoot, "build", "TSPgraph");
 const solver = path.join(projectRoot, "build", "TSPsolver");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
-const toursFolder = path.join(projectRoot, "out", "tours");
+const pageScripts = ["viewer-settings.js", "graph-file-reader.js", "graph-weights.js", "tour-reader.js",
+    "pasted-tour-reader.js", "instance-drawing.js"];
 
-// The page's reading and measuring code, loaded as the browser loads it: plain scripts sharing one global scope.
+// The page's reading, measuring and placing code, loaded as the browser loads it: plain scripts sharing one global scope.
 function loadPageScripts() {
     const page = virtualMachine.createContext({});
-    for (const file of ["tsplib-distances.js", "tsplib-reader.js", "pasted-tour-reader.js"]) {
+    for (const file of pageScripts) {
         virtualMachine.runInContext(fileSystem.readFileSync(path.join(__dirname, file), "utf8"), page, { filename: file });
     }
     return page;
@@ -29,68 +31,83 @@ function findInstances(folder) {
         .map((name) => path.join(folder, name));
 }
 
-// Runs the solver's trivial method on `instanceFile`; the tour goes to out/tours/, under the
-// instance's own subfolder and name. Returns the tour file and the length the solver printed.
-function solveTrivially(instanceFile) {
-    const tourFile = path.join(toursFolder, path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, ".tour"));
+// Writes the instance's graph file into out/graphs/ and its trivial tour into out/tours/, each under
+// the instance's own subfolder and name. Returns both paths and the length the solver printed.
+function writeGraphAndTour(instanceFile) {
+    const relative = path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, "");
+    const graphFile = path.join(projectRoot, "out", "graphs", relative + ".json");
+    const tourFile = path.join(projectRoot, "out", "tours", relative + ".tour");
+    childProcess.execFileSync(graphWriter, [instanceFile, graphFile], { encoding: "utf8" });
     const printed = childProcess.execFileSync(solver, [instanceFile, tourFile, "-m", "trivial"], { encoding: "utf8" });
     const found = printed.match(/tour length (\d+)/);
-    return { tourFile: tourFile, length: found !== null ? Number(found[1]) : null };
+    return { graphFile: graphFile, tourFile: tourFile, length: found !== null ? Number(found[1]) : null };
 }
 
-// The paste box on `instance`: one tour, a rotation of the trivial one so its length is the same,
-// pasted as numbers from 1 and from 0. Returns one line per check, each true when it passed.
-function checkPasteReader(page, instance, solverLength) {
-    const rotated = Array.from({ length: instance.cityCount }, (_, i) => (i + 1) % instance.cityCount);
+// The paste box on `graph`: one tour, a rotation of the trivial one so its length is the same,
+// pasted as numbers from 1 and from 0. Returns one [passed, description] pair per check.
+function checkPasteReader(page, graph, solverLength) {
+    const rotated = Array.from({ length: graph.vertexCount }, (_, i) => (i + 1) % graph.vertexCount);
     const fromOne = rotated.map((city) => city + 1).join(", ");
     const fromZero = rotated.join("\n");
-    const lengthOf = (text, firstNumber) => page.tourLength(instance, page.readPastedTour(text, instance, firstNumber));
+    const lengthOf = (text, firstNumber) => page.tourLength(graph, page.readPastedTour(text, graph, firstNumber));
     let refusal = "accepted";
     try {
-        page.readPastedTour(fromZero, instance, 1);
+        page.readPastedTour(fromZero, graph, 1);
     } catch (error) {
         refusal = "refused: " + error.message;
     }
     return [
         [lengthOf(fromOne, 1) === solverLength, "numbers from 1, commas: length " + lengthOf(fromOne, 1)],
         [lengthOf(fromZero, 0) === solverLength, "numbers from 0, new lines: length " + lengthOf(fromZero, 0)],
-        [JSON.stringify(page.readPastedTour(fromOne, instance, 1)) === JSON.stringify(rotated), "both give the same order"],
+        [JSON.stringify(page.readPastedTour(fromOne, graph, 1)) === JSON.stringify(rotated), "both give the same order"],
         [refusal.startsWith("refused"), "the from-0 list read as from 1 is " + refusal]
     ];
 }
 
-if (!fileSystem.existsSync(solver)) {
-    console.log("build/TSPsolver is missing: run bash build-TSPsolver.sh from the project root first.");
-    process.exit(2);
+// What the drawing gets for `graph`: as many positions as vertices, or none for a graph without coordinates.
+function describeDrawing(page, graph) {
+    const positions = page.drawingPositions(graph);
+    if (positions === null) {
+        return { agrees: graph.coordinates === null, text: "none" };
+    }
+    return { agrees: positions.length === graph.vertexCount, text: String(positions.length) };
+}
+
+for (const program of [graphWriter, solver]) {
+    if (!fileSystem.existsSync(program)) {
+        console.log("build/" + path.basename(program) + " is missing: run bash build-TSPsolver.sh from the project root first.");
+        process.exit(2);
+    }
 }
 const page = loadPageScripts();
 let matches = 0;
 let differences = 0;
 let firstChecked = null;
-console.log("instance".padEnd(30) + "cities".padStart(7) + "  weights ".padEnd(10) + "solver".padStart(10) + "page".padStart(10) + "  result");
+console.log("instance".padEnd(26) + "cities".padStart(7) + "drawn".padStart(7) + "solver".padStart(10) + "page".padStart(10) + "  result");
 for (const instanceFile of findInstances(instancesFolder)) {
     const name = path.relative(instancesFolder, instanceFile);
     try {
-        const solved = solveTrivially(instanceFile);
-        const instance = page.readInstance(fileSystem.readFileSync(instanceFile, "utf8"));
-        const length = page.tourLength(instance, page.readTour(fileSystem.readFileSync(solved.tourFile, "utf8"), instance));
-        const same = length === solved.length;
-        if (same) {
+        const written = writeGraphAndTour(instanceFile);
+        const graph = page.readGraphFile(fileSystem.readFileSync(written.graphFile, "utf8"));
+        const length = page.tourLength(graph, page.readTour(fileSystem.readFileSync(written.tourFile, "utf8"), graph));
+        const drawing = describeDrawing(page, graph);
+        const agrees = length === written.length && drawing.agrees;
+        if (agrees) {
             matches++;
         } else {
             differences++;
         }
         if (firstChecked === null) {
-            firstChecked = { instance: instance, length: solved.length, name: name };
+            firstChecked = { graph: graph, length: written.length, name: name };
         }
-        console.log(name.padEnd(30) + String(instance.cityCount).padStart(7) + "  " + instance.weightType.padEnd(8)
-            + String(solved.length).padStart(10) + String(length).padStart(10) + (same ? "  match" : "  DIFFERS"));
+        console.log(name.padEnd(26) + String(graph.vertexCount).padStart(7) + drawing.text.padStart(7)
+            + String(written.length).padStart(10) + String(length).padStart(10) + (agrees ? "  match" : "  DIFFERS"));
     } catch (error) {
         differences++;
-        console.log(name.padEnd(30) + "  FAILED: " + error.message.split("\n")[0]);
+        console.log(name.padEnd(26) + "  FAILED: " + error.message.split("\n")[0]);
     }
 }
-const pasteChecks = firstChecked !== null ? checkPasteReader(page, firstChecked.instance, firstChecked.length) : [];
+const pasteChecks = firstChecked !== null ? checkPasteReader(page, firstChecked.graph, firstChecked.length) : [];
 console.log("\npaste box, on " + (firstChecked !== null ? firstChecked.name : "no instance") + ":");
 pasteChecks.forEach((check) => console.log((check[0] ? "  pass  " : "  FAIL  ") + check[1]));
 const pastePassed = pasteChecks.filter((check) => check[0]).length;

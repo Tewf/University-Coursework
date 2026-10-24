@@ -1,15 +1,15 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Turns a tour pasted by hand into positions of the instance, with the same checks as a .tour file.
-// Needs tsplib-reader.js loaded first.
+// Turns a tour pasted by hand into positions of a graph, with the same checks as a .tour file.
+// Needs tour-reader.js loaded first.
 
-// The city order pasted in `text`, as positions 0 to n-1 of `instance`.
+// The city order pasted in `text`, as positions 0 to n-1 of `graph`.
 //   the text of a .tour file (it holds TOUR_SECTION): read as a file, from 1 whatever `firstNumber` says
 //   otherwise city numbers separated by spaces, commas or new lines, counted from
 //     `firstNumber`: 1 as in a .tour file, 0 as Tour in the code; a -1 ends the list, as in a file
 //   an Error, worded as for a file, when it does not visit each city exactly once
-function readPastedTour(text, instance, firstNumber) {
+function readPastedTour(text, graph, firstNumber) {
     if (/\bTOUR_SECTION\b/.test(text)) {
-        return readTour(text, instance);
+        return readTour(text, graph);
     }
     var words = text.split(/[\s,]+/).filter(function (word) { return word !== ""; });
     var order = [];
@@ -22,6 +22,6 @@ function readPastedTour(text, instance, firstNumber) {
     if (order.length === 0) {
         throw new Error("nothing pasted: write city numbers, or paste a .tour file");
     }
-    checkVisitsEachCityOnce(order, instance, firstNumber);
+    checkVisitsEachCityOnce(order, graph, firstNumber);
     return order;
 }

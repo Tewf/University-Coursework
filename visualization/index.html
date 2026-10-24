@@ -11,12 +11,12 @@
 <body>
 <header>
   <h1>TSP tour viewer</h1>
-  <p>Pick an instance, then a tour the solver wrote for it, or paste one. The files are read here; nothing leaves this machine.</p>
+  <p>Pick an instance's graph file, written by TSPgraph, then a tour the solver wrote for it, or paste one. The files are read here; nothing leaves this machine.</p>
 </header>
 
 <section class="controls">
-  <label>Instance (.tsp)
-    <input type="file" id="instance-file" accept=".tsp">
+  <label>Instance graph (.json)
+    <input type="file" id="graph-file" accept=".json">
   </label>
   <label>Tour (.tour)
     <input type="file" id="tour-file" accept=".tour">
@@ -37,7 +37,7 @@
 <dl class="facts">
   <dt>Name</dt><dd id="instance-name">-</dd>
   <dt>Cities</dt><dd id="city-count">-</dd>
-  <dt>Weights</dt><dd id="weight-type">-</dd>
+  <dt>Coordinates</dt><dd id="coordinates-kind">-</dd>
   <dt>Tour</dt><dd id="tour-source">none yet</dd>
   <dt>Tour length</dt><dd id="tour-length">-</dd>
 </dl>
@@ -48,10 +48,11 @@
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(). -->
 <script src="viewer-settings.js"></script>
-<script src="tsplib-distances.js"></script>
-<script src="tsplib-reader.js"></script>
+<script src="graph-file-reader.js"></script>
+<script src="graph-weights.js"></script>
+<script src="tour-reader.js"></script>
 <script src="pasted-tour-reader.js"></script>
-<script src="tour-drawing.js"></script>
+<script src="instance-drawing.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>
