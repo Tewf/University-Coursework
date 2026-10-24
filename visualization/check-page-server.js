@@ -14,6 +14,8 @@ const projectRoot = path.resolve(__dirname, "..");
 const sampleInstance = path.join(projectRoot, "solution", "TSP-instances", "coord", "burma14.tsp");
 const sampleName = "server-check-burma14.tsp"; // translated by the server, and removed by it when it ends
 const serverScript = path.join(__dirname, "solver-bridge", "serve-page.js");
+// A tour, and a file that is not one, put under out/tours/ for the listing checks, removed at the end.
+const sampleToursFolder = path.join(projectRoot, "out", "tours", "server-check");
 
 // A port nobody listens on now: the system picks one, and it is let go at once.
 function findFreePort() {
@@ -40,7 +42,7 @@ function send(port, method, requestPath, headers, body) {
 }
 
 // The checks, each [description, request, test on the answer]. Own and foreign stand for this server and another one.
-function checks(port) {
+function checks(port, serverProcessNumber) {
     const own = "http://" + host + ":" + port;
     const foreign = "http://" + host + ":" + (port + 1);
     const instance = fileSystem.readFileSync(sampleInstance);
@@ -67,7 +69,22 @@ function checks(port) {
         ["POST with a foreign Origin: 403", ["POST", "/translate?name=" + sampleName, { Origin: foreign }, instance], (a) => a.status === 403],
         ["POST with Origin null, a page opened from a file: 403", ["POST", "/translate?name=" + sampleName, { Origin: "null" }, instance], (a) => a.status === 403],
         ["GET with a foreign Referer: 403", ["GET", "/", { Referer: foreign + "/" }], (a) => a.status === 403],
-        ["GET with a foreign Host, as a rebound name would send: 403", ["GET", "/", { Host: "elsewhere.invalid:" + port }], (a) => a.status === 403]
+        ["GET with a foreign Host, as a rebound name would send: 403", ["GET", "/", { Host: "elsewhere.invalid:" + port }], (a) => a.status === 403],
+        ["GET /list/graphs lists the translated graph, newest first", ["GET", "/list/graphs", {}],
+            (a) => a.status === 200 && JSON.parse(a.body)[0].path === "graphs/" + sampleName.replace(".tsp", ".json")],
+        ["GET a listed graph serves it", ["GET", "/graphs/" + sampleName.replace(".tsp", ".json"), {}],
+            (a) => a.status === 200 && JSON.parse(a.body).translatedFrom === sampleName],
+        ["GET /list/tours lists the tour under out/tours/, not the .txt", ["GET", "/list/tours", {}], (a) => a.status === 200
+            && JSON.parse(a.body).some((entry) => entry.path === "tours/server-check/sample.tour")
+            && !JSON.parse(a.body).some((entry) => entry.name.endsWith(".txt"))],
+        ["GET a listed tour serves it", ["GET", "/tours/server-check/sample.tour", {}], (a) => a.status === 200 && a.body.includes("TOUR_SECTION")],
+        ["GET a .txt under out/tours/ is 404", ["GET", "/tours/server-check/notes.txt", {}], (a) => a.status === 404],
+        ["GET /tours/../../build-TSPsolver.sh is 404", ["GET", "/tours/../../build-TSPsolver.sh", {}], (a) => a.status === 404],
+        ["GET /tours/%2e%2e/%2e%2e/build-TSPsolver.sh is 404", ["GET", "/tours/%2e%2e/%2e%2e/build-TSPsolver.sh", {}], (a) => a.status === 404],
+        ["GET /graphs/README.md is 404: graphs/ serves .json only", ["GET", "/graphs/README.md", {}], (a) => a.status === 404],
+        ["GET the server's hidden session record is 404", ["GET", "/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
+            (a) => a.status === 404],
+        ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403]
     ];
 }
 
@@ -132,14 +149,18 @@ async function cleanupChecks(port) {
         process.exit(2);
     }
     const port = await findFreePort();
+    fileSystem.mkdirSync(sampleToursFolder, { recursive: true });
+    fileSystem.writeFileSync(path.join(sampleToursFolder, "sample.tour"), "NAME : sample\nTYPE : TOUR\nDIMENSION : 3\nTOUR_SECTION\n1\n2\n3\n-1\nEOF\n");
+    fileSystem.writeFileSync(path.join(sampleToursFolder, "notes.txt"), "not a tour");
     const server = await startServer(port);
     const results = [];
-    for (const [description, request, test] of checks(port)) {
+    for (const [description, request, test] of checks(port, server.process.pid)) {
         const [method, requestPath, headers, body] = request;
         const answer = await send(port, method, requestPath, Object.assign({ Host: host + ":" + port }, headers), body);
         results.push([test(answer), description + " (" + answer.status + ")"]);
     }
     await stopServer(server, "SIGTERM");
+    fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });
     results.push([[sampleName, sampleName.replace(".tsp", ".json")].every((name) => !fileSystem.existsSync(path.join(translation.graphsFolder, name))),
         "SIGTERM: the files the checks above translated are gone"]);
     results.push(...await cleanupChecks(port));

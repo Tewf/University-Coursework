@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
-// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and file-picking.js loaded first,
+// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and choosing/file-picking.js loaded first,
 // and makeTranslationIcon from file-notices.js by the time a panel is built.
 
 // What a graph's coordinates are, in words: geographic, on a plane, or none.
@@ -50,13 +50,12 @@ function addTour(panel, label, order) {
     panel.coloursUsed++;
 }
 
-// Wires the panel's tour inputs: its + for .tour files, several at once, and the paste box's button.
+// Wires the panel's tour inputs: its + for .tour files, suggested or local, several at once, and the paste box's button.
 // Each tour is checked as it comes; one refused is named in the message and not added.
 function wireTourInputs(panel) {
     var element = panel.element;
     var refused = [];
-    openPickerFrom(element.querySelector(".add-tours"), element.querySelector(".tour-file"));
-    whenFilesPicked(element.querySelector(".tour-file"), function (text, fileName) {
+    wireFileChooser(element.querySelector(".add-tours"), element.querySelector(".tour-file"), "tours", function (text, fileName) {
         addTour(panel, fileName, readTour(text, panel.graph));
     }, function (fileName, error) {
         refused.push(fileName + " refused: " + error.message + ".");
