@@ -34,3 +34,5 @@ The same script, from the coursework root:
 `bash Master/M1/S7/Programming/Project-TSPSolver/workbench/sync-to-main.sh`,
 after `git subtree push --prefix=... tsp tewfik`. The remote is `tsp` there
 and `origin` in a clone; the script finds either.
+
+Generated with Claude Code (Anthropic) on 2026-10-18. DALIA D3, see the report.
