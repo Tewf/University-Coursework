@@ -25,7 +25,6 @@ const KnownMethod knownMethods[] = {
     {"trivial", "the cities in index order: a valid tour, nothing optimised", "O(n)", "O(n)"},
     {"held-karp", "exact: dynamic programming over the subsets of cities (Held and Karp, 1962)",
      "O(n^2 2^n)", "O(n 2^n)"},
-     "not settled yet", "not settled yet"},
 };
 
 // Whether `method` is written: run on three cities, it does not throw "not
