@@ -6,7 +6,7 @@
     --page-bar-height: 3.5rem;
     --open-files-height: 2.75rem;
     scroll-snap-type: y mandatory;
-    scroll-padding-top: calc(var(--page-bar-height) + var(--open-files-height));
+    scroll-padding-top: calc(var(--page-bar-height) + var(--open-files-height) + var(--server-older-height, 0px));
 }
 
 body {
@@ -101,4 +101,20 @@ h2 {
 .problem {
     color: var(--colour-problem);
     font-weight: 600;
+}
+
+/* The notice of a server older than the page, kept in sight under the bar and the open files, until the page is
+   reloaded from a newer server; viewer.js gives its height to --server-older-height, so the panels make room. */
+.server-older {
+    position: sticky;
+    top: calc(var(--page-bar-height) + var(--open-files-height));
+    z-index: 1;
+    margin: 0;
+    padding: 6px 16px;
+    background: var(--colour-background);
+    border-bottom: 2px solid var(--colour-accent);
+}
+
+.server-older[hidden] {
+    display: none;
 }

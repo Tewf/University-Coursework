@@ -12,6 +12,7 @@ const momentaryFiles = require("./momentary-files.js");
 const fileListing = require("./file-listing.js");
 const postedFiles = require("./posted-files.js");
 const solverRuns = require("./solver-runs.js");
+const pageVersion = require("./page-version.js");
 const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
@@ -71,6 +72,9 @@ function servePageFile(response, decoded) {
     }
 }
 
+// The version of the page's code this server started with: the page compares it with the files' own, GET /version.
+const startedWith = pageVersion.pageFilesHash();
+
 // Every GET: the two listings the suggestions read, a listed file, or a page file.
 //   /list/graphs: JSON [{name, path, created, modified, accessed}], the most recently created first
 //   /list/tours: the same, the most recently opened first, then the most recently written
@@ -118,6 +122,10 @@ const server = http.createServer((request, response) => {
     }
     if (request.method === "POST" && postedFiles.receivePost(request, pathname, name, session, settings.largestTranslationBytes, reply)) {
         return;
+    }
+    // The version this server started with, and the page files' now: they differ once the files are newer than the server.
+    if (request.method === "GET" && pathname === "/version") {
+        return reply(200, { startedWith: startedWith, onDisk: pageVersion.pageFilesHash() });
     }
     if (request.method === "GET" && pathname === "/methods") {
         try {
