@@ -2,25 +2,37 @@
 // Turns the text of a graph file, the JSON that build/TSPgraph writes, into a checked graph.
 // The format is the contract of solution/include/InstanceReaderWriter/GraphWriter.h.
 
+// An Error saying the file is not a graph file at all, so the page can say what to do with it.
+function notAGraphFile(reason) {
+    var error = new Error(reason);
+    error.isNotAGraphFile = true;
+    return error;
+}
+
 // True when `value` is an array of `length` finite numbers.
 function isNumberRow(value, length) {
     return Array.isArray(value) && value.length === length && value.every(Number.isFinite);
 }
 
-// The graph in the graph-file `text`: {name, vertexCount, coordinates, geographic, weights}.
+// The graph in the graph-file `text`: {name, vertexCount, coordinates, geographic, weights, translatedFrom}.
 //   coordinates: n pairs [x, y], or null for an instance given by its weights alone
 //   geographic: true when the pairs are GEO, x the latitude and y the longitude, both DDD.MM
 //   weights: the lower triangle as written, row i holding weight(i, j) for every j < i
-//   an Error naming the first thing that does not fit the format
+//   translatedFrom: the file graphs/translate-to-graphs.js translated, or null
+//   not JSON, or no vertexCount and weights: an Error marked isNotAGraphFile
+//   a graph file that does not fit the format: an Error naming the first thing wrong
 function readGraphFile(text) {
     var file;
     try {
         file = JSON.parse(text);
     } catch (error) {
-        throw new Error("not JSON, so not a graph file from TSPgraph");
+        throw notAGraphFile("not JSON");
     }
-    if (file === null || typeof file.name !== "string") {
-        throw new Error("no \"name\", so not a graph file from TSPgraph");
+    if (file === null || typeof file !== "object" || !("vertexCount" in file) || !("weights" in file)) {
+        throw notAGraphFile("JSON without vertexCount and weights");
+    }
+    if (typeof file.name !== "string") {
+        throw new Error("no \"name\"");
     }
     var vertexCount = file.vertexCount;
     if (!(Number.isInteger(vertexCount) && vertexCount > 0)) {
@@ -39,6 +51,7 @@ function readGraphFile(text) {
         vertexCount: vertexCount,
         coordinates: file.coordinates,
         geographic: file.geographic === true,
-        weights: file.weights
+        weights: file.weights,
+        translatedFrom: typeof file.translatedFrom === "string" ? file.translatedFrom : null
     };
 }

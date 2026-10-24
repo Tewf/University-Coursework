@@ -6,9 +6,9 @@ const childProcess = require("child_process");
 const fileSystem = require("fs");
 const path = require("path");
 const virtualMachine = require("vm");
+const translation = require("./graphs/translate-to-graphs.js");
 
 const projectRoot = path.resolve(__dirname, "..");
-const graphWriter = path.join(projectRoot, "build", "TSPgraph");
 const solver = path.join(projectRoot, "build", "TSPsolver");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
 const pageScripts = ["viewer-settings.js", "reading/graph-file-reader.js", "reading/graph-weights.js",
@@ -31,13 +31,12 @@ function findInstances(folder) {
         .map((name) => path.join(folder, name));
 }
 
-// Writes the instance's graph file into out/graphs/ and its trivial tour into out/tours/, each under
-// the instance's own subfolder and name. Returns both paths and the length the solver printed.
+// Translates the instance into graphs/<name>.json, as translate-to-graphs.js does for a dropped .tsp, and
+// writes its trivial tour into out/tours/, under the instance's own subfolder. Returns both paths and the length the solver printed.
 function writeGraphAndTour(instanceFile) {
-    const relative = path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, "");
-    const graphFile = path.join(projectRoot, "out", "graphs", relative + ".json");
-    const tourFile = path.join(projectRoot, "out", "tours", relative + ".tour");
-    childProcess.execFileSync(graphWriter, [instanceFile, graphFile], { encoding: "utf8" });
+    const graphFile = path.join(translation.graphsFolder, path.basename(instanceFile, ".tsp") + ".json");
+    const tourFile = path.join(projectRoot, "out", "tours", path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, ".tour"));
+    translation.translateInstance(instanceFile, graphFile);
     const printed = childProcess.execFileSync(solver, [instanceFile, tourFile, "-m", "trivial"], { encoding: "utf8" });
     const found = printed.match(/tour length (\d+)/);
     return { graphFile: graphFile, tourFile: tourFile, length: found !== null ? Number(found[1]) : null };
@@ -73,7 +72,7 @@ function describeDrawing(page, graph) {
     return { agrees: positions.length === graph.vertexCount, text: String(positions.length) };
 }
 
-for (const program of [graphWriter, solver]) {
+for (const program of [translation.graphWriter, solver]) {
     if (!fileSystem.existsSync(program)) {
         console.log("build/" + path.basename(program) + " is missing: run bash build-TSPsolver.sh from the project root first.");
         process.exit(2);
@@ -83,15 +82,21 @@ const page = loadPageScripts();
 let matches = 0;
 let differences = 0;
 let firstChecked = null;
+const namesSeen = new Set();
 console.log("instance".padEnd(26) + "cities".padStart(7) + "drawn".padStart(7) + "solver".padStart(10) + "page".padStart(10) + "  result");
 for (const instanceFile of findInstances(instancesFolder)) {
     const name = path.relative(instancesFolder, instanceFile);
     try {
+        // graphs/ is flat: two instances of one name would share a graph file.
+        if (namesSeen.has(path.basename(instanceFile))) {
+            throw new Error("another instance has this name, and graphs/ holds one file per name");
+        }
+        namesSeen.add(path.basename(instanceFile));
         const written = writeGraphAndTour(instanceFile);
         const graph = page.readGraphFile(fileSystem.readFileSync(written.graphFile, "utf8"));
         const length = page.tourLength(graph, page.readTour(fileSystem.readFileSync(written.tourFile, "utf8"), graph));
         const drawing = describeDrawing(page, graph);
-        const agrees = length === written.length && drawing.agrees;
+        const agrees = length === written.length && drawing.agrees && graph.translatedFrom === path.basename(instanceFile);
         if (agrees) {
             matches++;
         } else {

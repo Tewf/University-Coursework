@@ -1,5 +1,5 @@
 /* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
-/* One instance's panel: its two columns one screen tall, and the left one's title, facts, legend, tour inputs, paste box and message. */
+/* One instance's panel: its two columns one screen tall, and the left one's title and its mark, facts, legend, tour inputs, paste box and message. */
 
 /* One instance: the controls and facts on the left, the drawing on the right, filling the height. */
 .instance-panel {
@@ -11,6 +11,44 @@
     padding: 12px 16px;
     scroll-snap-align: start;
     border-bottom: 1px solid var(--colour-frame);
+}
+
+/* The instance's name, and beside it the mark of a translated graph; the mark's tooltip
+   is placed against the heading, so it stays inside the column. */
+.panel-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.translated-mark {
+    display: inline-flex;
+    color: var(--colour-text);
+    cursor: help;
+}
+
+/* display above would otherwise override hidden. */
+.translated-mark[hidden] {
+    display: none;
+}
+
+/* Its tooltip, on hover and on keyboard focus alike. */
+.translated-mark:hover::after,
+.translated-mark:focus::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 110%;
+    left: 0;
+    z-index: 2;
+    width: max-content;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--colour-text);
+    color: var(--colour-background);
+    font-size: 0.8rem;
+    font-weight: normal;
 }
 
 .panel-side {
