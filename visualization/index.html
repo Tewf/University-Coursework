@@ -49,8 +49,17 @@
       <p class="panel-message" role="status"></p>
     </form>
     <div class="panel-view">
-      <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them"></svg>
-      <p class="drawing-note"></p>
+      <div class="drawing-area">
+        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them"></svg>
+        <p class="drawing-note"></p>
+      </div>
+      <figure class="matrix-area">
+        <canvas class="matrix" aria-label="The weights as a heat map: row and column are cities"></canvas>
+        <figcaption>
+          <span class="matrix-scale"></span>
+          <span class="matrix-readout" role="status"></span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
@@ -72,6 +81,7 @@
 <script src="tour-reader.js"></script>
 <script src="pasted-tour-reader.js"></script>
 <script src="instance-drawing.js"></script>
+<script src="weight-matrix.js"></script>
 <script src="file-picking.js"></script>
 <script src="tour-legend.js"></script>
 <script src="instance-panel.js"></script>

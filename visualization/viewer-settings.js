@@ -10,8 +10,20 @@ var viewerSettings = {
         text: "#1f2933",
         frame: "#d5d0c4",
         city: "#2b2b2b",
-        problem: "#b03a2e"
+        problem: "#b03a2e",
+        // The whole graph's edges and weights, drawn under and among the tours.
+        graphEdge: "#d9d3c7",
+        weightLabel: "#7a7264",
+        // The weight matrix, from the lightest at weight 0 to the darkest at the largest weight.
+        matrixLow: "#f7fbff",
+        matrixHigh: "#08306b"
     },
+    // Up to this many cities, the drawing shows every edge with its weight and every city's
+    // number; beyond it, a heat map of the weights takes their place beside the drawing.
+    wholeGraphMaxVertexCount: 15,
+    weightLabelSize: 10,
+    vertexNumberSize: 14,
+    vertexNumberOffset: 7,
     // One colour per tour, given in turn, then again from the start: Okabe and Ito's
     // colour-blind-safe palette, without its yellow, which is too pale on this background.
     tourPalette: ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"],
