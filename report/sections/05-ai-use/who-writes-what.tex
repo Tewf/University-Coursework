@@ -62,3 +62,21 @@ under our direction, to show a tour our solver wrote over its instance.
   \item the branch \texttt{visualization} keeps the page's whole history, as
     the record of how it was made.
 \end{itemize}
+
+\textbf{A costly method with a high risk is first measured at D4, on a branch
+of its own.} Before we spend weeks writing such a method, we ask whether it
+is worth them:
+\begin{itemize}
+  \item the AI writes it whole from our plan, on a branch that never reaches
+    \texttt{main}: what we keep is the measurement, not the code;
+  \item it runs on the instances whose optimum is published, beside the
+    baseline it claims to improve;
+  \item if its tours sit more than 30\% above the optimum, the chances are
+    high it is not worth the weeks: we drop it, and say why in the
+    chronology;
+  \item if it passes, we write it ourselves from our header, at D2, like
+    every method of the solver: the handout's D4 limit covers them, so the
+    D4 code is never handed in.
+\end{itemize}
+The first method measured this way is our own heuristic
+(\S\ref{sec:heuristic-measured}).
