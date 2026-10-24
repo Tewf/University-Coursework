@@ -62,9 +62,11 @@ var viewerSettings = {
     numbersMaxVertexCount: 100,
     // The page's own server, solver-bridge/serve-page.js: the port it listens on, on 127.0.0.1 only
     // (8788 and 8789 are taken by local apps), and the largest .tsp it accepts to translate.
+    // solveTimeLimitSeconds: how long a solve from the page may run before the server kills the solver.
     server: {
         port: 8796,
-        largestTranslationBytes: 20 * 1024 * 1024
+        largestTranslationBytes: 20 * 1024 * 1024,
+        solveTimeLimitSeconds: 60
     },
     // The labels over the drawing, in CSS pixels, facing the viewer whatever the camera: a weight, a city's number
     // and how far up and right of its city it sits.
