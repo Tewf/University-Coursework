@@ -1,5 +1,6 @@
-// The TOUR file: the subject's example byte for byte, folders made, bad paths refused.
-// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D3, see the report.
+// The TOUR file: the subject's example byte for byte, folders made, bad paths refused;
+// and where TSPsolver writes it: a file path kept, a folder given <instance>-<method>.tour.
+// Generated with Claude Code (Anthropic) on 2026-10-05, 2026-10-13 and 2026-10-24. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
@@ -44,4 +45,19 @@ TEST(TourWriter, CreatesTheFoldersOnTheWay) {
 
 TEST(TourWriter, RefusesAnUnwritablePath) {
     EXPECT_THROW(writeTour(Tour({0}), "/nonexistent-directory/x.tour", "x"), std::runtime_error);
+}
+
+TEST(TourPath, KeepsAFilePathAsTheSubjectAsks) {
+    EXPECT_EQ(tourPath("out/x.tour", "instances/berlin52.tsp", "trivial"), "out/x.tour");
+}
+
+TEST(TourPath, NamesTheTourAfterInstanceAndMethodInAFolder) {
+    EXPECT_EQ(tourPath("out/", "instances/berlin52.tsp", "trivial"), "out/berlin52-trivial.tour");
+}
+
+TEST(TourPath, TreatsAnExistingFolderAsAFolder) {
+    const std::filesystem::path folder = std::filesystem::temp_directory_path() / "tour-path-test";
+    std::filesystem::create_directories(folder);
+    EXPECT_EQ(tourPath(folder.string(), "burma14.tsp", "held-karp"), (folder / "burma14-held-karp.tour").string());
+    std::filesystem::remove_all(folder);
 }
