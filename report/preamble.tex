@@ -61,6 +61,13 @@
 \definecolor{decisionink}{HTML}{2E7D32}  % a choice made and acted on
 \definecolor{quietgrey}{HTML}{ECEFF1}
 
+% Dates as the text writes them, 24 October 2026; babel would print
+% October 24, 2026, so this is set once the document begins.
+\AtBeginDocument{\renewcommand{\today}{\number\day\space\ifcase\month\or
+  January\or February\or March\or April\or May\or June\or July\or
+  August\or September\or October\or November\or December\fi
+  \space\number\year}}
+
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
 
 % --- Emphasis ------------------------------------------------------------
