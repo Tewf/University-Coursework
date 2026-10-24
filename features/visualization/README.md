@@ -7,8 +7,8 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 ## How to open
 
-1. From the project root: `bash build-TSPsolver.sh`, then `node features/visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`, named after the instance and the method: `out/tours/coord/berlin52-trivial.tour`.
-2. Run `node features/visualization/solver-bridge/serve-page.js` and open the address it prints.
+1. From the project root: `bash build-TSPsolver.sh`.
+2. Run `node features/visualization/solver-bridge/serve-page.js` and open the address it prints. A panel's methods solve its instance from the page, the tour written into `out/tours/`, named after the instance and the method: `out/tours/coord/berlin52-trivial.tour`.
 3. In the bar, press +: it suggests the graph files by their path, filtered as you type; its last entry, "browse local files", picks `.tsp` or graph files from anywhere, several at once. A `.tsp` is translated by itself, its graph file lasting as long as the server. A panel's x takes it off the page.
 4. A panel's + suggests the tours by their path the same way, then the local files; `choosing/README.md` gives the order.
 5. Without the server, double-click `index.html`: each + opens the local files at once. Translate a `.tsp` first by dropping it into `features/visualization/graphs/` and running `node features/visualization/solver-bridge/translate-to-graphs.js`.
@@ -60,7 +60,7 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
 2. Run the check: `node features/visualization/check-against-solver.js`.
-   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own, removed when it ends, and has `TSPsolver` write the trivial tour into the instance's subfolder of `out/tours/`, which it names `<instance>-trivial.tour`.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own and has `TSPsolver` write the trivial tour into another, under the instance's subfolder, which the solver names `<instance>-trivial.tour`; both are removed when it ends, so it leaves nothing in `graphs/` or `out/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
