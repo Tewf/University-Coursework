@@ -10,6 +10,7 @@ const net = require("net");
 const path = require("path");
 const translation = require("./solver-bridge/translate-to-graphs.js");
 const momentaryFiles = require("./solver-bridge/momentary-files.js");
+const pageScripts = require("./page-scripts.js");
 
 const host = "127.0.0.1";
 const projectRoot = translation.projectRoot;
@@ -161,6 +162,36 @@ function solveChecks() {
     ];
 }
 
+// The page against a server older than it, through the page's own code, reading/server-requests.js, its fetch()
+// sent to the server on `port`. Returns [passed, description] pairs:
+//   GET /version at start: the version the server started with is its files' own
+//   a page file added after the start: the server says its files have changed, and the page names it older, once
+//     for the handshake and again for the methods it then asks for
+//   a request the server does not know, as an older server answers /methods: 404 in text, said in words, no parser's message
+async function versionChecks(port) {
+    const results = [];
+    const page = pageScripts.loadPageScripts(["reading/graph-file-reader.js", "reading/server-requests.js"]);
+    page.fetch = (requestPath, options) => fetch("http://" + host + ":" + port + requestPath, options);
+    const version = await page.fetch("/version").then((response) => response.json());
+    results.push([version.startedWith === version.onDisk, "GET /version at start: the server runs the page's own files (" + version.startedWith + ")"]);
+    const newer = path.join(__dirname, "server-check-newer.js");
+    fileSystem.writeFileSync(newer, "// A page file the server did not start with.\n");
+    try {
+        const changed = await page.fetch("/version").then((response) => response.json());
+        const named = await page.serverRunsThisPage().then(() => "", (error) => error.message);
+        const methods = await page.requestMethods(52, "berlin52").then(() => "", (error) => error.message);
+        results.push([changed.startedWith !== changed.onDisk && named === page.olderServerSentence && methods === page.olderServerSentence,
+            "a page file newer than the server: detected, and named: \"" + named + "\""]);
+    } finally {
+        fileSystem.rmSync(newer, { force: true });
+    }
+    const unknown = await page.fetch("/no-such-request");
+    const said = page.serverProblem(unknown.status, unknown.headers.get("Content-Type")) || "";
+    results.push([unknown.status === 404 && said.includes("older than this page") && !/JSON|token/.test(said),
+        "a request the server does not know, 404 in text: said in words, \"" + said.slice(0, 50) + "...\""]);
+    return results;
+}
+
 // A server whose time limit for a solve is a millisecond: pr1002 solved there is stopped, the solver killed, and said.
 async function timeLimitCheck(port) {
     const server = await startServer(port, ["--solve-time-limit", "0.001"]);
@@ -257,6 +288,7 @@ async function cleanupChecks(port) {
         const answer = await send(port, method, requestPath, Object.assign({ Host: host + ":" + port }, headers), body);
         results.push([test(answer), description + " (" + answer.status + ")"]);
     }
+    results.push(...await versionChecks(port));
     await stopServer(server, "SIGTERM");
     results.push(await timeLimitCheck(port));
     fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });

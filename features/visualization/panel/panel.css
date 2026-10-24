@@ -7,7 +7,7 @@
     grid-template-columns: minmax(16rem, 24rem) 1fr;
     gap: 16px;
     box-sizing: border-box;
-    height: calc(100vh - var(--page-bar-height) - var(--open-files-height));
+    height: calc(100vh - var(--page-bar-height) - var(--open-files-height) - var(--server-older-height, 0px));
     padding: 12px 16px;
     scroll-snap-align: start;
     border-bottom: 1px solid var(--colour-frame);
