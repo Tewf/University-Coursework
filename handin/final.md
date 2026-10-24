@@ -35,6 +35,10 @@ Two do not yet: `solution/README.md` names the presets, the provided
 instances, the build folders and `../report/`; `cmake/README.md` names the
 presets.
 
+Before packing, fix the report's live values: replace "Draft of \today" in
+`report/main.tex` by the hand-in date, and rewrite the abstract's three
+points for the final state.
+
 Before packing, remove `scrub.pattern` from the clone's git config: the
 heuristic is handed in at this stage, and the pattern would refuse it.
 
