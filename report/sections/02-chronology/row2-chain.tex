@@ -1,6 +1,6 @@
 % Row 2 of the timeline, 4 to 18 October: the chain from instance file to tour
 % file, up to the mid-term checkpoint. One subsection per bubble.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D2, see section 5.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D2, see section 5.
 
 \timelinerow{Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint}
 
@@ -8,86 +8,132 @@
 \label{sec:matrix}
 \entrydate{4 October 2026}
 
-The distance matrix became one flat vector of $n(n+1)/2$ integers, the lower
-triangle of a symmetric matrix: one allocation, rows next to each other in
-memory, and one accessor that orders its two arguments so that no caller can
-read the missing half. A first \texttt{main} that reads an instance made the
-project build and run from the script the subject asks for, before any
-solver existed.
+For an instance of $n$ cities, the distance matrix became one flat vector of
+$n(n+1)/2$ integers: the lower triangle of a symmetric matrix. What it gives:
+\begin{itemize}
+  \item one allocation, with the rows next to each other in memory;
+  \item one accessor, which orders its two arguments so that no caller can
+    read the missing half.
+\end{itemize}
+A first \texttt{main} that reads an instance made the project build and run
+from the script the subject asks for, before any solver existed.
+
+\wheretoseeit{\texttt{include/DataStructures/Graph/AdjacencyMatrix.h}.}
 
 \subsection{The subject's command line}
 \label{sec:cli}
 \entrydate{5 October 2026}
 
-In one day the whole chain the checkpoint asks for was in place:
+In one day, the whole chain the checkpoint asks for was in place:
 \begin{itemize}
   \item the command line, \texttt{TSPsolver <instance> <output> [-m <method>]};
-  \item the tour written in the \texttt{TOUR} format of the subject;
-  \item the length printed;
+  \item the tour, written in the subject's \texttt{TOUR} format;
+  \item the length, printed;
   \item exit status 1, with the reason, on a bad argument.
-\end{itemize} Each method got a header holding its contract, under \texttt{Exact/} or \texttt{Heuristics/}, and one table maps the
-name \texttt{-m} takes to the function, so adding a method touches four known places (\texttt{include/SolvingMethods.h}). The trivial method was written; Held-Karp holds its plan as pseudocode and throws until written.
-The flag is parsed by hand rather than with a library, because three options
-do not justify a dependency the grader's machine may lack.
+\end{itemize}
+
+\textbf{The methods.} Each got a header holding its contract, under
+\texttt{Exact/} or \texttt{Heuristics/}; one table maps the name \texttt{-m}
+takes to the function (\S\ref{sec:production}).
+
+The trivial method was written; Held-Karp got its plan as pseudocode, and
+throws until written.
+
+\textbf{The flag is parsed by hand}, not with a library: three options do not
+justify a dependency the teacher's machine may lack.
+
+\wheretoseeit{\texttt{apps/TSPsolver.cpp} and \texttt{include/SolvingMethods.h}.}
 
 \subsection{Graph}
 \label{sec:graph}
 \entrydate{5 to 6 October 2026}
 
-The design of the day before was imperative on purpose: one flat
-lower-triangle matrix and functions over it, nothing else. The argument was
-written down with it and the history keeps that version:
+\textbf{The first design was imperative on purpose}: one flat lower-triangle
+matrix and functions over it, nothing else. Its argument was written down
+with it:
 \begin{itemize}
-  \item $n(n+1)/2$ integers are quadratic, but next to the $n\,2^n$ tables of Held-Karp that cost does not matter;
-  \item functions over one structure are easier to maintain and to extend than a class hierarchy, and there is no inheritance to get wrong, no diamond.
+  \item the $n(n+1)/2$ integers are quadratic, but next to the $n\,2^n$ tables
+    of Held-Karp that cost does not matter;
+  \item functions over one structure are easier to maintain and to extend than
+    a class hierarchy: no inheritance to get wrong, no diamond.
 \end{itemize}
-The teacher's feedback asked for classes, for pedagogical reasons, and an
-improvement offered is worth taking: the matrix became one storage behind an
-abstract \texttt{Graph}, and the redesign bought what the matrix could not,
-linear space for the coordinate instances.
+
+\textbf{The teacher's feedback asked for classes}, for pedagogical reasons,
+and an improvement offered is worth taking.
+
+The matrix became one storage behind an abstract \texttt{Graph}. The redesign
+bought what the matrix could not: linear space for the coordinate instances.
 
 \begin{decision}[The instance is a graph, with the cheapest storage for the file]
-\texttt{Graph} is abstract, modelled on the Boost Graph Library's concepts. Behind it, a matrix storage keeps the explicit weights that nothing
-can recompute, and a coordinates storage keeps one city per vertex and
-computes distances on demand, $O(n)$ memory instead of $O(n^2)$, which is
-what \texttt{pr1002} needs. The reader returns whichever fits the file, and
-a solver that reads every weight many times copies into the matrix first.
-\texttt{CompleteGraph} is the subclass that cannot be made incomplete; every
-instance is complete, and every method checks that on entry.
-Where to see it: \texttt{include/DataStructures/Graph.h} and the
-\texttt{Graph/} folder beside it.
+The class \texttt{Graph} is abstract, modelled on the Boost Graph Library's
+concepts. Behind it (Figure~\ref{fig:graph-storages}):
+\begin{itemize}
+  \item a matrix storage keeps the explicit weights, which nothing can
+    recompute;
+  \item a coordinates storage keeps one city per vertex and computes distances
+    on demand: $O(n)$ memory instead of $O(n^2)$, which is what
+    \texttt{pr1002} needs;
+  \item the reader returns whichever fits the file;
+  \item a solver that reads every weight many times copies into the matrix
+    first.
+\end{itemize}
+Every instance is complete, so \texttt{CompleteGraph} is the subclass that
+cannot be made incomplete, and every method checks completeness on entry.
 \end{decision}
 
-The same step settled which three methods the project keeps: the trivial one,
-Held-Karp, and our own heuristic (\S\ref{sec:plan-heuristic}); the
-nearest-neighbour and 2-opt headers were removed; nearest-neighbour remains
-a possible baseline for the evaluation.
+\textbf{The same step settled the three methods the project keeps:}
+\begin{enumerate}
+  \item the trivial one;
+  \item Held-Karp, the exact one;
+  \item our own heuristic (\S\ref{sec:plan-heuristic}).
+\end{enumerate}
+The nearest-neighbour and 2-opt headers were removed; nearest-neighbour
+remains a possible baseline for the evaluation.
+
+\wheretoseeit{\texttt{include/DataStructures/Graph.h}, and the
+\texttt{Graph/} folder beside it.}
 
 \subsection{Held-Karp sized by the machine}
 \label{sec:limit}
 \entrydate{13 October 2026}
 
-Held-Karp's tables take $O(n\,2^n)$ memory, so the largest instance it can
-take depends on the machine, and a limit fixed in the code is only true of
-the machine it was chosen on. The limit is now computed at run time: the
-largest $n$ whose tables fit in a set fraction of the physical memory, with
-a conservative fallback when the memory cannot be read. On the laptop used for the measurements it gives 27 cities, which puts five of the fifteen
-instances within reach of the exact method.
-The machine behind every figure in this report is a laptop with an Intel
-i5-12450H, 31~GiB of usable memory, Ubuntu 24.04 and g++ 13.3. Where to see it: \texttt{include/SolvingMethods/Exact/HeldKarp.h}.
+For $n$ cities, Held-Karp's tables take $O(n\,2^n)$ memory, so the largest
+instance it can take depends on the machine. A limit fixed in the code is
+only true of the machine it was chosen on.
+
+\begin{decision}[The limit is computed at run time]
+\begin{itemize}
+  \item the largest $n$ whose tables fit in a set fraction of the physical
+    memory;
+  \item a conservative fallback, when the memory cannot be read.
+\end{itemize}
+On the laptop used for the measurements it gives 27 cities, which puts five
+of the fifteen instances within reach of the exact method.
+\end{decision}
+
+\textbf{The machine behind every figure in this report} is that laptop:
+\begin{itemize}
+  \item an Intel i5-12450H, with 31~GiB of usable memory;
+  \item Ubuntu 24.04, and g++ 13.3.
+\end{itemize}
+
+\wheretoseeit{\texttt{include/SolvingMethods/Exact/HeldKarp.h}.}
 
 \subsection{The mid-term checkpoint}
 \label{sec:midterm}
 \entrydate{due 18 October 2026}
 
-The checkpoint asks for a working version supporting the trivial method.
-From a clean checkout, \texttt{bash build-TSPsolver.sh} builds
-\texttt{build/TSPsolver} and \texttt{build/tests}; the tests pass; the
-default method writes a valid tour for every instance provided,
-\texttt{pr1002} included; and \texttt{-m held-karp} refuses with a clear
-message, as its contract says, until it is written.
+The checkpoint asks for a working version supporting the trivial method. From
+a clean checkout:
+\begin{itemize}
+  \item the build script builds \texttt{build/TSPsolver} and
+    \texttt{build/tests};
+  \item the tests pass;
+  \item the default method writes a valid tour for every instance provided,
+    \texttt{pr1002} included;
+  \item Held-Karp, asked for with \texttt{-m held-karp}, refuses with a clear
+    message, as its contract says, until it is written.
+\end{itemize}
 
-\textbf{What was handed in.} One archive, \texttt{TSPsolver-midterm.zip},
-made from the committed state of \texttt{main} and built and tested in an
-empty folder before it was written; what it holds, file by file, is
-\S\ref{sec:production}.
+\wheretoseeit{\texttt{TSPsolver-midterm.zip}, the archive handed in; what it
+holds, and how it is checked, is \S\ref{sec:production}.}

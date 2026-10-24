@@ -1,31 +1,41 @@
 % Section 1: the code structure the handout asks for (3.2): what is handed in,
-% then the repository it comes from. The reasons stay in the chronology; the
-% READMEs are not handed in, so what they say is here.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D2, see section 5.
+% then the repository it comes from. The reasons of the big choices stay in the
+% chronology; the READMEs are not handed in, so what they say is here.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D2, see section 5.
 \section{Design choices and code structure}
 \label{sec:design}
 
-The reasons behind the big choices, the graph, the distance functions and
-the size limit, are in the chronology, at the step where each was made
-(\S\ref{sec:distance}, \S\ref{sec:graph}, \S\ref{sec:limit}). This
-section gives the structure, and the reasons of the layout itself: first
-what is handed in, which is all the teacher receives, then the repository it is
-cut from, which is how we work. Every folder of the repository carries a
-README of one line per file; the READMEs are not part of the hand-in, so the
-tables below say what they say.
+This section gives the structure of the code and the reasons of its layout.
+The reasons of the three big choices are told in the chronology, at the step
+where each was made:
+\begin{itemize}
+  \item the distance functions, \S\ref{sec:distance};
+  \item the graph and its storages, \S\ref{sec:graph};
+  \item Held-Karp's size limit, \S\ref{sec:limit}.
+\end{itemize}
+Every folder of the repository carries a README of one line per file. The
+READMEs are not handed in, so the trees below say what they say.
 
 \subsection{What is handed in: production}
 \label{sec:production}
 
-The archive holds what \texttt{bash build-TSPsolver.sh} needs and nothing
-else: no README, no editor or preset file, no instance (the tests carry their
-own data), none of the files provided with the subject. It is packed from the committed state
-of the shared trunk, unpacked in an empty folder, built there and its tests
-run before it is written, so what the teacher receives is known to build. At
-the mid-term it is 87 files, 42 of them the vendored Google Test:
+The archive holds what \texttt{bash build-TSPsolver.sh} needs, and nothing
+else. It leaves out:
+\begin{itemize}
+  \item the READMEs, and the editor and preset files;
+  \item the instances: the tests carry their own data;
+  \item the files provided with the subject.
+\end{itemize}
+
+\textbf{It is known to build.} The archive is packed from the committed state
+of the \keyterm{trunk}, the branch that holds only what the teacher receives
+(\S\ref{sec:howwework}). It is unpacked in an empty folder, built there and
+tested, before it is written.
+
+At the mid-term it holds 87 files, 42 of them the vendored Google Test:
 
 \begin{wide}
-\begin{lstlisting}
+\begin{lstlisting}[escapeinside={(*}{*)}]
 build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
 solution/
   CMakeLists.txt       names the project, declares the options, includes cmake/
@@ -45,10 +55,7 @@ solution/
       Heuristics/Trivial.h     the cities in index order
     DataStructures/
       Graph.h                  any undirected weighted graph: the interface of every storage
-      Graph/                   the storages: CompleteGraph (complete by construction),
-                               CompleteMatrixGraph (n^2/2 ints), CoordinatesGraph (n cities),
-                               AdjacencyListGraph (n+m), SubgraphView (k, copies nothing),
-                               AdjacencyMatrix (the lower triangle behind CompleteMatrixGraph)
+      Graph/                   the storages behind Graph, one header each: Figure (*\ref{fig:graph-storages}*)
       Tour.h                   the order in which the cities are visited: every method's result
       Subset.h                 subsets as bit strings, with an iterator over those of size k
     InstanceReaderWriter/
@@ -59,22 +66,55 @@ solution/
 \end{lstlisting}
 \end{wide}
 
-A header sits beside the folder it introduces, \texttt{SolvingMethods.h}
-next to \texttt{SolvingMethods/}, the way Boost lays out \texttt{graph.hpp}
-and \texttt{graph/}. Adding a method touches four known places: its header
-under \texttt{SolvingMethods/}, its \texttt{.cpp}, its include and one row in
-the table. The layout's choices, each with its reason:
-\begin{itemize}
-  \item one program per file in \texttt{apps/}, no \texttt{main} in the library: the tests and any other program link the library unchanged;
-  \item \texttt{CMakeLists.txt} plus \texttt{cmake/}, one file per concern: a flag, a dependency or a target is edited in one place;
-  \item the warning flags on our code only: a compiler upgrade cannot break the build inside code that is not ours, such as a fetched Google Test;
-  \item three presets, \texttt{debug}, \texttt{asan} and \texttt{release}: the same build on both machines, sanitizers by name;
-  \item sources found by folder, re-read at each build: \texttt{include/} and \texttt{src/} mirror the design's tree, and a file added to \texttt{src/}, \texttt{apps/} or \texttt{tests/} is built at the next build with no edit.
-\end{itemize}
+\input{figure-graph-storages.tex}
 
-The final archive adds \texttt{report/main.pdf}, the methods written by then
-with their tests, and the instances generated for the evaluation, so that
-every figure of this report can be reproduced from the archive alone.
+\textbf{A header sits beside the folder it introduces}:
+\texttt{SolvingMethods.h} next to \texttt{SolvingMethods/}, the way Boost lays
+out \texttt{graph.hpp} and \texttt{graph/}.
+
+\textbf{Adding a method touches four known places:}
+\begin{enumerate}
+  \item its header, under \texttt{SolvingMethods/};
+  \item its \texttt{.cpp};
+  \item its include;
+  \item one row in the table of \texttt{SolvingMethods.h}.
+\end{enumerate}
+
+\textbf{Each choice of the layout has its reason}, in
+Table~\ref{tab:layout}.
+
+\begin{table}[H]
+\centering\small
+\widebox{\begin{tabular}{@{}L{0.42\widecolumn}L{0.54\widecolumn}@{}}
+\toprule
+Choice & Reason \\
+\midrule
+One program per file in \texttt{apps/}, no \texttt{main} in the library
+  & the tests, and any other program, link the library unchanged \\
+\texttt{CMakeLists.txt} plus \texttt{cmake/}, one file per concern
+  & a flag, a dependency or a target is edited in one place \\
+The warning flags on our code only
+  & a compiler upgrade cannot break the build inside code that is not ours,
+    such as Google Test \\
+Three presets: \texttt{debug}, \texttt{asan} and \texttt{release}
+  & the same build on both machines, and the sanitizers by name \\
+Sources found by folder, re-read at each build
+  & \texttt{include/} and \texttt{src/} mirror the design's tree; a file added
+    to \texttt{src/}, \texttt{apps/} or \texttt{tests/} is built at the next
+    build, with no edit \\
+\bottomrule
+\end{tabular}}
+\caption{The layout's choices, each with its reason.}
+\label{tab:layout}
+\end{table}
+
+\textbf{The final archive adds three things}, so that every figure of this
+report can be reproduced from the archive alone:
+\begin{itemize}
+  \item \texttt{report/main.pdf};
+  \item the methods written by then, with their tests;
+  \item the instances generated for the evaluation.
+\end{itemize}
 
 \subsection{The repository behind it: development}
 \label{sec:development}
@@ -83,35 +123,35 @@ The archive is cut from a repository that holds more, because developing
 needs more than running does:
 
 \begin{wide}
+\begin{minipage}{\linewidth}
 \begin{lstlisting}
 handout/               the subject and the TSPLIB 95 specification, each with a plain-text extraction
 provided-files/        the subject's files as downloaded: the generator, the checker, the instances
 solution/TSP-instances/   the fifteen instances unpacked, coord/ and lower_diag/
 solution/CMakePresets.json, cmake/base-presets.json   the debug, asan and release presets
-README.md              in every folder: one line per file, the tables of the section above
+README.md              in every folder: one line per file, as in the tree above
 report/                this document, one folder per section; make builds the PDF
-handin/                one page per deadline saying what is packed, and the script that packs and checks it
+handin/                what is packed at each deadline, and the script that packs and checks it
 CONTRIBUTING.md        the two routes to one trunk and the three branches
 .vscode/               the editor settings both of us share
 build/, out/           generated: the build and the tours written; never committed
 \end{lstlisting}
+\end{minipage}
 \end{wide}
 
-\textbf{The header is written before the code.} Work goes from the goal
-down to the machine in three steps:
-\begin{enumerate}
-  \item \textbf{the goal, in \texttt{apps/}}: the program says what the project does in the words of the problem, read an instance, solve it, write the tour;
-  \item \textbf{the design, in \texttt{include/}}: each header says what a thing \emph{is} before what it holds, then, under each declaration, the claim it rests on, its cost, and its steps as pseudocode that names only things declared in headers, nothing of the machine yet;
-  \item \textbf{the lines, in \texttt{src/}}: only then is a \texttt{.cpp} written, close to mechanically, each step becoming the lines under it; the machine's facts enter here, and when one of them decides a contract it becomes a named constant in the header, like the Held-Karp size limit, never a number in a \texttt{.cpp}.
-\end{enumerate}
-Until a header's pseudocode is settled, its \texttt{.cpp} throws
-\texttt{std::logic\_error}.
+\textbf{The header is written before the code.} Work goes from the goal down
+to the machine, in the three steps of Figure~\ref{fig:header-first}.
+
+\input{figure-header-first.tex}
 
 \textbf{What the code must look like.}
 \begin{itemize}
   \item every public declaration carries its contract and its steps;
   \item no instance-specific constant inside \texttt{src/};
-  \item a test for anything meant to be reused, in the file named after the unit;
-  \item everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror}, and the \texttt{asan} preset runs the tests under the sanitizers;
-  \item timings come from the \texttt{release} build; the \texttt{debug} one is unoptimised and its numbers mean nothing.
+  \item a test for anything meant to be reused, in the file named after the
+    unit;
+  \item everything compiles under \texttt{-Wall -Wextra -Wpedantic -Werror};
+  \item the \texttt{asan} preset runs the tests under the sanitizers;
+  \item timings come from the \texttt{release} build: the \texttt{debug} one is
+    unoptimised, and its numbers mean nothing.
 \end{itemize}
