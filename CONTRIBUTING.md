@@ -27,10 +27,15 @@ the coursework repository:
 PREFIX=Master/M1/S7/Programming/Project-TSPSolver
 
 git subtree pull --prefix=$PREFIX tsp tewfik -m "Merge the TSP solver's branch"
-git subtree push --prefix=$PREFIX tsp tewfik
+git subtree push --rejoin -m "Merge the split pushed to tewfik" --prefix=$PREFIX tsp tewfik
 ```
 
 Commits arrive on `tewfik` with their messages and authors intact.
+`--rejoin` records what was pushed in the coursework history; without it,
+the next pull merges from an older point and every line changed since the
+push conflicts with its own older copy (it happened on 24 October). The
+`-m` gives that record a subject the `commit-msg` hook accepts; git-subtree
+still appends the lines it finds the record by.
 
 ## Pull before you push — this is the rule that keeps it painless
 
@@ -42,6 +47,18 @@ deadline.
 So: **pull at the start of a session, push at the end of it, and keep the two
 sides within a few commits of each other.** Long-lived divergence is what
 makes subtree merges ugly; short ones are invisible.
+
+Mohamed's session, in full, from the root of the coursework tree:
+
+| When | Command | Why |
+|---|---|---|
+| start | `git subtree pull --prefix=$PREFIX tsp tewfik` | take what is on `tewfik`, Yousra's merges included |
+| end | `git subtree push --rejoin -m "Merge the split pushed to tewfik" --prefix=$PREFIX tsp tewfik` | send the session, and record what was sent |
+| end, when something is for the teacher | `bash $PREFIX/workbench/sync-to-main.sh` | carry it to `main`, then record `main` as merged into `tewfik` |
+| after a sync | `git subtree pull --prefix=$PREFIX tsp tewfik` | take that record back, so the two sides agree |
+
+Yousra, after each sync: `git switch yousra && git merge origin/main`, then
+work and push as usual.
 
 Never force-push `main`. The subtree machinery cannot recover from a rewritten
 remote history, and the other side's clone would have to be thrown away.
@@ -90,4 +107,4 @@ CMake trees and `report/.gitignore` the LaTeX droppings.
 Open questions are issues on the repository rather than remarks in a commit,
 so that the answer arrives somewhere both of us will find it.
 
-Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-18. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-24. DALIA D3, see the report.
