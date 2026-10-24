@@ -29,6 +29,14 @@ function requestTranslation(text, fileName) {
     });
 }
 
+// Asks the server to translate the provided instance named `name` exactly, found under solution/TSP-instances/.
+// Resolves as requestTranslation does; rejects with "no instance of that name" when there is none.
+function requestInstanceTranslation(name) {
+    return serverAnswer(fetch("/translate-instance?name=" + encodeURIComponent(name), { method: "POST" })).then(function (reply) {
+        return { path: reply.path, graph: readGraphFile(JSON.stringify(reply.graph)) };
+    });
+}
+
 // Sends the tour `text`, chosen from the local disk as `fileName`, to /copy-tour, so it can be suggested again.
 // Resolves to {path}, the copy's path in the project; rejects with the server's reason.
 function requestTourCopy(text, fileName) {

@@ -100,6 +100,12 @@ function checks(port, serverProcessNumber) {
         ["GET /files/visualization/graphs/README.md is 404: graphs/ serves .json only", ["GET", "/files/visualization/graphs/README.md", {}], (a) => a.status === 404],
         ["GET the server's hidden session record is 404", ["GET", "/files/visualization/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
             (a) => a.status === 404],
+        ["POST /translate-instance?name=dantzig42: the provided instance found by name and translated", ["POST", "/translate-instance?name=dantzig42", {}, ""],
+            (a) => a.status === 200 && JSON.parse(a.body).path === "visualization/graphs/dantzig42.json" && JSON.parse(a.body).graph.translatedFrom === "dantzig42.tsp"],
+        ["POST /translate-instance of a name no instance has: 404, said", ["POST", "/translate-instance?name=no-such-instance", {}, ""],
+            (a) => a.status === 404 && JSON.parse(a.body).error === "no instance of that name"],
+        ["POST /translate-instance named ../burma14: not supported format", ["POST", "/translate-instance?name=..%2Fburma14", {}, ""], (a) => a.status === 400],
+        ["POST /translate-instance named coord/burma14: only an exact name, not a path", ["POST", "/translate-instance?name=coord%2Fburma14", {}, ""], (a) => a.status === 400],
         ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403]
     ];
 }
@@ -194,7 +200,8 @@ async function cleanupChecks(port) {
     }
     await stopServer(server, "SIGTERM");
     fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });
-    results.push([["graphs/" + sampleName, "graphs/" + sampleName.replace(".tsp", ".json"), "graphs/server-check-second.json", "tours/server-check-copied.tour"]
+    results.push([["graphs/" + sampleName, "graphs/" + sampleName.replace(".tsp", ".json"), "graphs/server-check-second.json", "tours/server-check-copied.tour",
+        "graphs/dantzig42.tsp", "graphs/dantzig42.json"]
         .every((name) => !fileSystem.existsSync(path.join(projectRoot, "visualization", name))),
         "SIGTERM: the graphs translated and the tour copied above are gone"]);
     results.push(...await cleanupChecks(port));

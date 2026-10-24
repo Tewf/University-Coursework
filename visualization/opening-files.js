@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Opens each instance file chosen, told in its entry of the open files: a graph into its panel, a .tsp translated first when served.
+// What becomes of each file chosen in the instances +, told in its entry: a graph opens its panel, a .tsp is translated
+// first when served, a .tour opens with its instance.
 // Needs reading/, panel/instance-panel.js and panel/open-files.js loaded first.
 
 // A copy of the translation icon, the page-and-arrow drawn once in #translation-icon-template:
@@ -38,11 +39,73 @@ function translateIntoEntry(text, fileName) {
     });
 }
 
+// The instances a tour may belong to, in order: the name in its NAME, then its file's, each without the extension.
+function tourInstanceNames(text, fileName) {
+    var named = readSpecification(text, function (keyword) { return keyword === "TOUR_SECTION"; }).entries.NAME;
+    return [named, fileName].filter(Boolean).map(instanceKey).filter(function (name, index, names) {
+        return names.indexOf(name) === index;
+    });
+}
+
+// Adds the tour `text` to the open panel of `entry`, brings it into view, and says so; true when it was added.
+// A tour refused is said instead.
+function addTourToEntry(entry, text, fileName) {
+    try {
+        addTour(entry.panel, fileName, readTour(text, entry.panel.graph));
+        refreshPanel(entry.panel);
+        showOpenFile(entry);
+        setOpenFileStatus(entry, "open", fileName + " added to " + entry.key, false);
+        return true;
+    } catch (error) {
+        setOpenFileStatus(entry, "open", fileName + " refused: " + error.message, true);
+        return false;
+    }
+}
+
+// Asks the server for the provided instances of `names`, one after the other, until one is found: resolves
+// with the first translated, rejects when none is.
+function translateFirstInstance(names) {
+    return names.reduce(function (previous, name) {
+        return previous.catch(function () { return requestInstanceTranslation(name); });
+    }, Promise.reject(new Error("no instance of that name")));
+}
+
+// A tour chosen in the instances +: added to its instance's panel when one is open; served, the provided
+// instance of its name found and translated, its panel opened with the tour in it; otherwise said plainly.
+function openTourOfInstance(text, fileName) {
+    var names = tourInstanceNames(text, fileName);
+    var refusal = fileName + ": a tour of " + names[0] + ": no instance of that name; open its graph or .tsp first";
+    var open = names.map(findOpenFile).find(function (entry) { return entry !== null && entry.panel !== null; });
+    if (open !== undefined) {
+        addTourToEntry(open, text, fileName);
+        return;
+    }
+    var entry = openFileEntry(names[0], fileName);
+    if (!pageIsServed()) {
+        setOpenFileStatus(entry, "no instance open", refusal, true);
+        return;
+    }
+    setOpenFileStatus(entry, "finding", "finding the instance of " + fileName + " under solution/TSP-instances/", false);
+    translateFirstInstance(names).then(function (translated) {
+        openGraphInEntry(entry, translated.graph);
+        if (addTourToEntry(entry, text, fileName)) {
+            setOpenFileStatus(entry, "translated", "translated: the graph file is " + translated.path + "; " + fileName + " added", false);
+        }
+    }).catch(function () {
+        setOpenFileStatus(entry, "no instance", refusal, true);
+    });
+}
+
 // A file chosen that the graph reader refused with `error`, `text` being its content:
 //   not a graph file, a .tsp: translated here when the page is served, otherwise how to translate it
 //   not a graph file, anything else: "not supported format"
 //   a graph file that does not fit the format: what is wrong with it
+//   a .tour: opened with its instance, by openTourOfInstance
 function openRefusedFile(fileName, error, text) {
+    if (error.isNotAGraphFile === true && /\.tour$/i.test(fileName)) {
+        openTourOfInstance(text, fileName);
+        return;
+    }
     if (error.isNotAGraphFile === true && /\.tsp$/i.test(fileName)) {
         if (pageIsServed()) {
             translateIntoEntry(text, fileName);

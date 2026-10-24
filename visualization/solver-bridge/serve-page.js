@@ -111,7 +111,7 @@ const server = http.createServer((request, response) => {
         return serveGet(response, pathname);
     }
     request.resume();
-    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST to /translate or /copy-tour");
+    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST to /translate, /translate-instance or /copy-tour");
 });
 
 if (!fileSystem.existsSync(translation.graphWriter)) {

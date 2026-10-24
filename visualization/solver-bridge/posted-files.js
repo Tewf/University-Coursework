@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// What the page posts to its server: a .tsp to translate into graphs/, a tour from the local disk to copy into tours/.
+// What the page posts to its server: a .tsp to translate into graphs/, a provided instance to translate by its name,
+// a tour from the local disk to copy into tours/.
 // Every file written is the session's, and marked, momentary; a file of that name put there by hand is left alone.
 
 const fileSystem = require("fs");
@@ -42,22 +43,35 @@ function prepareSessionFile(session, name) {
     return file;
 }
 
+// Translates the .tsp `body`, named `name`, into graphs/: the .tsp and its graph written there, both the session's.
+// Returns {status, reply}: 200 and {path, graph}, or 409 when a file put there by hand holds one of the names.
+function translateInto(session, name, body) {
+    const instanceName = "graphs/" + name;
+    const graphName = instanceName.replace(/\.tsp$/, ".json");
+    const taken = takenAnswer(session, [instanceName, graphName]);
+    if (taken !== null) {
+        return taken;
+    }
+    const instanceFile = prepareSessionFile(session, instanceName);
+    fileSystem.writeFileSync(instanceFile, body);
+    const graphFile = prepareSessionFile(session, graphName);
+    translation.translateInstance(instanceFile, graphFile);
+    return { status: 200, reply: { path: "visualization/" + graphName, graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8")) } };
+}
+
 // The posts, by path: the names each accepts, and what it does with a body accepted; each returns {status, reply}.
 const posts = {
     "/translate": {
         acceptedName: /^[A-Za-z0-9._-]+\.tsp$/,
-        handle: (session, name, body) => {
-            const instanceName = "graphs/" + name;
-            const graphName = instanceName.replace(/\.tsp$/, ".json");
-            const taken = takenAnswer(session, [instanceName, graphName]);
-            if (taken !== null) {
-                return taken;
-            }
-            const instanceFile = prepareSessionFile(session, instanceName);
-            fileSystem.writeFileSync(instanceFile, body);
-            const graphFile = prepareSessionFile(session, graphName);
-            translation.translateInstance(instanceFile, graphFile);
-            return { status: 200, reply: { path: "visualization/" + graphName, graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8")) } };
+        handle: (session, name, body) => translateInto(session, name, body)
+    },
+    // A tour chosen as an instance names one: the provided instance of that exact name, read, never written, then translated.
+    "/translate-instance": {
+        acceptedName: /^[A-Za-z0-9._-]+$/,
+        handle: (session, name) => {
+            const instance = fileListing.instanceNamed(name);
+            return instance === null ? { status: 404, reply: { error: "no instance of that name" } }
+                : translateInto(session, name + ".tsp", fileSystem.readFileSync(instance));
         }
     },
     "/copy-tour": {

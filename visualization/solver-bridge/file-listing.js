@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// The files the page may suggest, read-only, by their path in the project: graphs by creation, tours by last access.
+// The files the server may hand the page, read-only: the suggestions, by their path in the project (graphs by
+// creation, tours by last access), and the provided instance of an exact name.
 
 const fileSystem = require("fs");
 const path = require("path");
@@ -68,9 +69,21 @@ function listedFile(projectPath) {
     }
 }
 
+// The provided instance named `name` exactly, "dantzig42" for solution/TSP-instances/lower_diag/dantzig42.tsp, at any
+// depth under solution/TSP-instances/; null when none is, or when `name` is not a plain name.
+function instanceNamed(name) {
+    if (!/^[A-Za-z0-9._-]+$/.test(name)) {
+        return null;
+    }
+    const instances = path.join(projectRoot, "solution", "TSP-instances");
+    const found = fileSystem.readdirSync(instances, { recursive: true })
+        .find((relative) => path.basename(relative) === name + ".tsp" && !relative.split(path.sep).some((part) => part.startsWith(".")));
+    return found === undefined ? null : path.join(instances, found);
+}
+
 // Remembers that the tour `projectPath` was opened now, so it comes first among the suggestions.
 function recordAccess(projectPath) {
     lastAccess.set(projectPath, Date.now());
 }
 
-module.exports = { listGraphs: listGraphs, listTours: listTours, listedFile: listedFile, recordAccess: recordAccess };
+module.exports = { listGraphs: listGraphs, listTours: listTours, listedFile: listedFile, recordAccess: recordAccess, instanceNamed: instanceNamed };

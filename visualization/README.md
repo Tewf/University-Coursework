@@ -46,14 +46,15 @@ One look means one thing everywhere: + adds, x removes, each at least 24 px squa
 
 The colours are the university's: navy for text, orange as the accent, cyan as the second, read from its own colour logo and site, and defined once in `viewer-settings.js` with each contrast ratio. Navy text is 13.31:1 on white; orange (3.80:1) and cyan (3.67:1) carry only marks, lines, borders and button fills, never small text.
 
-## What it refuses
+## What the instances + does with a file that is not a graph file
 
-A picked file that is not a graph file gets an entry in the open files instead of a panel, "not supported format" unless it is a `.tsp`:
+It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not supported format".
 
-| Page opened | A picked `.tsp` |
-|---|---|
-| from its server | "translating ... through TSPgraph", then "translated: the graph file is visualization/graphs/<name>.json", and its panel opens |
-| from the file | how to translate it, or to open the page from its server instead |
+| File | Page served | Page opened from the file |
+|---|---|---|
+| a `.tsp` | "translating ... through TSPgraph", then "translated: the graph file is visualization/graphs/<name>.json", and its panel opens | how to translate it, or to open the page from its server instead |
+| a `.tour` | added to the open panel of its instance (its NAME, else its file's name); with none open, the provided instance of that exact name, under `solution/TSP-instances/`, is translated, its panel opened, the tour in it | added to the open panel of its instance |
+| a `.tour` whose instance is nowhere | "a tour of <name>: no instance of that name; open its graph or .tsp first" | the same |
 
 ## How to test
 
