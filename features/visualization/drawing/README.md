@@ -8,6 +8,8 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | `instance-drawing.js` | the 3D drawing, the same for every graph, made with 3d-force-graph: the cities, the connections, every tour in its colour; its first view |
 | `force-layout.js` | the springs from the weights that keep the distances while a city is dragged, run by the 3D build's engine: the drag, the release, the reset |
 | `drawing-labels.js` | the labels over the scene, facing the viewer: each city's number, each connection's weight, each tour's start ring |
+| `blender-navigation.js` | the camera moved as in Blender's viewport: the mouse orbits, pans and zooms, the numpad's views, framing, a city selected |
+| `axis-gizmo.js` | Blender's axis gizmo in a corner, turning with the camera; a click on an end looks from that side |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the scene and its labels, the matrix |
 
@@ -34,7 +36,23 @@ The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` a
 
 The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' inner products, not the distances themselves. numpy's full eigendecomposition gives the same four figures; the springs then refine the layout once a city is dragged.
 
-**Moving the drawing**, as in Obsidian's graph view: press a city and drag it, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the layout glides back to its placement. Drag the background to turn the view, with the right button to pan, the wheel to zoom; "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
+**Moving a city**, as in Obsidian's graph view: press a city and drag it, in the plane facing you, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the layout glides back to its placement. "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
+
+**Moving the view**, as in Blender's viewport, said again by the "?" in the drawing's corner:
+
+| To | Mouse | Touchpad, Blender's "emulate 3 button mouse" | Keys, the drawing focused |
+|---|---|---|---|
+| turn the view | middle drag; left drag on the background | Alt + left drag | |
+| pan | Shift + middle drag; right drag | Shift + Alt + left drag | |
+| zoom | the wheel; Ctrl + middle drag | a two-finger scroll or pinch | |
+| look from the front, the right, the top | a click on the gizmo's -Y, X or Z end | | numpad 1, 3, 7; with Ctrl, the opposite side |
+| switch perspective and orthographic | | | numpad 5 |
+| frame every city, the selected one | | | Home, numpad . |
+
+- A click selects a city, drawn orange, as Blender marks a selection; a click on the background selects none.
+- Blender's views keep its Z up: the scene's y is Blender's Z, and its -z Blender's Y, so the front view shows the plane's two axes, as the 2D drawing did.
+- The digits above the letters stand for the numpad, as Blender's "emulate numpad". A browser may keep Ctrl and a digit for its tabs; the gizmo's ends give the opposite sides too.
+- Orthographic is approached by a field of view of 1 degree from far away, at the same size: the 3D build has only a perspective camera.
 
 ## The springs
 

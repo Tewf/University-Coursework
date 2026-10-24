@@ -76,10 +76,27 @@
     <div class="panel-view">
       <div class="drawing-area">
         <button type="button" class="reset-layout" title="put every city back where it was placed, and the view as it began">reset layout</button>
-        <!-- The instance in 3D: the scene, drawn by drawing/instance-drawing.js, and its labels over it. -->
-        <div class="drawing" role="img" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; drag the background to turn the view, the wheel to zoom">
+        <!-- The instance in 3D: the scene, drawn by drawing/instance-drawing.js, its labels and axis gizmo over it,
+             and the help of its navigation, as in Blender (drawing/blender-navigation.js). Focused, it takes the keys. -->
+        <div class="drawing" tabindex="0" role="application" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; the view moves as in Blender, see the help">
           <div class="drawing-scene"></div>
           <div class="drawing-labels" aria-hidden="true"></div>
+          <div class="drawing-gizmo"></div>
+          <details class="navigation-help">
+            <summary title="how to move the view, as in Blender" aria-label="how to move the view, as in Blender">?</summary>
+            <dl>
+              <dt>Turn the view</dt><dd>middle drag, or left drag on the background; touchpad: Alt + left drag</dd>
+              <dt>Pan</dt><dd>Shift + middle drag; touchpad: Shift + Alt + left drag</dd>
+              <dt>Zoom</dt><dd>the wheel, or Ctrl + middle drag</dd>
+              <dt>Move a city</dt><dd>left drag on it, in the plane facing you: the others follow, keeping their distances</dd>
+              <dt>Select a city</dt><dd>click it; click the background to select none</dd>
+              <dt>Front, right, top</dt><dd>numpad 1, 3, 7, or 1, 3, 7 above the letters; with Ctrl, the opposite side; or click an end of the axes</dd>
+              <dt>Perspective, orthographic</dt><dd>numpad 5</dd>
+              <dt>Frame every city</dt><dd>Home</dd>
+              <dt>Frame the selected city</dt><dd>numpad . (period)</dd>
+            </dl>
+            <p>The keys work while the drawing has the focus: click it, or Tab to it. "reset layout" puts every city back and the view as it began.</p>
+          </details>
         </div>
         <p class="drawing-note"></p>
       </div>
@@ -140,6 +157,8 @@
 <script src="drawing/city-placement.js"></script>
 <script src="drawing/force-layout.js"></script>
 <script src="drawing/drawing-labels.js"></script>
+<script src="drawing/blender-navigation.js"></script>
+<script src="drawing/axis-gizmo.js"></script>
 <script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>

@@ -39,7 +39,7 @@ Each part says how it works in its own folder's README:
 | Part | Where it is told |
 |---|---|
 | the panel, its tours, the paste box, the open files and their order | `panel/README.md` |
-| the drawing in 3D, the matrix, moving cities, turning the view | `drawing/README.md` |
+| the drawing in 3D, the matrix, moving cities, moving the view as in Blender | `drawing/README.md` |
 | the + buttons and their suggestions | `choosing/README.md` |
 
 One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
@@ -119,6 +119,8 @@ visualization/
 │   ├── instance-drawing.js    the 3D drawing, the same for every graph: cities, connections, tours
 │   ├── force-layout.js        the springs from the weights: a city dragged, the others following
 │   ├── drawing-labels.js      the labels over the scene: numbers, weights, start rings
+│   ├── blender-navigation.js  the view moved as in Blender: orbit, pan, zoom, numpad views, framing
+│   ├── axis-gizmo.js          Blender's axis gizmo in a corner, turning with the camera
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the scene and its labels, the matrix
 ├── third-party/               other people's code, as published on npm
