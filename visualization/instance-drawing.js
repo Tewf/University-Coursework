@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Draws an instance's cities into an SVG element, and every tour given over them, each in its colour.
-// Needs viewer-settings.js loaded first.
+// Draws an instance into an SVG element: the whole graph with its weights when it is small, every tour in its colour, the cities.
+// Needs viewer-settings.js and graph-weights.js loaded first.
 
 // A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
 function degreesFromDegreesAndMinutes(degreesAndMinutes) {
@@ -50,8 +50,39 @@ function makeSvgElement(svgElement, tagName, attributes) {
     return element;
 }
 
-// Draws `graph` into `svgElement`, replacing what was there: each tour of `tours`, {order, colour},
-// as a closed path a little transparent, a ring in its colour around its start city, then the cities on top.
+// True when `graph` is drawn whole: every edge with its weight, every city with its number.
+// Beyond viewerSettings.wholeGraphMaxVertexCount cities the weights go to the matrix instead.
+function showsWholeGraph(graph) {
+    return graph.coordinates !== null && graph.vertexCount <= viewerSettings.wholeGraphMaxVertexCount;
+}
+
+// A new SVG <text> of class `className` holding `content`, at (x, y), `size` high.
+function makeSvgText(svgElement, className, x, y, size, content) {
+    var text = makeSvgElement(svgElement, "text", { "class": className, x: x, y: y, "font-size": size });
+    text.textContent = String(content);
+    return text;
+}
+
+// Draws every edge of `graph` faint, returning its weights, each at its edge's middle, to draw later on top.
+function drawWholeGraph(svgElement, graph, positions) {
+    var labels = makeSvgElement(svgElement, "g", {});
+    for (var first = 1; first < graph.vertexCount; first++) {
+        for (var second = 0; second < first; second++) {
+            var a = positions[first];
+            var b = positions[second];
+            svgElement.appendChild(makeSvgElement(svgElement, "line", {
+                "class": "graph-edge", x1: a.x, y1: a.y, x2: b.x, y2: b.y
+            }));
+            labels.appendChild(makeSvgText(svgElement, "weight-label", (a.x + b.x) / 2, (a.y + b.y) / 2,
+                viewerSettings.weightLabelSize, weightBetween(graph, first, second)));
+        }
+    }
+    return labels;
+}
+
+// Draws `graph` into `svgElement`, replacing what was there, bottom to top: the whole graph's edges
+// when it is small; each tour of `tours`, {order, colour}, as a closed path a little transparent with a
+// ring around its start city; the weights, readable over the tours; the cities, and their numbers when small.
 //   returns false and leaves the drawing empty when the graph has no coordinates
 function drawInstance(svgElement, graph, tours) {
     svgElement.replaceChildren();
@@ -60,6 +91,7 @@ function drawInstance(svgElement, graph, tours) {
     if (positions === null) {
         return false;
     }
+    var weightLabels = showsWholeGraph(graph) ? drawWholeGraph(svgElement, graph, positions) : null;
     tours.forEach(function (tour) {
         var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
         var start = positions[tour.order[0]];
@@ -72,6 +104,9 @@ function drawInstance(svgElement, graph, tours) {
             stroke: tour.colour, "stroke-width": viewerSettings.tourEdgeWidth
         }));
     });
+    if (weightLabels !== null) {
+        svgElement.appendChild(weightLabels);
+    }
     positions.forEach(function (position, city) {
         var circle = makeSvgElement(svgElement, "circle", {
             "class": "city", cx: position.x, cy: position.y, r: viewerSettings.cityRadius
@@ -81,6 +116,11 @@ function drawInstance(svgElement, graph, tours) {
         title.textContent = "city " + (city + 1);
         circle.appendChild(title);
         svgElement.appendChild(circle);
+        if (showsWholeGraph(graph)) {
+            var offset = viewerSettings.vertexNumberOffset;
+            svgElement.appendChild(makeSvgText(svgElement, "vertex-number", position.x + offset, position.y - offset,
+                viewerSettings.vertexNumberSize, city + 1));
+        }
     });
     return true;
 }

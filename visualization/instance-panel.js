@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
-// Needs every reader, instance-drawing.js, tour-legend.js and file-picking.js loaded first.
+// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and file-picking.js loaded first.
 
 // What a graph's coordinates are, in words: geographic, on a plane, or none.
 function describeCoordinates(graph) {
@@ -88,6 +88,13 @@ function createInstancePanel(graph) {
     panel.element.querySelector(".panel-title").textContent = graph.name;
     showFact(panel, "city-count", String(graph.vertexCount));
     showFact(panel, "coordinates-kind", describeCoordinates(graph));
+    // The weights: on the drawing when the graph is drawn whole, in the matrix otherwise.
+    var matrixArea = panel.element.querySelector(".matrix-area");
+    matrixArea.classList.toggle("not-needed", showsWholeGraph(graph));
+    if (!showsWholeGraph(graph)) {
+        drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
+            matrixArea.querySelector(".matrix-readout"), graph);
+    }
     wireTourInputs(panel);
     refreshPanel(panel);
     return panel;
