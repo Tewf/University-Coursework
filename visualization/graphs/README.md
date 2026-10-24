@@ -11,7 +11,7 @@ The graph files the page reads, generated here from the instances, and the scrip
 The one command that fills this folder, from the project root, after `bash build-TSPsolver.sh`:
 
 ```bash
-node visualization/check-against-solver.js
+node visualization/solver-bridge/check-against-solver.js
 ```
 
 It writes the graph of every instance under `solution/TSP-instances/` here, as `<name>.json`.
