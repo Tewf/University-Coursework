@@ -35,18 +35,19 @@ remaining headings. One file has one role, and no file passes about eighty state
 
 ```
 main.tex  references.bib  Makefile
-preamble.tex                  the packages, the page, the palette, the emphasis devices, the entry skeleton
+preamble.tex                  the packages, the page, the palette, the emphasis devices, the entry skeleton, the list of decisions
 sections/01-design/           what is handed in (production) and the repository behind it (development)
            figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
            figure-header-first.tex    the three steps from the goal down to the lines
          02-chronology/
-           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row
-           timeline-styles.tex  the TikZ styles of the figure and of the row lead-ins
+           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row and per look-back
+           timeline-styles.tex  the TikZ styles of the figure, and each row's title, written once
            timeline.tex       the figure: three rows, one bubble per subsection
            row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
            row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
            row3-final.tex     18 October to 23 November: the mid-term feedback, then what remains
-           closing.tex        challenges, reflections, tools, the assessment criteria
+           looking-back.tex   after row 2: challenges, reflections, tools and libraries
+           assessment.tex     last: the project against the assessment criteria
          03-features/         the implemented features                      [empty until the final submission]
          04-evaluation/       the performance evaluation                    [empty until the final submission]
          05-ai-use/           the declaration of AI use, per component, on the DALIA scale
@@ -59,8 +60,9 @@ sections/01-design/           what is handed in (production) and the repository 
            this-report.tex    how the report itself is written, and its level
 ```
 
-A row of the figure is a file of the chronology, so a reader of the figure
-knows which file to open.
+A row of the figure is a file and a subsection of the chronology, each bubble
+an entry under it, so a reader of the figure knows which file to open. The
+look-back sits between rows 2 and 3, and the assessment closes the section.
 
 ## Conventions inside the sections
 
@@ -69,6 +71,9 @@ Every entry of the chronology has the four parts the section's opening lists:
 `\wheretoseeit`. Anything enumerated or explained in parts is a list, numbered
 when the order matters, or a tree when it is a layout; never a sentence of
 commas. No block of prose runs past three lines.
+
+A `decision` box also enters the list of decisions that section 1 prints, as
+a table of contents does: write a decision's title once, in its box.
 
 Emphasis is bold, never italic. One callout is used, and a colour has one
 meaning:
