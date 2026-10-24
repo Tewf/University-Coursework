@@ -18,7 +18,7 @@ function isNumberRow(value, length) {
 //   coordinates: n pairs [x, y], or null for an instance given by its weights alone
 //   geographic: true when the pairs are GEO, x the latitude and y the longitude, both DDD.MM
 //   weights: the lower triangle as written, row i holding weight(i, j) for every j < i
-//   translatedFrom: the file graphs/translate-to-graphs.js translated, or null
+//   translatedFrom: the file solver-bridge/translate-to-graphs.js translated, or null
 //   not JSON, or no vertexCount and weights: an Error marked isNotAGraphFile
 //   a graph file that does not fit the format: an Error naming the first thing wrong
 function readGraphFile(text) {

@@ -28,13 +28,8 @@
     <form class="panel-side">
       <h2 class="panel-heading">
         <span class="panel-title"></span>
-        <!-- Shown for a graph translated by graphs/translate-to-graphs.js: a page with an arrow. -->
-        <span class="translated-mark" tabindex="0" role="img" hidden>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-            <path d="M3 1.5h6.5l3.5 3.5v9.5h-10z M9.5 1.5v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M5.5 10h5 M8.5 8l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
+        <!-- Shown for a graph translated by solver-bridge/translate-to-graphs.js; the icon is put in from its template. -->
+        <span class="translated-mark" tabindex="0" role="img" hidden></span>
       </h2>
       <dl class="facts">
         <dt>Cities</dt><dd data-fact="city-count"></dd>
@@ -72,12 +67,22 @@
   </section>
 </template>
 
-<!-- In place of a panel, for a picked file that is not a graph file the page can read. -->
-<template id="refused-file-template">
-  <section class="refused-file">
-    <h2 class="refused-file-name"></h2>
-    <p class="refused-file-message" role="status"></p>
+<!-- In place of a panel, for a picked file the page cannot read as it is; a .tsp may be translated here. -->
+<template id="file-notice-template">
+  <section class="file-notice">
+    <h2 class="file-notice-name"></h2>
+    <p class="file-notice-line"><span class="file-notice-icon"></span><span class="file-notice-message" role="status"></span></p>
+    <p class="file-notice-hint"></p>
   </section>
+</template>
+
+<!-- The translation icon, drawn once: a page with an arrow. Copied beside a translated graph's name,
+     and into the notice of a .tsp being translated. -->
+<template id="translation-icon-template">
+  <svg class="translation-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M3 1.5h6.5l3.5 3.5v9.5h-10z M9.5 1.5v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M5.5 10h5 M8.5 8l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
 </template>
 
 <!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
@@ -90,17 +95,19 @@
   </li>
 </template>
 
-<!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(). -->
+<!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served. -->
 <script src="viewer-settings.js"></script>
 <script src="reading/graph-file-reader.js"></script>
 <script src="reading/graph-weights.js"></script>
 <script src="reading/tour-reader.js"></script>
 <script src="reading/pasted-tour-reader.js"></script>
 <script src="reading/file-picking.js"></script>
+<script src="reading/translation-request.js"></script>
 <script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
 <script src="panel/instance-panel.js"></script>
+<script src="file-notices.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>

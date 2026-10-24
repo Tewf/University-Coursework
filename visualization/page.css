@@ -40,16 +40,52 @@ h2 {
     font-size: 1.15rem;
 }
 
-/* A file refused in place of a panel: its name, then what to do about it, in plain text.
+/* A notice in place of a panel: the file's name, then what is happening or what to do, in plain text.
    A snap point too, or the snapping would scroll past it to the next panel. */
-.refused-file {
+.file-notice {
     scroll-snap-align: start;
     padding: 12px 16px;
     border-bottom: 1px solid var(--colour-frame);
 }
 
-.refused-file p {
+.file-notice p {
     margin: 4px 0 0;
+}
+
+.file-notice-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-notice-icon:empty,
+.file-notice-hint:empty {
+    display: none;
+}
+
+.file-notice-icon {
+    display: inline-flex;
+}
+
+/* While the server translates, the icon breathes; still for those who ask for less motion. */
+.is-translating .file-notice-icon {
+    animation: translating 1s ease-in-out infinite alternate;
+}
+
+@keyframes translating {
+    to {
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-translating .file-notice-icon {
+        animation: none;
+    }
+}
+
+.is-refused .file-notice-message {
+    color: var(--colour-problem);
 }
 
 .page-bar label {

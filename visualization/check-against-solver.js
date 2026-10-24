@@ -5,23 +5,15 @@
 const childProcess = require("child_process");
 const fileSystem = require("fs");
 const path = require("path");
-const virtualMachine = require("vm");
-const translation = require("./graphs/translate-to-graphs.js");
+const translation = require("./solver-bridge/translate-to-graphs.js");
+const pageScripts = require("./page-scripts.js");
 
-const projectRoot = path.resolve(__dirname, "..");
+const projectRoot = path.resolve(pageScripts.visualizationFolder, "..");
 const solver = path.join(projectRoot, "build", "TSPsolver");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
-const pageScripts = ["viewer-settings.js", "reading/graph-file-reader.js", "reading/graph-weights.js",
+// The page's reading, measuring and placing code: what the check runs, exactly as the page does.
+const checkedScripts = ["viewer-settings.js", "reading/graph-file-reader.js", "reading/graph-weights.js",
     "reading/tour-reader.js", "reading/pasted-tour-reader.js", "drawing/instance-drawing.js"];
-
-// The page's reading, measuring and placing code, loaded as the browser loads it: plain scripts sharing one global scope.
-function loadPageScripts() {
-    const page = virtualMachine.createContext({});
-    for (const file of pageScripts) {
-        virtualMachine.runInContext(fileSystem.readFileSync(path.join(__dirname, file), "utf8"), page, { filename: file });
-    }
-    return page;
-}
 
 // Every .tsp under `folder`, at any depth and sorted, so an instance added later is checked too.
 function findInstances(folder) {
@@ -78,7 +70,7 @@ for (const program of [translation.graphWriter, solver]) {
         process.exit(2);
     }
 }
-const page = loadPageScripts();
+const page = pageScripts.loadPageScripts(checkedScripts);
 let matches = 0;
 let differences = 0;
 let firstChecked = null;

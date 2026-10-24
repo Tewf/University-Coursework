@@ -1,16 +1,17 @@
 # visualization/: the TSP tour viewer
 
 A page that draws the tours the solver wrote over the instances it solved, one panel per instance.
-It opens from the file, offline, in Chrome or Firefox: no server, no install, no network.
+It opens from the file, offline, in Chrome or Firefox; or from its own small server on this machine, which also translates a picked `.tsp` by itself.
 
 **Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
 
 ## How to open
 
 1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
-2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/graphs/translate-to-graphs.js`.
-3. Double-click `visualization/index.html`, or run `firefox visualization/index.html`; in the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
-4. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
+2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js`.
+3. Double-click `visualization/index.html`; or run `node visualization/solver-bridge/serve-page.js` and open the address it prints, so that a picked `.tsp` is translated by itself.
+4. In the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
+5. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
 
 ## What it reads
 
@@ -21,7 +22,7 @@ The page never reads a `.tsp`, and computes no distance of its own: every length
 | graph file, `.json` | `build/TSPgraph` | the name, n, the coordinates or `null`, whether they are geographic, the lower triangle of the weights; the contract is `solution/include/InstanceReaderWriter/GraphWriter.h` |
 | `.tour` | `build/TSPsolver` | `TOUR_SECTION`: city numbers from 1, ended by `-1` or `EOF` |
 
-A graph translated by `graphs/translate-to-graphs.js` carries `"translatedFrom"`: its panel shows a small page-and-arrow mark beside the name, whose tooltip says "translated from <file> by TSPgraph".
+A graph translated by `solver-bridge/translate-to-graphs.js` carries `"translatedFrom"`: its panel shows a small page-and-arrow mark beside the name, whose tooltip says "translated from <file> by TSPgraph".
 
 ## What it shows
 
@@ -69,7 +70,13 @@ Every tour given is kept and drawn, files and pastes alike, until its remove but
 
 ## What it refuses
 
-A picked file that is not a graph file gets a plain notice in place of a panel: for a `.tsp`, how to translate it; for anything else, "not supported format".
+A picked file that is not a graph file gets a plain notice in place of a panel, "not supported format" unless it is a `.tsp`:
+
+| Page opened | A picked `.tsp` |
+|---|---|
+| from its server | "translating ... through TSPgraph", then "translated: the graph file is visualization/graphs/<name>.json", and its panel opens |
+| from the file | how to translate it, or to open the page from its server instead |
+
 A tour that does not belong to its panel's instance is named in red and not added; the other files picked with it still are. It is refused for:
 
 - a `DIMENSION` other than the instance's;
@@ -83,9 +90,10 @@ A tour that does not belong to its panel's instance is named in red and not adde
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Open `index.html`, pick graphs from `visualization/graphs/`, then in each panel its tour from `out/tours/`; or paste one.
+3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port and tries what it must serve, translate and refuse.
+4. Open `index.html`, pick graphs from `visualization/graphs/`, then in each panel its tour from `out/tours/`; or paste one.
 
-`out/` and the graphs are ignored by git. Both scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
+`out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
 ## Not yet
 
@@ -101,15 +109,19 @@ visualization/
 ├── index.html                 the page's structure: the bar, the panels' place, the templates
 ├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
 ├── viewer.js                  the page's wiring: the colours, the graph input, a panel or a notice per file
+├── file-notices.js            a notice in place of a panel, and a .tsp translated by the server
+├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
+├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
+├── check-page-server.js       the test: what the server serves, translates and refuses
 ├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
-├── check-against-solver.js    the test: the page's lengths against the solver's, with Node, graphs into graphs/
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
 │   ├── graph-file-reader.js   a graph file turned into a checked graph
 │   ├── graph-weights.js       the weight between two cities, and a tour's length
 │   ├── tour-reader.js         a .tour file turned into positions, with its checks
 │   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
-│   └── file-picking.js        the files picked in an input, read one by one
+│   ├── file-picking.js        the files picked in an input, read one by one
+│   └── translation-request.js asks the page's server to translate a .tsp, when served
 ├── panel/                     one instance's panel
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
@@ -120,18 +132,21 @@ visualization/
 │   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-└── graphs/                    where the graph files live, generated and ignored by git
-    ├── README.md              the folder's role, and the command that fills it
-    ├── .gitignore             tracks only these three files
-    └── translate-to-graphs.js a dropped .tsp into a graph file, through TSPgraph
+├── graphs/                    the graph files: data only, generated and ignored by git
+│   ├── README.md              the folder's role, and the command that fills it
+│   └── .gitignore             tracks only these two files
+└── solver-bridge/             the Node programs that run TSPgraph for the page
+    ├── README.md              the folder's role, one row per file
+    ├── translate-to-graphs.js a .tsp into a graph file, through TSPgraph: the one translation
+    └── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
 ```
 
-The check sits at the top because it loads files from `reading/`, `drawing/`, `graphs/` and the settings: this folder is their common ancestor.
+Each Node file sits where its imports reach only down, or up to a folder that holds them: the checks and `page-scripts.js` at the top, since they use `reading/`, `drawing/` and `solver-bridge/`; `serve-page.js` needs only its neighbour and `../page-scripts.js`. No file imports from a sibling folder.
 
 ## Rules for this folder
 
-- Plain `<script src>` only. From a file, Chrome refuses modules and `fetch()`.
-- No external address, and no `.cpp`: nothing here may join the solver's build.
+- Plain `<script src>` only: from a file, Chrome refuses modules and `fetch()`. The one `fetch()` runs only when the page is served, to its own server's `/translate`.
+- No address outside this machine: the only ones written here are the server's own, 127.0.0.1 and localhost. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
