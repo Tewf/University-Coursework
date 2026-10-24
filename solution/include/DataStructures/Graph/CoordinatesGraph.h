@@ -1,6 +1,6 @@
 // CompleteGraph whose vertices are cities with coordinates and whose weights are
 // computed when asked: the storage for NODE_COORD_SECTION instances, O(n) space.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-24. DALIA D2, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #pragma once
 
@@ -32,9 +32,6 @@ public:
 
     // The city of vertex u; invalid_argument if u is not a vertex.
     City city(int u) const;
-
-    // The function the weights are computed with, as the constructor got it.
-    DistanceFunction distanceFunction() const;
 
     std::unique_ptr<Graph> copy() const override;
 
