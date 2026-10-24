@@ -1,5 +1,5 @@
 // Implements include/SolvingMethods/Heuristics/Trivial.h.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05. DALIA D3, see the report.
 
 #include "SolvingMethods/Heuristics/Trivial.h"
 

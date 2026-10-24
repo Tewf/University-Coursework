@@ -1,5 +1,5 @@
 // Graph and its storages on the four-city example: edges, copies, views, refusals.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 

@@ -1,6 +1,6 @@
 // The three distance functions against the TSPLIB 95 specification: hand cases
 // from the formulas, and GEO against the published optimum of burma14.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-17. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-17. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
