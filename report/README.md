@@ -1,6 +1,6 @@
 # Project report, LaTeX source
 
-The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. At the mid-term state the structure, the chronology and the AI declaration are written; the features and the evaluation are in place and empty until the final submission.
+The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. The mid-term checkpoint is handed in, and the report is now written for the final submission: the structure, the chronology and the AI declaration are written; the features and the evaluation are in place and empty until the methods can be measured.
 
 ## Dated entries that read without the repository
 
@@ -45,7 +45,7 @@ sections/01-design/           what is handed in (production) and the repository 
            timeline.tex       the figure: three rows, one bubble per subsection
            row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
            row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
-           row3-planned.tex   18 October to 23 November: what remains, planned
+           row3-final.tex     18 October to 23 November: the mid-term feedback, then what remains
            closing.tex        challenges, reflections, tools, the assessment criteria
          03-features/         the implemented features                      [empty until the final submission]
          04-evaluation/       the performance evaluation                    [empty until the final submission]
@@ -86,7 +86,7 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 | Component | Level | |
 |---|---|---|
 | `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader, corrects the code, and wrote whole only the trivial method, the tests and the build script; every file it touched says which tool, on which dates |
-| `report/` (this report) | **D2** AI-augmented | the outline and the words (header comments, commit messages) are ours; the AI assembled them into LaTeX and we corrected the result. The whole project was run through the scale's questionnaire, which returned D2 |
+| `report/` (this report) | **D3** guided creation | the template, the content, the prompts and some paragraphs are ours; the AI writes most of the text from that material, and we read every section back and change what does not match. The scale's questionnaire returned D2, but it treats a text as either the human's or the AI's; section 5.5 says why D3 |
 
 ## Where the numbers come from
 
