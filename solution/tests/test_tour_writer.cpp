@@ -1,5 +1,5 @@
 // The TOUR file: the subject's example byte for byte, folders made, bad paths refused.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
