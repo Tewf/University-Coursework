@@ -104,6 +104,8 @@ function checks(port, serverProcessNumber) {
             (a) => a.status === 404],
         ["POST /translate-instance?name=dantzig42: the provided instance found by name and translated", ["POST", "/translate-instance?name=dantzig42", {}, ""],
             (a) => a.status === 200 && JSON.parse(a.body).path === page + "/graphs/dantzig42.json" && JSON.parse(a.body).graph.translatedFrom === "dantzig42.tsp"],
+        ["POST /translate-instance?name=dantzig42-trivial: a tour's name with its method finds its instance", ["POST", "/translate-instance?name=dantzig42-trivial", {}, ""],
+            (a) => a.status === 200 && JSON.parse(a.body).path === page + "/graphs/dantzig42.json" && JSON.parse(a.body).graph.translatedFrom === "dantzig42.tsp"],
         ["POST /translate-instance of a name no instance has: 404, said", ["POST", "/translate-instance?name=no-such-instance", {}, ""],
             (a) => a.status === 404 && JSON.parse(a.body).error === "no instance of that name"],
         ["POST /translate-instance named ../burma14: not supported format", ["POST", "/translate-instance?name=..%2Fburma14", {}, ""], (a) => a.status === 400],

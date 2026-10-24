@@ -39,12 +39,15 @@ function translateIntoEntry(text, fileName) {
     });
 }
 
-// The instances a tour may belong to, in order: the name in its NAME, then its file's, each without the extension.
+// The instances a tour may belong to, in order: the name in its NAME, then its file's, each without the extension,
+// as it is and then without its method, "berlin52-trivial" then "berlin52" (reading/tour-instance-names.js).
 function tourInstanceNames(text, fileName) {
     var named = readSpecification(text, function (keyword) { return keyword === "TOUR_SECTION"; }).entries.NAME;
-    return [named, fileName].filter(Boolean).map(instanceKey).filter(function (name, index, names) {
-        return names.indexOf(name) === index;
+    var candidates = [];
+    [named, fileName].filter(Boolean).map(instanceKey).forEach(function (name) {
+        candidates = candidates.concat(instanceNameCandidates(name));
     });
+    return candidates.filter(function (name, index) { return candidates.indexOf(name) === index; });
 }
 
 // Adds the tour `text` to the open panel of `entry`, brings it into view, and says so; true when it was added.
