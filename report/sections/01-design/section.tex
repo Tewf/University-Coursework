@@ -6,6 +6,8 @@
 \label{sec:design}
 
 This section gives the structure of the code and the reasons of its layout.
+\texttt{solution/} is the part the subject asks for; \texttt{features/} holds
+the extras, handed in beside it (\S\ref{sec:beyond}).
 The reasons of the design's choices are told in the chronology, each in a
 green box at the step where it was made. They are gathered here:
 
@@ -18,7 +20,7 @@ the files.
 \label{sec:production}
 
 The final archive holds what \texttt{bash build-TSPsolver.sh} needs, the
-READMEs that document it, and this report. It leaves out:
+READMEs that document it, this report, and the extras of \texttt{features/}. It leaves out:
 \begin{itemize}
   \item the presets: the build does not read them;
   \item the provided instances and files: the teacher has them, and the
@@ -36,6 +38,7 @@ tested, before it is written.
 \begin{lstlisting}[escapeinside={(*}{*)}]
 build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
 report/main.pdf        this report
+features/              the extras beyond the subject: the visualization page; README.md in each folder
 solution/              README.md: the map of the folders below
   CMakeLists.txt       names the project, declares the options, includes cmake/
   cmake/               one file per concern: the targets, the compiler options, Google Test
