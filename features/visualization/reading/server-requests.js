@@ -59,3 +59,9 @@ function requestListedFile(path) {
         return response.text();
     });
 }
+
+// The solver's methods for `cityCount` cities, as its own TSPmethods describes them, and the folder the server
+// offers for a tour of `instance`, the graph's .tsp or name: {cityCount, methods, outputFolder}; rejects with the reason.
+function requestMethods(cityCount, instance) {
+    return serverAnswer(fetch("/methods?cities=" + cityCount + "&instance=" + encodeURIComponent(instance)));
+}
