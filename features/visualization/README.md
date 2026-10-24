@@ -7,11 +7,11 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 ## How to open
 
-1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`.
-2. Run `node visualization/solver-bridge/serve-page.js` and open the address it prints.
+1. From the project root: `bash build-TSPsolver.sh`, then `node features/visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`.
+2. Run `node features/visualization/solver-bridge/serve-page.js` and open the address it prints.
 3. In the bar, press +: it suggests the graph files by their path, filtered as you type; its last entry, "browse local files", picks `.tsp` or graph files from anywhere, several at once. A `.tsp` is translated by itself, its graph file lasting as long as the server. A panel's x takes it off the page.
 4. A panel's + suggests the tours by their path the same way, then the local files; `choosing/README.md` gives the order.
-5. Without the server, double-click `index.html`: each + opens the local files at once. Translate a `.tsp` first by dropping it into `visualization/graphs/` and running `node visualization/solver-bridge/translate-to-graphs.js`.
+5. Without the server, double-click `index.html`: each + opens the local files at once. Translate a `.tsp` first by dropping it into `features/visualization/graphs/` and running `node features/visualization/solver-bridge/translate-to-graphs.js`.
 6. Or paste a tour into a panel's box (below).
 
 ## What it reads
@@ -52,20 +52,20 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
 
 | File | Page served | Page opened from the file |
 |---|---|---|
-| a `.tsp` | "translating ... through TSPgraph", then "translated: the graph file is visualization/graphs/<name>.json", and its panel opens | how to translate it, or to open the page from its server instead |
+| a `.tsp` | "translating ... through TSPgraph", then "translated: the graph file is features/visualization/graphs/<name>.json", and its panel opens | how to translate it, or to open the page from its server instead |
 | a `.tour` | added to the open panel of its instance (its NAME, else its file's name); with none open, the provided instance of that exact name, under `solution/TSP-instances/`, is translated, its panel opened, the tour in it | added to the open panel of its instance |
 | a `.tour` whose instance is nowhere | "a tour of <name>: no instance of that name; open its graph or .tsp first" | the same |
 
 ## How to test
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
-2. Run the check: `node visualization/check-against-solver.js`.
+2. Run the check: `node features/visualization/check-against-solver.js`.
    - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own, removed when it ends, and writes the trivial tour into `out/tours/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the placement check: `node visualization/check-city-placement.js`. Each instance is placed from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s.
-4. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s.
+4. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
 5. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.

@@ -14,7 +14,7 @@ The graph files the page reads: data only, momentary, empty at rest but for this
 | Who writes here | How long it lasts |
 |---|---|
 | the page's server, for a `.tsp` picked in the page | until the server ends: Ctrl+C, SIGTERM or a normal exit removes it |
-| you, with `node visualization/solver-bridge/translate-to-graphs.js` after dropping a `.tsp` here | until a server starts or ends: the pair is marked, so keep your own `.tsp` elsewhere |
+| you, with `node features/visualization/solver-bridge/translate-to-graphs.js` after dropping a `.tsp` here | until a server starts or ends: the pair is marked, so keep your own `.tsp` elsewhere |
 | you, by hand, a file without the mark | until you remove it: the server never overwrites or removes it, and a `.tsp` of that name is refused |
 
 A server removes every marked pair when it starts, so what an older server, a killed one, or the translator left goes then; it overwrites a marked pair of the name it translates.

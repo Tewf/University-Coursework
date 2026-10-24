@@ -8,8 +8,9 @@ const path = require("path");
 const translation = require("./translate-to-graphs.js");
 
 const graphsFolder = translation.graphsFolder;
-// The files are named by their path in visualization/: "graphs/gr48.json", "tours/mine.tour".
-const visualizationFolder = path.resolve(__dirname, "..");
+// The files are named by their path in the page's folder: "graphs/gr48.json", "tours/mine.tour".
+const visualizationFolder = translation.pageFolder;
+const pageFolderInProject = translation.pageFolderInProject;
 const writablePath = /^(graphs\/[A-Za-z0-9._-]+\.(tsp|json)|tours\/[A-Za-z0-9._-]+\.tour)$/;
 // One record per server process, named by its process number: .serve-page-session-<pid>.json in graphs/.
 // It starts with a dot, so git, the translator and a person browsing the folder pass it by.
@@ -26,7 +27,7 @@ function isRunning(processNumber) {
 }
 
 // Removes the files `names` lists that are still there; returns the names removed. A name in a record is
-// the path in visualization/ of a file the server wrote, in graphs/ or tours/ and nowhere deeper: anything else is passed by.
+// the path in the page's folder of a file the server wrote, in graphs/ or tours/ and nowhere deeper: anything else is passed by.
 function removeListed(names) {
     return names.filter((name) => {
         const file = path.join(visualizationFolder, name);
@@ -39,7 +40,8 @@ function removeListed(names) {
 }
 
 // The first line of a tour copied into tours/ by posted-files.js: a TSPLIB comment, which every tour reader passes by.
-const tourCopyMark = "COMMENT : a copy kept by visualization/solver-bridge/posted-files.js, momentary";
+// It names no folder, so it stays true wherever the page is moved.
+const tourCopyMark = "COMMENT : a copy kept by the tour viewer's server, solver-bridge/posted-files.js, momentary";
 
 // The .tsp a graph file names in its "translatedFrom", the translator's mark, put first by translate-to-graphs.js;
 // null for a graph without the mark. Only the file's head is read: the mark opens it.
@@ -57,7 +59,7 @@ function isMarkedCopy(tourFile) {
     return fileSystem.readFileSync(tourFile, "utf8").split(/\r?\n/, 1)[0] === tourCopyMark;
 }
 
-// Every marked file there now, as paths in visualization/: each graph carrying "translatedFrom" and the .tsp it
+// Every marked file there now, as paths in the page's folder: each graph carrying "translatedFrom" and the .tsp it
 // names beside it, whoever translated them, and each tour copy carrying the mark.
 function markedFiles() {
     const inFolder = (folder, extension) => fileSystem.readdirSync(path.join(visualizationFolder, folder))
@@ -90,7 +92,7 @@ function removeLeftovers() {
         const removed = removeListed(names);
         fileSystem.rmSync(recordFile);
         console.log("A session that ended without cleaning (process " + processNumber + ") left "
-            + (removed.length > 0 ? removed.join(", ") : "nothing") + " in visualization/: removed.");
+            + (removed.length > 0 ? removed.join(", ") : "nothing") + " in " + pageFolderInProject + "/: removed.");
     }
 }
 
@@ -117,7 +119,7 @@ function startSession() {
         ended = true;
         const removed = removeListed([...new Set([...written, ...markedFiles()])]);
         fileSystem.rmSync(recordFile, { force: true });
-        console.log("Session ended: removed " + (removed.length > 0 ? removed.join(", ") : "nothing") + " from visualization/.");
+        console.log("Session ended: removed " + (removed.length > 0 ? removed.join(", ") : "nothing") + " from " + pageFolderInProject + "/.");
     };
     process.on("exit", end);
     for (const signal of ["SIGINT", "SIGTERM"]) {

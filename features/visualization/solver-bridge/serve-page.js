@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives.
-// Run with Node from anywhere: node visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
+// Run with Node from anywhere: node features/visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
 
 const fileSystem = require("fs");
 const http = require("http");
@@ -17,7 +17,6 @@ const portArgument = process.argv.indexOf("--port");
 const port = portArgument > 0 ? Number(process.argv[portArgument + 1]) : settings.port;
 // The served folder as the file system names it, links resolved, so a path is compared with what it really is.
 const servedFolder = fileSystem.realpathSync(pageScripts.visualizationFolder);
-const projectRoot = path.resolve(pageScripts.visualizationFolder, "..");
 const contentTypes = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml",
@@ -53,7 +52,7 @@ function serveChecked(response, file) {
     answer(response, 200, contentTypes[path.extname(file)] || "application/octet-stream", fileSystem.readFileSync(file));
 }
 
-// Serves a page file under visualization/: anything outside it, hidden, a folder, or missing is 404,
+// Serves a page file under the page's folder: anything outside it, hidden, a folder, or missing is 404,
 // whatever ".." or encoding the path holds. graphs/ and tours/ are not served from here, but by fileListing.
 function servePageFile(response, decoded) {
     try {
@@ -124,5 +123,5 @@ server.on("error", (error) => {
     process.exit(1);
 });
 server.listen(port, host, () => {
-    console.log("Serving visualization/ at http://" + host + ":" + port + "/ ; open it in a browser. Ctrl+C stops.");
+    console.log("Serving " + translation.pageFolderInProject + "/ at http://" + host + ":" + port + "/ ; open it in a browser. Ctrl+C stops.");
 });

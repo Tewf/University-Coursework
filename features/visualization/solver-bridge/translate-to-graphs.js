@@ -1,14 +1,19 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Translates what is dropped into visualization/graphs/ into graph files the page reads: a .tsp, through build/TSPgraph.
-// Run with Node from anywhere: node visualization/solver-bridge/translate-to-graphs.js. Node's own modules only, no package.
+// Translates what is dropped into the page's graphs/ into graph files the page reads: a .tsp, through build/TSPgraph.
+// Run with Node from anywhere: node features/visualization/solver-bridge/translate-to-graphs.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
 const path = require("path");
 
+// Where the page sits in the project, said once: every Node program reaches build/, solution/ and out/ from here.
+const pageFolder = path.resolve(__dirname, "..");
+const projectRoot = path.resolve(pageFolder, "..", "..");
+// The page's folder as a path in the project, "features/visualization": how the page names the files it is told about.
+const pageFolderInProject = path.relative(projectRoot, pageFolder).split(path.sep).join("/");
 // The folder of graph files: data this program writes into, not code it loads.
-const graphsFolder = path.resolve(__dirname, "..", "graphs");
-const graphWriter = path.resolve(__dirname, "..", "..", "build", "TSPgraph");
+const graphsFolder = path.join(pageFolder, "graphs");
+const graphWriter = path.join(projectRoot, "build", "TSPgraph");
 
 // Writes the graph of the .tsp `instanceFile` into `graphFile` through build/TSPgraph, then adds
 // "translatedFrom": the .tsp's file name, as the first field, so TSPgraph's layout stays as it wrote it.
@@ -58,7 +63,8 @@ function translateFolder() {
     return counts.refused;
 }
 
-module.exports = { graphWriter: graphWriter, graphsFolder: graphsFolder, translateInstance: translateInstance };
+module.exports = { graphWriter: graphWriter, graphsFolder: graphsFolder, translateInstance: translateInstance,
+    projectRoot: projectRoot, pageFolder: pageFolder, pageFolderInProject: pageFolderInProject };
 
 if (require.main === module) {
     if (!fileSystem.existsSync(graphWriter)) {

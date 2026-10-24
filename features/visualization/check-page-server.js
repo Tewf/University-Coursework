@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Checks solver-bridge/serve-page.js on a free port: what it serves and translates, every request it must refuse, and that its graph files go when it ends.
-// Run with Node from anywhere: node visualization/check-page-server.js. Node's own modules only, no package.
+// Run with Node from anywhere: node features/visualization/check-page-server.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
@@ -11,7 +11,9 @@ const translation = require("./solver-bridge/translate-to-graphs.js");
 const momentaryFiles = require("./solver-bridge/momentary-files.js");
 
 const host = "127.0.0.1";
-const projectRoot = path.resolve(__dirname, "..");
+const projectRoot = translation.projectRoot;
+// How the server names the page's files: by their path in the project, "features/visualization/graphs/...".
+const page = translation.pageFolderInProject;
 const sampleInstance = path.join(projectRoot, "solution", "TSP-instances", "coord", "burma14.tsp");
 const sampleName = "server-check-burma14.tsp"; // translated by the server, and removed by it when it ends
 const serverScript = path.join(__dirname, "solver-bridge", "serve-page.js");
@@ -50,7 +52,7 @@ function checks(port, serverProcessNumber) {
     const instance = fileSystem.readFileSync(sampleInstance);
     const translated = (answer) => {
         const reply = JSON.parse(answer.body);
-        return answer.status === 200 && reply.path === "visualization/graphs/" + sampleName.replace(".tsp", ".json")
+        return answer.status === 200 && reply.path === page + "/graphs/" + sampleName.replace(".tsp", ".json")
             && reply.graph.translatedFrom === sampleName && fileSystem.existsSync(path.join(projectRoot, reply.path));
     };
     return [
@@ -75,15 +77,15 @@ function checks(port, serverProcessNumber) {
         ["POST the .tsp again, after the broken one", ["POST", "/translate?name=" + sampleName, {}, instance], translated],
         ["POST a second .tsp: /list/graphs gives it first, by path, the most recently created first",
             ["POST", "/translate?name=server-check-second.tsp", {}, instance], (a) => a.status === 200],
-        ["  ...", ["GET", "/list/graphs", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === "visualization/graphs/server-check-second.json"
-            && JSON.parse(a.body)[1].name === "visualization/graphs/" + sampleName.replace(".tsp", ".json")],
-        ["GET a listed graph by its path serves it", ["GET", "/files/visualization/graphs/" + sampleName.replace(".tsp", ".json"), {}],
+        ["  ...", ["GET", "/list/graphs", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === page + "/graphs/server-check-second.json"
+            && JSON.parse(a.body)[1].name === page + "/graphs/" + sampleName.replace(".tsp", ".json")],
+        ["GET a listed graph by its path serves it", ["GET", "/files/" + page + "/graphs/" + sampleName.replace(".tsp", ".json"), {}],
             (a) => a.status === 200 && JSON.parse(a.body).translatedFrom === sampleName],
-        ["POST /copy-tour keeps a local tour in visualization/tours/", ["POST", "/copy-tour?name=server-check-copied.tour", {}, sampleTour],
-            (a) => a.status === 200 && JSON.parse(a.body).path === "visualization/tours/server-check-copied.tour"
-            && fileSystem.existsSync(path.join(projectRoot, "visualization", "tours", "server-check-copied.tour"))],
+        ["POST /copy-tour keeps a local tour in features/visualization/tours/", ["POST", "/copy-tour?name=server-check-copied.tour", {}, sampleTour],
+            (a) => a.status === 200 && JSON.parse(a.body).path === page + "/tours/server-check-copied.tour"
+            && fileSystem.existsSync(path.join(projectRoot, page, "tours", "server-check-copied.tour"))],
         ["GET /list/tours: the copied tour first, opened last; the out/tours/ tour listed; the .txt not",
-            ["GET", "/list/tours", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === "visualization/tours/server-check-copied.tour"
+            ["GET", "/list/tours", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === page + "/tours/server-check-copied.tour"
             && JSON.parse(a.body).some((entry) => entry.name === "out/tours/server-check/sample.tour")
             && !JSON.parse(a.body).some((entry) => entry.name.endsWith(".txt"))],
         ["GET the out/tours/ tour serves it, and counts as opened", ["GET", "/files/out/tours/server-check/sample.tour", {}],
@@ -91,17 +93,17 @@ function checks(port, serverProcessNumber) {
         ["  ... /list/tours now gives it first: the most recently opened first", ["GET", "/list/tours", {}],
             (a) => JSON.parse(a.body)[0].name === "out/tours/server-check/sample.tour"],
         ["POST /copy-tour named ../escape.tour: not supported format", ["POST", "/copy-tour?name=..%2Fescape.tour", {}, sampleTour],
-            (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, "visualization", "escape.tour"))],
+            (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, page, "escape.tour"))],
         ["POST /copy-tour of a .txt: not supported format", ["POST", "/copy-tour?name=notes.txt", {}, "a note"], (a) => a.status === 400],
         ["GET a .txt under out/tours/ is 404", ["GET", "/files/out/tours/server-check/notes.txt", {}], (a) => a.status === 404],
         ["GET /files/out/tours/../../build-TSPsolver.sh is 404", ["GET", "/files/out/tours/../../build-TSPsolver.sh", {}], (a) => a.status === 404],
         ["GET /files/out/tours/%2e%2e/%2e%2e/build-TSPsolver.sh is 404", ["GET", "/files/out/tours/%2e%2e/%2e%2e/build-TSPsolver.sh", {}], (a) => a.status === 404],
-        ["GET /files/visualization/viewer-settings.js is 404: not a listed folder", ["GET", "/files/visualization/viewer-settings.js", {}], (a) => a.status === 404],
-        ["GET /files/visualization/graphs/README.md is 404: graphs/ serves .json only", ["GET", "/files/visualization/graphs/README.md", {}], (a) => a.status === 404],
-        ["GET the server's hidden session record is 404", ["GET", "/files/visualization/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
+        ["GET /files/features/visualization/viewer-settings.js is 404: not a listed folder", ["GET", "/files/" + page + "/viewer-settings.js", {}], (a) => a.status === 404],
+        ["GET /files/features/visualization/graphs/README.md is 404: graphs/ serves .json only", ["GET", "/files/" + page + "/graphs/README.md", {}], (a) => a.status === 404],
+        ["GET the server's hidden session record is 404", ["GET", "/files/" + page + "/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
             (a) => a.status === 404],
         ["POST /translate-instance?name=dantzig42: the provided instance found by name and translated", ["POST", "/translate-instance?name=dantzig42", {}, ""],
-            (a) => a.status === 200 && JSON.parse(a.body).path === "visualization/graphs/dantzig42.json" && JSON.parse(a.body).graph.translatedFrom === "dantzig42.tsp"],
+            (a) => a.status === 200 && JSON.parse(a.body).path === page + "/graphs/dantzig42.json" && JSON.parse(a.body).graph.translatedFrom === "dantzig42.tsp"],
         ["POST /translate-instance of a name no instance has: 404, said", ["POST", "/translate-instance?name=no-such-instance", {}, ""],
             (a) => a.status === 404 && JSON.parse(a.body).error === "no instance of that name"],
         ["POST /translate-instance named ../burma14: not supported format", ["POST", "/translate-instance?name=..%2Fburma14", {}, ""], (a) => a.status === 400],
@@ -122,7 +124,7 @@ async function until(condition) {
 async function startServer(port) {
     const server = { process: childProcess.spawn(process.execPath, [serverScript, "--port", String(port)]), output: { text: "" } };
     server.process.stdout.on("data", (chunk) => { server.output.text += chunk; });
-    await until(() => server.output.text.includes("Serving visualization/"));
+    await until(() => server.output.text.includes("Serving " + page + "/"));
     return server;
 }
 
@@ -147,7 +149,7 @@ async function cleanupChecks(port) {
         translation.translateInstance(path.join(translation.graphsFolder, name + ".tsp"), path.join(translation.graphsFolder, name + ".json"));
     };
     translateAlone("server-check-stale");
-    const staleCopy = path.join(projectRoot, "visualization", "tours", "server-check-stale.tour");
+    const staleCopy = path.join(projectRoot, page, "tours", "server-check-stale.tour");
     fileSystem.writeFileSync(staleCopy, momentaryFiles.tourCopyMark + "\n" + sampleTour);
     const results = [];
     let server = await startServer(port);
@@ -202,7 +204,7 @@ async function cleanupChecks(port) {
     fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });
     results.push([["graphs/" + sampleName, "graphs/" + sampleName.replace(".tsp", ".json"), "graphs/server-check-second.json", "tours/server-check-copied.tour",
         "graphs/dantzig42.tsp", "graphs/dantzig42.json"]
-        .every((name) => !fileSystem.existsSync(path.join(projectRoot, "visualization", name))),
+        .every((name) => !fileSystem.existsSync(path.join(projectRoot, page, name))),
         "SIGTERM: the graphs translated and the tour copied above are gone"]);
     results.push(...await cleanupChecks(port));
     results.forEach((result) => console.log((result[0] ? "  pass  " : "  FAIL  ") + result[1]));
