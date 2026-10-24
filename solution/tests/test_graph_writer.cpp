@@ -1,6 +1,6 @@
 // The graph file for the visualization page: the four-city example byte for
-// byte, the storage's name, coordinates and the GEO flag, an incomplete graph
-// with its missing edges as null, and the refusals.
+// byte, an incomplete graph with its missing edges as null, the storage's
+// name, and the refusals.
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
@@ -48,8 +48,6 @@ TEST(GraphWriter, WritesTheFourCityExample) {
                                 "  \"storage\": \"CompleteMatrixGraph\",\n"
                                 "  \"complete\": true,\n"
                                 "  \"vertexCount\": 4,\n"
-                                "  \"coordinates\": null,\n"
-                                "  \"geographic\": false,\n"
                                 "  \"weights\": [\n"
                                 "    [],\n"
                                 "    [5],\n"
@@ -57,27 +55,6 @@ TEST(GraphWriter, WritesTheFourCityExample) {
                                 "    [6, 7, 3]\n"
                                 "  ]\n"
                                 "}\n");
-    std::filesystem::remove_all(path.parent_path());
-}
-
-TEST(GraphWriter, WritesPlaneCoordinates) {
-    const CoordinatesGraph cities({{0, 0}, {3, 4}}, euclideanDistance);
-    const std::filesystem::path path = scratchFile("plane.json");
-    writeGraph(cities, path.string(), "plane");
-    const std::string contents = contentsOf(path);
-    EXPECT_NE(contents.find("\"coordinates\": [[0, 0], [3, 4]],"), std::string::npos);
-    EXPECT_NE(contents.find("\"geographic\": false,"), std::string::npos);
-    EXPECT_NE(contents.find("    [5]\n"), std::string::npos);
-    std::filesystem::remove_all(path.parent_path());
-}
-
-TEST(GraphWriter, MarksGeographicCoordinates) {
-    const CoordinatesGraph cities({{16.47, 96.10}, {16.47, 94.44}}, geographicalDistance);
-    const std::filesystem::path path = scratchFile("geo.json");
-    writeGraph(cities, path.string(), "geo");
-    const std::string contents = contentsOf(path);
-    EXPECT_NE(contents.find("\"coordinates\": [[16.47, 96.1], [16.47, 94.44]],"), std::string::npos);
-    EXPECT_NE(contents.find("\"geographic\": true,"), std::string::npos);
     std::filesystem::remove_all(path.parent_path());
 }
 

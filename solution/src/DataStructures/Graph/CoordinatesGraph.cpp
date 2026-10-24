@@ -1,5 +1,5 @@
 // Implements include/DataStructures/Graph/CoordinatesGraph.h.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-24. DALIA D2, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
 
 #include "DataStructures/Graph/CoordinatesGraph.h"
 
@@ -37,10 +37,6 @@ int CoordinatesGraph::addCity(City city) {
 City CoordinatesGraph::city(int u) const {
     checkVertex(u, "CoordinatesGraph::city");
     return cities[static_cast<std::size_t>(u)];
-}
-
-DistanceFunction CoordinatesGraph::distanceFunction() const {
-    return distance;
 }
 
 std::unique_ptr<Graph> CoordinatesGraph::copy() const {
