@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives.
+// Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives;
+// the solver's methods, solver-runs.js describes.
 // Run with Node from anywhere: node features/visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
 
 const fileSystem = require("fs");
@@ -9,6 +10,7 @@ const translation = require("./translate-to-graphs.js");
 const momentaryFiles = require("./momentary-files.js");
 const fileListing = require("./file-listing.js");
 const postedFiles = require("./posted-files.js");
+const solverRuns = require("./solver-runs.js");
 const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
@@ -105,6 +107,14 @@ const server = http.createServer((request, response) => {
     const reply = (status, object) => answer(response, status, "application/json; charset=utf-8", JSON.stringify(object));
     if (request.method === "POST" && postedFiles.receivePost(request, pathname, name, session, settings.largestTranslationBytes, reply)) {
         return;
+    }
+    if (request.method === "GET" && pathname === "/methods") {
+        try {
+            const result = solverRuns.methodsAnswer(new URLSearchParams(query || ""));
+            return reply(result.status, result.reply);
+        } catch (error) {
+            return reply(500, { error: "TSPmethods failed: " + String(error.stderr || error.message).trim() });
+        }
     }
     if (request.method === "GET") {
         return serveGet(response, pathname);

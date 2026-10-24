@@ -45,6 +45,11 @@ function send(port, method, requestPath, headers, body) {
     });
 }
 
+// The solver's own table of methods for `cityCount` cities, as build/TSPmethods prints it.
+function methodsTable(cityCount) {
+    return JSON.parse(childProcess.execFileSync(path.join(projectRoot, "build", "TSPmethods"), [String(cityCount)], { encoding: "utf8" }));
+}
+
 // The checks, each [description, request, test on the answer]. Own and foreign stand for this server and another one.
 function checks(port, serverProcessNumber) {
     const own = "http://" + host + ":" + port;
@@ -110,7 +115,20 @@ function checks(port, serverProcessNumber) {
             (a) => a.status === 404 && JSON.parse(a.body).error === "no instance of that name"],
         ["POST /translate-instance named ../burma14: not supported format", ["POST", "/translate-instance?name=..%2Fburma14", {}, ""], (a) => a.status === 400],
         ["POST /translate-instance named coord/burma14: only an exact name, not a path", ["POST", "/translate-instance?name=coord%2Fburma14", {}, ""], (a) => a.status === 400],
-        ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403]
+        ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403],
+        ["GET /methods?cities=52 for berlin52: TSPmethods' own list, a method too large with the largest size it fits, the folder out/tours/coord/",
+            ["GET", "/methods?cities=52&instance=berlin52", {}], (a) => {
+                const reply = JSON.parse(a.body);
+                const own = methodsTable(52).methods.map((method) => method.name);
+                return a.status === 200 && JSON.stringify(reply.methods.map((method) => method.name)) === JSON.stringify(own)
+                    && reply.methods.filter((method) => !method.fits).every((method) => method.fitsUpTo < 52
+                        && methodsTable(method.fitsUpTo).methods.find((same) => same.name === method.name).fits
+                        && !methodsTable(method.fitsUpTo + 1).methods.find((same) => same.name === method.name).fits)
+                    && reply.outputFolder === "out/tours/coord/";
+            }],
+        ["GET /methods for an instance the server cannot find: the methods, and no folder", ["GET", "/methods?cities=24&instance=nowhere", {}],
+            (a) => a.status === 200 && JSON.parse(a.body).outputFolder === null],
+        ["GET /methods?cities=0: refused", ["GET", "/methods?cities=0", {}], (a) => a.status === 400]
     ];
 }
 

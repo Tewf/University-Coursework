@@ -9,6 +9,7 @@ The Node programs that run the solver's own TSPgraph for the page, built with No
 | `posted-files.js` | what the page posts: a `.tsp` to translate into `../graphs/`, a provided instance to translate by its name, or by a tour's name with its method, a local tour to copy into `../tours/` |
 | `file-listing.js` | the files the server may hand the page, read-only: the suggestions by path (graphs by creation, tours by last access), and a provided instance by its name, `dantzig42`, or a tour's, `dantzig42-trivial` (`../reading/tour-instance-names.js`) |
 | `momentary-files.js` | the momentary files of `../graphs/` and `../tours/`: those the session wrote, and every marked translation or copy; removed at start and at end |
+| `solver-runs.js` | the solver's own programs run for the page, directly, never through a shell: `build/TSPmethods` for `GET /methods?cities=<n>&instance=<name>`, each method too large with the largest size it fits, and the folder to offer for a tour of the instance |
 
 The two checks that drive these programs, and `page-scripts.js`, which both checks and the server use, sit one level up: each file sits where its imports only reach down, or up to the folder that holds them all.
 
