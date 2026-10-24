@@ -1,49 +1,63 @@
 # drawing/: what a panel shows on its right
 
-The right of a panel: the instance drawn with its tours, and its weights, on the drawing or in a matrix beside it.
+The right of a panel: the instance drawn in 3D with its tours, and its weights, on the drawing or in a matrix beside it.
 
 | File | Role |
 |---|---|
-| `city-placement.js` | every graph's cities placed from its weights: classical MDS, two eigenvectors by power iteration; pr1002 in about half a second |
-| `instance-drawing.js` | the SVG drawing, the same for every graph: its connections and their weights, every tour in its colour, the cities and their numbers; drawn once, then moved in place each tick |
-| `force-layout.js` | the springs from the weights that keep the distances while a city is dragged, d3-force ticking them: the drag, the release, the reset |
-| `drawing-navigation.js` | the drawing panned and zoomed, kept for the page's life: display only |
+| `city-placement.js` | every graph's cities placed in 3D from its weights: classical MDS, three eigenvectors by power iteration; pr1002 in about a second |
+| `instance-drawing.js` | the 3D drawing, the same for every graph, made with 3d-force-graph: the cities, the connections, every tour in its colour; its first view |
+| `force-layout.js` | the springs from the weights that keep the distances while a city is dragged, run by the 3D build's engine: the drag, the release, the reset |
+| `drawing-labels.js` | the labels over the scene, facing the viewer: each city's number, each connection's weight, each tour's start ring |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
-| `drawing.css` | the right column's layout, the drawing's strokes and labels, the matrix |
+| `drawing.css` | the right column's layout, the scene and its labels, the matrix |
 
 ## What it shows
 
 | Part | Shown for |
 |---|---|
-| the cities, placed from the weights (classical MDS), with a line saying the layout is not a map: the file holds no coordinates | every instance |
+| the cities, spheres placed in 3D from the weights (classical MDS), with a line saying the layout is not a map: the file holds no coordinates | every instance |
 | the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
-| each edge's weight at its middle, above the tours so a tour edge's weight stays readable | up to 15 cities |
-| each city's number from 1; beyond, under the pointer | up to 100 cities |
+| each edge's weight at its middle, over everything | up to 15 cities |
+| each city's number from 1, facing the viewer; beyond, under the pointer | up to 100 cities |
+| each tour, a tube in its colour, a little transparent, and a ring around its start city | every instance |
 | the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
 
 The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
 
-**Moving the drawing**, as in Obsidian's graph view: press a city and drag it, and the others follow, pulled by springs that keep their distances; edges, weights, numbers and tours move with them every tick, the matrix does not. Let go, and the layout glides back to its placement. Drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back at once, stops the springs, and puts the view at rest. It changes the display only, never a weight; the view lasts as long as the page, a closed panel included.
+**Why three dimensions.** Weights that are not plane distances, such as gr17's, fit better in 3D, and the camera can look from any side. Classical MDS keeps the plane's two axes and adds the third: on the instances of points in the plane it is flat, the same as in 2D. The placed distances against the weights, by `check-city-placement.js`:
+
+| Instances | In 2D | In 3D |
+|---|---|---|
+| the ten of `coord/` | 0.9998 to 1.0000 | the same, to 4 decimals |
+| dantzig42, gr17, gr48 | 0.9967, 0.9923, 0.9880 | 0.9972, 0.9930, 0.9918 |
+| gr21, gr24 | 0.9943, 0.9638 | 0.9936, 0.9577 |
+
+The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' inner products, not the distances themselves. numpy's full eigendecomposition gives the same four figures; the springs then refine the layout once a city is dragged.
+
+**Moving the drawing**, as in Obsidian's graph view: press a city and drag it, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the layout glides back to its placement. Drag the background to turn the view, with the right button to pan, the wheel to zoom; "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
 
 ## The springs
 
-`force-layout.js`, with d3-force 3.0.0 from `../third-party/`: Kamada and Kawai's springs, started from the classical MDS placement as stress majorization starts.
+`force-layout.js`, on the engine 3d-force-graph carries, d3-force-3d: Kamada and Kawai's springs, started from the classical MDS placement as stress majorization starts. The engine's own charge and centre forces are off; until a city is dragged, it is frozen at the placement.
 
 | Part | What it does |
 |---|---|
-| a spring along every edge | up to 150 cities; its rest length is the weight times the placement's own scale, `pixelsPerWeight` |
-| a stiffer spring to each city's 8 nearest by weight | always, its links solved 8 times a tick; alone beyond 150 cities, so pr1002 stays fluid |
-| a city held | pinned under the pointer, the simulation hot (alpha 1); nothing holds the others back, so they follow keeping their distances |
+| a spring along every edge | up to 150 cities; its rest length is the weight times the placement's own scale, `unitsPerWeight` |
+| a spring to each city's 8 nearest by weight | always; alone beyond 150 cities, so pr1002 stays fluid; every link solved 8 times a tick |
+| a city held | moved in the plane facing the camera (the 3D build's drag), the simulation at its hottest, alpha 1; nothing holds the others back, so they follow keeping their distances |
 | a city let go | free again; every city pulled back towards its placed position, the simulation cooling to a stop in about 5 s |
-| the first press | where the weights are not plane distances, the springs refine the placement a little: gr17's cities move up to 63 px |
 
-Why more than d3's own settings, measured once in a scratch run, the first city dragged 300 px and held 2 s (`check-force-layout.js` drags it farther, a drawing's width):
+`check-force-layout.js` drags the first city of gr17, berlin52 and dantzig42 half the drawing away in the real page, in headless Chrome: the others follow 92 to 99% of the way, and the edges' 3D lengths correlate with the weights at 0.997 or more, held and settled. Why these settings and not d3's own, measured in 2D on a 300 px drag held 2 s:
 
 | Settings | Others followed | Correlation, held | Correlation, let go |
 |---|---|---|---|
 | d3's link force alone, alpha 0.3 | 6 to 40% | 0.976 to 0.984 | 0.996 to 1.000 |
-| with the stiffer nearest springs, alpha 1 | 51 to 93% | 0.996 to 1.000 | 0.996 to 1.000 |
+| with the nearest springs, alpha 1 | 51 to 93% | 0.996 to 1.000 | 0.996 to 1.000 |
 
-On gr17, berlin52, dantzig42 and ch130; pr1002, joined only to its nearest, follows 8% and keeps 0.979 held. Every number is a `springs` setting in `viewer-settings.js`, PROVISIONAL. A tick moves the drawn elements instead of drawing them again: in headless Chrome, a tick and its move take 1.5 ms on berlin52 and 2.2 ms on pr1002, 60 frames a second, none dropped.
+Every number is a `springs` or `space` setting in `viewer-settings.js`, PROVISIONAL.
+
+**Frame times**, in headless Chrome, whose WebGL is software (SwiftShader), the page 1440 by 900, a city held: the main thread spends 5.2 ms a frame on berlin52 and 6.5 ms on pr1002, the springs and labels included; the software rasteriser then holds frames to 33 ms and 83 ms. A graphics card draws the same scene well within a frame.
+
+The 3D build draws each panel in a WebGL context of its own, paused while the panel is out of view; Chrome keeps about sixteen at once, so past that many open panels the oldest is lost.
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

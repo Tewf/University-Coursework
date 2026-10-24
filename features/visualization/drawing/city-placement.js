@@ -68,10 +68,14 @@ function leadingEigenvector(matrix) {
 // Placements already computed, one per graph read: a panel redraws often, the placement never changes.
 var placedCities = new WeakMap();
 
-// The cities of `graph` placed in the plane from its weights, as [x, y] pairs, so that the distances between
-// them come as close as two dimensions allow to the weights. Classical MDS:
+// How many dimensions the cities are placed in: the drawing is in 3D. Its first two are the plane's.
+var placementDimensions = 3;
+
+// The cities of `graph` placed in space from its weights, as [x, y, z], so that the distances between them
+// come as close as three dimensions allow to the weights. Classical MDS:
 //   D2 = the squared distances; B = -1/2 J D2 J, J = I - 1/n, which centres every row and column
-//   the two leading eigenvectors of B, each scaled by the square root of its eigenvalue, give x and y
+//   the three leading eigenvectors of B, each scaled by the square root of its eigenvalue, give x, y and z
+// An eigenvalue at or below 0 gives 0 on its axis: cities that the weights put in a plane stay in a plane.
 function placeCities(graph) {
     if (placedCities.has(graph)) {
         return placedCities.get(graph);
@@ -82,18 +86,18 @@ function placeCities(graph) {
     var count = squared.length;
     var rowMeans = squared.map(function (row) { return row.reduce(function (sum, entry) { return sum + entry; }, 0) / count; });
     var mean = rowMeans.reduce(function (sum, entry) { return sum + entry; }, 0) / count;
-    var centred = squared.map(function (row, i) {
+    var remaining = squared.map(function (row, i) {
         return row.map(function (entry, j) { return -0.5 * (entry - rowMeans[i] - rowMeans[j] + mean); });
     });
-    var first = leadingEigenvector(centred);
-    // Deflation: the first direction taken out, the power iteration finds the second.
-    var deflated = centred.map(function (row, i) {
-        return row.map(function (entry, j) { return entry - first.value * first.vector[i] * first.vector[j]; });
-    });
-    var second = leadingEigenvector(deflated);
-    var placed = first.vector.map(function (entry, i) {
-        return [entry * Math.sqrt(Math.max(first.value, 0)), second.vector[i] * Math.sqrt(Math.max(second.value, 0))];
-    });
+    var placed = squared.map(function () { return []; });
+    for (var axis = 0; axis < placementDimensions; axis++) {
+        var leading = leadingEigenvector(remaining);
+        placed.forEach(function (point, i) { point.push(leading.vector[i] * Math.sqrt(Math.max(leading.value, 0))); });
+        // Deflation: this direction taken out, the power iteration finds the next.
+        remaining = remaining.map(function (row, i) {
+            return row.map(function (entry, j) { return entry - leading.value * leading.vector[i] * leading.vector[j]; });
+        });
+    }
     placedCities.set(graph, placed);
     return placed;
 }

@@ -39,22 +39,20 @@ var viewerSettings = {
     // Up to connectionsMaxVertexCount, every edge, faint; up to weightLabelsMaxVertexCount, each edge's weight too;
     // up to numbersMaxVertexCount, every city's number, which beyond that shows under the pointer.
     connectionsMaxVertexCount: 60,
-    // The wheel zooms the drawing by this fraction per unit of wheel turn, between the two zooms below.
-    zoomPerWheelStep: 0.0015,
-    smallestZoom: 0.25,
-    largestZoom: 20,
     // The springs that keep the distances while a city is dragged, drawing/force-layout.js. A spring joins every two
-    // cities up to everyEdgeMaxVertexCount; a stiffer one, its links solved nearestIterations times a tick, joins each
-    // city to its nearestCount nearest by weight, alone beyond. heldAlphaTarget: how hot the simulation runs while a
-    // city is held, d3-force's alpha from 0 to 1; measured, 1 makes the others follow about twice as far as d3's 0.3.
-    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position, d3's
-    // forceX and forceY strength; none while a city is held. Measured at 0.1, its middle is back within 2 px.
+    // cities up to everyEdgeMaxVertexCount; a stiffer one joins each city to its nearestCount nearest by weight,
+    // alone beyond; every link is solved nearestIterations times a tick. While a city is held the simulation stays
+    // at its hottest, d3-force-3d's alpha 1: measured in 2D, the others follow about twice as far as at d3's 0.3.
+    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position; none
+    // while a city is held; measured in 2D at 0.1, the layout's middle is back within 2 px. Then the simulation
+    // cools by alphaDecay a tick and stops below stopBelowAlpha, d3's own alphaDecay and alphaMin: in about 5 s.
     springs: {
         everyEdgeMaxVertexCount: 150,
         nearestCount: 8,
         nearestIterations: 8,
-        heldAlphaTarget: 1,
-        releasedPull: 0.1
+        releasedPull: 0.1,
+        alphaDecay: 0.0228,
+        stopBelowAlpha: 0.001
     },
     weightLabelsMaxVertexCount: 15,
     numbersMaxVertexCount: 100,
@@ -64,9 +62,11 @@ var viewerSettings = {
         port: 8796,
         largestTranslationBytes: 20 * 1024 * 1024
     },
+    // The labels over the drawing, in CSS pixels, facing the viewer whatever the camera: a weight, a city's number
+    // and how far up and right of its city it sits.
     weightLabelSize: 10,
-    vertexNumberSize: 14,
-    vertexNumberOffset: 7,
+    vertexNumberSize: 13,
+    vertexNumberOffset: 6,
     // One colour per tour, given in turn, then again from the start: the university's three, then four
     // chosen so that the closest two of all seven stay 20 apart (CIE76 delta E) in normal, deuteranopic and
     // protanopic vision. On white: orange 3.80, cyan 3.67, navy 13.31, violet 7.64, magenta 5.49,
@@ -75,12 +75,15 @@ var viewerSettings = {
         "#6a3d9a", "#c51b7d", "#8b0000", "#1f4fd1"],
     // Below 1, so where two tours share an edge both stay readable.
     tourOpacity: 0.75,
-    // The drawing, in SVG pixels: cities are scaled into the width and height
-    // minus the margin on each side, keeping the instance's proportions.
-    drawingWidth: 900,
-    drawingHeight: 640,
-    drawingMargin: 28,
-    cityRadius: 4,
-    tourStartRingRadius: 8,
-    tourEdgeWidth: 2
+    // The drawing in 3D, in the scene's own units: the placement is scaled so its farthest city is layoutRadius
+    // from its middle; a city is a sphere cityRadius wide, a tour a tube tourEdgeWidth thick. framePadding: the
+    // CSS pixels left around the cities when the camera frames them all.
+    space: {
+        layoutRadius: 100,
+        cityRadius: 1,
+        tourEdgeWidth: 0.6,
+        framePadding: 24
+    },
+    // The ring around a tour's start city, in CSS pixels, drawn over the drawing.
+    tourStartRingRadius: 8
 };
