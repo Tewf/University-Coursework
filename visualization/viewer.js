@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Wires the page together: the colours, and the graph-file input that adds one panel per instance, or a notice per refused file.
+// Wires the page together: the colours, and the bar's + whose files open in the list of open files.
 // Loaded last, after every other script of the page.
 
 // Hands viewerSettings.colours to page.css as --colour-<kind>, so no colour is written twice.
@@ -9,15 +9,11 @@ function applyColours() {
     });
 }
 
-// The + of the bar chooses graph files, suggested or local; then, in the order chosen, a panel per graph
-// file and a notice per file refused.
+// The + of the bar chooses instance files, suggested or local; each opens in its entry of the open files.
 function wireGraphInput() {
-    var panels = document.getElementById("panels");
-    wireFileChooser(document.getElementById("add-instances"), document.getElementById("graph-files"), "graphs", function (text) {
-        panels.appendChild(createInstancePanel(readGraphFile(text)).element);
-    }, function (fileName, error, text) {
-        panels.appendChild(fileNotice(fileName, error, text));
-    }, function () {});
+    wireFileChooser(document.getElementById("add-instances"), document.getElementById("graph-files"), "graphs", function (text, fileName) {
+        openGraph(readGraphFile(text), fileName);
+    }, openRefusedFile, function () {});
 }
 
 applyColours();

@@ -8,6 +8,7 @@
 <title>TSP tour viewer</title>
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="panel/panel.css">
+<link rel="stylesheet" href="panel/open-files.css">
 <link rel="stylesheet" href="drawing/drawing.css">
 <link rel="stylesheet" href="choosing/suggestion-box.css">
 </head>
@@ -27,6 +28,12 @@
   <input type="search" class="suggestion-filter" aria-label="filter the suggestions" placeholder="filter">
   <ul class="suggestion-list"></ul>
 </div>
+
+<!-- The open files: one entry per instance, in the panels' order; the line after them says the latest news. -->
+<nav class="open-files" aria-label="open files">
+  <ol class="open-files-list"></ol>
+  <p class="open-files-message" role="status"></p>
+</nav>
 
 <main id="panels">
   <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
@@ -82,13 +89,11 @@
   </section>
 </template>
 
-<!-- In place of a panel, for a picked file the page cannot read as it is; a .tsp may be translated here. -->
-<template id="file-notice-template">
-  <section class="file-notice">
-    <h2 class="file-notice-name"></h2>
-    <p class="file-notice-line"><span class="file-notice-icon"></span><span class="file-notice-message" role="status"></span></p>
-    <p class="file-notice-hint"></p>
-  </section>
+<!-- One entry of the open files: the instance's name, the translation icon while it is translated, its state. -->
+<template id="open-file-template">
+  <li class="open-file">
+    <button type="button" class="open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
+  </li>
 </template>
 
 <!-- The translation icon, drawn once: a page with an arrow. Copied beside a translated graph's name,
@@ -131,7 +136,8 @@
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
 <script src="panel/instance-panel.js"></script>
-<script src="file-notices.js"></script>
+<script src="panel/open-files.js"></script>
+<script src="opening-files.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>

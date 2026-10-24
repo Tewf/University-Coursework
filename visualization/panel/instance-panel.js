@@ -1,7 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
 // Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and choosing/file-picking.js loaded first,
-// and makeTranslationIcon from file-notices.js by the time a panel is built.
+// and makeTranslationIcon from opening-files.js by the time a panel is built.
 
 // What a graph's coordinates are, in words: geographic, on a plane, or none.
 function describeCoordinates(graph) {
@@ -108,6 +108,8 @@ function createInstancePanel(graph) {
     remove.setAttribute("aria-label", "remove " + graph.name + " from the page");
     remove.title = "remove " + graph.name + " from the page";
     remove.addEventListener("click", function () {
+        // Said first, while the panel is still in the page: its entry in the open files keeps it, to open again.
+        panel.element.dispatchEvent(new CustomEvent("panel-closed", { bubbles: true }));
         panel.element.remove();
     });
     showFact(panel, "storage", describeStorage(graph));

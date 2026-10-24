@@ -27,7 +27,7 @@ A graph translated by `solver-bridge/translate-to-graphs.js` carries `"translate
 
 ## What it shows
 
-One panel per instance, one screen tall; scrolling the page snaps from one panel to the next.
+One panel per instance, one screen tall; scrolling the page snaps from one panel to the next. Above them, the open files list each instance once: `panel/README.md` says how.
 Inside a panel, side by side:
 
 | Left | Right |
@@ -79,7 +79,7 @@ The colours are the university's: navy for text, orange as the accent, cyan as t
 
 ## What it refuses
 
-A picked file that is not a graph file gets a plain notice in place of a panel, "not supported format" unless it is a `.tsp`:
+A picked file that is not a graph file gets an entry in the open files instead of a panel, "not supported format" unless it is a `.tsp`:
 
 | Page opened | A picked `.tsp` |
 |---|---|
@@ -119,8 +119,8 @@ visualization/
 ├── README.md                  this page: what the viewer does, how to open it, how to test it
 ├── index.html                 the page's structure: the bar, the panels' place, the templates
 ├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
-├── viewer.js                  the page's wiring: the colours, the graph input, a panel or a notice per file
-├── file-notices.js            a notice in place of a panel, and a .tsp translated by the server
+├── viewer.js                  the page's wiring: the colours, and the bar's + whose files open in the list
+├── opening-files.js           each instance file chosen opened in its entry: a graph, or a .tsp translated first
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
@@ -137,6 +137,8 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
 │   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
+│   ├── open-files.js          the open files at the top: one entry per instance, the panels' order
+│   ├── open-files.css         the list's look: a row of entries under the bar, and the latest news
 │   └── panel.css              the panel's two columns and its left one
 ├── choosing/                  choosing a file: suggestions first, then local files
 │   ├── README.md              the folder's role, one row per file

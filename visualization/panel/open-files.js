@@ -1,0 +1,89 @@
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// The list of open files at the top: one entry per instance, never two, and the order the panels follow.
+// Needs instance-panel.js loaded first; fills .open-files-list from #open-file-template, both in index.html.
+
+// The entries, in the order shown, which is the panels' order too:
+// {key, element, panel (null until its graph is open), status, message}.
+var openFiles = [];
+
+// The entry of `key`, an instance's name, or null.
+function findOpenFile(key) {
+    return openFiles.find(function (entry) { return entry.key === key; }) || null;
+}
+
+// The entry of `key`, made at the end of the list the first time; `source`, the file it came from, shows under the pointer.
+// A file chosen again finds its entry: the list never holds the same instance twice.
+function openFileEntry(key, source) {
+    var entry = findOpenFile(key);
+    if (entry === null) {
+        entry = { key: key, element: null, panel: null, status: "", message: "" };
+        entry.element = document.getElementById("open-file-template").content.firstElementChild.cloneNode(true);
+        entry.element.querySelector(".open-file-name").textContent = key;
+        entry.element.querySelector(".open-file-button").addEventListener("click", function () { showOpenFile(entry); });
+        openFiles.push(entry);
+        document.querySelector(".open-files-list").appendChild(entry.element);
+    }
+    entry.element.querySelector(".open-file-button").title = source;
+    return entry;
+}
+
+// Says on `entry` its short `status`, and `message` in full on the list's line, where the latest news is read.
+function setOpenFileStatus(entry, status, message, isProblem) {
+    entry.status = status;
+    entry.message = message;
+    entry.element.querySelector(".open-file-status").textContent = status;
+    entry.element.classList.toggle("problem", isProblem);
+    showOpenFilesMessage(message, isProblem);
+}
+
+// Writes `message` on the list's line.
+function showOpenFilesMessage(message, isProblem) {
+    var line = document.querySelector(".open-files-message");
+    line.textContent = message;
+    line.title = message;
+    line.classList.toggle("problem", isProblem);
+}
+
+// Puts every open panel in #panels in the list's order, after the hint.
+function placePanels() {
+    var panels = document.getElementById("panels");
+    openFiles.forEach(function (entry) {
+        if (entry.panel !== null && entry.panel.element.isConnected) {
+            panels.appendChild(entry.panel.element);
+        }
+    });
+}
+
+// Opens `graph` in `entry`: its panel is made once; a graph already open keeps its panel, brought into view.
+function openGraphInEntry(entry, graph) {
+    if (entry.panel === null) {
+        entry.panel = createInstancePanel(graph);
+        document.getElementById("panels").appendChild(entry.panel.element);
+        placePanels();
+        return;
+    }
+    showOpenFile(entry);
+}
+
+// Brings the panel of `entry` into view, put back in its place first if its x closed it;
+// an entry without a panel says its message again.
+function showOpenFile(entry) {
+    if (entry.panel === null) {
+        showOpenFilesMessage(entry.key + ": " + entry.message, entry.element.classList.contains("problem"));
+        return;
+    }
+    if (!entry.panel.element.isConnected) {
+        document.getElementById("panels").appendChild(entry.panel.element);
+        placePanels();
+        entry.element.querySelector(".open-file-status").textContent = entry.status;
+    }
+    entry.panel.element.scrollIntoView({ block: "start" });
+}
+
+// A panel's x closes it: its entry stays, says so, and opens it again when chosen.
+document.addEventListener("panel-closed", function (event) {
+    var entry = openFiles.find(function (candidate) { return candidate.panel !== null && candidate.panel.element === event.target; });
+    if (entry !== undefined) {
+        entry.element.querySelector(".open-file-status").textContent = "closed";
+    }
+});
