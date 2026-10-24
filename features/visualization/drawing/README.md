@@ -5,8 +5,9 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 | File | Role |
 |---|---|
 | `city-placement.js` | every graph's cities placed from its weights: classical MDS, two eigenvectors by power iteration; pr1002 in about half a second |
-| `instance-drawing.js` | the SVG drawing, the same for every graph: its connections and their weights, every tour in its colour, the cities and their numbers |
-| `drawing-navigation.js` | a city dragged by hand, the drawing panned and zoomed, kept for the page's life: display only |
+| `instance-drawing.js` | the SVG drawing, the same for every graph: its connections and their weights, every tour in its colour, the cities and their numbers; drawn once, then moved in place each tick |
+| `force-layout.js` | the springs from the weights that keep the distances while a city is dragged, d3-force ticking them: the drag, the release, the reset |
+| `drawing-navigation.js` | the drawing panned and zoomed, kept for the page's life: display only |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the drawing's strokes and labels, the matrix |
 
@@ -22,6 +23,27 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 
 The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
 
-**Moving the drawing**, as in a graph view: press a city and drag it anywhere, its edges, weights and tours follow; drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back. It changes the display only, never a weight, and lasts as long as the page, a closed panel included.
+**Moving the drawing**, as in Obsidian's graph view: press a city and drag it, and the others follow, pulled by springs that keep their distances; edges, weights, numbers and tours move with them every tick, the matrix does not. Let go, and the layout glides back to its placement. Drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back at once, stops the springs, and puts the view at rest. It changes the display only, never a weight; the view lasts as long as the page, a closed panel included.
+
+## The springs
+
+`force-layout.js`, with d3-force 3.0.0 from `../third-party/`: Kamada and Kawai's springs, started from the classical MDS placement as stress majorization starts.
+
+| Part | What it does |
+|---|---|
+| a spring along every edge | up to 150 cities; its rest length is the weight times the placement's own scale, `pixelsPerWeight` |
+| a stiffer spring to each city's 8 nearest by weight | always, its links solved 8 times a tick; alone beyond 150 cities, so pr1002 stays fluid |
+| a city held | pinned under the pointer, the simulation hot (alpha 1); nothing holds the others back, so they follow keeping their distances |
+| a city let go | free again; every city pulled back towards its placed position, the simulation cooling to a stop in about 5 s |
+| the first press | where the weights are not plane distances, the springs refine the placement a little: gr17's cities move up to 63 px |
+
+Why more than d3's own settings, measured once in a scratch run, the first city dragged 300 px and held 2 s (`check-force-layout.js` drags it farther, a drawing's width):
+
+| Settings | Others followed | Correlation, held | Correlation, let go |
+|---|---|---|---|
+| d3's link force alone, alpha 0.3 | 6 to 40% | 0.976 to 0.984 | 0.996 to 1.000 |
+| with the stiffer nearest springs, alpha 1 | 51 to 93% | 0.996 to 1.000 | 0.996 to 1.000 |
+
+On gr17, berlin52, dantzig42 and ch130; pr1002, joined only to its nearest, follows 8% and keeps 0.979 held. Every number is a `springs` setting in `viewer-settings.js`, PROVISIONAL. A tick moves the drawn elements instead of drawing them again: in headless Chrome, a tick and its move take 1.5 ms on berlin52 and 2.2 ms on pr1002, 60 frames a second, none dropped.
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

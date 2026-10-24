@@ -65,14 +65,15 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
 3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s.
-4. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
-5. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
+4. Run the springs' check: `node features/visualization/check-force-layout.js`. On gr17, berlin52 and dantzig42, the first city is dragged a drawing's width away, held, then let go; the drawn edges' lengths must correlate with the weights at 0.9 or more, held and settled.
+5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+6. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
 ## Not yet
 
-- No animation, no plots.
+- No animation of the tours, no plots.
 
 ## The tree
 
@@ -89,6 +90,7 @@ visualization/
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
 ├── check-city-placement.js    the test: placed cities' distances against the weights, on every instance
+├── check-force-layout.js      the test: one city dragged far and let go, the drawn lengths against the weights
 ├── viewer-settings.js         the tunables: the university's palette, the tours' colours, the drawing's limits and sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
@@ -114,10 +116,11 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── city-placement.js      every graph's cities placed from its weights (classical MDS)
 │   ├── instance-drawing.js    the SVG, the same for every graph: connections, tours, cities, numbers
-│   ├── drawing-navigation.js  cities dragged by hand, the drawing panned and zoomed
+│   ├── force-layout.js        the springs from the weights: a city dragged, the others following
+│   ├── drawing-navigation.js  the drawing panned and zoomed
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-├── third-party/               d3-force and the three modules it needs, as published on npm, ISC
+├── third-party/               d3-force and the three modules it needs, as published on npm, ISC: the springs' engine
 │   ├── README.md              each one's version, licence and hash, and how to fetch them again
 │   ├── d3-force/              d3-force.min.js 3.0.0 and its LICENSE
 │   ├── d3-dispatch/           d3-dispatch.min.js 3.0.1 and its LICENSE

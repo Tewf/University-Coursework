@@ -82,12 +82,14 @@
 }
 
 /* A halo of the background around the digits keeps them readable over edges and tours. */
+/* Labels let the pointer through: a press on a number over a city grabs the city beneath, not the background. */
 .weight-label,
 .vertex-number {
     paint-order: stroke;
     stroke: var(--colour-background);
     stroke-width: 3px;
     stroke-linejoin: round;
+    pointer-events: none;
 }
 
 .weight-label {

@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
-// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and choosing/file-picking.js loaded first,
+// Needs every reader, drawing/'s scripts, tour-legend.js and choosing/file-picking.js loaded first,
 // and makeTranslationIcon from opening-files.js by the time a panel is built.
 
 // The class that held the graph in the solver, and whether every two cities are joined: "CompleteMatrixGraph, complete".
@@ -21,9 +21,14 @@ function showFact(panel, fact, text) {
     panel.element.querySelector("[data-fact=" + fact + "]").textContent = text;
 }
 
-// Redraws the panel's drawing alone, as a city is dragged or the view moves: the legend has not changed.
+// Redraws the panel's drawing alone, as the view moves: the legend has not changed.
 function redrawDrawing(panel) {
-    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours);
+    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours, cityPositions(panel.graph));
+}
+
+// Moves the panel's drawn cities where the springs have them now, every tick: nothing is drawn anew.
+function moveDrawing(panel) {
+    moveDrawnCities(panel.element.querySelector(".drawing"), cityPositions(panel.graph));
 }
 
 // Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
@@ -31,7 +36,7 @@ function redrawDrawing(panel) {
 function refreshPanel(panel) {
     fillTourLegend(panel);
     redrawDrawing(panel);
-    panel.element.querySelector(".drawing-note").textContent = "placed from the distances (classical MDS): the layout is not a map";
+    panel.element.querySelector(".drawing-note").textContent = "placed from the distances (classical MDS), kept by springs as a city is dragged: the layout is not a map";
 }
 
 // Adds the tour `order`, already checked against the graph, under `label`, in the next colour of the palette.
@@ -107,16 +112,19 @@ function createInstancePanel(graph) {
     });
     showFact(panel, "storage", describeStorage(graph));
     showFact(panel, "city-count", String(graph.vertexCount));
-    showFact(panel, "layout", "placed from the weights; drag a city to move it");
+    showFact(panel, "layout", "placed from the weights; drag a city, the others follow");
     // Every weight, in the matrix beside the drawing, for every graph.
     var matrixArea = panel.element.querySelector(".matrix-area");
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
         matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
-    // The drawing's cities can be dragged, the drawing panned and zoomed; "reset layout" undoes it all.
-    wireDrawingNavigation(panel.element.querySelector(".drawing"), graph, function () { redrawDrawing(panel); });
+    // A city dragged pulls the others by the springs; the drawing pans and zooms; "reset layout" undoes it all.
+    var drawing = panel.element.querySelector(".drawing");
+    wireCityDragging(drawing, graph, function () { moveDrawing(panel); });
+    wireDrawingNavigation(drawing, graph, function () { redrawDrawing(panel); });
     panel.element.querySelector(".reset-layout").addEventListener("click", function () {
-        resetLayout(graph);
+        resetForceLayout(graph);
+        resetView(graph);
         redrawDrawing(panel);
     });
     refreshPanel(panel);
