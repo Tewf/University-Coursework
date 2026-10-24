@@ -31,26 +31,28 @@ Inside a panel, side by side:
 
 | Left | Right |
 |---|---|
-| the instance's name and facts, the legend of its tours, its tour inputs, its messages | the drawing, filling the panel's height, and the weight matrix beside it for a larger instance |
+| the instance's name and facts, the legend of its tours, its tour inputs, its messages | the drawing, filling the panel's height, and the weight matrix beside it |
 
-In each panel:
+Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
 
-- the instance's name, its number of cities and what its coordinates are;
+- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, what its coordinates are;
 - the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
 - every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
 - a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
 
 The colours come in turn from a palette in `viewer-settings.js`. Geographic coordinates come latitude first: the page draws the longitude across and the latitude up, so north is up.
 
-## Every weight
+## The drawing and the matrix
 
-| Instance | The weights are shown as |
+| Part | Shown for |
 |---|---|
-| at most 15 cities, with coordinates | the whole graph under the tours: every edge faint, its weight at its middle, each city's number from 1 |
-| more cities | a heat map of the n by n weights beside the drawing, light at 0, dark at the largest; pointing at it reads out row, column and weight |
-| weights only, no coordinates | the heat map, beside a drawing whose cities are placed from the weights (classical MDS), with a line saying the layout is not a map |
+| the cities, from the file's coordinates, or placed from the weights (classical MDS) with a line saying the layout is not a map | every instance |
+| the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
+| each edge's weight at its middle, above the tours so a tour edge's weight stays readable | up to 15 cities |
+| each city's number from 1; beyond, under the pointer | up to 100 cities |
+| the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
 
-The weights are drawn above the tours, so the weight of a tour's edge stays readable. The limit of 15 is `wholeGraphMaxVertexCount` in `viewer-settings.js`.
+The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
 
 ## Pasting a tour
 
@@ -84,7 +86,8 @@ A picked file that is not a graph file gets a plain notice in place of a panel, 
 A tour that does not belong to its panel's instance is named in red and not added; the other files picked with it still are. It is refused for:
 
 - a `DIMENSION` other than the instance's;
-- a city twice, a city missing, or a number out of range, the city counted as the tour counts.
+- a city twice, a city missing, or a number out of range, the city counted as the tour counts;
+- two cities one after the other that the graph does not join: the message names both.
 
 ## How to test
 
@@ -119,7 +122,7 @@ visualization/
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
 ├── check-city-placement.js    the test: placed cities' distances against the weights, on every instance
-├── viewer-settings.js         the tunables: the university's palette, colours by kind, the tours' colours, sizes
+├── viewer-settings.js         the tunables: the university's palette, the tours' colours, the drawing's limits and sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
 │   ├── graph-file-reader.js   a graph file turned into a checked graph
@@ -136,7 +139,7 @@ visualization/
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
 │   ├── city-placement.js      cities without coordinates placed from the weights (classical MDS)
-│   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
+│   ├── instance-drawing.js    the SVG, the same for every graph: connections, tours, cities, numbers
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
 ├── graphs/                    the graph files: data only, momentary, ignored by git

@@ -62,6 +62,28 @@ function checkPasteReader(page, graph, solverLength) {
     ];
 }
 
+// A graph with a gap, as TSPgraph writes one held in an AdjacencyListGraph: four cities, the second and
+// the fourth not joined. A tour across the gap must be refused, naming both; one around it, measured.
+// Returns one [passed, description] pair per check.
+function checkMissingEdges(page) {
+    const graph = page.readGraphFile(JSON.stringify({ name: "gap", storage: "AdjacencyListGraph", complete: false,
+        vertexCount: 4, coordinates: null, geographic: false, weights: [[], [3], [4, 5], [6, null, 7]] }));
+    const lengthOf = (text) => {
+        try {
+            return page.tourLength(graph, page.readPastedTour(text, graph, 1));
+        } catch (error) {
+            return "refused: " + error.message;
+        }
+    };
+    const around = lengthOf("1 2 3 4");
+    const across = lengthOf("1 2 4 3");
+    return [
+        [around === 3 + 5 + 7 + 6, "1 2 3 4 goes around the gap: length " + around],
+        [across === "refused: the tour goes from city 2 to city 4, which the graph does not join", "1 2 4 3 crosses it: " + across],
+        [page.drawingPositions(graph).length === 4, "the four cities are placed, the gap bridged through the others"]
+    ];
+}
+
 // What the drawing gets for `graph`: as many positions as vertices, from the file or placed from the weights.
 function describeDrawing(page, graph) {
     const positions = page.drawingPositions(graph);
@@ -107,6 +129,11 @@ const pasteChecks = firstChecked !== null ? checkPasteReader(page, firstChecked.
 console.log("\npaste box, on " + (firstChecked !== null ? firstChecked.name : "no instance") + ":");
 pasteChecks.forEach((check) => console.log((check[0] ? "  pass  " : "  FAIL  ") + check[1]));
 const pastePassed = pasteChecks.filter((check) => check[0]).length;
+const gapChecks = checkMissingEdges(page);
+console.log("\nmissing edges, on a four-city graph with a gap:");
+gapChecks.forEach((check) => console.log((check[0] ? "  pass  " : "  FAIL  ") + check[1]));
+const gapPassed = gapChecks.filter((check) => check[0]).length;
 console.log("\n" + (matches + differences) + " instances: " + matches + " match, " + differences + " differ; paste box: "
-    + pastePassed + " of " + pasteChecks.length + " checks pass.");
-process.exit(differences === 0 && pasteChecks.length > 0 && pastePassed === pasteChecks.length ? 0 : 1);
+    + pastePassed + " of " + pasteChecks.length + " checks pass; missing edges: " + gapPassed + " of " + gapChecks.length + ".");
+process.exit(differences === 0 && pasteChecks.length > 0 && pastePassed === pasteChecks.length
+    && gapPassed === gapChecks.length ? 0 : 1);

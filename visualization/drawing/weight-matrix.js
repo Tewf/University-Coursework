@@ -17,13 +17,14 @@ function mixColours(lowColour, highColour, fraction) {
 function largestWeight(graph) {
     var largest = 0;
     graph.weights.forEach(function (row) {
-        row.forEach(function (weight) { largest = Math.max(largest, weight); });
+        row.forEach(function (weight) { largest = weight === null ? largest : Math.max(largest, weight); });
     });
     return largest || 1;
 }
 
 // Paints `graph` into `canvas`: row i, column j is weight(i, j), from the matrixLow colour at 0 to
-// matrixHigh at the largest weight. `scale` gets the two ends in words; `readout` names the pair under the pointer.
+// matrixHigh at the largest weight, and matrixMissing where the graph does not join the two.
+// `scale` gets the two ends in words; `readout` names the pair under the pointer, or says there is no edge.
 function drawWeightMatrix(canvas, scale, readout, graph) {
     var count = graph.vertexCount;
     var largest = largestWeight(graph);
@@ -34,19 +35,22 @@ function drawWeightMatrix(canvas, scale, readout, graph) {
     var image = context.createImageData(count, count);
     for (var row = 0; row < count; row++) {
         for (var column = 0; column < count; column++) {
-            var colour = mixColours(colours.matrixLow, colours.matrixHigh, weightBetween(graph, row, column) / largest);
+            var weight = weightBetween(graph, row, column);
+            var colour = weight === null ? mixColours(colours.matrixMissing, colours.matrixMissing, 0)
+                : mixColours(colours.matrixLow, colours.matrixHigh, weight / largest);
             image.data.set([colour[0], colour[1], colour[2], 255], 4 * (row * count + column));
         }
     }
     context.putImageData(image, 0, 0);
-    scale.textContent = "Lightest: 0. Darkest: " + largest + ", the largest weight.";
+    scale.textContent = "Lightest: 0. Darkest: " + largest + ", the largest weight." + (graph.complete === false ? " Grey: no edge." : "");
     var idle = "Point at the matrix to read a weight; rows and columns are cities, from 1.";
     readout.textContent = idle;
     canvas.addEventListener("mousemove", function (event) {
         var box = canvas.getBoundingClientRect();
         var column = Math.min(count - 1, Math.floor((event.clientX - box.left) / box.width * count));
         var row = Math.min(count - 1, Math.floor((event.clientY - box.top) / box.height * count));
-        readout.textContent = "Row " + (row + 1) + ", column " + (column + 1) + ": weight " + weightBetween(graph, row, column) + ".";
+        var weight = weightBetween(graph, row, column);
+        readout.textContent = "Row " + (row + 1) + ", column " + (column + 1) + ": " + (weight === null ? "no edge." : "weight " + weight + ".");
     });
     canvas.addEventListener("mouseleave", function () {
         readout.textContent = idle;
