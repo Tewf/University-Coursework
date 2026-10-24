@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Turns the text of a TSPLIB 95 .tour file into the order of its cities, as positions of a graph.
+// Needs graph-weights.js loaded first.
 
 // Reads the KEYWORD : VALUE lines up to the one `isSectionStart` accepts.
 // Returns {entries: keyword -> value, section: that keyword, rest: the text after it}.
@@ -44,9 +45,23 @@ function checkVisitsEachCityOnce(order, graph, firstNumber) {
     }
 }
 
+// Refuses `order` when two cities it visits one after the other, the last and the first included, are not
+// joined in `graph`: the Error names them, counted as the person counted.
+function checkFollowsEdges(order, graph, firstNumber) {
+    for (var i = 0; i < order.length; i++) {
+        var from = order[i];
+        var to = order[(i + 1) % order.length];
+        if (order.length > 1 && weightBetween(graph, from, to) === null) {
+            throw new Error("the tour goes from city " + (from + firstNumber) + " to city " + (to + firstNumber)
+                + ", which the graph does not join");
+        }
+    }
+}
+
 // The city order of the .tour `text`, as positions 0 to n-1 of `graph`.
 //   TOUR_SECTION: city numbers from 1, as the solver writes them, until -1 or EOF
-//   an Error when it does not belong to the graph: another DIMENSION, or a city twice, missing or out of range
+//   an Error when it does not belong to the graph: another DIMENSION, a city twice, missing or out of range,
+//   or two cities one after the other that the graph does not join
 function readTour(text, graph) {
     var specification = readSpecification(text, function (keyword) {
         return keyword === "TOUR_SECTION";
@@ -69,5 +84,6 @@ function readTour(text, graph) {
         order.push(Number(words[i]) - 1);
     }
     checkVisitsEachCityOnce(order, graph, 1);
+    checkFollowsEdges(order, graph, 1);
     return order;
 }

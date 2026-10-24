@@ -83,10 +83,6 @@
     margin: 0;
 }
 
-.matrix-area.not-needed {
-    display: none;
-}
-
 .matrix {
     width: 100%;
     aspect-ratio: 1;

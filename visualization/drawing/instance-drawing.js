@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Draws an instance into an SVG element: the whole graph with its weights when it is small, every tour in its colour, the cities.
+// Draws an instance into an SVG element, whatever its storage: its connections, every tour in its colour, the cities and their numbers.
 // Needs viewer-settings.js, graph-weights.js and city-placement.js loaded first.
 
 // A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
@@ -49,12 +49,6 @@ function makeSvgElement(svgElement, tagName, attributes) {
     return element;
 }
 
-// True when `graph` is drawn whole: every edge with its weight, every city with its number.
-// Beyond viewerSettings.wholeGraphMaxVertexCount cities the weights go to the matrix instead.
-function showsWholeGraph(graph) {
-    return graph.coordinates !== null && graph.vertexCount <= viewerSettings.wholeGraphMaxVertexCount;
-}
-
 // A new SVG <text> of class `className` holding `content`, at (x, y), `size` high.
 function makeSvgText(svgElement, className, x, y, size, content) {
     var text = makeSvgElement(svgElement, "text", { "class": className, x: x, y: y, "font-size": size });
@@ -62,31 +56,42 @@ function makeSvgText(svgElement, className, x, y, size, content) {
     return text;
 }
 
-// Draws every edge of `graph` faint, returning its weights, each at its edge's middle, to draw later on top.
-function drawWholeGraph(svgElement, graph, positions) {
-    var labels = makeSvgElement(svgElement, "g", {});
+// Draws the connections of `graph` faint: an edge for every two cities joined, none where the weight is null.
+// Returns their weights, each at its edge's middle, to draw later over the tours, while the graph has
+// at most viewerSettings.weightLabelsMaxVertexCount cities; null beyond.
+function drawConnections(svgElement, graph, positions) {
+    var labels = graph.vertexCount <= viewerSettings.weightLabelsMaxVertexCount ? makeSvgElement(svgElement, "g", {}) : null;
     for (var first = 1; first < graph.vertexCount; first++) {
         for (var second = 0; second < first; second++) {
+            var weight = weightBetween(graph, first, second);
+            if (weight === null) {
+                continue;
+            }
             var a = positions[first];
             var b = positions[second];
             svgElement.appendChild(makeSvgElement(svgElement, "line", {
                 "class": "graph-edge", x1: a.x, y1: a.y, x2: b.x, y2: b.y
             }));
-            labels.appendChild(makeSvgText(svgElement, "weight-label", (a.x + b.x) / 2, (a.y + b.y) / 2,
-                viewerSettings.weightLabelSize, weightBetween(graph, first, second)));
+            if (labels !== null) {
+                labels.appendChild(makeSvgText(svgElement, "weight-label", (a.x + b.x) / 2, (a.y + b.y) / 2,
+                    viewerSettings.weightLabelSize, weight));
+            }
         }
     }
     return labels;
 }
 
-// Draws `graph` into `svgElement`, replacing what was there, bottom to top: the whole graph's edges
-// when it is small; each tour of `tours`, {order, colour}, as a closed path a little transparent with a
-// ring around its start city; the weights, readable over the tours; the cities, and their numbers when small.
+// Draws `graph` into `svgElement`, replacing what was there, bottom to top, the same for every graph:
+//   its connections, while it has at most viewerSettings.connectionsMaxVertexCount cities
+//   each tour of `tours`, {order, colour}, a closed path a little transparent, a ring around its start city
+//   the connections' weights, readable over the tours, up to weightLabelsMaxVertexCount cities
+//   the cities, with their numbers from 1 up to numbersMaxVertexCount cities, beyond that under the pointer
 function drawInstance(svgElement, graph, tours) {
     svgElement.replaceChildren();
     svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
     var positions = drawingPositions(graph);
-    var weightLabels = showsWholeGraph(graph) ? drawWholeGraph(svgElement, graph, positions) : null;
+    var weightLabels = graph.vertexCount <= viewerSettings.connectionsMaxVertexCount
+        ? drawConnections(svgElement, graph, positions) : null;
     tours.forEach(function (tour) {
         var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
         var start = positions[tour.order[0]];
@@ -111,7 +116,7 @@ function drawInstance(svgElement, graph, tours) {
         title.textContent = "city " + (city + 1);
         circle.appendChild(title);
         svgElement.appendChild(circle);
-        if (showsWholeGraph(graph)) {
+        if (graph.vertexCount <= viewerSettings.numbersMaxVertexCount) {
             var offset = viewerSettings.vertexNumberOffset;
             svgElement.appendChild(makeSvgText(svgElement, "vertex-number", position.x + offset, position.y - offset,
                 viewerSettings.vertexNumberSize, city + 1));

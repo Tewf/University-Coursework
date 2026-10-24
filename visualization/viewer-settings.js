@@ -29,11 +29,16 @@ var viewerSettings = {
         // The weight matrix, one hue: white at weight 0 to the university's cyan at the
         // largest weight. Navy read as black over a whole matrix; cyan stays a colour.
         matrixLow: "#ffffff",
-        matrixHigh: universityColours.cyan
+        matrixHigh: universityColours.cyan,
+        // A missing edge in the matrix: a neutral grey, outside the white-to-cyan scale (3.36:1 on white).
+        matrixMissing: "#8c8c8c"
     },
-    // Up to this many cities, the drawing shows every edge with its weight and every city's
-    // number; beyond it, a heat map of the weights takes their place beside the drawing.
-    wholeGraphMaxVertexCount: 15,
+    // How much of the graph the drawing shows, by its number of cities; the matrix beside it shows every weight, always.
+    // Up to connectionsMaxVertexCount, every edge, faint; up to weightLabelsMaxVertexCount, each edge's weight too;
+    // up to numbersMaxVertexCount, every city's number, which beyond that shows under the pointer.
+    connectionsMaxVertexCount: 60,
+    weightLabelsMaxVertexCount: 15,
+    numbersMaxVertexCount: 100,
     // The page's own server, solver-bridge/serve-page.js: the port it listens on, on 127.0.0.1 only
     // (8788 and 8789 are taken by local apps), and the largest .tsp it accepts to translate.
     server: {

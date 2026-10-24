@@ -11,6 +11,12 @@ function describeCoordinates(graph) {
     return graph.geographic ? "geographic: latitude, longitude" : "on a plane: x, y";
 }
 
+// The class that held the graph in the solver, and whether every two cities are joined: "CompleteMatrixGraph, complete".
+function describeStorage(graph) {
+    var completeness = graph.complete === null ? "completeness not given" : (graph.complete ? "complete" : "not complete");
+    return graph.storage + ", " + completeness;
+}
+
 // Writes `text` in the panel's message line; `isProblem` colours it as an error.
 function showPanelMessage(panel, text, isProblem) {
     var message = panel.element.querySelector(".panel-message");
@@ -100,15 +106,13 @@ function createInstancePanel(graph) {
     remove.addEventListener("click", function () {
         panel.element.remove();
     });
+    showFact(panel, "storage", describeStorage(graph));
     showFact(panel, "city-count", String(graph.vertexCount));
     showFact(panel, "coordinates-kind", describeCoordinates(graph));
-    // The weights: on the drawing when the graph is drawn whole, in the matrix otherwise.
+    // Every weight, in the matrix beside the drawing, for every graph.
     var matrixArea = panel.element.querySelector(".matrix-area");
-    matrixArea.classList.toggle("not-needed", showsWholeGraph(graph));
-    if (!showsWholeGraph(graph)) {
-        drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
-            matrixArea.querySelector(".matrix-readout"), graph);
-    }
+    drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
+        matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
     refreshPanel(panel);
     return panel;
