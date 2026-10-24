@@ -88,8 +88,23 @@ h2 {
     color: var(--colour-problem);
 }
 
-.page-bar label {
+/* A + that opens a hidden file picker, and what it picks, in words. */
+.picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 600;
+}
+
+/* The + and x buttons, one look everywhere: at least 24 px square, the target size of WCAG 2.5.8. */
+.icon-button {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .empty-hint {

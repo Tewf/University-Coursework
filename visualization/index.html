@@ -13,13 +13,15 @@
 <body>
 <header class="page-bar">
   <h1>TSP tour viewer</h1>
-  <label>Add instances: graph files (.json), from TSPgraph
-    <input type="file" id="graph-files" accept=".json" multiple>
-  </label>
+  <div class="picker">
+    <button type="button" class="icon-button add-button" id="add-instances" aria-label="add instances" title="add instances">+</button>
+    <span>Instances: graph files (.json), from TSPgraph</span>
+    <input type="file" id="graph-files" accept=".json" multiple hidden>
+  </div>
 </header>
 
 <main id="panels">
-  <p class="empty-hint">Pick one or more graph files above. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
+  <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
 </main>
 
 <!-- One instance's panel. A form of its own, so each panel's counting choice is its own radio group. -->
@@ -30,6 +32,7 @@
         <span class="panel-title"></span>
         <!-- Shown for a graph translated by solver-bridge/translate-to-graphs.js; the icon is put in from its template. -->
         <span class="translated-mark" tabindex="0" role="img" hidden></span>
+        <button type="button" class="icon-button remove-button panel-remove">&times;</button>
       </h2>
       <dl class="facts">
         <dt>Cities</dt><dd data-fact="city-count"></dd>
@@ -37,9 +40,11 @@
       </dl>
       <ol class="legend"></ol>
       <p class="no-tour-yet">No tour yet.</p>
-      <label class="stacked">Add tours (.tour), several at once
-        <input type="file" class="tour-file" accept=".tour" multiple>
-      </label>
+      <div class="picker">
+        <button type="button" class="icon-button add-button add-tours" aria-label="add tours" title="add tours">+</button>
+        <span>Tours: .tour files, several at once</span>
+        <input type="file" class="tour-file" accept=".tour" multiple hidden>
+      </div>
       <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
         <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
       </label>
@@ -91,7 +96,7 @@
     <span class="legend-swatch" aria-hidden="true"></span>
     <span class="legend-label"></span>
     <span class="legend-length"></span>
-    <button type="button" class="legend-remove" title="Remove this tour">&times;</button>
+    <button type="button" class="icon-button remove-button legend-remove" title="remove this tour">&times;</button>
   </li>
 </template>
 
