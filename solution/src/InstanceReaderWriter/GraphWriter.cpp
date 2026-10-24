@@ -3,7 +3,10 @@
 
 #include "InstanceReaderWriter/GraphWriter.h"
 
+#include "DataStructures/Graph/AdjacencyListGraph.h"
+#include "DataStructures/Graph/CompleteMatrixGraph.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
+#include "DataStructures/Graph/SubgraphView.h"
 #include "DistanceFunctions.h"
 
 #include <filesystem>
@@ -11,10 +14,24 @@
 #include <iomanip>
 #include <stdexcept>
 
-void writeGraph(const Graph& graph, const std::string& outputPath, const std::string& name) {
-    if (!graph.isComplete()) {
-        throw std::invalid_argument("writeGraph: the graph is not complete");
+std::string storageName(const Graph& graph) {
+    // Each storage is tried in turn; the first that matches names the graph.
+    if (dynamic_cast<const CoordinatesGraph*>(&graph) != nullptr) {
+        return "CoordinatesGraph";
     }
+    if (dynamic_cast<const CompleteMatrixGraph*>(&graph) != nullptr) {
+        return "CompleteMatrixGraph";
+    }
+    if (dynamic_cast<const AdjacencyListGraph*>(&graph) != nullptr) {
+        return "AdjacencyListGraph";
+    }
+    if (dynamic_cast<const SubgraphView*>(&graph) != nullptr) {
+        return "SubgraphView";
+    }
+    return "Graph";
+}
+
+void writeGraph(const Graph& graph, const std::string& outputPath, const std::string& name) {
     // The name is written between quotes as it is, so it must not hold one.
     if (name.find_first_of("\"\\") != std::string::npos) {
         throw std::invalid_argument("writeGraph: the name holds a quote or a backslash");
@@ -33,6 +50,12 @@ void writeGraph(const Graph& graph, const std::string& outputPath, const std::st
     const int n = graph.vertexCount();
     file << "{\n";
     file << "  \"name\": \"" << name << "\",\n";
+    file << "  \"storage\": \"" << storageName(graph) << "\",\n";
+    if (graph.isComplete()) {
+        file << "  \"complete\": true,\n";
+    } else {
+        file << "  \"complete\": false,\n";
+    }
     file << "  \"vertexCount\": " << n << ",\n";
 
     // Only a CoordinatesGraph has coordinates; a matrix instance has none.
@@ -59,7 +82,8 @@ void writeGraph(const Graph& graph, const std::string& outputPath, const std::st
         }
     }
 
-    // The lower triangle: row i holds the weights from i to every j < i.
+    // The lower triangle: row i holds the weights from i to every j < i, and
+    // null where the two are not joined.
     file << "  \"weights\": [";
     for (int i = 0; i < n; i++) {
         if (i > 0) {
@@ -70,7 +94,11 @@ void writeGraph(const Graph& graph, const std::string& outputPath, const std::st
             if (j > 0) {
                 file << ", ";
             }
-            file << graph.weight(i, j);
+            if (graph.edgeExists(i, j)) {
+                file << graph.weight(i, j);
+            } else {
+                file << "null";
+            }
         }
         file << "]";
     }
