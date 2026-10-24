@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Checks the city placement: on every instance, the placed cities' distances against the weights, and the time it takes.
-// Run with Node from anywhere: node visualization/check-city-placement.js. Node's own modules only, no package.
+// Run with Node from anywhere: node features/visualization/check-city-placement.js. Node's own modules only, no package.
 
 const fileSystem = require("fs");
 const operatingSystem = require("os");
@@ -8,7 +8,7 @@ const path = require("path");
 const translation = require("./solver-bridge/translate-to-graphs.js");
 const pageScripts = require("./page-scripts.js");
 
-const instancesFolder = path.resolve(__dirname, "..", "solution", "TSP-instances");
+const instancesFolder = path.join(translation.projectRoot, "solution", "TSP-instances");
 // Below this correlation the layout would mislead more than it shows. PROVISIONAL.
 const smallestCorrelation = 0.9;
 // The longest a placement may take, in ms, before the page would need to place progressively. PROVISIONAL.

@@ -112,8 +112,8 @@ function openRefusedFile(fileName, error, text) {
             return;
         }
         setOpenFileStatus(openFileEntry(instanceKey(fileName), fileName), "not a graph file yet", fileName
-            + ": not a graph file yet: put it in visualization/graphs/ and run node visualization/solver-bridge/translate-to-graphs.js,"
-            + " or open the page with node visualization/solver-bridge/serve-page.js to translate it here", false);
+            + ": not a graph file yet: put it in features/visualization/graphs/ and run node features/visualization/solver-bridge/translate-to-graphs.js,"
+            + " or open the page with node features/visualization/solver-bridge/serve-page.js to translate it here", false);
         return;
     }
     var entry = openFileEntry(fileName, fileName);

@@ -4,13 +4,14 @@
 
 const fileSystem = require("fs");
 const path = require("path");
+const translation = require("./translate-to-graphs.js");
 
-const projectRoot = path.resolve(__dirname, "..", "..");
+const projectRoot = translation.projectRoot;
 // The folders the suggestions may name, by their path in the project, and the one kind of file each keeps.
 // Only out/tours/ is read at any depth; the two momentary folders hold files directly.
 const listedFolders = [
-    { folder: "visualization/graphs", extension: ".json", deep: false, kind: "graphs" },
-    { folder: "visualization/tours", extension: ".tour", deep: false, kind: "tours" },
+    { folder: translation.pageFolderInProject + "/graphs", extension: ".json", deep: false, kind: "graphs" },
+    { folder: translation.pageFolderInProject + "/tours", extension: ".tour", deep: false, kind: "tours" },
     { folder: "out/tours", extension: ".tour", deep: true, kind: "tours" }
 ];
 // When each tour was last opened through the server, served or copied: path in the project -> time in ms.

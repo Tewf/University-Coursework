@@ -9,8 +9,10 @@ const translation = require("./translate-to-graphs.js");
 const fileListing = require("./file-listing.js");
 const momentaryFiles = require("./momentary-files.js");
 
-const visualizationFolder = path.resolve(__dirname, "..");
-const projectRoot = path.resolve(visualizationFolder, "..");
+const visualizationFolder = translation.pageFolder;
+const projectRoot = translation.projectRoot;
+// How the page names a file it is told about: its path in the project, "features/visualization/graphs/gr48.json".
+const inProject = (name) => translation.pageFolderInProject + "/" + name;
 
 // Reads the body of `request`, at most `largest` bytes, then calls whenRead(body), or whenTooLarge() past
 // the limit. Past it, the rest is read and dropped, so the answer still reaches the page.
@@ -26,15 +28,15 @@ function readBody(request, largest, whenRead, whenTooLarge) {
     request.on("end", () => (received > largest ? whenTooLarge() : whenRead(Buffer.concat(chunks))));
 }
 
-// The answer when one of `names`, paths in visualization/, holds a file the session did not write: 409,
+// The answer when one of `names`, paths in the page's folder, holds a file the session did not write: 409,
 // that file left alone. Null when every name is free or the session's own.
 function takenAnswer(session, names) {
     const taken = names.find((name) => !session.mayWrite(name));
     return taken === undefined ? null
-        : { status: 409, reply: { error: "visualization/" + taken + " is already there and was not written by this server: it is left alone" } };
+        : { status: 409, reply: { error: inProject(taken) + " is already there and was not written by this server: it is left alone" } };
 }
 
-// Makes `name`, a path in visualization/, ready to be written by the session: recorded first, so a crash still
+// Makes `name`, a path in the page's folder, ready to be written by the session: recorded first, so a crash still
 // lists it, and removed, so a file written again counts as created anew. Returns its full path.
 function prepareSessionFile(session, name) {
     session.recordWritten(name);
@@ -56,7 +58,7 @@ function translateInto(session, name, body) {
     fileSystem.writeFileSync(instanceFile, body);
     const graphFile = prepareSessionFile(session, graphName);
     translation.translateInstance(instanceFile, graphFile);
-    return { status: 200, reply: { path: "visualization/" + graphName, graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8")) } };
+    return { status: 200, reply: { path: inProject(graphName), graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8")) } };
 }
 
 // The posts, by path: the names each accepts, and what it does with a body accepted; each returns {status, reply}.
@@ -84,8 +86,8 @@ const posts = {
             }
             // The copy carries the mark on its first line, so any server can tell it from a tour put there by hand.
             fileSystem.writeFileSync(prepareSessionFile(session, tourName), momentaryFiles.tourCopyMark + "\n" + body);
-            fileListing.recordAccess("visualization/" + tourName);
-            return { status: 200, reply: { path: "visualization/" + tourName } };
+            fileListing.recordAccess(inProject(tourName));
+            return { status: 200, reply: { path: inProject(tourName) } };
         }
     }
 };
