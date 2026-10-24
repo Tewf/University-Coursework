@@ -1,158 +1,145 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Draws an instance into an SVG element, whatever its storage: its connections, every tour in its colour, the cities and their numbers.
-// Needs viewer-settings.js, graph-weights.js, city-placement.js and drawing-navigation.js loaded first.
+// Draws an instance in 3D, whatever its storage: its cities placed from the weights, its connections, every tour in its colour.
+// Needs viewer-settings.js, graph-weights.js, city-placement.js, third-party/'s 3d-force-graph, force-layout.js
+// and drawing-labels.js loaded first.
 
-// The placement of `graph` fitted into the drawing, {positions, pixelsPerWeight}: the cities placed from its
-// weights (city-placement.js), scaled uniformly into the drawing minus its margin, keeping the layout's proportions.
-//   positions: where each city is drawn at rest, {x, y} in SVG pixels
-//   pixelsPerWeight: that one scale, the drawn length of a unit of weight, since the placement is in weight units
-function placementInDrawing(graph) {
-    var points = placeCities(graph).map(function (pair) { return { across: pair[0], up: pair[1] }; });
-    var acrossValues = points.map(function (point) { return point.across; });
-    var upValues = points.map(function (point) { return point.up; });
-    var acrossMinimum = Math.min.apply(null, acrossValues);
-    var upMaximum = Math.max.apply(null, upValues);
-    // One city, or all on a line: a span of 0 would divide by zero.
-    var acrossSpan = Math.max.apply(null, acrossValues) - acrossMinimum || 1;
-    var upSpan = upMaximum - Math.min.apply(null, upValues) || 1;
-
-    var margin = viewerSettings.drawingMargin;
-    var usableWidth = viewerSettings.drawingWidth - 2 * margin;
-    var usableHeight = viewerSettings.drawingHeight - 2 * margin;
-    var scale = Math.min(usableWidth / acrossSpan, usableHeight / upSpan);
-    var left = margin + (usableWidth - acrossSpan * scale) / 2;
-    var top = margin + (usableHeight - upSpan * scale) / 2;
-    var positions = points.map(function (point) {
-        return { x: left + (point.across - acrossMinimum) * scale, y: top + (upMaximum - point.up) * scale };
+// The placement of `graph` scaled into the scene, {positions, unitsPerWeight}: the cities placed from its weights
+// (city-placement.js), centred, and scaled uniformly so the farthest is viewerSettings.space.layoutRadius from the middle.
+//   positions: where each city stands at rest, {x, y, z} in the scene's units; x and y are the plane's two axes
+//   unitsPerWeight: that one scale, the length of a unit of weight, since the placement is in weight units
+function placementInSpace(graph) {
+    var placed = placeCities(graph);
+    var middle = [0, 1, 2].map(function (axis) {
+        return placed.reduce(function (sum, point) { return sum + point[axis]; }, 0) / placed.length;
     });
-    return { positions: positions, pixelsPerWeight: scale };
-}
-
-// What drawInstance drew last into each SVG element, kept so its cities move in place, every tick:
-//   edges: {line, label, first, second}, label null where the weights are not shown
-//   tours: {polygon, ring, order}
-//   cities: {circle, number}, number null beyond numbersMaxVertexCount cities
-var drawnInstances = new WeakMap();
-
-// Sets each of `attributes` on the SVG `element`.
-function setSvgAttributes(element, attributes) {
-    Object.keys(attributes).forEach(function (name) {
-        element.setAttribute(name, attributes[name]);
+    var farthest = Math.max.apply(null, placed.map(function (point) {
+        return Math.hypot(point[0] - middle[0], point[1] - middle[1], point[2] - middle[2]);
+    })) || 1;
+    var scale = viewerSettings.space.layoutRadius / farthest;
+    var positions = placed.map(function (point) {
+        return { x: (point[0] - middle[0]) * scale, y: (point[1] - middle[1]) * scale, z: (point[2] - middle[2]) * scale };
     });
+    return { positions: positions, unitsPerWeight: scale };
 }
 
-// A new SVG element of `tagName` with `attributes`, in the namespace of `svgElement`.
-function makeSvgElement(svgElement, tagName, attributes) {
-    var element = document.createElementNS(svgElement.namespaceURI, tagName);
-    setSvgAttributes(element, attributes);
-    return element;
+// Every drawing made, found again from its element: {element, graph, nodes, springs, tours, forceGraph, labels}.
+var drawingsByElement = new WeakMap();
+
+// The drawing made in `element`, or undefined.
+function drawingOf(element) {
+    return drawingsByElement.get(element);
 }
 
-// A new SVG <text> of class `className` holding `content`, `size` high; moveDrawnCities places it.
-function makeSvgText(svgElement, className, size, content) {
-    var text = makeSvgElement(svgElement, "text", { "class": className, "font-size": size });
-    text.textContent = String(content);
-    return text;
-}
-
-// Draws into `parent` the connections of `graph` faint, an edge for every two cities joined, none where the weight
-// is null, each kept in `drawn`. Returns their weights, to draw later over the tours, while the graph has
-// at most viewerSettings.weightLabelsMaxVertexCount cities; null beyond.
-function drawConnections(parent, graph, drawn) {
-    var labels = graph.vertexCount <= viewerSettings.weightLabelsMaxVertexCount ? makeSvgElement(parent, "g", {}) : null;
-    for (var first = 1; first < graph.vertexCount; first++) {
-        for (var second = 0; second < first; second++) {
-            var weight = weightBetween(graph, first, second);
-            if (weight === null) {
-                continue;
-            }
-            var edge = { line: makeSvgElement(parent, "line", { "class": "graph-edge" }), label: null, first: first, second: second };
-            parent.appendChild(edge.line);
-            if (labels !== null) {
-                edge.label = makeSvgText(parent, "weight-label", viewerSettings.weightLabelSize, weight);
-                labels.appendChild(edge.label);
-            }
-            drawn.edges.push(edge);
-        }
-    }
-    return labels;
-}
-
-// Moves what drawInstance drew last into `svgElement` to `positions`: each city, and with it its edges, their
-// weights, the tours and the numbers. Only coordinates change, no element is made, so a tick stays cheap.
-function moveDrawnCities(svgElement, positions) {
-    var drawn = drawnInstances.get(svgElement);
-    drawn.edges.forEach(function (edge) {
-        var a = positions[edge.first];
-        var b = positions[edge.second];
-        setSvgAttributes(edge.line, { x1: a.x, y1: a.y, x2: b.x, y2: b.y });
-        if (edge.label !== null) {
-            setSvgAttributes(edge.label, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-        }
-    });
-    drawn.tours.forEach(function (tour) {
-        var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
-        var start = positions[tour.order[0]];
-        tour.polygon.setAttribute("points", corners.join(" "));
-        setSvgAttributes(tour.ring, { cx: start.x, cy: start.y });
-    });
-    var offset = viewerSettings.vertexNumberOffset;
-    drawn.cities.forEach(function (city, index) {
-        setSvgAttributes(city.circle, { cx: positions[index].x, cy: positions[index].y });
-        if (city.number !== null) {
-            setSvgAttributes(city.number, { x: positions[index].x + offset, y: positions[index].y - offset });
-        }
-    });
-}
-
-// Draws `graph` into `svgElement`, replacing what was there, bottom to top, the same for every graph:
-//   its connections, while it has at most viewerSettings.connectionsMaxVertexCount cities
-//   each tour of `tours`, {order, colour}, a closed path a little transparent, a ring around its start city
-//   the connections' weights, readable over the tours, up to weightLabelsMaxVertexCount cities
-//   the cities, with their numbers from 1 up to numbersMaxVertexCount cities, beyond that under the pointer
-// Each city at `positions`, {x, y}, where force-layout.js has it now; all of it in one group, panned and zoomed
-// as drawing-navigation.js says.
-function drawInstance(svgElement, graph, tours, positions) {
-    svgElement.replaceChildren();
-    svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
-    var content = makeSvgElement(svgElement, "g", { transform: viewTransform(graph) });
-    svgElement.appendChild(content);
-    var drawn = { edges: [], tours: [], cities: [] };
-    var weightLabels = graph.vertexCount <= viewerSettings.connectionsMaxVertexCount
-        ? drawConnections(content, graph, drawn) : null;
+// The links that draw `tours`, {order, colour}: one per edge of each, in the order of the tour, a little
+// transparent so where two tours share an edge both stay readable. They pull nothing: their spring strength is 0.
+function tourLinks(tours) {
+    var links = [];
     tours.forEach(function (tour) {
-        var drawnTour = {
-            polygon: makeSvgElement(content, "polygon", {
-                "class": "tour-edge", stroke: tour.colour,
-                "stroke-width": viewerSettings.tourEdgeWidth, "stroke-opacity": viewerSettings.tourOpacity
-            }),
-            ring: makeSvgElement(content, "circle", {
-                "class": "tour-start", r: viewerSettings.tourStartRingRadius,
-                stroke: tour.colour, "stroke-width": viewerSettings.tourEdgeWidth
-            }),
-            order: tour.order
-        };
-        content.appendChild(drawnTour.polygon);
-        content.appendChild(drawnTour.ring);
-        drawn.tours.push(drawnTour);
+        var colour = transparentColour(tour.colour, viewerSettings.tourOpacity);
+        tour.order.forEach(function (city, position) {
+            links.push({
+                source: city, target: tour.order[(position + 1) % tour.order.length], kind: "tour",
+                springStrength: 0, rest: 0, shown: true, colour: colour, width: viewerSettings.space.tourEdgeWidth
+            });
+        });
     });
-    if (weightLabels !== null) {
-        content.appendChild(weightLabels);
+    return links;
+}
+
+// `colour`, a #rrggbb, as an rgba() of `opacity`: the 3D build reads a link's opacity from its colour.
+function transparentColour(colour, opacity) {
+    var channels = [1, 3, 5].map(function (start) { return parseInt(colour.slice(start, start + 2), 16); });
+    return "rgba(" + channels.join(", ") + ", " + opacity + ")";
+}
+
+// Draws `tours` over the cities of `drawing`, replacing the ones it showed, and their start rings.
+function showTours(drawing, tours) {
+    drawing.tours = tours;
+    drawing.forceGraph.graphData({ nodes: drawing.nodes, links: drawing.springs.concat(tourLinks(tours)) });
+    buildLabels(drawing);
+}
+
+// Shows `drawing` from the front, every city in view: its first view, and the one "reset layout" brings back.
+function viewFromFront(drawing) {
+    drawing.forceGraph.cameraPosition({ x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: 0 });
+    // The cities' boxes where they stand now, even before the scene is next rendered.
+    drawing.forceGraph.scene().updateMatrixWorld(true);
+    drawing.forceGraph.zoomToFit(0, viewerSettings.space.framePadding);
+}
+
+// Shows `drawing` from the front the first time it has both its size and its cities drawn.
+function frameFirstView(drawing) {
+    if (!drawing.framed && drawing.element.querySelector(".drawing-scene").clientWidth > 0 && drawing.forceGraph.getGraphBbox() !== null) {
+        drawing.framed = true;
+        viewFromFront(drawing);
     }
-    for (var city = 0; city < graph.vertexCount; city++) {
-        // data-city: what a press on the city grabs, to drag it.
-        var drawnCity = { circle: makeSvgElement(content, "circle", { "class": "city", r: viewerSettings.cityRadius, "data-city": city }), number: null };
-        // Hovering a city shows its number, from 1 as in the files.
-        var title = makeSvgElement(content, "title", {});
-        title.textContent = "city " + (city + 1);
-        drawnCity.circle.appendChild(title);
-        content.appendChild(drawnCity.circle);
-        if (graph.vertexCount <= viewerSettings.numbersMaxVertexCount) {
-            drawnCity.number = makeSvgText(content, "vertex-number", viewerSettings.vertexNumberSize, city + 1);
-            content.appendChild(drawnCity.number);
+}
+
+// Keeps the scene of `drawing` the size of its element, and its rendering paused while it is out of view:
+// every panel has its own scene, and one drawn off screen costs as much as one on screen.
+function fitDrawingToElement(drawing) {
+    var scene = drawing.element.querySelector(".drawing-scene");
+    new ResizeObserver(function () {
+        drawing.forceGraph.width(scene.clientWidth).height(scene.clientHeight);
+        // The 3D build applies a new size at its next update; the camera is framed after it.
+        window.requestAnimationFrame(function () { frameFirstView(drawing); });
+    }).observe(scene);
+    new IntersectionObserver(function (entries) {
+        drawing.visible = entries[entries.length - 1].isIntersecting;
+        drawing.forceGraph[drawing.visible ? "resumeAnimation" : "pauseAnimation"]();
+        if (drawing.visible) {
+            followWithLabels(drawing);
         }
-        drawn.cities.push(drawnCity);
-    }
-    drawnInstances.set(svgElement, drawn);
-    moveDrawnCities(svgElement, positions);
+    }).observe(scene);
+}
+
+// Draws `graph` in 3D into `element`, a .drawing holding a .drawing-scene and a .drawing-labels, the same for every graph:
+//   the cities, spheres placed from the weights, their numbers from 1 up to numbersMaxVertexCount, beyond under the pointer
+//   its connections, faint, while it has at most connectionsMaxVertexCount cities; their weights up to weightLabelsMaxVertexCount
+//   no tour yet: showTours adds them
+// The springs of force-layout.js keep the distances while a city is dragged. Returns the drawing.
+function createInstanceDrawing(element, graph) {
+    var placement = placementInSpace(graph);
+    var colours = viewerSettings.colours;
+    var drawing = {
+        element: element,
+        graph: graph,
+        nodes: placement.positions.map(function (position, city) {
+            return { id: city, x: position.x, y: position.y, z: position.z, placed: position };
+        }),
+        springs: springLinks(graph, placement.unitsPerWeight),
+        tours: [],
+        visible: false
+    };
+    var connectionsShown = graph.vertexCount <= viewerSettings.connectionsMaxVertexCount;
+    drawing.springs.forEach(function (link) {
+        link.shown = connectionsShown && link.kind === "every-edge";
+        link.colour = colours.graphEdge;
+    });
+    drawing.forceGraph = new ForceGraph3D(element.querySelector(".drawing-scene"), { controlType: "orbit" })
+        .backgroundColor(colours.background)
+        .showNavInfo(false)
+        .nodeRelSize(viewerSettings.space.cityRadius)
+        .nodeVal(1)
+        .nodeColor(function () { return colours.city; })
+        .nodeOpacity(1)
+        .nodeResolution(12)
+        .nodeLabel(function (node) { return "city " + (node.id + 1); })
+        .linkVisibility(function (link) { return link.shown; })
+        .linkColor(function (link) { return link.colour; })
+        .linkOpacity(1)
+        .linkWidth(function (link) { return link.width || 0; })
+        // The engine stops before it moves the cities to their places for that frame: framed at the next.
+        .onEngineStop(function () { window.requestAnimationFrame(function () { frameFirstView(drawing); }); });
+    configureSprings(drawing);
+    drawingsByElement.set(element, drawing);
+    showTours(drawing, []);
+    fitDrawingToElement(drawing);
+    return drawing;
+}
+
+// Puts every city of `drawing` back at its placement, and the camera back to its first view.
+function resetDrawing(drawing) {
+    resetToPlacement(drawing);
+    viewFromFront(drawing);
 }

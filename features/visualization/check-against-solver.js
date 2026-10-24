@@ -80,13 +80,13 @@ function checkMissingEdges(page) {
     return [
         [around === 3 + 5 + 7 + 6, "1 2 3 4 goes around the gap: length " + around],
         [across === "refused: the tour goes from city 2 to city 4, which the graph does not join", "1 2 4 3 crosses it: " + across],
-        [page.placementInDrawing(graph).positions.length === 4, "the four cities are placed, the gap bridged through the others"]
+        [page.placementInSpace(graph).positions.length === 4, "the four cities are placed, the gap bridged through the others"]
     ];
 }
 
 // What the drawing gets for `graph`: as many positions as vertices, placed from the weights.
 function describeDrawing(page, graph) {
-    const positions = page.placementInDrawing(graph).positions;
+    const positions = page.placementInSpace(graph).positions;
     return { agrees: positions.length === graph.vertexCount, text: positions.length + " placed" };
 }
 

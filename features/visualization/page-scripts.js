@@ -9,9 +9,8 @@ const visualizationFolder = __dirname;
 
 // A context holding what `files` define, paths relative to visualization/, loaded in that order into
 // one global scope: viewerSettings, readGraphFile and the others become its properties.
-// It has Node's timers and clock, where the browser has its own: d3-timer, which ticks d3-force, needs them.
 function loadPageScripts(files) {
-    const page = virtualMachine.createContext({ setTimeout, clearTimeout, setInterval, clearInterval, performance });
+    const page = virtualMachine.createContext({});
     for (const file of files) {
         virtualMachine.runInContext(fileSystem.readFileSync(path.join(visualizationFolder, file), "utf8"), page, { filename: file });
     }

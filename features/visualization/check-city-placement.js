@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Checks the city placement: on every instance, the placed cities' distances against the weights, and the time it takes.
+// Checks the city placement: on every instance, the placed cities' distances against the weights, in 3D as drawn and in
+// the plane of its first two axes, as the 2D drawing was; and the time it takes.
 // Run with Node from anywhere: node features/visualization/check-city-placement.js. Node's own modules only, no package.
 
 const fileSystem = require("fs");
@@ -32,15 +33,17 @@ function correlation(pairs) {
     return covariance / Math.sqrt(varianceX * varianceY);
 }
 
-// For every two joined cities of `graph`: [the distance between their placed positions, their weight].
-function distancesAgainstWeights(page, graph) {
+// For every two joined cities of `graph`: [the distance between their placed positions, their weight],
+// the positions taken on their first `axes` axes: 3 as drawn, 2 for the plane.
+function distancesAgainstWeights(page, graph, axes) {
     const placed = page.placeCities(graph);
     const pairs = [];
     for (let first = 1; first < graph.vertexCount; first++) {
         for (let second = 0; second < first; second++) {
             const weight = page.weightBetween(graph, first, second);
             if (weight !== null) {
-                pairs.push([Math.hypot(placed[first][0] - placed[second][0], placed[first][1] - placed[second][1]), weight]);
+                const offsets = placed[first].slice(0, axes).map((coordinate, axis) => coordinate - placed[second][axis]);
+                pairs.push([Math.hypot(...offsets), weight]);
             }
         }
     }
@@ -50,7 +53,7 @@ function distancesAgainstWeights(page, graph) {
 const page = pageScripts.loadPageScripts(["reading/graph-file-reader.js", "reading/graph-weights.js", "drawing/city-placement.js"]);
 let passed = 0;
 let checked = 0;
-console.log("instance".padEnd(26) + "cities".padStart(7) + "time, ms".padStart(10) + "correlation".padStart(13) + "  result");
+console.log("instance".padEnd(26) + "cities".padStart(7) + "time, ms".padStart(10) + "in 2D".padStart(9) + "in 3D".padStart(9) + "  result");
 for (const relative of fileSystem.readdirSync(instancesFolder, { recursive: true }).filter((name) => name.endsWith(".tsp")).sort()) {
     const graphFile = path.join(momentaryGraphs, relative.replace(/\.tsp$/, ".json"));
     translation.translateInstance(path.join(instancesFolder, relative), graphFile);
@@ -58,13 +61,14 @@ for (const relative of fileSystem.readdirSync(instancesFolder, { recursive: true
     const start = process.hrtime.bigint();
     page.placeCities(graph);
     const milliseconds = Number(process.hrtime.bigint() - start) / 1e6;
-    const value = correlation(distancesAgainstWeights(page, graph));
+    const inPlane = correlation(distancesAgainstWeights(page, graph, 2));
+    const value = correlation(distancesAgainstWeights(page, graph, 3));
     const ok = value >= smallestCorrelation && milliseconds <= longestPlacement;
     checked++;
     passed += ok ? 1 : 0;
     console.log(relative.padEnd(26) + String(graph.vertexCount).padStart(7) + milliseconds.toFixed(0).padStart(10)
-        + value.toFixed(4).padStart(13) + (ok ? "  pass" : "  FAIL"));
+        + inPlane.toFixed(4).padStart(9) + value.toFixed(4).padStart(9) + (ok ? "  pass" : "  FAIL"));
 }
-console.log("\ncity placement: " + passed + " of " + checked + " instances placed with a correlation of at least " + smallestCorrelation
-    + ", each within " + longestPlacement + " ms.");
+console.log("\ncity placement: " + passed + " of " + checked + " instances placed in 3D with a correlation of at least " + smallestCorrelation
+    + ", each within " + longestPlacement + " ms; the 2D column, for comparison, is not checked.");
 process.exit(passed === checked ? 0 : 1);

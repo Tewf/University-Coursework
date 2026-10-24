@@ -1,21 +1,10 @@
 # third-party/: other people's code, as published
 
-The code the page uses and did not write, each as its author published it on npm: d3-force and the three modules it needs, on which `drawing/force-layout.js` runs its springs in 2D; and 3d-force-graph, for the drawing in 3D. These files are neither ours nor the AI's, so they carry no DALIA line; only this README is ours.
+The code the page uses and did not write: 3d-force-graph, as its author published it on npm, which draws the instance in 3D and runs its springs. These files are neither ours nor the AI's, so they carry no DALIA line; only this README is ours.
 
-| Folder | What it is | Version | Licence | File, its SHA-256 |
-|---|---|---|---|---|
-| `d3-force/` | a force-directed layout: nodes moved by springs along links, ticked by a simulation | 3.0.0 | ISC, Mike Bostock | `d3-force.min.js`, `1e07b473…dff6b` |
-| `d3-dispatch/` | the simulation's events, a tick or its end | 3.0.1 | ISC, Mike Bostock | `d3-dispatch.min.js`, `94b3bbdb…ba0af` |
-| `d3-quadtree/` | the spatial index d3-force's collision and many-body forces use; the springs use neither, it is loaded as d3-force asks | 3.0.1 | ISC, Mike Bostock | `d3-quadtree.min.js`, `57e2ad12…48b0e` |
-| `d3-timer/` | the animation frame that ticks the simulation | 3.0.1 | ISC, Mike Bostock | `d3-timer.min.js`, `911ceda3…c9b36` |
+## 3d-force-graph
 
-- Each folder holds the package's built browser file, `dist/<name>.min.js`, and its `LICENSE`, copied as they are: not one byte changed.
-- d3-force 3.0.0 asks for each of the three others in the range `1 - 3`; the newest in it, 3.0.1, is the one here.
-- `index.html` loads them by plain `<script>` tags, before the page's own scripts; nothing is fetched while the page runs. Their first line is the author's comment naming the project's site, a comment only.
-
-## 3d-force-graph, for the drawing in 3D
-
-`3d-force-graph/` holds 3d-force-graph 1.80.1 (Vasco Asturiano, MIT, published on npm on 2026-09-29): a force-directed graph drawn in 3D with three.js, its forces run by d3-force-3d. It replaces the four d3 folders above once the drawing is in 3D, since it carries its own force engine.
+`3d-force-graph/` holds 3d-force-graph 1.80.1 (Vasco Asturiano, MIT, published on npm on 2026-09-29): a force-directed graph drawn in 3D with three.js, its forces run by d3-force-3d. It replaced the 2D d3-force 3.0.0 and the three modules it needed, since it carries its own force engine.
 
 | File | What it is |
 |---|---|
@@ -35,22 +24,13 @@ The build carries these packages inside, as its source map lists them; the versi
 | the component's plumbing | kapsule 1.16.3, accessor-fn 1.5.3, data-bind-mapper 1.0.3, lodash-es 4.18.1, @babel/runtime 7.29.7 | MIT |
 | camera transitions | @tweenjs/tween.js 25.0.0 | MIT |
 
-- The build is one plain script: it works from the file, `file://`, as from the server. It fetches nothing by itself; its one `fetch` serves `jsonUrl`, which the page never sets.
+- `index.html` loads it by a plain `<script>` tag, before the page's own scripts. The build is one plain script: it works from the file, `file://`, as from the server. It fetches nothing by itself; its one `fetch` serves `jsonUrl`, which the page never sets.
 - Its first line is the author's comment naming the project's site. It adds the tooltip's style to the page's `<head>` when it loads, as published.
 - polished ships its licence as `LICENSE.md`, kept under that name. style-inject is not among 3d-force-graph's dependencies, as the build was bundled with it: its 0.3.0, the last published, gave the licence.
 
-## Fetching them again
+## Fetching it again
 
-In an empty scratch folder, never in the repository, and without installing anything:
-
-```bash
-npm pack d3-force@3.0.0 d3-dispatch@3.0.1 d3-quadtree@3.0.1 d3-timer@3.0.1
-for archive in *.tgz; do mkdir "${archive%.tgz}" && tar -xzf "$archive" -C "${archive%.tgz}"; done
-```
-
-Then copy each `<name>-<version>/package/dist/<name>.min.js` and its `package/LICENSE` into `third-party/<name>/`, and check the SHA-256 above with `sha256sum`.
-
-For 3d-force-graph, in another scratch folder: `npm pack 3d-force-graph@1.80.1`, unpack it the same way, and copy `package/dist/3d-force-graph.min.js` and `package/LICENSE`. The bundled packages' licences come from the tree npm resolves, its scripts never run:
+In an empty scratch folder, never in the repository: `npm pack 3d-force-graph@1.80.1`, unpack it with `tar -xzf`, copy `package/dist/3d-force-graph.min.js` and `package/LICENSE`, and check the SHA-256 above with `sha256sum`. The bundled packages' licences come from the tree npm resolves, its scripts never run:
 
 ```bash
 npm install --ignore-scripts --no-audit --no-fund --before=2026-09-29T23:00:00Z 3d-force-graph@1.80.1
