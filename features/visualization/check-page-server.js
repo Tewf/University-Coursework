@@ -1,5 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Checks solver-bridge/serve-page.js on a free port: what it serves and translates, every request it must refuse, and that its graph files go when it ends.
+// Checks solver-bridge/serve-page.js on a free port: what it serves, translates, lists of the solver's methods and solves,
+// every request it must refuse, and that its graph files go when it ends.
 // Run with Node from anywhere: node features/visualization/check-page-server.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
@@ -128,8 +129,44 @@ function checks(port, serverProcessNumber) {
             }],
         ["GET /methods for an instance the server cannot find: the methods, and no folder", ["GET", "/methods?cities=24&instance=nowhere", {}],
             (a) => a.status === 200 && JSON.parse(a.body).outputFolder === null],
-        ["GET /methods?cities=0: refused", ["GET", "/methods?cities=0", {}], (a) => a.status === 400]
+        ["GET /methods?cities=0: refused", ["GET", "/methods?cities=0", {}], (a) => a.status === 400],
+        ...solveChecks()
     ];
+}
+
+// The solves from the page, POST /solve, each [description, request, test]: into out/ by folder and by file, kept as
+// asked; refused for a method the solver does not list, an output outside out/ or climbing out of it, the solver's
+// own refusal said. The tours go to sampleToursFolder, removed at the end.
+function solveChecks() {
+    const solve = (instance, method, output) => ["POST", "/solve?instance=" + instance + "&method=" + method + "&output=" + encodeURIComponent(output), {}, ""];
+    const folder = "out/tours/server-check/";
+    const written = (expected) => (a) => {
+        const reply = JSON.parse(a.body);
+        return a.status === 200 && reply.path === expected && fileSystem.existsSync(path.join(projectRoot, expected))
+            && reply.text.includes("DIMENSION : 52") && reply.printed.includes("tour length") && !reply.printed.includes(projectRoot);
+    };
+    return [
+        ["POST /solve berlin52 with trivial into a folder: TSPsolver names it berlin52-trivial.tour", solve("berlin52", "trivial", folder),
+            written(folder + "berlin52-trivial.tour")],
+        ["POST /solve berlin52 with trivial into a file: the path kept as asked", solve("berlin52.tsp", "trivial", folder + "by-hand.tour"),
+            written(folder + "by-hand.tour")],
+        ["POST /solve with a method the solver does not list: refused", solve("berlin52", "no-such-method", folder), (a) => a.status === 400],
+        ["POST /solve into a file outside out/: refused, nothing written", solve("berlin52", "trivial", page + "/tours/solved.tour"),
+            (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, page, "tours", "solved.tour"))],
+        ["POST /solve climbing out of out/ with ..: refused, nothing written", solve("berlin52", "trivial", "out/../escaped.tour"),
+            (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, "escaped.tour"))],
+        ["POST /solve gr17 with held-karp: the solver's own refusal, said", solve("gr17", "held-karp", folder),
+            (a) => a.status === 422 && JSON.parse(a.body).error.includes("not implemented yet")],
+        ["POST /solve for an instance nowhere: 404", solve("nowhere", "trivial", folder), (a) => a.status === 404]
+    ];
+}
+
+// A server whose time limit for a solve is a millisecond: pr1002 solved there is stopped, the solver killed, and said.
+async function timeLimitCheck(port) {
+    const server = await startServer(port, ["--solve-time-limit", "0.001"]);
+    const answer = await send(port, "POST", "/solve?instance=pr1002&method=trivial&output=out%2Ftours%2Fserver-check%2F", { Host: host + ":" + port }, "");
+    await stopServer(server, "SIGTERM");
+    return [answer.status === 504 && JSON.parse(answer.body).error.includes("time limit"), "POST /solve past the time limit: stopped, killed, said (" + answer.status + ")"];
 }
 
 // Polls `condition` every 50 ms, up to 10 s; resolves to its last answer.
@@ -140,9 +177,9 @@ async function until(condition) {
     return condition();
 }
 
-// Starts serve-page.js on `port`; resolves once it serves, with {process, output}, output.text all it printed.
-async function startServer(port) {
-    const server = { process: childProcess.spawn(process.execPath, [serverScript, "--port", String(port)]), output: { text: "" } };
+// Starts serve-page.js on `port`, with `extra` arguments; resolves once it serves, with {process, output}, output.text all it printed.
+async function startServer(port, extra) {
+    const server = { process: childProcess.spawn(process.execPath, [serverScript, "--port", String(port)].concat(extra || [])), output: { text: "" } };
     server.process.stdout.on("data", (chunk) => { server.output.text += chunk; });
     await until(() => server.output.text.includes("Serving " + page + "/"));
     return server;
@@ -221,6 +258,7 @@ async function cleanupChecks(port) {
         results.push([test(answer), description + " (" + answer.status + ")"]);
     }
     await stopServer(server, "SIGTERM");
+    results.push(await timeLimitCheck(port));
     fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });
     results.push([["graphs/" + sampleName, "graphs/" + sampleName.replace(".tsp", ".json"), "graphs/server-check-second.json", "tours/server-check-copied.tour",
         "graphs/dantzig42.tsp", "graphs/dantzig42.json"]

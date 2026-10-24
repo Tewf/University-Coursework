@@ -1,7 +1,8 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // A panel's slide of the solver's methods: one card at a time, each with its idea, its costs as formulas and for this
 // instance, whether it fits this machine and whether it is written; the first suggested card shown first.
-// Needs reading/server-requests.js loaded first; the methods come from the server, the solver's own table, never a list here.
+// Needs reading/server-requests.js and panel/solving.js loaded first; the methods come from the server, the solver's own
+// table, never a list here; each card served solves with its method, through solving.js.
 
 var superscriptDigits = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
@@ -77,12 +78,17 @@ function buildMethodSlide(panel) {
     var slide = panel.element.querySelector(".method-slide");
     var cards = slide.querySelector(".method-cards");
     var dots = slide.querySelector(".slide-dots");
-    var show = function (methods) {
+    var show = function (methods, folder) {
         cards.replaceChildren();
         dots.replaceChildren();
         methods.forEach(function (method) {
             var card = document.importNode(document.getElementById("method-card-template").content.firstElementChild, true);
             fillMethodCard(card, method);
+            if (folder !== null) {
+                wireSolveCard(panel, card, method.name, folder);
+            } else {
+                card.querySelector(".method-unsolvable").hidden = false;
+            }
             cards.appendChild(card);
             var dot = document.createElement("button");
             dot.type = "button";
@@ -110,7 +116,7 @@ function buildMethodSlide(panel) {
     }
     requestMethods(panel.graph.vertexCount, panel.graph.translatedFrom || panel.graph.name).then(function (described) {
         panel.methods = described;
-        show(described.methods);
+        show(described.methods, described.outputFolder);
     }).catch(function (error) {
         cards.textContent = "The solver's methods could not be listed: " + error.message + ".";
         slide.classList.add("is-alone");

@@ -1,7 +1,8 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives;
-// the solver's methods, solver-runs.js describes.
-// Run with Node from anywhere: node features/visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
+// the solver's methods and the solves, solver-runs.js runs.
+// Run with Node from anywhere: node features/visualization/solver-bridge/serve-page.js [--port N] [--solve-time-limit S].
+// Node's own modules only, no package.
 
 const fileSystem = require("fs");
 const http = require("http");
@@ -17,6 +18,8 @@ const host = "127.0.0.1"; // this machine only: never every interface
 const settings = pageScripts.loadPageScripts(["viewer-settings.js"]).viewerSettings.server;
 const portArgument = process.argv.indexOf("--port");
 const port = portArgument > 0 ? Number(process.argv[portArgument + 1]) : settings.port;
+const limitArgument = process.argv.indexOf("--solve-time-limit");
+const solveTimeLimit = limitArgument > 0 ? Number(process.argv[limitArgument + 1]) : settings.solveTimeLimitSeconds;
 // The served folder as the file system names it, links resolved, so a path is compared with what it really is.
 const servedFolder = fileSystem.realpathSync(pageScripts.visualizationFolder);
 const contentTypes = {
@@ -105,6 +108,14 @@ const server = http.createServer((request, response) => {
     }
     const name = new URLSearchParams(query || "").get("name") || "";
     const reply = (status, object) => answer(response, status, "application/json; charset=utf-8", JSON.stringify(object));
+    if (request.method === "POST" && pathname === "/solve") {
+        request.resume();
+        try {
+            return solverRuns.solve(new URLSearchParams(query || ""), solveTimeLimit, (result) => reply(result.status, result.reply));
+        } catch (error) {
+            return reply(500, { error: "the solve could not start: " + String(error.stderr || error.message).trim() });
+        }
+    }
     if (request.method === "POST" && postedFiles.receivePost(request, pathname, name, session, settings.largestTranslationBytes, reply)) {
         return;
     }
@@ -120,7 +131,7 @@ const server = http.createServer((request, response) => {
         return serveGet(response, pathname);
     }
     request.resume();
-    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST to /translate, /translate-instance or /copy-tour");
+    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST to /translate, /translate-instance, /copy-tour or /solve");
 });
 
 if (!fileSystem.existsSync(translation.graphWriter)) {
