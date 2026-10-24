@@ -8,6 +8,7 @@ const http = require("http");
 const net = require("net");
 const path = require("path");
 const translation = require("./solver-bridge/translate-to-graphs.js");
+const momentaryFiles = require("./solver-bridge/momentary-files.js");
 
 const host = "127.0.0.1";
 const projectRoot = path.resolve(__dirname, "..");
@@ -134,16 +135,33 @@ async function cleanupChecks(port) {
     const post = (name) => send(port, "POST", "/translate?name=" + name, { Host: host + ":" + port }, fileSystem.readFileSync(sampleInstance));
     const byHand = path.join(translation.graphsFolder, "server-check-by-hand.json");
     fileSystem.writeFileSync(byHand, "{\"put\": \"by hand\"}");
+    // A pair translated by the translator alone, and a tour copy, both marked, left as by an older server.
+    const translateAlone = (name) => {
+        fileSystem.copyFileSync(sampleInstance, path.join(translation.graphsFolder, name + ".tsp"));
+        translation.translateInstance(path.join(translation.graphsFolder, name + ".tsp"), path.join(translation.graphsFolder, name + ".json"));
+    };
+    translateAlone("server-check-stale");
+    const staleCopy = path.join(projectRoot, "visualization", "tours", "server-check-stale.tour");
+    fileSystem.writeFileSync(staleCopy, momentaryFiles.tourCopyMark + "\n" + sampleTour);
     const results = [];
     let server = await startServer(port);
+    results.push([!inGraphs("server-check-stale.tsp") && !inGraphs("server-check-stale.json") && !fileSystem.existsSync(staleCopy)
+        && server.output.text.includes("Removed at start") && fileSystem.existsSync(byHand),
+        "started: the stale marked pair and tour copy removed, and said; the hand file kept"]);
+    translateAlone("server-check-marked");
+    const overwrite = await post("server-check-marked.tsp");
+    results.push([overwrite.status === 200, "POST a .tsp whose marked pair is there: overwritten, not 409 (" + overwrite.status + ")"]);
+    translateAlone("server-check-alone");
     const interrupted = (await post("server-check-interrupted.tsp")).status === 200 && inGraphs("server-check-interrupted.json");
     const clash = await post("server-check-by-hand.tsp");
     results.push([clash.status === 409 && fileSystem.readFileSync(byHand, "utf8") === "{\"put\": \"by hand\"}",
         "POST a .tsp whose .json was put there by hand: 409, the hand file untouched"]);
     await stopServer(server, "SIGINT");
     results.push([interrupted && !inGraphs("server-check-interrupted.tsp") && !inGraphs("server-check-interrupted.json")
-        && server.output.text.includes("removed graphs/server-check-interrupted.tsp, graphs/server-check-interrupted.json"),
+        && server.output.text.includes("graphs/server-check-interrupted.tsp, graphs/server-check-interrupted.json"),
         "Ctrl+C (SIGINT): the session's .tsp and .json removed, and said"]);
+    results.push([!inGraphs("server-check-alone.tsp") && !inGraphs("server-check-alone.json") && !inGraphs("server-check-marked.json"),
+        "Ctrl+C: a marked pair the translator wrote alone during the session removed too"]);
     server = await startServer(port);
     await post("server-check-killed.tsp");
     await stopServer(server, "SIGKILL");

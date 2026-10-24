@@ -6,7 +6,7 @@ const fileSystem = require("fs");
 const http = require("http");
 const path = require("path");
 const translation = require("./translate-to-graphs.js");
-const sessionFiles = require("./session-files.js");
+const momentaryFiles = require("./momentary-files.js");
 const fileListing = require("./file-listing.js");
 const postedFiles = require("./posted-files.js");
 const pageScripts = require("../page-scripts.js");
@@ -118,7 +118,7 @@ if (!fileSystem.existsSync(translation.graphWriter)) {
     console.log("build/TSPgraph is missing: run bash build-TSPsolver.sh from the project root first.");
     process.exit(2);
 }
-const session = sessionFiles.startSession();
+const session = momentaryFiles.startSession();
 server.on("error", (error) => {
     console.log("cannot listen on " + host + ":" + port + ": " + error.code + "; change server.port in viewer-settings.js");
     process.exit(1);

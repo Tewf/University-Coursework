@@ -1,11 +1,12 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // What the page posts to its server: a .tsp to translate into graphs/, a tour from the local disk to copy into tours/.
-// Every file written is the session's, momentary; a file of that name the server did not write is left alone.
+// Every file written is the session's, and marked, momentary; a file of that name put there by hand is left alone.
 
 const fileSystem = require("fs");
 const path = require("path");
 const translation = require("./translate-to-graphs.js");
 const fileListing = require("./file-listing.js");
+const momentaryFiles = require("./momentary-files.js");
 
 const visualizationFolder = path.resolve(__dirname, "..");
 const projectRoot = path.resolve(visualizationFolder, "..");
@@ -67,7 +68,8 @@ const posts = {
             if (taken !== null) {
                 return taken;
             }
-            fileSystem.writeFileSync(prepareSessionFile(session, tourName), body);
+            // The copy carries the mark on its first line, so any server can tell it from a tour put there by hand.
+            fileSystem.writeFileSync(prepareSessionFile(session, tourName), momentaryFiles.tourCopyMark + "\n" + body);
             fileListing.recordAccess("visualization/" + tourName);
             return { status: 200, reply: { path: "visualization/" + tourName } };
         }
