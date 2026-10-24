@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TSP tour viewer</title>
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="panel-controls.css">
+<link rel="stylesheet" href="drawing.css">
 </head>
 <body>
 <header class="page-bar">
@@ -29,11 +31,11 @@
       <dl class="facts">
         <dt>Cities</dt><dd data-fact="city-count"></dd>
         <dt>Coordinates</dt><dd data-fact="coordinates-kind"></dd>
-        <dt>Tour</dt><dd data-fact="tour-source"></dd>
-        <dt>Tour length</dt><dd data-fact="tour-length"></dd>
       </dl>
-      <label class="stacked">Tour (.tour)
-        <input type="file" class="tour-file" accept=".tour">
+      <ol class="legend"></ol>
+      <p class="no-tour-yet">No tour yet.</p>
+      <label class="stacked">Add tours (.tour), several at once
+        <input type="file" class="tour-file" accept=".tour" multiple>
       </label>
       <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
         <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
@@ -43,11 +45,24 @@
         <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
         <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
       </fieldset>
-      <button type="button" class="draw-pasted-tour">Draw</button>
+      <button type="button" class="add-pasted-tour">Add the pasted tour</button>
       <p class="panel-message" role="status"></p>
     </form>
-    <svg class="drawing" role="img" aria-label="The cities of the instance and the tour over them"></svg>
+    <div class="panel-view">
+      <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them"></svg>
+      <p class="drawing-note"></p>
+    </div>
   </section>
+</template>
+
+<!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
+<template id="legend-row-template">
+  <li class="legend-row">
+    <span class="legend-swatch" aria-hidden="true"></span>
+    <span class="legend-label"></span>
+    <span class="legend-length"></span>
+    <button type="button" class="legend-remove" title="Remove this tour">&times;</button>
+  </li>
 </template>
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(). -->
@@ -58,6 +73,7 @@
 <script src="pasted-tour-reader.js"></script>
 <script src="instance-drawing.js"></script>
 <script src="file-picking.js"></script>
+<script src="tour-legend.js"></script>
 <script src="instance-panel.js"></script>
 <script src="viewer.js"></script>
 </body>

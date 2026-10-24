@@ -1,5 +1,5 @@
 /* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
-/* The page's look: layout and type. Colours come from viewer-settings.js as --colour-<kind>. */
+/* The page's frame: type, the bar, the panels one screen tall and the snapping between them. Colours come from viewer-settings.js as --colour-<kind>. */
 
 /* The bar stays on top; each panel fills the screen below it, and scrolling snaps from panel to panel. */
 :root {
@@ -66,87 +66,7 @@ h2 {
     border-bottom: 1px solid var(--colour-frame);
 }
 
-.panel-side {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.stacked {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-weight: 600;
-}
-
-.stacked textarea {
-    font-family: ui-monospace, monospace;
-    font-weight: normal;
-}
-
-/* The facts read as a two-column table: the name of a fact, then its value. */
-.facts {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 2px 16px;
-    margin: 0;
-}
-
-.facts dt {
-    font-weight: 600;
-}
-
-.facts dd {
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-}
-
-.counting {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.counting legend {
-    padding: 0;
-    font-weight: 600;
-}
-
-.draw-pasted-tour {
-    align-self: flex-start;
-}
-
-.panel-message {
-    margin: 0;
-}
-
 .problem {
     color: var(--colour-problem);
     font-weight: 600;
-}
-
-.drawing {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    border: 1px solid var(--colour-frame);
-}
-
-.city {
-    fill: var(--colour-city);
-}
-
-.start-city {
-    fill: var(--colour-startCity);
-}
-
-.tour-edge {
-    fill: none;
-    stroke: var(--colour-tourEdge);
-    stroke-linejoin: round;
 }

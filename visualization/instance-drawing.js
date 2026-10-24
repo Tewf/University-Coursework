@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Draws an instance's cities into an SVG element, and a tour over them when one is given.
+// Draws an instance's cities into an SVG element, and every tour given over them, each in its colour.
 // Needs viewer-settings.js loaded first.
 
 // A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
@@ -50,28 +50,31 @@ function makeSvgElement(svgElement, tagName, attributes) {
     return element;
 }
 
-// Draws `graph` into `svgElement`, replacing what was there: the closed tour
-// `order` first when it is not null, then the cities over it, the start city larger.
+// Draws `graph` into `svgElement`, replacing what was there: each tour of `tours`, {order, colour},
+// as a closed path a little transparent, a ring in its colour around its start city, then the cities on top.
 //   returns false and leaves the drawing empty when the graph has no coordinates
-function drawInstance(svgElement, graph, order) {
+function drawInstance(svgElement, graph, tours) {
     svgElement.replaceChildren();
     svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
     var positions = drawingPositions(graph);
     if (positions === null) {
         return false;
     }
-    if (order !== null) {
-        var corners = order.map(function (city) { return positions[city].x + "," + positions[city].y; });
+    tours.forEach(function (tour) {
+        var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
+        var start = positions[tour.order[0]];
         svgElement.appendChild(makeSvgElement(svgElement, "polygon", {
-            "class": "tour-edge", points: corners.join(" "), "stroke-width": viewerSettings.tourEdgeWidth
+            "class": "tour-edge", points: corners.join(" "), stroke: tour.colour,
+            "stroke-width": viewerSettings.tourEdgeWidth, "stroke-opacity": viewerSettings.tourOpacity
         }));
-    }
-    var startCity = order !== null ? order[0] : -1;
+        svgElement.appendChild(makeSvgElement(svgElement, "circle", {
+            "class": "tour-start", cx: start.x, cy: start.y, r: viewerSettings.tourStartRingRadius,
+            stroke: tour.colour, "stroke-width": viewerSettings.tourEdgeWidth
+        }));
+    });
     positions.forEach(function (position, city) {
-        var isStart = city === startCity;
         var circle = makeSvgElement(svgElement, "circle", {
-            "class": isStart ? "city start-city" : "city", cx: position.x, cy: position.y,
-            r: isStart ? viewerSettings.startCityRadius : viewerSettings.cityRadius
+            "class": "city", cx: position.x, cy: position.y, r: viewerSettings.cityRadius
         });
         // Hovering a city shows its number, from 1 as in the files.
         var title = makeSvgElement(svgElement, "title", {});
