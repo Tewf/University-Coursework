@@ -1,0 +1,6 @@
+# Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+# The tours here are momentary copies the page's server keeps of tours chosen from the local disk:
+# only this folder's own two files are tracked, never a copy.
+*
+!.gitignore
+!README.md

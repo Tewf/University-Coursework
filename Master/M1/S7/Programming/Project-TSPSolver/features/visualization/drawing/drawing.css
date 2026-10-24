@@ -1,0 +1,124 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
+/* The right of a panel: the drawing, filling the height, with its graph, tours and cities, and the weight matrix beside it. */
+
+/* Two columns: the drawing takes what is left, the matrix its own square when it is shown. */
+.panel-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    min-height: 0;
+}
+
+.drawing-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* The drawing takes the pointer: no page scroll or pinch under it; the background pans, a city moves. */
+.drawing {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 1px solid var(--colour-frame);
+    cursor: grab;
+    touch-action: none;
+}
+
+.drawing:active {
+    cursor: grabbing;
+}
+
+.drawing .city {
+    cursor: move;
+}
+
+/* Lines keep their width whatever the zoom; the cities and the digits grow with it, as on a map. */
+.graph-edge,
+.tour-edge,
+.tour-start {
+    vector-effect: non-scaling-stroke;
+}
+
+/* "reset layout", in the drawing's top right corner. */
+.reset-layout {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-height: 24px;
+}
+
+/* Under a drawing placed from the weights, the plain line that says so. */
+.drawing-note {
+    margin: 4px 0 0;
+}
+
+.drawing-note:empty {
+    display: none;
+}
+
+/* A city: a navy dot, ringed in the background's colour so it reads over any tour, the navy one included. */
+.city {
+    fill: var(--colour-city);
+    stroke: var(--colour-background);
+    stroke-width: 1;
+}
+
+/* A tour's colour and transparency are set on each path from viewer-settings.js. */
+.tour-edge {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.tour-start {
+    fill: none;
+}
+
+/* The whole graph, when it is small: every edge faint, its weight at its middle, each city's number. */
+.graph-edge {
+    stroke: var(--colour-graphEdge);
+    stroke-width: 1;
+}
+
+/* A halo of the background around the digits keeps them readable over edges and tours. */
+.weight-label,
+.vertex-number {
+    paint-order: stroke;
+    stroke: var(--colour-background);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.weight-label {
+    fill: var(--colour-weightLabel);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.vertex-number {
+    fill: var(--colour-text);
+    font-weight: 600;
+}
+
+/* The weight matrix: a square as tall as the panel allows, its scale and readout under it. */
+.matrix-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(30vw, calc(100vh - var(--page-bar-height) - 8rem));
+    margin: 0;
+}
+
+.matrix {
+    width: 100%;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+    border: 1px solid var(--colour-frame);
+    cursor: crosshair;
+}
+
+.matrix-area figcaption span {
+    display: block;
+    font-variant-numeric: tabular-nums;
+}
