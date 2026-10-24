@@ -36,7 +36,8 @@
   \draw[extends] (-4.1, -3.25) -- (complete.south);
   \draw[holds] (matrix.south) -- (triangle.north);
 \end{tikzpicture}}
-\caption{The instance is a graph. For $n$ cities and $m$ edges, and a view on
+\caption{The instance is a graph, and a \keyterm{storage} is one way of keeping
+its weights behind \texttt{Graph}. For $n$ cities and $m$ edges, and a view on
 $k$ of the vertices: a dashed class is abstract; an open arrow points to the
 class extended; the diamond marks the matrix a storage holds. The two blue
 storages are what the reader returns, one per kind of file.}
