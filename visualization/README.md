@@ -32,14 +32,18 @@ Inside a panel, side by side:
 
 | Left | Right |
 |---|---|
-| the instance's name and facts, its tour inputs, its messages | the drawing, filling the panel's height |
+| the instance's name and facts, the legend of its tours, its tour inputs, its messages | the drawing, filling the panel's height |
 
 In each panel:
 
 - the instance's name, its number of cities and what its coordinates are;
-- the cities alone, until a tour is given; the length line then says "no tour yet";
-- the closed tour over the cities; the start city is larger, and hovering a city shows its number;
-- where the tour came from, a file or the paste box, and its length: the number `TSPsolver` prints.
+- the cities alone, until a tour is added; the legend then says "No tour yet";
+- every tour added, drawn over the cities as a closed path in its own colour, a little transparent so shared edges stay readable, with a ring in that colour around its start city;
+- a legend, one row per tour: its colour, its label, its length, and a button that removes it;
+- hovering a city shows its number, from 1 as in the files.
+
+A tour's label is its file name, or "pasted 1", "pasted 2" in the order pasted. Its length is the number `TSPsolver` prints.
+The colours come in turn from a palette in `viewer-settings.js`, then again from the start.
 
 Geographic coordinates come latitude first. The page draws the longitude across and the latitude up, so north is up and a map is not mirrored.
 
@@ -57,12 +61,12 @@ The choice beside it says how a plain list counts:
 | from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
 | from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
 
-**The last tour given is the one drawn**, file or paste, in each panel: pressing Draw replaces a picked file, and picking a file replaces a paste.
+Every tour given is kept and drawn, files and pastes alike, until its remove button is pressed. The tour input takes several `.tour` files at once.
 
 ## What it refuses
 
 A graph file that is not one, a `.tsp` for instance, is named in red in the bar and gets no panel.
-A tour that does not belong to its panel's instance, picked or pasted, is named in red and not drawn:
+A tour that does not belong to its panel's instance, picked or pasted, is named in red and not added; the other files picked with it still are:
 
 - a `DIMENSION` other than the instance's;
 - a city twice, a city missing, or a number out of range.
@@ -84,22 +88,25 @@ The message names a city the way the tour counts it: from 0 for a list pasted as
 ## Not yet
 
 - The five matrix instances, `dantzig42` and `gr17` to `gr48`, have weights only: their length is shown, their cities are not drawn. The drawing waits for the placement commit.
-- No animation, no second tour, no plots.
+- No animation, no plots.
 
 ## Files
 
 | File | Role |
 |---|---|
 | `index.html` | the page's structure: the bar with the graph input, the panels' place, and the template of one panel |
-| `page.css` | the page's look: layout and type |
-| `viewer-settings.js` | the tunables: colours by kind, the drawing's size, margins and strokes |
+| `page.css` | the page's frame: type, the bar, the panels one screen tall and the snapping between them |
+| `panel-controls.css` | the left of a panel: title, facts, legend, tour inputs, paste box, message |
+| `drawing.css` | the right of a panel: the drawing, its cities and its tours |
+| `viewer-settings.js` | the tunables: colours by kind, the tours' palette, the drawing's size, margins and strokes |
 | `graph-file-reader.js` | a graph file turned into a checked graph |
 | `graph-weights.js` | the weight between two cities, and the length of a tour, from the file's weights |
 | `tour-reader.js` | a `.tour` file turned into positions, with its checks |
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
-| `instance-drawing.js` | the cities, and a tour over them, drawn into the SVG |
+| `instance-drawing.js` | the cities, and every tour over them in its colour, drawn into the SVG |
 | `file-picking.js` | the files picked in an input, read as text one by one |
-| `instance-panel.js` | one instance's panel: built from the template, its tour inputs wired, its facts, message and drawing kept current |
+| `tour-legend.js` | a panel's legend: one row per tour, its colour, label, length and remove button |
+| `instance-panel.js` | one instance's panel: built from the template, its tour inputs wired, its tours, facts, message and drawing kept current |
 | `viewer.js` | the page's wiring: the colours, and the graph input that adds one panel per instance |
 | `check-against-solver.js` | the test: the page's length against the solver's, on every instance, with Node |
 

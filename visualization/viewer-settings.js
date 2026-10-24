@@ -9,17 +9,20 @@ var viewerSettings = {
         background: "#fbfaf7",
         text: "#1f2933",
         frame: "#d5d0c4",
-        city: "#1f4e79",
-        startCity: "#c0392b",
-        tourEdge: "#2e8b57",
+        city: "#2b2b2b",
         problem: "#b03a2e"
     },
+    // One colour per tour, given in turn, then again from the start: Okabe and Ito's
+    // colour-blind-safe palette, without its yellow, which is too pale on this background.
+    tourPalette: ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"],
+    // Below 1, so where two tours share an edge both stay readable.
+    tourOpacity: 0.75,
     // The drawing, in SVG pixels: cities are scaled into the width and height
     // minus the margin on each side, keeping the instance's proportions.
     drawingWidth: 900,
     drawingHeight: 640,
     drawingMargin: 28,
     cityRadius: 4,
-    startCityRadius: 7,
-    tourEdgeWidth: 1.6
+    tourStartRingRadius: 8,
+    tourEdgeWidth: 2
 };

@@ -1,0 +1,38 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
+/* The right of a panel: the drawing, filling the height, its cities and its tours. */
+
+/* The right of a panel: the drawing, filling the height. */
+.panel-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.drawing {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 1px solid var(--colour-frame);
+}
+
+.drawing.no-coordinates {
+    display: none;
+}
+
+.drawing-note {
+    margin: 0;
+}
+
+.city {
+    fill: var(--colour-city);
+}
+
+/* A tour's colour and transparency are set on each path from viewer-settings.js. */
+.tour-edge {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.tour-start {
+    fill: none;
+}
