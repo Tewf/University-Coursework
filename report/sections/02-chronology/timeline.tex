@@ -39,19 +39,22 @@
   \draw[flow] (limit) -- node[carried] {limit} (midterm);
 
   % --- Row 3: the feedback, then what remains ----------------------------
-  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad \thirdrowtitle (planned, dashed)};
-  \node[bubble] (feedback) at (0, -9.4)
+  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad \thirdrowtitle{} (planned, dashed)};
+  \node[bubble, text width=2.05cm] (feedback) at (0, -9.4)
     {\hyperref[sec:feedback]{\textbf{Mid-term feedback}}\\[2pt] \bubbledate{22 Oct}\\[2pt] specs met; clarify text, AI use, heuristic};
-  \node[planned] (hk) at (3.7, -9.4)
+  \node[bubble, text width=2.05cm] (answered) at (3.15, -9.4)
+    {\hyperref[sec:answered]{\textbf{Feedback answered}}\\[2pt] \bubbledate{24 Oct}\\[2pt] text, AI use; extras in features/};
+  \node[planned, text width=2.05cm] (hk) at (6.3, -9.4)
     {\hyperref[sec:plan-heldkarp]{\textbf{Held-Karp body}}\\[2pt] \bubbledate{first}\\[2pt] fill, walk back; optima as tests};
-  \node[planned] (iso) at (7.4, -9.4)
-  \node[planned] (eval) at (11.1, -9.4)
+  \node[planned, text width=2.05cm] (iso) at (9.45, -9.4)
+  \node[planned, text width=2.05cm] (eval) at (12.6, -9.4)
     {\hyperref[sec:plan-evaluation]{\textbf{Evaluation}}\\[2pt] \bubbledate{third}\\[2pt] release build; time, gap, scaling};
-  \node[milestone] (final) at (14.55, -9.4)
+  \node[milestone] (final) at (15.75, -9.4)
     {\textbf{Final, defense}\\[2pt] \bubbledate{15 and 23 Nov}\\[2pt] code, report; demo};
-  \draw[plannedflow] (feedback) -- node[carried] {remarks} (hk);
+  \draw[flow] (feedback) -- node[carried] {requests} (answered);
+  \draw[plannedflow] (answered) -- node[carried] {graph} (hk);
   \draw[plannedflow] (hk) -- node[carried] {exact} (iso);
-  \draw[plannedflow] (iso) -- node[carried] {heuristic} (eval);
+  \draw[plannedflow] (iso) -- node[carried] {method} (eval);
   \draw[plannedflow] (eval) -- node[carried] {numbers} (final);
 
   % --- Between the rows ---------------------------------------------------
