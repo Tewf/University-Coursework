@@ -4,7 +4,7 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 
 | File | Role |
 |---|---|
-| `city-placement.js` | the cities of a graph without coordinates placed from its weights: classical MDS, two eigenvectors by power iteration |
+| `city-placement.js` | every graph's cities placed from its weights: classical MDS, two eigenvectors by power iteration; pr1002 in about half a second |
 | `instance-drawing.js` | the SVG drawing, the same for every graph: its connections and their weights, every tour in its colour, the cities and their numbers |
 | `drawing-navigation.js` | a city dragged by hand, the drawing panned and zoomed, kept for the page's life: display only |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
@@ -14,7 +14,7 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 
 | Part | Shown for |
 |---|---|
-| the cities, from the file's coordinates, or placed from the weights (classical MDS) with a line saying the layout is not a map | every instance |
+| the cities, placed from the weights (classical MDS), with a line saying the layout is not a map: the file holds no coordinates | every instance |
 | the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
 | each edge's weight at its middle, above the tours so a tour edge's weight stays readable | up to 15 cities |
 | each city's number from 1; beyond, under the pointer | up to 100 cities |

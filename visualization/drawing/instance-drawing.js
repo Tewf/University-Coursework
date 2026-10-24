@@ -2,25 +2,10 @@
 // Draws an instance into an SVG element, whatever its storage: its connections, every tour in its colour, the cities and their numbers.
 // Needs viewer-settings.js, graph-weights.js, city-placement.js and drawing-navigation.js loaded first.
 
-// A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
-function degreesFromDegreesAndMinutes(degreesAndMinutes) {
-    var degrees = Math.trunc(degreesAndMinutes);
-    return degrees + (degreesAndMinutes - degrees) * 100 / 60;
-}
-
-// The positions to draw the cities of `graph` at, in SVG pixels.
-//   no coordinates in the file: the cities placed from the weights (city-placement.js)
-//   geographic: across is the longitude, the second number, up is the latitude, so north is up
-//   otherwise across is x, up is y, as on a plotted plane
-//   scaled uniformly into the drawing minus its margin, keeping the instance's proportions
+// The positions to draw the cities of `graph` at, in SVG pixels: placed from its weights (city-placement.js),
+// scaled uniformly into the drawing minus its margin, keeping the layout's proportions.
 function drawingPositions(graph) {
-    var pairs = graph.coordinates !== null ? graph.coordinates : placeCities(graph);
-    var points = pairs.map(function (pair) {
-        if (graph.coordinates !== null && graph.geographic) {
-            return { across: degreesFromDegreesAndMinutes(pair[1]), up: degreesFromDegreesAndMinutes(pair[0]) };
-        }
-        return { across: pair[0], up: pair[1] };
-    });
+    var points = placeCities(graph).map(function (pair) { return { across: pair[0], up: pair[1] }; });
     var acrossValues = points.map(function (point) { return point.across; });
     var upValues = points.map(function (point) { return point.up; });
     var acrossMinimum = Math.min.apply(null, acrossValues);

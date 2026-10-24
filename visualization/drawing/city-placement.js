@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Places the cities of a graph without coordinates from its weights alone, by classical multidimensional scaling.
+// Places the cities of every graph from its weights alone, by classical multidimensional scaling: the file holds no coordinates.
 // Needs reading/graph-weights.js loaded first. Torgerson, Psychometrika 17(4), 1952.
 
 // The distance between every two cities: the weight where they are joined; where they are not,

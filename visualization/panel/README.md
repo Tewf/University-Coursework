@@ -15,12 +15,12 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 
 Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
 
-- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, what its coordinates are;
+- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, and that it is placed from the weights, a city dragged to move it;
 - the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
 - every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
 - a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
 
-The colours come in turn from a palette in `viewer-settings.js`. Geographic coordinates come latitude first: the page draws the longitude across and the latitude up, so north is up.
+The colours come in turn from a palette in `viewer-settings.js`.
 
 ## Pasting a tour
 
