@@ -39,7 +39,7 @@ Each part says how it works in its own folder's README:
 | Part | Where it is told |
 |---|---|
 | the panel, its tours, the paste box, the open files and their order | `panel/README.md` |
-| the drawing, the matrix, moving cities, panning and zooming | `drawing/README.md` |
+| the drawing in 3D, the matrix, moving cities, moving the view as in Blender | `drawing/README.md` |
 | the + buttons and their suggestions | `choosing/README.md` |
 
 One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
@@ -64,12 +64,12 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s.
-4. Run the springs' check: `node features/visualization/check-force-layout.js`. On gr17, berlin52 and dantzig42, the first city is dragged a drawing's width away, held, then let go; the drawn edges' lengths must correlate with the weights at 0.9 or more, held and settled.
+3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed in 3D from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s. A second column gives the plane's correlation, for comparison.
+4. Run the springs' check: `node features/visualization/check-force-layout.js`. It opens the page in a headless Chrome, and on gr17, berlin52 and dantzig42 drags the first city half the drawing away with the mouse, holds it, then lets go; the edges' 3D lengths must correlate with the weights at 0.9 or more, held and settled, and the page must throw nothing.
 5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
 6. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
-`out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
+`out/` and the graphs are ignored by git. The scripts need Node only, no package, and the springs' check a Chrome or Chromium on the PATH, to run the page in; without `build/TSPgraph`, `build/TSPsolver` or the browser they say so and stop.
 
 ## Not yet
 
@@ -87,10 +87,11 @@ visualization/
 ├── viewer.js                  the page's wiring: the colours, and the bar's + whose files open in the list
 ├── opening-files.js           each instance file chosen opened in its entry: a graph, or a .tsp translated first
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
+├── headless-chrome.js         runs the page in a headless Chrome over its DevTools protocol, for the springs' check
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
 ├── check-city-placement.js    the test: placed cities' distances against the weights, on every instance
-├── check-force-layout.js      the test: one city dragged far and let go, the drawn lengths against the weights
+├── check-force-layout.js      the test, in a browser: one city dragged far and let go, the 3D lengths against the weights
 ├── viewer-settings.js         the tunables: the university's palette, the tours' colours, the drawing's limits and sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
@@ -114,18 +115,18 @@ visualization/
 │   └── suggestion-box.css     the box's look
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
-│   ├── city-placement.js      every graph's cities placed from its weights (classical MDS)
-│   ├── instance-drawing.js    the SVG, the same for every graph: connections, tours, cities, numbers
+│   ├── city-placement.js      every graph's cities placed in 3D from its weights (classical MDS)
+│   ├── instance-drawing.js    the 3D drawing, the same for every graph: cities, connections, tours
 │   ├── force-layout.js        the springs from the weights: a city dragged, the others following
-│   ├── drawing-navigation.js  the drawing panned and zoomed
+│   ├── drawing-labels.js      the labels over the scene: numbers, weights, start rings
+│   ├── blender-navigation.js  the view moved as in Blender: orbit, pan, zoom, numpad views, framing
+│   ├── axis-gizmo.js          Blender's axis gizmo in a corner, turning with the camera
+│   ├── tour-styling.js        a tour over its graph: thick, on top, outlined, arrowheads, one standing out
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
-│   └── drawing.css            the right column, the drawing, the matrix
-├── third-party/               d3-force and the three modules it needs, as published on npm, ISC: the springs' engine
-│   ├── README.md              each one's version, licence and hash, and how to fetch them again
-│   ├── d3-force/              d3-force.min.js 3.0.0 and its LICENSE
-│   ├── d3-dispatch/           d3-dispatch.min.js 3.0.1 and its LICENSE
-│   ├── d3-quadtree/           d3-quadtree.min.js 3.0.1 and its LICENSE
-│   └── d3-timer/              d3-timer.min.js 3.0.1 and its LICENSE
+│   └── drawing.css            the right column, the scene and its labels, the matrix
+├── third-party/               other people's code, as published on npm
+│   ├── README.md              its version, licences and hash, and how to fetch it again
+│   └── 3d-force-graph/        3d-force-graph.min.js 1.80.1, its LICENSE, and bundled/: the licences of what it carries
 ├── graphs/                    the graph files: data only, momentary, ignored by git
 │   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files

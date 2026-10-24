@@ -21,22 +21,12 @@ function showFact(panel, fact, text) {
     panel.element.querySelector("[data-fact=" + fact + "]").textContent = text;
 }
 
-// Redraws the panel's drawing alone, as the view moves: the legend has not changed.
-function redrawDrawing(panel) {
-    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours, cityPositions(panel.graph));
-}
-
-// Moves the panel's drawn cities where the springs have them now, every tick: nothing is drawn anew.
-function moveDrawing(panel) {
-    moveDrawnCities(panel.element.querySelector(".drawing"), cityPositions(panel.graph));
-}
-
-// Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
+// Redraws the panel from its tours: the legend, then the tours in the drawing, every tour over the cities.
 // Every graph is placed from its weights, and the line under the drawing says so.
 function refreshPanel(panel) {
     fillTourLegend(panel);
-    redrawDrawing(panel);
-    panel.element.querySelector(".drawing-note").textContent = "placed from the distances (classical MDS), kept by springs as a city is dragged: the layout is not a map";
+    showTours(panel.drawing, panel.tours);
+    panel.element.querySelector(".drawing-note").textContent = "placed in 3D from the distances (classical MDS), kept by springs as a city is dragged: the layout is not a map";
 }
 
 // Adds the tour `order`, already checked against the graph, under `label`, in the next colour of the palette.
@@ -84,7 +74,8 @@ function wireTourInputs(panel) {
 function createInstancePanel(graph) {
     var template = document.getElementById("instance-panel-template");
     var panel = {
-        element: template.content.firstElementChild.cloneNode(true),
+        // Imported, not cloned: a clone stays in the template's document, which the 3D build cannot draw into.
+        element: document.importNode(template.content.firstElementChild, true),
         graph: graph,
         tours: [],
         pastedCount: 0,
@@ -112,20 +103,16 @@ function createInstancePanel(graph) {
     });
     showFact(panel, "storage", describeStorage(graph));
     showFact(panel, "city-count", String(graph.vertexCount));
-    showFact(panel, "layout", "placed from the weights; drag a city, the others follow");
+    showFact(panel, "layout", "placed in 3D from the weights; drag a city, the others follow");
     // Every weight, in the matrix beside the drawing, for every graph.
     var matrixArea = panel.element.querySelector(".matrix-area");
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
         matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
-    // A city dragged pulls the others by the springs; the drawing pans and zooms; "reset layout" undoes it all.
-    var drawing = panel.element.querySelector(".drawing");
-    wireCityDragging(drawing, graph, function () { moveDrawing(panel); });
-    wireDrawingNavigation(drawing, graph, function () { redrawDrawing(panel); });
+    // The drawing in 3D: a city dragged pulls the others by the springs; "reset layout" undoes it, the view too.
+    panel.drawing = createInstanceDrawing(panel.element.querySelector(".drawing"), graph);
     panel.element.querySelector(".reset-layout").addEventListener("click", function () {
-        resetForceLayout(graph);
-        resetView(graph);
-        redrawDrawing(panel);
+        resetDrawing(panel.drawing);
     });
     refreshPanel(panel);
     return panel;

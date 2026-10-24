@@ -55,28 +55,53 @@
         <dt>Cities</dt><dd data-fact="city-count"></dd>
         <dt>Layout</dt><dd data-fact="layout"></dd>
       </dl>
-      <ol class="legend"></ol>
-      <p class="no-tour-yet">No tour yet.</p>
+      <!-- The tours: one row with its +, the list, and the paste box folded under it, closed at first. -->
       <div class="picker">
-        <button type="button" class="icon-button add-button add-tours" aria-label="add tours" title="add tours">+</button>
-        <span>Tours: .tour files, several at once</span>
+        <button type="button" class="icon-button add-button add-tours" aria-label="add tours: .tour files, several at once" title="add tours: .tour files, several at once">+</button>
+        <h3 class="tours-title">Tours</h3>
         <input type="file" class="tour-file" accept=".tour" multiple hidden>
       </div>
-      <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
-        <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
-      </label>
-      <fieldset class="counting">
-        <legend>Plain numbers count</legend>
-        <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
-        <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
-      </fieldset>
-      <button type="button" class="add-pasted-tour">Add the pasted tour</button>
+      <ol class="legend" aria-label="tours"></ol>
+      <p class="no-tour-yet">No tour yet.</p>
+      <details class="paste-tour">
+        <summary>paste a tour</summary>
+        <label class="stacked">A .tour file's text, or city numbers separated by spaces, commas or new lines
+          <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
+        </label>
+        <fieldset class="counting">
+          <legend>Plain numbers count</legend>
+          <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
+          <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
+        </fieldset>
+        <button type="button" class="add-pasted-tour">Add the pasted tour</button>
+      </details>
       <p class="panel-message" role="status"></p>
     </form>
     <div class="panel-view">
       <div class="drawing-area">
-        <button type="button" class="reset-layout" title="put every city back where it was placed, the springs stopped, and the view at rest">reset layout</button>
-        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city and the others follow, keeping their distances; drag the background to pan, the wheel to zoom"></svg>
+        <button type="button" class="reset-layout" title="put every city back where it was placed, and the view as it began">reset layout</button>
+        <!-- The instance in 3D: the scene, drawn by drawing/instance-drawing.js, its labels and axis gizmo over it,
+             and the help of its navigation, as in Blender (drawing/blender-navigation.js). Focused, it takes the keys. -->
+        <div class="drawing" tabindex="0" role="application" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; the view moves as in Blender, see the help">
+          <div class="drawing-scene"></div>
+          <div class="drawing-labels" aria-hidden="true"></div>
+          <div class="drawing-gizmo"></div>
+          <details class="navigation-help">
+            <summary title="how to move the view, as in Blender" aria-label="how to move the view, as in Blender">?</summary>
+            <dl>
+              <dt>Turn the view</dt><dd>middle drag, or left drag on the background; touchpad: Alt + left drag</dd>
+              <dt>Pan</dt><dd>Shift + middle drag; touchpad: Shift + Alt + left drag</dd>
+              <dt>Zoom</dt><dd>the wheel, or Ctrl + middle drag</dd>
+              <dt>Move a city</dt><dd>left drag on it, in the plane facing you: the others follow, keeping their distances</dd>
+              <dt>Select a city</dt><dd>click it; click the background to select none</dd>
+              <dt>Front, right, top</dt><dd>numpad 1, 3, 7, or 1, 3, 7 above the letters; with Ctrl, the opposite side; or click an end of the axes</dd>
+              <dt>Perspective, orthographic</dt><dd>numpad 5</dd>
+              <dt>Frame every city</dt><dd>Home</dd>
+              <dt>Frame the selected city</dt><dd>numpad . (period)</dd>
+            </dl>
+            <p>The keys work while the drawing has the focus: click it, or Tab to it. "reset layout" puts every city back and the view as it began.</p>
+          </details>
+        </div>
         <p class="drawing-note"></p>
       </div>
       <figure class="matrix-area">
@@ -93,7 +118,7 @@
 <!-- One entry of the open files: the instance's name, the translation icon while it is translated, its state. -->
 <template id="open-file-template">
   <li class="open-file">
-    <button type="button" class="open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
+    <button type="button" class="entry open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
     <button type="button" class="icon-button remove-button open-file-dismiss">&times;</button>
   </li>
 </template>
@@ -112,22 +137,22 @@
   <li><button type="button" class="suggestion"><span class="suggestion-name"></span><span class="suggestion-when"></span></button></li>
 </template>
 
-<!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
+<!-- One row of a panel's legend: an entry, its tour's colour, short name and length, the full name in its tooltip; and its x.
+     Focusable, so a keyboard reaches what hovering shows. -->
 <template id="legend-row-template">
   <li class="legend-row">
-    <span class="legend-swatch" aria-hidden="true"></span>
-    <span class="legend-label"></span>
-    <span class="legend-length"></span>
-    <button type="button" class="icon-button remove-button legend-remove" title="remove this tour">&times;</button>
+    <span class="entry legend-entry" tabindex="0">
+      <span class="legend-swatch" aria-hidden="true"></span>
+      <span class="legend-label"></span>
+      <span class="legend-length"></span>
+    </span>
+    <button type="button" class="icon-button remove-button legend-remove">&times;</button>
   </li>
 </template>
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served.
-     First the vendored d3-force and the three it needs, as published (third-party/README.md), then the page's own. -->
-<script src="third-party/d3-dispatch/d3-dispatch.min.js"></script>
-<script src="third-party/d3-quadtree/d3-quadtree.min.js"></script>
-<script src="third-party/d3-timer/d3-timer.min.js"></script>
-<script src="third-party/d3-force/d3-force.min.js"></script>
+     First the vendored 3d-force-graph, as published (third-party/README.md), then the page's own. -->
+<script src="third-party/3d-force-graph/3d-force-graph.min.js"></script>
 <script src="viewer-settings.js"></script>
 <script src="reading/graph-file-reader.js"></script>
 <script src="reading/graph-weights.js"></script>
@@ -137,9 +162,12 @@
 <script src="choosing/suggestion-box.js"></script>
 <script src="choosing/file-picking.js"></script>
 <script src="drawing/city-placement.js"></script>
-<script src="drawing/drawing-navigation.js"></script>
-<script src="drawing/instance-drawing.js"></script>
 <script src="drawing/force-layout.js"></script>
+<script src="drawing/drawing-labels.js"></script>
+<script src="drawing/blender-navigation.js"></script>
+<script src="drawing/axis-gizmo.js"></script>
+<script src="drawing/tour-styling.js"></script>
+<script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
 <script src="panel/instance-panel.js"></script>

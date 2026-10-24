@@ -1,21 +1,25 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Checks the springs: one city dragged far away, then let go; the drawn edges' lengths against the weights, held and settled.
-// Run with Node from anywhere: node features/visualization/check-force-layout.js. Node's own modules only, no package.
+// Checks the springs in the real page: one city dragged far away, then let go; the edges' 3D lengths against the weights, held and settled.
+// Run with Node from anywhere: node features/visualization/check-force-layout.js. Node's own modules, and Chrome to run the page headless.
 
 const fileSystem = require("fs");
 const operatingSystem = require("os");
 const path = require("path");
+const url = require("url");
 const translation = require("./solver-bridge/translate-to-graphs.js");
 const pageScripts = require("./page-scripts.js");
+const headlessChrome = require("./headless-chrome.js");
 
 const instancesFolder = path.join(translation.projectRoot, "solution", "TSP-instances");
 const checkedInstances = ["lower_diag/gr17.tsp", "coord/berlin52.tsp", "lower_diag/dantzig42.tsp"];
 // Below this correlation the layout would mislead more than it shows, as for the placement. PROVISIONAL.
 const smallestCorrelation = 0.9;
-// The drag, in animation frames, one tick each, as the browser runs it: the city carried a drawing's width away
-// from the layout's middle in half a second, held there a second and a half, then let go. PROVISIONAL.
-const carryingFrames = 30;
-const holdingFrames = 90;
+// The drag, as a hand would: the city carried half the drawing's width away from the middle in half a second,
+// in 30 moves, held there a second and a half, then let go. PROVISIONAL.
+const carryingMoves = 30;
+const holdingMilliseconds = 1500;
+// The longest the layout may take to settle once let go, in ms, before the check gives up. PROVISIONAL.
+const longestSettling = 60000;
 const momentaryGraphs = fileSystem.mkdtempSync(path.join(operatingSystem.tmpdir(), "tsp-force-graphs-"));
 process.on("exit", () => fileSystem.rmSync(momentaryGraphs, { recursive: true, force: true }));
 
@@ -35,65 +39,107 @@ function correlation(pairs) {
     return covariance / Math.sqrt(varianceX * varianceY);
 }
 
-// The correlation, over every edge of `graph`, of its drawn length with its weight, the cities where the page draws them now.
-function drawnAgainstWeights(page, graph) {
-    const positions = page.cityPositions(graph);
+// The correlation, over every edge of `graph`, of its length in 3D with its weight, the cities at `positions`, [x, y, z].
+function drawnAgainstWeights(reader, graph, positions) {
     const pairs = [];
     for (let first = 1; first < graph.vertexCount; first++) {
         for (let second = 0; second < first; second++) {
-            const weight = page.weightBetween(graph, first, second);
+            const weight = reader.weightBetween(graph, first, second);
             if (weight !== null) {
-                pairs.push([Math.hypot(positions[first].x - positions[second].x, positions[first].y - positions[second].y), weight]);
+                pairs.push([Math.hypot(...positions[first].map((coordinate, axis) => coordinate - positions[second][axis])), weight]);
             }
         }
     }
     return correlation(pairs);
 }
 
-// Drags the first city of `graph` through the page's own functions, ticking by hand where the browser's frames would:
-// {held, settled, millisecondsPerTick, backWithin}, the correlation at the end of the hold and once the layout has
-// cooled, and then the farthest any city is from its placed position, in drawing pixels.
-function dragFirstCity(page, graph) {
-    const start = page.cityPositions(graph);
-    const middle = { x: page.viewerSettings.drawingWidth / 2, y: page.viewerSettings.drawingHeight / 2 };
-    const away = Math.hypot(start[0].x - middle.x, start[0].y - middle.y) || 1;
-    const reach = page.viewerSettings.drawingWidth;
-    const target = { x: start[0].x + (start[0].x - middle.x) / away * reach, y: start[0].y + (start[0].y - middle.y) / away * reach };
-    page.holdCity(graph, 0, start[0], () => {});
-    const simulation = page.forceLayouts.get(graph).simulation.stop();
-    const clock = process.hrtime.bigint();
-    for (let frame = 1; frame <= carryingFrames + holdingFrames; frame++) {
-        const carried = Math.min(1, frame / carryingFrames);
-        page.moveHeldCity(graph, 0, { x: start[0].x + (target.x - start[0].x) * carried, y: start[0].y + (target.y - start[0].y) * carried });
-        simulation.tick();
+// What the page needs to say, as expressions evaluated in it: the panel's drawing, its cities, the first city on screen.
+const drawingExpression = "drawingOf(document.querySelector('.instance-panel .drawing'))";
+const positionsExpression = drawingExpression + ".nodes.map((node) => [node.x, node.y, node.z])";
+const firstCityOnScreen = "(() => { const drawing = " + drawingExpression + "; const node = drawing.nodes[0];"
+    + " const box = drawing.element.querySelector('canvas').getBoundingClientRect();"
+    + " const at = drawing.forceGraph.graph2ScreenCoords(node.x, node.y, node.z);"
+    + " return { x: box.left + at.x, y: box.top + at.y, middleX: box.left + box.width / 2, middleY: box.top + box.height / 2, width: box.width }; })()";
+// The frames' intervals while the city is held, recorded by the page itself.
+const startFrames = "(() => { window.checkFrames = []; const frame = (time) => { if (window.checkFrames) { window.checkFrames.push(time); requestAnimationFrame(frame); } }; requestAnimationFrame(frame); })()";
+const stopFrames = "(() => { const times = window.checkFrames; window.checkFrames = null;"
+    + " const gaps = times.slice(1).map((time, index) => time - times[index]).sort((a, b) => a - b); return gaps[Math.floor(gaps.length / 2)]; })()";
+
+// Waits until no city of the page's drawing moves by more than a thousandth of a unit in half a second.
+async function settle(page) {
+    const started = Date.now();
+    let before = await page.evaluate(positionsExpression);
+    while (Date.now() - started < longestSettling) {
+        await headlessChrome.sleep(500);
+        const now = await page.evaluate(positionsExpression);
+        if (now.every((position, city) => Math.hypot(...position.map((coordinate, axis) => coordinate - before[city][axis])) < 1e-3)) {
+            return now;
+        }
+        before = now;
     }
-    const millisecondsPerTick = Number(process.hrtime.bigint() - clock) / 1e6 / (carryingFrames + holdingFrames);
-    const held = drawnAgainstWeights(page, graph);
-    page.releaseCity(graph, 0);
-    while (simulation.alpha() >= simulation.alphaMin()) {
-        simulation.tick();
-    }
-    const backWithin = Math.max(...page.cityPositions(graph).map((position, city) => Math.hypot(position.x - start[city].x, position.y - start[city].y)));
-    return { held: held, settled: drawnAgainstWeights(page, graph), millisecondsPerTick: millisecondsPerTick, backWithin: backWithin };
+    return before;
 }
 
-const page = pageScripts.loadPageScripts(["third-party/d3-dispatch/d3-dispatch.min.js", "third-party/d3-quadtree/d3-quadtree.min.js",
-    "third-party/d3-timer/d3-timer.min.js", "third-party/d3-force/d3-force.min.js", "viewer-settings.js", "reading/graph-file-reader.js",
-    "reading/graph-weights.js", "drawing/city-placement.js", "drawing/drawing-navigation.js", "drawing/instance-drawing.js", "drawing/force-layout.js"]);
-let passed = 0;
-console.log("instance".padEnd(26) + "cities".padStart(7) + "placed".padStart(9) + "held".padStart(9) + "settled".padStart(9) + "ms/tick".padStart(9) + "back, px".padStart(10) + "  result");
-for (const relative of checkedInstances) {
-    const graphFile = path.join(momentaryGraphs, path.basename(relative, ".tsp") + ".json");
-    translation.translateInstance(path.join(instancesFolder, relative), graphFile);
-    const graph = page.readGraphFile(fileSystem.readFileSync(graphFile, "utf8"));
-    const placed = drawnAgainstWeights(page, graph);
-    const drag = dragFirstCity(page, graph);
-    const ok = drag.held >= smallestCorrelation && drag.settled >= smallestCorrelation;
-    passed += ok ? 1 : 0;
-    console.log(relative.padEnd(26) + String(graph.vertexCount).padStart(7) + placed.toFixed(4).padStart(9) + drag.held.toFixed(4).padStart(9)
-        + drag.settled.toFixed(4).padStart(9) + drag.millisecondsPerTick.toFixed(2).padStart(9) + drag.backWithin.toFixed(1).padStart(10)
-        + (ok ? "  pass" : "  FAIL"));
+// Opens `graphFile` in the page, drags its first city as a hand would, and measures:
+// {placed, held, settled, followed, frameMilliseconds}, the correlations before, at the end of the hold and once settled,
+// how far the others moved on average for the dragged city's one, and the median frame while it was held.
+async function dragFirstCity(browser, reader, graphFile) {
+    const graph = reader.readGraphFile(fileSystem.readFileSync(graphFile, "utf8"));
+    const page = await headlessChrome.openPage(browser, url.pathToFileURL(path.join(__dirname, "index.html")).href, 1440, 900);
+    try {
+        await page.chooseFiles("#graph-files", [graphFile]);
+        await headlessChrome.sleep(2500);
+        const before = await page.evaluate(positionsExpression);
+        const start = await page.evaluate(firstCityOnScreen);
+        const away = Math.hypot(start.x - start.middleX, start.y - start.middleY) || 1;
+        const reach = start.width / 2;
+        const end = { x: start.x + (start.x - start.middleX) / away * reach, y: start.y + (start.y - start.middleY) / away * reach };
+        await page.mouse("mouseMoved", start.x, start.y);
+        await page.evaluate(startFrames);
+        await page.mouse("mousePressed", start.x, start.y);
+        for (let move = 1; move <= carryingMoves; move++) {
+            await page.mouse("mouseMoved", start.x + (end.x - start.x) * move / carryingMoves, start.y + (end.y - start.y) * move / carryingMoves);
+            await headlessChrome.sleep(500 / carryingMoves);
+        }
+        await headlessChrome.sleep(holdingMilliseconds);
+        const held = await page.evaluate(positionsExpression);
+        const frameMilliseconds = await page.evaluate(stopFrames);
+        await page.mouse("mouseReleased", end.x, end.y);
+        const settled = await settle(page);
+        const moved = (city) => Math.hypot(...held[city].map((coordinate, axis) => coordinate - before[city][axis]));
+        const othersMoved = held.slice(1).reduce((sum, position, index) => sum + moved(index + 1), 0) / (held.length - 1);
+        return {
+            placed: drawnAgainstWeights(reader, graph, before), held: drawnAgainstWeights(reader, graph, held),
+            settled: drawnAgainstWeights(reader, graph, settled), dragged: moved(0), followed: othersMoved / (moved(0) || 1),
+            frameMilliseconds: frameMilliseconds, errors: page.errors
+        };
+    } finally {
+        page.close();
+    }
 }
-console.log("\nsprings: " + passed + " of " + checkedInstances.length + " instances keep a correlation of at least " + smallestCorrelation
-    + " between drawn edge lengths and weights, the first city dragged a drawing's width away, held, and let go.");
-process.exit(passed === checkedInstances.length ? 0 : 1);
+
+(async () => {
+    const browser = headlessChrome.findBrowser();
+    if (browser === null) {
+        console.log("No Chrome or Chromium on the PATH (" + "google-chrome, chromium" + "): this check runs the page in one.");
+        process.exit(2);
+    }
+    const reader = pageScripts.loadPageScripts(["reading/graph-file-reader.js", "reading/graph-weights.js"]);
+    let passed = 0;
+    console.log("instance".padEnd(26) + "cities".padStart(7) + "placed".padStart(9) + "held".padStart(9) + "settled".padStart(9)
+        + "followed".padStart(10) + "frame, ms".padStart(11) + "  result");
+    for (const relative of checkedInstances) {
+        const graphFile = path.join(momentaryGraphs, path.basename(relative, ".tsp") + ".json");
+        translation.translateInstance(path.join(instancesFolder, relative), graphFile);
+        const drag = await dragFirstCity(browser, reader, graphFile);
+        const ok = drag.dragged > 0 && drag.held >= smallestCorrelation && drag.settled >= smallestCorrelation && drag.errors.length === 0;
+        passed += ok ? 1 : 0;
+        console.log(relative.padEnd(26) + String(reader.readGraphFile(fileSystem.readFileSync(graphFile, "utf8")).vertexCount).padStart(7)
+            + drag.placed.toFixed(4).padStart(9) + drag.held.toFixed(4).padStart(9) + drag.settled.toFixed(4).padStart(9)
+            + ((drag.followed * 100).toFixed(0) + "%").padStart(10) + drag.frameMilliseconds.toFixed(1).padStart(11) + (ok ? "  pass" : "  FAIL"));
+        drag.errors.forEach((error) => console.log("  the page threw: " + error));
+    }
+    console.log("\nsprings: " + passed + " of " + checkedInstances.length + " instances keep a correlation of at least " + smallestCorrelation
+        + " between the edges' 3D lengths and the weights, the first city dragged half the drawing away, held, and let go.");
+    process.exit(passed === checkedInstances.length ? 0 : 1);
+})();

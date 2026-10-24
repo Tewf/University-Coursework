@@ -24,9 +24,15 @@ var viewerSettings = {
         // Under the pointer or the keyboard focus, in a list: navy text 11.47:1 on it, weight labels 5.25:1.
         highlight: "#eceef3",
         city: universityColours.navy,
+        // The city selected by a click, the one numpad "." frames, as Blender marks a selection: orange, 3.80:1.
+        selectedCity: universityColours.orange,
         problem: "#a8380a", // a darker orange, for text: 6.49:1
-        // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.
+        // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels. Fainter
+        // still while a tour is shown (1.21:1), so the tour is what one sees; still there, as the connections.
         graphEdge: "#d7d9e2",
+        graphEdgeUnderTours: "#e6e8ee",
+        // The outline around each tour edge, the background's white, so where edges cross, the later one reads whole.
+        tourOutline: "#ffffff",
         weightLabel: "#5d6178", // 6.09:1
         // The weight matrix, one hue: white at weight 0 to the university's cyan at the
         // largest weight. Navy read as black over a whole matrix; cyan stays a colour.
@@ -39,22 +45,20 @@ var viewerSettings = {
     // Up to connectionsMaxVertexCount, every edge, faint; up to weightLabelsMaxVertexCount, each edge's weight too;
     // up to numbersMaxVertexCount, every city's number, which beyond that shows under the pointer.
     connectionsMaxVertexCount: 60,
-    // The wheel zooms the drawing by this fraction per unit of wheel turn, between the two zooms below.
-    zoomPerWheelStep: 0.0015,
-    smallestZoom: 0.25,
-    largestZoom: 20,
     // The springs that keep the distances while a city is dragged, drawing/force-layout.js. A spring joins every two
-    // cities up to everyEdgeMaxVertexCount; a stiffer one, its links solved nearestIterations times a tick, joins each
-    // city to its nearestCount nearest by weight, alone beyond. heldAlphaTarget: how hot the simulation runs while a
-    // city is held, d3-force's alpha from 0 to 1; measured, 1 makes the others follow about twice as far as d3's 0.3.
-    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position, d3's
-    // forceX and forceY strength; none while a city is held. Measured at 0.1, its middle is back within 2 px.
+    // cities up to everyEdgeMaxVertexCount; a stiffer one joins each city to its nearestCount nearest by weight,
+    // alone beyond; every link is solved nearestIterations times a tick. While a city is held the simulation stays
+    // at its hottest, d3-force-3d's alpha 1: measured in 2D, the others follow about twice as far as at d3's 0.3.
+    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position; none
+    // while a city is held; measured in 2D at 0.1, the layout's middle is back within 2 px. Then the simulation
+    // cools by alphaDecay a tick and stops below stopBelowAlpha, d3's own alphaDecay and alphaMin: in about 5 s.
     springs: {
         everyEdgeMaxVertexCount: 150,
         nearestCount: 8,
         nearestIterations: 8,
-        heldAlphaTarget: 1,
-        releasedPull: 0.1
+        releasedPull: 0.1,
+        alphaDecay: 0.0228,
+        stopBelowAlpha: 0.001
     },
     weightLabelsMaxVertexCount: 15,
     numbersMaxVertexCount: 100,
@@ -64,23 +68,49 @@ var viewerSettings = {
         port: 8796,
         largestTranslationBytes: 20 * 1024 * 1024
     },
+    // The labels over the drawing, in CSS pixels, facing the viewer whatever the camera: a weight, a city's number
+    // and how far up and right of its city it sits.
     weightLabelSize: 10,
-    vertexNumberSize: 14,
-    vertexNumberOffset: 7,
+    vertexNumberSize: 13,
+    vertexNumberOffset: 6,
     // One colour per tour, given in turn, then again from the start: the university's three, then four
     // chosen so that the closest two of all seven stay 20 apart (CIE76 delta E) in normal, deuteranopic and
     // protanopic vision. On white: orange 3.80, cyan 3.67, navy 13.31, violet 7.64, magenta 5.49,
     // dark red 10.01, royal blue 6.78, each above the 3:1 a line needs.
     tourPalette: [universityColours.orange, universityColours.cyan, universityColours.navy,
         "#6a3d9a", "#c51b7d", "#8b0000", "#1f4fd1"],
-    // Below 1, so where two tours share an edge both stay readable.
-    tourOpacity: 0.75,
-    // The drawing, in SVG pixels: cities are scaled into the width and height
-    // minus the margin on each side, keeping the instance's proportions.
-    drawingWidth: 900,
-    drawingHeight: 640,
-    drawingMargin: 28,
-    cityRadius: 4,
+    // How much white a tour mixes in while another stands out, its legend entry hovered or focused: 0 to 1.
+    fadedTourWhite: 0.8,
+    // The drawing in 3D, in the scene's own units: the placement is scaled so its farthest city is layoutRadius
+    // from its middle; a city is a sphere cityRadius wide; a tour a tube tourEdgeWidth thick in an outline
+    // tourOutlineWidth wide on each side, an arrowhead tourArrowLength long at each edge's middle, and, where two
+    // shown tours share an edge, a curve of tourCurvature (1: a half circle). framePadding: the CSS pixels left
+    // around the cities when the camera frames them all.
+    space: {
+        layoutRadius: 100,
+        cityRadius: 1,
+        tourEdgeWidth: 0.9,
+        tourOutlineWidth: 0.3,
+        tourArrowLength: 4,
+        tourCurvature: 0.15,
+        framePadding: 24
+    },
+    // The ring around a tour's start city, in CSS pixels, drawn over the drawing.
     tourStartRingRadius: 8,
-    tourEdgeWidth: 2
+    // The view's navigation, as in Blender, drawing/blender-navigation.js: how long a change of view takes, in ms;
+    // the field of view, in degrees, that stands for orthographic; how much a pixel of Ctrl + middle drag zooms;
+    // and how many scene units around the selected city numpad "." frames.
+    navigation: {
+        viewTransition: 300,
+        orthographicFieldOfView: 1,
+        zoomPerPixel: 0.01,
+        selectedFrameRadius: 20
+    },
+    // The axis gizmo, drawing/axis-gizmo.js, in CSS pixels, and Blender's red, green and blue for X, Y and Z,
+    // darkened to 5.01, 4.94 and 5.14:1 on white, so the white letters on them read too (Blender's green is 1.70:1).
+    gizmo: {
+        axisLength: 22,
+        endRadius: 8,
+        colours: { x: "#d22d3f", y: "#3f7f0b", z: "#1f6bd1" }
+    }
 };
