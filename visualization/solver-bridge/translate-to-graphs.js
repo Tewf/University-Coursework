@@ -9,8 +9,6 @@ const path = require("path");
 // The folder of graph files: data this program writes into, not code it loads.
 const graphsFolder = path.resolve(__dirname, "..", "graphs");
 const graphWriter = path.resolve(__dirname, "..", "..", "build", "TSPgraph");
-// The graphs folder's own files, which are not dropped there and never translated.
-const ownFiles = ["README.md", ".gitignore"];
 
 // Writes the graph of the .tsp `instanceFile` into `graphFile` through build/TSPgraph, then adds
 // "translatedFrom": the .tsp's file name, as the first field, so TSPgraph's layout stays as it wrote it.
@@ -31,7 +29,9 @@ function translateFolder() {
     const counts = { translated: 0, graphs: 0, unsupported: 0, refused: 0 };
     for (const name of fileSystem.readdirSync(graphsFolder).sort()) {
         const file = path.join(graphsFolder, name);
-        if (ownFiles.includes(name) || fileSystem.statSync(file).isDirectory()) {
+        // The folder's own files are never translated: its README, and the hidden ones, its .gitignore
+        // and the server's session records.
+        if (name === "README.md" || name.startsWith(".") || fileSystem.statSync(file).isDirectory()) {
             continue;
         }
         const extension = path.extname(name).toLowerCase();

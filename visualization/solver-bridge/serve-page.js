@@ -6,6 +6,7 @@ const fileSystem = require("fs");
 const http = require("http");
 const path = require("path");
 const translation = require("./translate-to-graphs.js");
+const sessionFiles = require("./session-files.js");
 const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
@@ -60,6 +61,7 @@ function serveFile(response, pathname) {
 
 // Translates the .tsp in the request's body, named by ?name=: writes it into graphs/, runs the one
 // translation, and answers JSON {path, graph}, the path relative to the project, or {error}.
+// Both files are this session's, removed when the server ends; a file of that name it did not write is left alone.
 function translatePosted(request, response, name) {
     const json = "application/json; charset=utf-8";
     if (!/^[A-Za-z0-9._-]+\.tsp$/.test(name)) {
@@ -79,9 +81,17 @@ function translatePosted(request, response, name) {
         if (received > settings.largestTranslationBytes) {
             return answer(response, 413, json, JSON.stringify({ error: "the file is larger than the server accepts" }));
         }
+        const graphName = name.replace(/\.tsp$/, ".json");
+        const taken = [name, graphName].find((fileName) => !session.mayWrite(fileName));
+        if (taken !== undefined) {
+            return answer(response, 409, json, JSON.stringify({ error: "visualization/graphs/" + taken
+                + " is already there and was not written by this server: it is left alone" }));
+        }
         const instanceFile = path.join(translation.graphsFolder, name);
-        const graphFile = instanceFile.replace(/\.tsp$/, ".json");
+        const graphFile = path.join(translation.graphsFolder, graphName);
         try {
+            session.recordWritten(name);
+            session.recordWritten(graphName);
             fileSystem.writeFileSync(instanceFile, Buffer.concat(chunks));
             translation.translateInstance(instanceFile, graphFile);
             answer(response, 200, json, JSON.stringify({
@@ -116,6 +126,7 @@ if (!fileSystem.existsSync(translation.graphWriter)) {
     console.log("build/TSPgraph is missing: run bash build-TSPsolver.sh from the project root first.");
     process.exit(2);
 }
+const session = sessionFiles.startSession();
 server.on("error", (error) => {
     console.log("cannot listen on " + host + ":" + port + ": " + error.code + "; change server.port in viewer-settings.js");
     process.exit(1);

@@ -1,6 +1,6 @@
 # Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-# The graph files are generated, by solver-bridge/translate-to-graphs.js and by check-against-solver.js,
-# and pr1002's alone is 3 MB: only this folder's own two files are tracked.
+# The graph files are momentary, written by the page's server and by solver-bridge/translate-to-graphs.js,
+# and pr1002's alone is 3 MB: only this folder's own two files are tracked, never a graph or a session record.
 *
 !.gitignore
 !README.md
