@@ -1,0 +1,134 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. */
+/* The methods' list in a panel: a row per method with page.css's .entry look, a row that cannot run greyed; a row's
+   solve, and the notices of the solves. */
+
+.methods {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* "Methods", the size of "Tours" below it. */
+.methods-title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* A row: its name, state and "solve" on one line, its costs under them, smaller; its field under them once opened. */
+.method-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.method-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+
+.method-name {
+    font-weight: 600;
+}
+
+/* "suggested" in the second accent's frame; a row that cannot run says why in grey, and greys whole. */
+.method-state {
+    font-size: 0.85rem;
+}
+
+.method-row.is-suggested .method-state {
+    padding: 0 6px;
+    border: 1px solid var(--colour-secondAccent);
+    border-radius: 10px;
+}
+
+.method-row:not(.is-suggested) {
+    background: var(--colour-highlight);
+    color: var(--colour-weightLabel);
+}
+
+.method-costs {
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* "solve" at the line's far end, and "run", at 24 px, the size of WCAG 2.5.8. */
+.solve-open {
+    margin-left: auto;
+}
+
+.solve-open,
+.solve-start {
+    min-height: 24px;
+}
+
+.solve-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.solve-form label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.solve-output {
+    flex: 1;
+    min-width: 8rem;
+    font-family: ui-monospace, monospace;
+}
+
+/* The display above would otherwise override hidden. */
+.solve-open[hidden],
+.solve-form[hidden],
+.methods-note[hidden] {
+    display: none;
+}
+
+.methods-note p {
+    margin: 4px 0;
+}
+
+.methods-note code {
+    overflow-wrap: anywhere;
+}
+
+/* The notices of the solves: a line each, its x at the end, a problem in red (page.css's .problem). */
+.panel-notices {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.panel-notices:empty {
+    display: none;
+}
+
+.panel-notice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.panel-notice-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
