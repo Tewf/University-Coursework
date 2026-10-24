@@ -1,0 +1,113 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. */
+/* The list of open files, a row under the bar: one entry per instance, and the line of the latest news. */
+
+.open-files {
+    position: sticky;
+    top: var(--page-bar-height);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    height: var(--open-files-height);
+    padding: 0 16px;
+    background: var(--colour-background);
+    border-bottom: 1px solid var(--colour-frame);
+}
+
+.open-files-list {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+}
+
+/* While an entry or a panel is dragged to a new place. */
+.is-reordering,
+.is-reordering * {
+    cursor: grabbing;
+}
+
+/* An entry and its x side by side. */
+.open-file {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* An entry: the instance's name, its state after it, at least 24 px tall (WCAG 2.5.8); dragged, it moves. */
+.open-file-button {
+    touch-action: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 2px 10px;
+    border: 1px solid var(--colour-frame);
+    border-radius: 14px;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.open-file-button:hover {
+    background: var(--colour-highlight);
+}
+
+.open-file-name {
+    font-weight: 600;
+}
+
+.open-file-status {
+    color: var(--colour-weightLabel);
+    font-size: 0.85rem;
+}
+
+.open-file.problem .open-file-status {
+    color: var(--colour-problem);
+}
+
+.open-file-icon {
+    display: inline-flex;
+    color: var(--colour-accent);
+}
+
+.open-file-icon:empty {
+    display: none;
+}
+
+/* While the server translates, the icon breathes; still for those who ask for less motion. */
+.is-translating .open-file-icon {
+    animation: translating 1s ease-in-out infinite alternate;
+}
+
+@keyframes translating {
+    to {
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-translating .open-file-icon {
+        animation: none;
+    }
+}
+
+/* The latest news, on one line; in full under the pointer. */
+.open-files-message {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* No entry yet: no row. */
+.open-files:not(:has(.open-file)) {
+    display: none;
+}

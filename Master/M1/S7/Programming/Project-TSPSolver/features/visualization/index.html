@@ -1,0 +1,145 @@
+<!-- Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. -->
+<!-- The page's structure: a bar to add instances, then one panel per instance, built from the template below. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSP tour viewer</title>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="panel/panel.css">
+<link rel="stylesheet" href="panel/open-files.css">
+<link rel="stylesheet" href="drawing/drawing.css">
+<link rel="stylesheet" href="choosing/suggestion-box.css">
+</head>
+<body>
+<header class="page-bar">
+  <h1>TSP tour viewer</h1>
+  <div class="picker">
+    <button type="button" class="icon-button add-button" id="add-instances" aria-label="add instances" title="add instances">+</button>
+    <span>Instances: graph files (.json), from TSPgraph</span>
+    <input type="file" id="graph-files" accept=".json" multiple hidden>
+  </div>
+</header>
+
+<!-- The suggestion box of every +, when the page is served: the latest files first, filtered as one types,
+     then the local files. A popover: the browser closes it on Escape or a click outside. -->
+<div id="suggestion-box" class="suggestion-box" popover>
+  <input type="search" class="suggestion-filter" aria-label="filter the suggestions" placeholder="filter">
+  <ul class="suggestion-list"></ul>
+</div>
+
+<!-- The open files: one entry per instance, in the panels' order; the line after them says the latest news. -->
+<nav class="open-files" aria-label="open files">
+  <ol class="open-files-list"></ol>
+  <p class="open-files-message" role="status"></p>
+</nav>
+
+<main id="panels">
+  <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
+</main>
+
+<!-- One instance's panel. A form of its own, so each panel's counting choice is its own radio group. -->
+<template id="instance-panel-template">
+  <section class="instance-panel">
+    <form class="panel-side">
+      <h2 class="panel-heading">
+        <button type="button" class="panel-grab" title="drag to move this panel; Alt and an arrow key move it too">&#8942;&#8942;</button>
+        <span class="panel-title"></span>
+        <!-- Shown for a graph translated by solver-bridge/translate-to-graphs.js; the icon is put in from its template. -->
+        <span class="translated-mark" tabindex="0" role="img" hidden></span>
+        <button type="button" class="icon-button remove-button panel-remove">&times;</button>
+      </h2>
+      <dl class="facts">
+        <dt>Storage</dt><dd data-fact="storage"></dd>
+        <dt>Cities</dt><dd data-fact="city-count"></dd>
+        <dt>Layout</dt><dd data-fact="layout"></dd>
+      </dl>
+      <ol class="legend"></ol>
+      <p class="no-tour-yet">No tour yet.</p>
+      <div class="picker">
+        <button type="button" class="icon-button add-button add-tours" aria-label="add tours" title="add tours">+</button>
+        <span>Tours: .tour files, several at once</span>
+        <input type="file" class="tour-file" accept=".tour" multiple hidden>
+      </div>
+      <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
+        <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
+      </label>
+      <fieldset class="counting">
+        <legend>Plain numbers count</legend>
+        <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
+        <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
+      </fieldset>
+      <button type="button" class="add-pasted-tour">Add the pasted tour</button>
+      <p class="panel-message" role="status"></p>
+    </form>
+    <div class="panel-view">
+      <div class="drawing-area">
+        <button type="button" class="reset-layout" title="put every city back, and the view at rest">reset layout</button>
+        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city to move it, the background to pan, the wheel to zoom"></svg>
+        <p class="drawing-note"></p>
+      </div>
+      <figure class="matrix-area">
+        <canvas class="matrix" aria-label="The weights as a heat map: row and column are cities"></canvas>
+        <figcaption>
+          <span class="matrix-scale"></span>
+          <span class="matrix-readout" role="status"></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</template>
+
+<!-- One entry of the open files: the instance's name, the translation icon while it is translated, its state. -->
+<template id="open-file-template">
+  <li class="open-file">
+    <button type="button" class="open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
+    <button type="button" class="icon-button remove-button open-file-dismiss">&times;</button>
+  </li>
+</template>
+
+<!-- The translation icon, drawn once: a page with an arrow. Copied beside a translated graph's name,
+     and into the notice of a .tsp being translated. -->
+<template id="translation-icon-template">
+  <svg class="translation-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M3 1.5h6.5l3.5 3.5v9.5h-10z M9.5 1.5v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M5.5 10h5 M8.5 8l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</template>
+
+<!-- One entry of the suggestion box: a file's name and when it was opened or written. -->
+<template id="suggestion-template">
+  <li><button type="button" class="suggestion"><span class="suggestion-name"></span><span class="suggestion-when"></span></button></li>
+</template>
+
+<!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
+<template id="legend-row-template">
+  <li class="legend-row">
+    <span class="legend-swatch" aria-hidden="true"></span>
+    <span class="legend-label"></span>
+    <span class="legend-length"></span>
+    <button type="button" class="icon-button remove-button legend-remove" title="remove this tour">&times;</button>
+  </li>
+</template>
+
+<!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served. -->
+<script src="viewer-settings.js"></script>
+<script src="reading/graph-file-reader.js"></script>
+<script src="reading/graph-weights.js"></script>
+<script src="reading/tour-reader.js"></script>
+<script src="reading/pasted-tour-reader.js"></script>
+<script src="reading/server-requests.js"></script>
+<script src="choosing/suggestion-box.js"></script>
+<script src="choosing/file-picking.js"></script>
+<script src="drawing/city-placement.js"></script>
+<script src="drawing/drawing-navigation.js"></script>
+<script src="drawing/instance-drawing.js"></script>
+<script src="drawing/weight-matrix.js"></script>
+<script src="panel/tour-legend.js"></script>
+<script src="panel/instance-panel.js"></script>
+<script src="panel/open-files.js"></script>
+<script src="panel/reordering.js"></script>
+<script src="opening-files.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

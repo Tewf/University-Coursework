@@ -1,0 +1,87 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. */
+/* The page's frame: type, the bar, and the snapping from one panel to the next. Colours come from viewer-settings.js as --colour-<kind>. */
+
+/* The bar stays on top; each panel fills the screen below it, and scrolling snaps from panel to panel. */
+:root {
+    --page-bar-height: 3.5rem;
+    --open-files-height: 2.75rem;
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: calc(var(--page-bar-height) + var(--open-files-height));
+}
+
+body {
+    margin: 0;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.4;
+}
+
+.page-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+    height: var(--page-bar-height);
+    padding: 0 16px;
+    background: var(--colour-background);
+    border-bottom: 2px solid var(--colour-secondAccent);
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+/* A + that opens a hidden file picker, and what it picks, in words. */
+.picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* The + and x buttons, one look everywhere: at least 24 px square, the target size of WCAG 2.5.8,
+   an orange fill (3.80:1 on white) and a white bold glyph of 19 px, large text for WCAG (3:1). */
+.icon-button {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 4px;
+    background: var(--colour-accent);
+    color: var(--colour-onAccent);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* The keyboard focus, in the second accent: cyan, 3.67:1 on white. */
+:focus-visible {
+    outline: 2px solid var(--colour-secondAccent);
+    outline-offset: 2px;
+}
+
+.empty-hint {
+    max-width: 40rem;
+    margin: 24px 16px;
+}
+
+/* Hidden as soon as a panel follows it. */
+.empty-hint:not(:only-child) {
+    display: none;
+}
+
+.problem {
+    color: var(--colour-problem);
+    font-weight: 600;
+}
