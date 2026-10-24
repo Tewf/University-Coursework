@@ -23,13 +23,14 @@ levels.
 \toprule
 Component & Ideation & Execution & Final call & Level \\
 \midrule
-The solver (\texttt{solution/}) & Human & Human, the definitions and the code; AI, corrections and three parts whole & Human & \textbf{D2}, AI-augmented \\
+The solver (\texttt{solution/}) & Human & Human, the definitions and the code; AI, corrections & Human & \textbf{D2}, AI-augmented \\
+What the AI generates whole: the tests, the build script, the trivial method's body, the READMEs & Human, the contracts and the comments & AI, from our text; then us & Human & \textbf{D3}, guided creation \\
 This report (\texttt{report/}) & Human, the template; AI, suggestions & Human, the content, the prompts and some paragraphs; AI, most of the text; then us & Human & \textbf{D3}, guided creation \\
 \bottomrule
 \end{tabular}}
-\caption{Declared per component, as the scale allows. The scale's
-questionnaire on daliascale.org placed the whole project at D2; the report is
-declared at D3, for the reasons of \S\ref{sec:ai-report}.}
+\caption{Declared per component, as the scale allows: what the AI generates
+whole from our text is D3, like the report. The scale's questionnaire placed
+the whole project at D2; \S\ref{sec:ai-report} says why the report differs.}
 \end{table}
 
 \textbf{The tool}: Claude Code, by Anthropic, inside VS Code. Both of us work
