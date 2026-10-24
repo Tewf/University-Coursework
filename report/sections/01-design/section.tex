@@ -40,7 +40,8 @@ solution/              README.md: the map of the folders below
   CMakeLists.txt       names the project, declares the options, includes cmake/
   cmake/               one file per concern: the targets, the compiler options, Google Test
   third_party/         Google Test v1.17.0, vendored: the build needs no network and no package
-  apps/                TSPsolver.cpp, the subject's command line
+  apps/                TSPsolver.cpp, the subject's command line;
+                       TSPgraph.cpp, an extra: the graph as JSON, for the visualization page
   include/             the design: the contract and the pseudocode of every declaration;
                        the Graph storages, Figure (*\ref{fig:graph-storages}*)
   src/                 one .cpp per header, in the same folders; a method not written yet throws
