@@ -1,5 +1,6 @@
 // The graph file for the visualization page: the four-city example byte for
-// byte, coordinates and the GEO flag, and the refusals.
+// byte, the storage's name, coordinates and the GEO flag, an incomplete graph
+// with its missing edges as null, and the refusals.
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
@@ -7,6 +8,8 @@
 #include "DataStructures/Graph/AdjacencyListGraph.h"
 #include "DataStructures/Graph/CompleteMatrixGraph.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
+#include "DataStructures/Graph/SubgraphView.h"
+#include "DataStructures/Subset.h"
 #include "DistanceFunctions.h"
 #include "InstanceReaderWriter/GraphWriter.h"
 
@@ -42,6 +45,8 @@ TEST(GraphWriter, WritesTheFourCityExample) {
     writeGraph(graph, path.string(), "example");
     EXPECT_EQ(contentsOf(path), "{\n"
                                 "  \"name\": \"example\",\n"
+                                "  \"storage\": \"CompleteMatrixGraph\",\n"
+                                "  \"complete\": true,\n"
                                 "  \"vertexCount\": 4,\n"
                                 "  \"coordinates\": null,\n"
                                 "  \"geographic\": false,\n"
@@ -76,9 +81,25 @@ TEST(GraphWriter, MarksGeographicCoordinates) {
     std::filesystem::remove_all(path.parent_path());
 }
 
-TEST(GraphWriter, RefusesAnIncompleteGraph) {
-    const AdjacencyListGraph twoCitiesNoRoad(2);
-    EXPECT_THROW(writeGraph(twoCitiesNoRoad, scratchFile("x.json").string(), "x"), std::invalid_argument);
+TEST(GraphWriter, WritesAMissingEdgeAsNull) {
+    AdjacencyListGraph threeCitiesOneRoad(3);
+    threeCitiesOneRoad.addEdge(1, 0, 7);
+    const std::filesystem::path path = scratchFile("incomplete.json");
+    writeGraph(threeCitiesOneRoad, path.string(), "incomplete");
+    const std::string contents = contentsOf(path);
+    EXPECT_NE(contents.find("\"storage\": \"AdjacencyListGraph\","), std::string::npos);
+    EXPECT_NE(contents.find("\"complete\": false,"), std::string::npos);
+    EXPECT_NE(contents.find("    [7],\n    [null, null]\n"), std::string::npos);
+    std::filesystem::remove_all(path.parent_path());
+}
+
+TEST(GraphWriter, NamesEachStorage) {
+    const CoordinatesGraph cities({{0, 0}, {3, 4}, {0, 4}}, euclideanDistance);
+    EXPECT_EQ(storageName(cities), "CoordinatesGraph");
+    EXPECT_EQ(storageName(CompleteMatrixGraph(2)), "CompleteMatrixGraph");
+    EXPECT_EQ(storageName(AdjacencyListGraph(2)), "AdjacencyListGraph");
+    const subset::Subset firstTwo(2, 3); // {0, 1} of {0, 1, 2}
+    EXPECT_EQ(storageName(cities.inducedSubgraph(firstTwo)), "SubgraphView");
 }
 
 TEST(GraphWriter, RefusesANameThatBreaksTheJson) {
