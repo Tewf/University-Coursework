@@ -38,25 +38,25 @@
   \draw[flow] (graph) -- node[carried] {Graph} (limit);
   \draw[flow] (limit) -- node[carried] {limit} (midterm);
 
-  % --- Row 3: what remains, planned ---------------------------------------
-  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad 18 October to 23 November: what remains, in order (planned, dashed)};
-  \node[planned] (hk) at (0, -9.4)
+  % --- Row 3: the feedback, then what remains ----------------------------
+  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad 18 October to 23 November: the feedback, then what remains, in order (planned, dashed)};
+  \node[bubble] (feedback) at (0, -9.4)
+    {\hyperref[sec:feedback]{\textbf{Mid-term feedback}}\\[2pt] \bubbledate{22 Oct}\\[2pt] specs met; clarify text, AI use, heuristic};
+  \node[planned] (hk) at (3.7, -9.4)
     {\hyperref[sec:plan-heldkarp]{\textbf{Held-Karp body}}\\[2pt] \bubbledate{first}\\[2pt] fill, walk back; optima as tests};
-  \node[planned] (iso) at (3.7, -9.4)
-  \node[planned] (eval) at (7.4, -9.4)
+  \node[planned] (iso) at (7.4, -9.4)
+  \node[planned] (eval) at (11.1, -9.4)
     {\hyperref[sec:plan-evaluation]{\textbf{Evaluation}}\\[2pt] \bubbledate{third}\\[2pt] release build; time, gap, scaling};
-  \node[milestone] (final) at (10.75, -9.4)
-    {\textbf{Final submission}\\[2pt] \bubbledate{15 Nov}\\[2pt] code and report};
-  \node[milestone] (defense) at (13.65, -9.4)
-    {\textbf{Defense}\\[2pt] \bubbledate{23 Nov}\\[2pt] 15 minutes, demo and questions};
+  \node[milestone] (final) at (14.55, -9.4)
+    {\textbf{Final, defense}\\[2pt] \bubbledate{15 and 23 Nov}\\[2pt] code, report; demo};
+  \draw[plannedflow] (feedback) -- node[carried] {remarks} (hk);
   \draw[plannedflow] (hk) -- node[carried] {exact} (iso);
   \draw[plannedflow] (iso) -- node[carried] {heuristic} (eval);
   \draw[plannedflow] (eval) -- node[carried] {numbers} (final);
-  \draw[plannedflow] (final) -- node[carried] {report} (defense);
 
   % --- Between the rows ---------------------------------------------------
   \draw[flow, rounded corners=6pt] (distance.south) -- (10.5, -2.45) -- node[carried] {fifteen matrices} (0, -2.45) -- (matrix.north);
-  \draw[plannedflow, rounded corners=6pt] (midterm.south) -- (14.55, -7.15) -- node[carried] {the trivial method works} (0, -7.15) -- (hk.north);
+  \draw[flow, rounded corners=6pt] (midterm.south) -- (14.55, -7.15) -- node[carried] {the trivial method works} (0, -7.15) -- (feedback.north);
 \end{tikzpicture}}}
 \caption{The project as three pipelines. A solid bubble is a step taken, with
 its date; a dashed one is planned. A purple box is a deadline
