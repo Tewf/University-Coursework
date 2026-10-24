@@ -1,23 +1,16 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Keeps the cities' distances while one is dragged: springs from the weights, ticked by d3-force, every tick drawn.
-// Needs viewer-settings.js, graph-weights.js, drawing-navigation.js, instance-drawing.js and third-party/'s four scripts loaded first.
+// Keeps the cities' distances while one is dragged: springs from the weights, run by the 3D build's engine, d3-force-3d.
+// Needs viewer-settings.js and graph-weights.js loaded first; works on a drawing made by instance-drawing.js.
 //
 // A spring per edge, its rest length the weight at the placement's own scale: Kamada and Kawai's springs (Information
 // Processing Letters 31(1), 1989), started from the classical MDS placement as Gansner, Koren and North start their
-// stress majorization (Graph Drawing 2004). d3-force's link force moves the cities. At d3's own settings it kept the
-// distances, correlation 0.98 held and 1.00 released, but the others followed a 300 px drag by 6 to 40% in 2 s; so
-// each city's nearest springs are stiffer and the simulation hotter while a city is held. Once the city is let go,
-// a pull towards the placement brings the layout back, as Obsidian's centre force does (viewerSettings.springs).
+// stress majorization (Graph Drawing 2004). The engine's link force moves the cities. Measured in 2D with d3-force,
+// at d3's own settings the others followed a 300 px drag by 6 to 40% in 2 s; so each city's nearest springs are
+// added and the simulation runs hotter while a city is held. Once the city is let go, a pull towards the placement
+// brings the layout back, as Obsidian's centre force does (viewerSettings.springs).
 
-// Per graph, once a city has been pressed: {nodes, simulation}, the nodes being where the cities are drawn,
-// {x, y} in drawing units. Kept by graph, so a panel closed and opened again finds its cities where they were left.
-var forceLayouts = new WeakMap();
-
-// Where each city of `graph` is drawn now: where the springs have moved it, or else at the placement.
-function cityPositions(graph) {
-    var layout = forceLayouts.get(graph);
-    return layout !== undefined ? layout.nodes : placementInDrawing(graph).positions;
-}
+// Alpha never exceeds 1: with a minimum above it, the engine stops at its next frame, after drawing the cities where they are.
+var frozenAlphaMin = 1.01;
 
 // The links along every edge of `graph`, {source, target} by city index; none where the weight is null.
 function everyEdgeLinks(graph) {
@@ -62,98 +55,92 @@ function nearestLinks(graph, count) {
     return links;
 }
 
-// The springs of `graph`, stopped, its cities at the placement: a stiff spring from each city to its nearest,
-// and, up to everyEdgeMaxVertexCount cities, a spring along every edge, each at d3's default strength;
-// and the pull of each city towards its placed position (d3's positioning forces), off until a city is let go.
-function startForceLayout(graph) {
+// Gives each link of `links` its `kind`, its rest length, the weight times `unitsPerWeight`, and d3's default
+// strength within its kind: 1 over the smaller number of links of that kind at either end.
+function asSprings(links, kind, graph, unitsPerWeight) {
+    var counts = new Array(graph.vertexCount).fill(0);
+    links.forEach(function (link) { counts[link.source]++; counts[link.target]++; });
+    links.forEach(function (link) {
+        link.kind = kind;
+        link.rest = weightBetween(graph, link.source, link.target) * unitsPerWeight;
+        link.springStrength = 1 / Math.min(counts[link.source], counts[link.target]);
+    });
+    return links;
+}
+
+// The springs of `graph`: a spring from each city to its nearest, and, up to everyEdgeMaxVertexCount cities,
+// one along every edge, the drawing showing these as its connections.
+function springLinks(graph, unitsPerWeight) {
     var settings = viewerSettings.springs;
-    var placement = placementInDrawing(graph);
-    var restLength = function (link) {
-        return weightBetween(graph, link.source.index, link.target.index) * placement.pixelsPerWeight;
-    };
-    var nodes = placement.positions.map(function (position) { return { x: position.x, y: position.y }; });
-    var simulation = d3.forceSimulation(nodes).stop()
-        .force("nearest", d3.forceLink(nearestLinks(graph, settings.nearestCount)).distance(restLength)
-            .iterations(settings.nearestIterations));
-    if (graph.vertexCount <= settings.everyEdgeMaxVertexCount) {
-        simulation.force("every-edge", d3.forceLink(everyEdgeLinks(graph)).distance(restLength));
-    }
-    simulation.force("placed-across", d3.forceX(function (node) { return placement.positions[node.index].x; }).strength(0))
-        .force("placed-up", d3.forceY(function (node) { return placement.positions[node.index].y; }).strength(0));
-    var layout = { nodes: nodes, simulation: simulation };
-    forceLayouts.set(graph, layout);
-    return layout;
+    var everyEdge = graph.vertexCount <= settings.everyEdgeMaxVertexCount ? everyEdgeLinks(graph) : [];
+    return asSprings(everyEdge, "every-edge", graph, unitsPerWeight)
+        .concat(asSprings(nearestLinks(graph, settings.nearestCount), "nearest", graph, unitsPerWeight));
 }
 
-// Sets how hard every city of `layout` is pulled towards its placed position: 0 for not at all.
-function pullTowardsPlacement(layout, strength) {
-    layout.simulation.force("placed-across").strength(strength);
-    layout.simulation.force("placed-up").strength(strength);
-}
-
-// Holds `city` of `graph` at `point`, {x, y} in drawing units: the springs, hot, pull the others after it,
-// nothing holding them back, and `onTick()` shows each tick.
-function holdCity(graph, city, point, onTick) {
-    var layout = forceLayouts.get(graph) || startForceLayout(graph);
-    var heat = viewerSettings.springs.heldAlphaTarget;
-    pullTowardsPlacement(layout, 0);
-    layout.nodes[city].fx = point.x;
-    layout.nodes[city].fy = point.y;
-    layout.simulation.on("tick", onTick).alpha(Math.max(heat, layout.simulation.alpha())).alphaTarget(heat).restart();
-}
-
-// Moves the held `city` of `graph` to `point`; the next tick draws it there.
-function moveHeldCity(graph, city, point) {
-    var node = forceLayouts.get(graph).nodes[city];
-    node.fx = point.x;
-    node.fy = point.y;
-}
-
-// Lets `city` of `graph` go, free among the others, as in Obsidian's graph view: the springs pull it back among
-// them, the layout drifts back towards its placement, and the simulation cools and stops by itself, in about 5 s.
-function releaseCity(graph, city) {
-    var layout = forceLayouts.get(graph);
-    layout.nodes[city].fx = null;
-    layout.nodes[city].fy = null;
-    pullTowardsPlacement(layout, viewerSettings.springs.releasedPull);
-    layout.simulation.alphaTarget(0);
-}
-
-// Stops the springs of `graph` and forgets where they moved its cities, which are drawn at the placement again.
-function resetForceLayout(graph) {
-    var layout = forceLayouts.get(graph);
-    if (layout !== undefined) {
-        layout.simulation.stop();
-        forceLayouts.delete(graph);
-    }
-}
-
-// Wires `svgElement`, which draws `graph`: a city pressed follows the pointer until released, the others pulled
-// after it by the springs; `onTick()` shows each tick. The background is drawing-navigation.js's.
-function wireCityDragging(svgElement, graph, onTick) {
-    var held = null;
-    svgElement.addEventListener("pointerdown", function (event) {
-        var city = event.target.closest("[data-city]");
-        // One city at a time: a second finger on another city is ignored while one is held.
-        if (city === null || held !== null) {
-            return;
-        }
-        held = Number(city.dataset.city);
-        holdCity(graph, held, pointerInDrawing(svgElement, graph, event), onTick);
-        svgElement.setPointerCapture(event.pointerId);
-        event.preventDefault();
-    });
-    svgElement.addEventListener("pointermove", function (event) {
-        if (held !== null) {
-            moveHeldCity(graph, held, pointerInDrawing(svgElement, graph, event));
-        }
-    });
-    ["pointerup", "pointercancel"].forEach(function (name) {
-        svgElement.addEventListener(name, function () {
-            if (held !== null) {
-                releaseCity(graph, held);
-                held = null;
-            }
+// A force pulling each node towards its placed position, `placed`, by its strength times alpha; 0, off, at first.
+function placementPull() {
+    var nodes = [];
+    var strength = 0;
+    var force = function (alpha) {
+        nodes.forEach(function (node) {
+            node.vx += (node.placed.x - node.x) * strength * alpha;
+            node.vy += (node.placed.y - node.y) * strength * alpha;
+            node.vz += (node.placed.z - node.z) * strength * alpha;
         });
+    };
+    force.initialize = function (simulationNodes) { nodes = simulationNodes; };
+    force.strength = function (value) { strength = value; return force; };
+    return force;
+}
+
+// Sets the engine of `drawing` up for its springs: its link force on their rest lengths and strengths, its charge
+// and centre forces off, the pull towards the placement added; frozen at the placement until a city is pressed.
+// While a city is held the simulation runs hot, nothing holding the others back; let go, the city is free again
+// (the 3D build's own drag), and the layout is pulled back towards its placement until the simulation cools.
+function configureSprings(drawing) {
+    var settings = viewerSettings.springs;
+    var forceGraph = drawing.forceGraph;
+    drawing.pull = placementPull();
+    drawing.held = false;
+    forceGraph.d3Force("charge", null).d3Force("center", null).d3Force("placement", drawing.pull)
+        .cooldownTime(Infinity).d3AlphaDecay(settings.alphaDecay).d3AlphaMin(frozenAlphaMin);
+    forceGraph.d3Force("link").distance(function (link) { return link.rest; })
+        .strength(function (link) { return link.springStrength; }).iterations(settings.nearestIterations);
+    // The first move of a held city wakes the engine at its hottest, alpha 1, kept there while the city is held
+    // (no decay); a press elsewhere leaves the engine as it is. Let go, it cools at d3's own pace.
+    forceGraph.onNodeDrag(function () {
+        if (!drawing.held) {
+            drawing.held = true;
+            drawing.pull.strength(0);
+            forceGraph.d3AlphaMin(settings.stopBelowAlpha).d3AlphaDecay(0).d3ReheatSimulation();
+        }
+    }).onNodeDragEnd(function () {
+        drawing.held = false;
+        drawing.pull.strength(settings.releasedPull);
+        forceGraph.d3AlphaDecay(settings.alphaDecay);
     });
+}
+
+// The 3D build ends a drag by sending the page a made-up touch "pointerup", for its camera controls; with the orbit
+// controls that pointer was never pressed, and they throw reading where it was. The real pointerup, which follows,
+// is enough for them: the made-up one stops here, before them.
+window.addEventListener("pointerup", function (event) {
+    if (!event.isTrusted && event.pointerType === "touch") {
+        event.stopImmediatePropagation();
+    }
+}, true);
+
+// Puts every city of `drawing` back at its placement, still, and freezes the engine there.
+function resetToPlacement(drawing) {
+    drawing.nodes.forEach(function (node) {
+        node.x = node.placed.x;
+        node.y = node.placed.y;
+        node.z = node.placed.z;
+        node.vx = node.vy = node.vz = 0;
+        delete node.fx;
+        delete node.fy;
+        delete node.fz;
+    });
+    drawing.pull.strength(0);
+    drawing.forceGraph.d3AlphaDecay(viewerSettings.springs.alphaDecay).d3AlphaMin(frozenAlphaMin).d3ReheatSimulation();
 }

@@ -75,8 +75,12 @@
     </form>
     <div class="panel-view">
       <div class="drawing-area">
-        <button type="button" class="reset-layout" title="put every city back where it was placed, the springs stopped, and the view at rest">reset layout</button>
-        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city and the others follow, keeping their distances; drag the background to pan, the wheel to zoom"></svg>
+        <button type="button" class="reset-layout" title="put every city back where it was placed, and the view as it began">reset layout</button>
+        <!-- The instance in 3D: the scene, drawn by drawing/instance-drawing.js, and its labels over it. -->
+        <div class="drawing" role="img" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; drag the background to turn the view, the wheel to zoom">
+          <div class="drawing-scene"></div>
+          <div class="drawing-labels" aria-hidden="true"></div>
+        </div>
         <p class="drawing-note"></p>
       </div>
       <figure class="matrix-area">
@@ -123,11 +127,8 @@
 </template>
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served.
-     First the vendored d3-force and the three it needs, as published (third-party/README.md), then the page's own. -->
-<script src="third-party/d3-dispatch/d3-dispatch.min.js"></script>
-<script src="third-party/d3-quadtree/d3-quadtree.min.js"></script>
-<script src="third-party/d3-timer/d3-timer.min.js"></script>
-<script src="third-party/d3-force/d3-force.min.js"></script>
+     First the vendored 3d-force-graph, as published (third-party/README.md), then the page's own. -->
+<script src="third-party/3d-force-graph/3d-force-graph.min.js"></script>
 <script src="viewer-settings.js"></script>
 <script src="reading/graph-file-reader.js"></script>
 <script src="reading/graph-weights.js"></script>
@@ -137,9 +138,9 @@
 <script src="choosing/suggestion-box.js"></script>
 <script src="choosing/file-picking.js"></script>
 <script src="drawing/city-placement.js"></script>
-<script src="drawing/drawing-navigation.js"></script>
-<script src="drawing/instance-drawing.js"></script>
 <script src="drawing/force-layout.js"></script>
+<script src="drawing/drawing-labels.js"></script>
+<script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
 <script src="panel/instance-panel.js"></script>
