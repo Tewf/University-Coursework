@@ -21,4 +21,4 @@ The two checks that drive these programs, and `page-scripts.js`, which both chec
 - It never overwrites or removes a file without the mark, put there by hand: a `.tsp` whose unmarked graph file is there is refused (409), and that file left alone.
 - **Why it checks where a request comes from.** It has no login, and every web page open in the browser can make the browser send it a request. So a request that names its origin or its referring page must name this server's own page, and must be addressed to this server by name; otherwise it is refused. A request that names neither, from curl or a script on this machine, is let through.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

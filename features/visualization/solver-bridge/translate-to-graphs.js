@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Translates what is dropped into the page's graphs/ into graph files the page reads: a .tsp, through build/TSPgraph.
 // Run with Node from anywhere: node features/visualization/solver-bridge/translate-to-graphs.js. Node's own modules only, no package.
 

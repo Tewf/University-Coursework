@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Checks the city placement: on every instance, the placed cities' distances against the weights, and the time it takes.
 // Run with Node from anywhere: node features/visualization/check-city-placement.js. Node's own modules only, no package.
 

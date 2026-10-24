@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Places the cities of every graph from its weights alone, by classical multidimensional scaling: the file holds no coordinates.
 // Needs reading/graph-weights.js loaded first. Torgerson, Psychometrika 17(4), 1952.
 

@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Paints a graph's weights as a heat map on a canvas, one pixel per pair of cities, and reads out the pair under the pointer.
 // Needs viewer-settings.js and graph-weights.js loaded first.
 

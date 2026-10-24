@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Reorders the open files, and their panels with them: an entry or a panel's grab handle dragged, or Alt and an arrow key.
 // Needs open-files.js loaded first.
 

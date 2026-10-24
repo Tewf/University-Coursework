@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // The list of open files at the top: one entry per instance, never two, and the order the panels follow.
 // Needs instance-panel.js loaded first; fills .open-files-list from #open-file-template, both in index.html.
 

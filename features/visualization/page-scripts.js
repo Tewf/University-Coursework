@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Loads some of the page's plain scripts into one Node context, as the browser loads them, so Node programs share the page's code.
 
 const fileSystem = require("fs");

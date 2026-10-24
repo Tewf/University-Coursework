@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // The page's + buttons: the latest files suggested first when the page is served, the local files otherwise,
 // and every file chosen handed on as text, in the order chosen.
 // Needs suggestion-box.js and reading/server-requests.js loaded first.
