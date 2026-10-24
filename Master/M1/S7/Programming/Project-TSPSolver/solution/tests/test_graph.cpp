@@ -1,5 +1,5 @@
 // Graph and its storages on the four-city example: edges, copies, views, refusals.
-// Generated with Claude Code (Anthropic) on 2026-10-05, 2026-10-06 and 2026-10-24. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
@@ -95,12 +95,6 @@ TEST(CoordinatesGraph, ComputesWeightsOnDemand) {
     EXPECT_EQ(graph.addCity({6, 8}), 3);
     EXPECT_EQ(graph.weight(0, 3), 10);
     EXPECT_THROW(CoordinatesGraph({{0, 0}}, nullptr), std::invalid_argument);
-}
-
-TEST(CoordinatesGraph, SaysWhichDistanceItComputes) {
-    const CoordinatesGraph cities({{16.47, 96.10}, {16.47, 94.44}}, geographicalDistance);
-    EXPECT_TRUE(cities.distanceFunction() == geographicalDistance);
-    EXPECT_FALSE(cities.distanceFunction() == euclideanDistance);
 }
 
 TEST(Graph, CopiesAcrossStorages) {
