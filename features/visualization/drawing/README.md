@@ -10,6 +10,7 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | `drawing-labels.js` | the labels over the scene, facing the viewer: each city's number, each connection's weight, each tour's start ring |
 | `blender-navigation.js` | the camera moved as in Blender's viewport: the mouse orbits, pans and zooms, the numpad's views, framing, a city selected |
 | `axis-gizmo.js` | Blender's axis gizmo in a corner, turning with the camera; a click on an end looks from that side |
+| `tour-styling.js` | how a tour reads over its graph: thick, on top, outlined, its direction in arrowheads, curved apart where tours share an edge, one standing out at a time |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the scene and its labels, the matrix |
 
@@ -18,13 +19,26 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | Part | Shown for |
 |---|---|
 | the cities, spheres placed in 3D from the weights (classical MDS), with a line saying the layout is not a map: the file holds no coordinates | every instance |
-| the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
+| the connections, every edge faint, fainter still while a tour is shown; a missing edge, `null` in the file, is not drawn | up to 60 cities |
 | each edge's weight at its middle, over everything | up to 15 cities |
 | each city's number from 1, facing the viewer; beyond, under the pointer | up to 100 cities |
-| each tour, a tube in its colour, a little transparent, and a ring around its start city | every instance |
+| each tour, as below, and a ring in its colour around its start city | every instance |
 | the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
 
 The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
+
+**How a tour reads**, `tour-styling.js`:
+
+| Part | What it does |
+|---|---|
+| a thick tube in the tour's colour | drawn on top, nothing in front hides it; the cities alone are drawn over it |
+| a thin white outline around it | where two edges cross, the later one reads whole, the earlier cut by its outline |
+| an arrowhead at each edge's middle | the tour's direction, from each city to the next in the file's order |
+| a slight curve | only on an edge two or more shown tours share: each to its own side, so none hides another |
+| the graph's edges | still drawn, under the tours and fainter while one is shown (1.23:1 instead of 1.41:1) |
+| a legend entry hovered or focused | its tour stands out, drawn over the others, which fade towards white, their start rings too |
+
+Drawn without depth, the tours are layered in a fixed order instead: each edge's outline then the edge, in the order of the tours and of their edges, the tour standing out over all. The sizes are `space` settings in `viewer-settings.js`, PROVISIONAL. To set that order the code reaches the objects the 3D build keeps for each link and city, by the names of the version vendored in `third-party/`.
 
 **Why three dimensions.** Weights that are not plane distances, such as gr17's, fit better in 3D, and the camera can look from any side. Classical MDS keeps the plane's two axes and adds the third: on the instances of points in the plane it is flat, the same as in 2D. The placed distances against the weights, by `check-city-placement.js`:
 
@@ -56,7 +70,7 @@ The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' in
 
 ## The springs
 
-`force-layout.js`, on the engine 3d-force-graph carries, d3-force-3d: Kamada and Kawai's springs, started from the classical MDS placement as stress majorization starts. The engine's own charge and centre forces are off; until a city is dragged, it is frozen at the placement.
+`force-layout.js`, on the engine 3d-force-graph carries, d3-force-3d: Kamada and Kawai's springs, started from the classical MDS placement as stress majorization starts. The engine's own charge and centre forces are off; its link force, renamed, pulls on the springs alone, never on a drawn tour; until a city is dragged, the engine is frozen at the placement.
 
 | Part | What it does |
 |---|---|
@@ -74,7 +88,7 @@ The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' in
 
 Every number is a `springs` or `space` setting in `viewer-settings.js`, PROVISIONAL.
 
-**Frame times**, in headless Chrome, whose WebGL is software (SwiftShader), the page 1440 by 900, a city held: the main thread spends 5.2 ms a frame on berlin52 and 6.5 ms on pr1002, the springs and labels included; the software rasteriser then holds frames to 33 ms and 83 ms. A graphics card draws the same scene well within a frame.
+**Frame times**, in headless Chrome, whose WebGL is software (SwiftShader), the page 1440 by 900, a tour shown and a city held, measured by the DevTools protocol's task time and the page's own frames: the main thread spends 5.9 ms a frame on berlin52 and 9.3 ms on pr1002, the springs, labels, gizmo and tour layering included; the software rasteriser then holds frames to 33 ms and 117 ms. A graphics card draws the same scenes well within a frame, not measured here.
 
 The 3D build draws each panel in a WebGL context of its own, paused while the panel is out of view; Chrome keeps about sixteen at once, so past that many open panels the oldest is lost.
 

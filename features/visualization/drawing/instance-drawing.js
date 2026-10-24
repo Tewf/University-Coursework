@@ -1,7 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Draws an instance in 3D, whatever its storage: its cities placed from the weights, its connections, every tour in its colour.
 // Needs viewer-settings.js, graph-weights.js, city-placement.js, third-party/'s 3d-force-graph, force-layout.js,
-// drawing-labels.js, blender-navigation.js and axis-gizmo.js loaded first.
+// drawing-labels.js, blender-navigation.js, axis-gizmo.js and tour-styling.js loaded first.
 
 // The placement of `graph` scaled into the scene, {positions, unitsPerWeight}: the cities placed from its weights
 // (city-placement.js), centred, and scaled uniformly so the farthest is viewerSettings.space.layoutRadius from the middle.
@@ -30,33 +30,15 @@ function drawingOf(element) {
     return drawingsByElement.get(element);
 }
 
-// The links that draw `tours`, {order, colour}: one per edge of each, in the order of the tour, a little
-// transparent so where two tours share an edge both stay readable. They pull nothing: their spring strength is 0.
-function tourLinks(tours) {
-    var links = [];
-    tours.forEach(function (tour) {
-        var colour = transparentColour(tour.colour, viewerSettings.tourOpacity);
-        tour.order.forEach(function (city, position) {
-            links.push({
-                source: city, target: tour.order[(position + 1) % tour.order.length], kind: "tour",
-                springStrength: 0, rest: 0, shown: true, colour: colour, width: viewerSettings.space.tourEdgeWidth
-            });
-        });
-    });
-    return links;
-}
-
-// `colour`, a #rrggbb, as an rgba() of `opacity`: the 3D build reads a link's opacity from its colour.
-function transparentColour(colour, opacity) {
-    var channels = [1, 3, 5].map(function (start) { return parseInt(colour.slice(start, start + 2), 16); });
-    return "rgba(" + channels.join(", ") + ", " + opacity + ")";
-}
-
-// Draws `tours` over the cities of `drawing`, replacing the ones it showed, and their start rings.
+// Draws `tours` over the cities of `drawing`, replacing the ones it showed, as tour-styling.js has them read,
+// and their start rings; none stands out until its legend entry is hovered or focused.
 function showTours(drawing, tours) {
     drawing.tours = tours;
-    drawing.forceGraph.graphData({ nodes: drawing.nodes, links: drawing.springs.concat(tourLinks(tours)) });
+    drawing.highlightedTour = null;
+    var shownSprings = drawing.springs.filter(function (link) { return link.shown; });
+    drawing.forceGraph.graphData({ nodes: drawing.nodes, links: shownSprings.concat(tourLinks(tours, drawing.nodes)) });
     buildLabels(drawing);
+    colourTours(drawing);
 }
 
 // Shows `drawing` from the front the first time it has both its size and its cities drawn.
@@ -85,7 +67,8 @@ function fitDrawingToElement(drawing) {
     }).observe(scene);
 }
 
-// Moves the labels and the axis gizmo of `drawing` with its cities and its camera, once a frame, while it is in view.
+// Moves the labels and the axis gizmo of `drawing` with its cities and its camera, and keeps its tours on top,
+// once a frame, while it is in view.
 function followEveryFrame(drawing) {
     if (drawing.following) {
         return;
@@ -98,6 +81,7 @@ function followEveryFrame(drawing) {
         }
         placeLabels(drawing);
         drawAxisGizmo(drawing);
+        layerTours(drawing);
         window.requestAnimationFrame(frame);
     };
     window.requestAnimationFrame(frame);
@@ -106,7 +90,7 @@ function followEveryFrame(drawing) {
 // Draws `graph` in 3D into `element`, a .drawing holding a .drawing-scene and a .drawing-labels, the same for every graph:
 //   the cities, spheres placed from the weights, their numbers from 1 up to numbersMaxVertexCount, beyond under the pointer
 //   its connections, faint, while it has at most connectionsMaxVertexCount cities; their weights up to weightLabelsMaxVertexCount
-//   no tour yet: showTours adds them
+//   no tour yet: showTours adds them, drawn as tour-styling.js says
 // The springs of force-layout.js keep the distances while a city is dragged. Returns the drawing.
 function createInstanceDrawing(element, graph) {
     var placement = placementInSpace(graph);
@@ -135,12 +119,12 @@ function createInstanceDrawing(element, graph) {
         .nodeOpacity(1)
         .nodeResolution(12)
         .nodeLabel(function (node) { return "city " + (node.id + 1); })
-        .linkVisibility(function (link) { return link.shown; })
         .linkColor(function (link) { return link.colour; })
         .linkOpacity(1)
         .linkWidth(function (link) { return link.width || 0; })
         // The engine stops before it moves the cities to their places for that frame: framed at the next.
         .onEngineStop(function () { window.requestAnimationFrame(function () { frameFirstView(drawing); }); });
+    styleTours(drawing.forceGraph);
     configureSprings(drawing);
     wireBlenderNavigation(drawing);
     buildAxisGizmo(drawing);

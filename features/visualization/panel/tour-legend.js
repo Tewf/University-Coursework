@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Fills a panel's legend: one entry per tour, its colour, its short name and its length, and an x that removes it.
-// Calls refreshPanel, from instance-panel.js, when a tour is removed.
+// Calls refreshPanel, from instance-panel.js, when a tour is removed, and highlightTour, from drawing/tour-styling.js.
 
 // The folders of `label`, a tour's path or file name, and its name without them and without ".tour":
 // "out/tours/coord/berlin52.tour" gives {folders: ["out", "tours", "coord"], name: "berlin52"}; "pasted 1" stays itself.
@@ -41,6 +41,13 @@ function fillTourLegend(panel) {
         row.querySelector(".legend-length").textContent = String(tour.length);
         entry.title = tour.label;
         entry.setAttribute("aria-label", tour.label + ", length " + tour.length);
+        // Hovered or focused, the entry has its tour stand out in the drawing, the others fading.
+        ["pointerenter", "focus"].forEach(function (name) {
+            entry.addEventListener(name, function () { highlightTour(panel.drawing, index); });
+        });
+        ["pointerleave", "blur"].forEach(function (name) {
+            entry.addEventListener(name, function () { highlightTour(panel.drawing, null); });
+        });
         var remove = row.querySelector(".legend-remove");
         remove.setAttribute("aria-label", "remove " + tour.label);
         remove.title = "remove " + tour.label;

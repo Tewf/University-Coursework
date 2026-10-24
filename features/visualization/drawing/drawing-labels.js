@@ -42,7 +42,7 @@ function buildLabels(drawing) {
         var ring = makeLabel(layer, "tour-start", "", 0);
         ring.style.borderColor = tour.colour;
         ring.style.width = ring.style.height = 2 * viewerSettings.tourStartRingRadius + "px";
-        drawing.labels.rings.push({ element: ring, city: tour.order[0] });
+        drawing.labels.rings.push({ element: ring, city: tour.order[0], tourIndex: drawing.labels.rings.length });
     });
     placeLabels(drawing);
 }
