@@ -24,6 +24,8 @@ var viewerSettings = {
         // Under the pointer or the keyboard focus, in a list: navy text 11.47:1 on it, weight labels 5.25:1.
         highlight: "#eceef3",
         city: universityColours.navy,
+        // The city selected by a click, the one numpad "." frames, as Blender marks a selection: orange, 3.80:1.
+        selectedCity: universityColours.orange,
         problem: "#a8380a", // a darker orange, for text: 6.49:1
         // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.
         graphEdge: "#d7d9e2",
@@ -85,5 +87,21 @@ var viewerSettings = {
         framePadding: 24
     },
     // The ring around a tour's start city, in CSS pixels, drawn over the drawing.
-    tourStartRingRadius: 8
+    tourStartRingRadius: 8,
+    // The view's navigation, as in Blender, drawing/blender-navigation.js: how long a change of view takes, in ms;
+    // the field of view, in degrees, that stands for orthographic; how much a pixel of Ctrl + middle drag zooms;
+    // and how many scene units around the selected city numpad "." frames.
+    navigation: {
+        viewTransition: 300,
+        orthographicFieldOfView: 1,
+        zoomPerPixel: 0.01,
+        selectedFrameRadius: 20
+    },
+    // The axis gizmo, drawing/axis-gizmo.js, in CSS pixels, and Blender's red, green and blue for X, Y and Z,
+    // darkened to 5.01, 4.94 and 5.14:1 on white, so the white letters on them read too (Blender's green is 1.70:1).
+    gizmo: {
+        axisLength: 22,
+        endRadius: 8,
+        colours: { x: "#d22d3f", y: "#3f7f0b", z: "#1f6bd1" }
+    }
 };
