@@ -27,8 +27,12 @@ var viewerSettings = {
         // The city selected by a click, the one numpad "." frames, as Blender marks a selection: orange, 3.80:1.
         selectedCity: universityColours.orange,
         problem: "#a8380a", // a darker orange, for text: 6.49:1
-        // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.
+        // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels. Fainter
+        // still while a tour is shown (1.21:1), so the tour is what one sees; still there, as the connections.
         graphEdge: "#d7d9e2",
+        graphEdgeUnderTours: "#e6e8ee",
+        // The outline around each tour edge, the background's white, so where edges cross, the later one reads whole.
+        tourOutline: "#ffffff",
         weightLabel: "#5d6178", // 6.09:1
         // The weight matrix, one hue: white at weight 0 to the university's cyan at the
         // largest weight. Navy read as black over a whole matrix; cyan stays a colour.
@@ -75,15 +79,20 @@ var viewerSettings = {
     // dark red 10.01, royal blue 6.78, each above the 3:1 a line needs.
     tourPalette: [universityColours.orange, universityColours.cyan, universityColours.navy,
         "#6a3d9a", "#c51b7d", "#8b0000", "#1f4fd1"],
-    // Below 1, so where two tours share an edge both stay readable.
-    tourOpacity: 0.75,
+    // How much white a tour mixes in while another stands out, its legend entry hovered or focused: 0 to 1.
+    fadedTourWhite: 0.8,
     // The drawing in 3D, in the scene's own units: the placement is scaled so its farthest city is layoutRadius
-    // from its middle; a city is a sphere cityRadius wide, a tour a tube tourEdgeWidth thick. framePadding: the
-    // CSS pixels left around the cities when the camera frames them all.
+    // from its middle; a city is a sphere cityRadius wide; a tour a tube tourEdgeWidth thick in an outline
+    // tourOutlineWidth wide on each side, an arrowhead tourArrowLength long at each edge's middle, and, where two
+    // shown tours share an edge, a curve of tourCurvature (1: a half circle). framePadding: the CSS pixels left
+    // around the cities when the camera frames them all.
     space: {
         layoutRadius: 100,
         cityRadius: 1,
-        tourEdgeWidth: 0.6,
+        tourEdgeWidth: 0.9,
+        tourOutlineWidth: 0.3,
+        tourArrowLength: 4,
+        tourCurvature: 0.15,
         framePadding: 24
     },
     // The ring around a tour's start city, in CSS pixels, drawn over the drawing.

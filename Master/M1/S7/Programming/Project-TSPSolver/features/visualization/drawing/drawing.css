@@ -170,6 +170,11 @@
     transform: translate(-50%, -50%);
 }
 
+/* The ring of a tour that fades while another stands out. */
+.tour-start.faded {
+    opacity: 0.3;
+}
+
 [hidden].vertex-number,
 [hidden].weight-label,
 [hidden].tour-start {

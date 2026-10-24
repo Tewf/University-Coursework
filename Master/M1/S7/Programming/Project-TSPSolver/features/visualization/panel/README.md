@@ -27,7 +27,7 @@ Each tour's entry looks like an instance's in the open files, one look for one t
 | its short name, in bold | the file's name without its folders and without `.tour`, "berlin52"; "pasted 1", "pasted 2" for a pasted one; two of the same name get their folder in brackets, "berlin52 (coord)", or their rank where the folder does not tell them apart |
 | its length | as `TSPsolver` prints it, right-aligned in figures of one width |
 
-The full name, a path when the server suggested the file, is in the entry's tooltip and in what a screen reader says, with the length.
+The full name, a path when the server suggested the file, is in the entry's tooltip and in what a screen reader says, with the length. Hovered or focused, an entry has its tour stand out in the drawing, the others fading.
 
 The colours come in turn from a palette in `viewer-settings.js`.
 
