@@ -50,6 +50,13 @@ sections/01-design/           what is handed in (production) and the repository 
          03-features/         the implemented features                      [empty until the final submission]
          04-evaluation/       the performance evaluation                    [empty until the final submission]
          05-ai-use/           the declaration of AI use, per component, on the DALIA scale
+           section.tex        the handout's three demands, the levels, then one \input per subsection
+           who-writes-what.tex        each part of the code, who writes it, what the AI does to it
+           outside-reader-pass.tex    the pass, where it is used, what it changes in the design
+           figure-outside-reader-pass.tex  its four steps, ours and the AI's
+           final-call.tex     the three checks before anything the AI touched lands
+           instructions.tex   the two instruction files the AI works from
+           this-report.tex    how the report itself is written, and its level
 ```
 
 A row of the figure is a file of the chronology, so a reader of the figure
@@ -78,7 +85,7 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 
 | Component | Level | |
 |---|---|---|
-| `solution/` (the solver) | **D2** AI-augmented | the ideas, the design and the final call are ours; the AI wrote named elements, and every file says which tool, on which dates |
+| `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader, corrects the code, and wrote whole only the trivial method, the tests and the build script; every file it touched says which tool, on which dates |
 | `report/` (this report) | **D2** AI-augmented | the outline and the words (header comments, commit messages) are ours; the AI assembled them into LaTeX and we corrected the result. The whole project was run through the scale's questionnaire, which returned D2 |
 
 ## Where the numbers come from
