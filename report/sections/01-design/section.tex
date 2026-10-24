@@ -13,56 +13,41 @@ where each was made:
   \item the graph and its storages, \S\ref{sec:graph};
   \item Held-Karp's size limit, \S\ref{sec:limit}.
 \end{itemize}
-Every folder of the repository carries a README of one line per file. The
-READMEs are not handed in, so the trees below say what they say.
+Every folder of the code carries a README of one line per file, handed in
+with the final archive. The trees below stop at the folders; each README gives
+the files.
 
 \subsection{What is handed in: production}
 \label{sec:production}
 
-The archive holds what \texttt{bash build-TSPsolver.sh} needs, and nothing
-else. It leaves out:
+The final archive holds what \texttt{bash build-TSPsolver.sh} needs, the
+READMEs that document it, and this report. It leaves out:
 \begin{itemize}
-  \item the READMEs, and the editor and preset files;
-  \item the instances: the tests carry their own data;
-  \item the files provided with the subject.
+  \item the presets: the build does not read them;
+  \item the provided instances and files: the teacher has them, and the
+    tests carry their own data.
 \end{itemize}
+The instances we generate for the evaluation join it if the report quotes
+them, so that every figure can be reproduced from the archive alone.
 
 \textbf{It is known to build.} The archive is packed from the committed state
 of the \keyterm{trunk}, the branch that holds only what the teacher receives
 (\S\ref{sec:howwework}). It is unpacked in an empty folder, built there and
 tested, before it is written.
 
-At the mid-term it holds 87 files, 42 of them the vendored Google Test:
-
 \begin{wide}
 \begin{lstlisting}[escapeinside={(*}{*)}]
 build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
-solution/
+report/main.pdf        this report
+solution/              README.md: the map of the folders below
   CMakeLists.txt       names the project, declares the options, includes cmake/
-  cmake/
-    targets.cmake              the library from src/, one executable per file in apps/
-    compiler-options.cmake     -Wall -Wextra -Wpedantic -Werror, applied to our code only
-    googletest.cmake           Google Test from third_party/, and the tests program
-  third_party/
-    googletest/        Google Test v1.17.0, vendored: the build needs no network and no package
-  apps/
-    TSPsolver.cpp      TSPsolver <instance> <tour> [-m <method>], the subject's command line
-  include/             the design: the contract and the pseudocode of every declaration
-    DistanceFunctions.h        EUC_2D, GEO and ATT between two cities, as TSPLIB 95 defines them
-    SolvingMethods.h           the table behind -m, and the signature every method shares
-    SolvingMethods/
-      Exact/HeldKarp.h         the exact method; its size limit follows the machine's memory
-      Heuristics/Trivial.h     the cities in index order
-    DataStructures/
-      Graph.h                  any undirected weighted graph: the interface of every storage
-      Graph/                   the storages behind Graph, one header each: Figure (*\ref{fig:graph-storages}*)
-      Tour.h                   the order in which the cities are visited: every method's result
-      Subset.h                 subsets as bit strings, with an iterator over those of size k
-    InstanceReaderWriter/
-      InstanceReader.h         a .tsp file into the cheapest Graph storage for it
-      TourWriter.h             a Tour into a .tour file in the subject's format
+  cmake/               one file per concern: the targets, the compiler options, Google Test
+  third_party/         Google Test v1.17.0, vendored: the build needs no network and no package
+  apps/                TSPsolver.cpp, the subject's command line
+  include/             the design: the contract and the pseudocode of every declaration;
+                       the Graph storages, Figure (*\ref{fig:graph-storages}*)
   src/                 one .cpp per header, in the same folders; a method not written yet throws
-  tests/               Google Test, one file per unit under test: nine files, 40 tests
+  tests/               Google Test, one file per unit under test
 \end{lstlisting}
 \end{wide}
 
@@ -108,13 +93,6 @@ Sources found by folder, re-read at each build
 \label{tab:layout}
 \end{table}
 
-\textbf{The final archive adds three things}, so that every figure of this
-report can be reproduced from the archive alone:
-\begin{itemize}
-  \item \texttt{report/main.pdf};
-  \item the methods written by then, with their tests;
-  \item the instances generated for the evaluation.
-\end{itemize}
 
 \subsection{The repository behind it: development}
 \label{sec:development}
@@ -129,7 +107,7 @@ handout/               the subject and the TSPLIB 95 specification, each with a 
 provided-files/        the subject's files as downloaded: the generator, the checker, the instances
 solution/TSP-instances/   the fifteen instances unpacked, coord/ and lower_diag/
 solution/CMakePresets.json, cmake/base-presets.json   the debug, asan and release presets
-README.md              in every folder: one line per file, as in the tree above
+README.md              in every folder: one line per file; those of the code are handed in
 report/                this document, one folder per section; make builds the PDF
 handin/                what is packed at each deadline, and the script that packs and checks it
 CONTRIBUTING.md        the two routes to one trunk and the three branches
