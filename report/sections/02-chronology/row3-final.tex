@@ -178,8 +178,8 @@ Rosenkrantz, Stearns and Lewis in 1977~\cite{rosenkrantz1977analysis}:
 So we implement the published method, not a version of our own.
 
 \textbf{Checked before it was planned.} By the rule of section 5 it was
-measured on a branch, beside nearest neighbour and other readings, on the 15
-instances with a published optimum. One row is the AI's first reading of the
+measured on a branch, in several readings, against the published optimum of
+the 15 instances that have one. One row is the AI's first reading of the
 idea, the cities nearest to the two ends, which is not the idea.
 
 \begin{table}[H]
@@ -189,24 +189,23 @@ idea, the cities nearest to the two ends, which is not the idea.
 Reading of the idea & Median over the optimum & Worst \\
 \midrule
 The AI's first reading: a path grown from both ends by nearest city, closed by their edge & 43.1\% & 68.1\% \\
-Nearest neighbour, the baseline & 24.9\% & 38.7\% \\
 The idea: the city furthest from the tour, again and again, each inserted where it adds least & 7.6\% & 12.8\% \\
 The same, in an order fixed by one sort & 7.7\% & 24.6\% \\
 One sweep from end to end and back, a bitonic tour (the 10 instances with coordinates) & 54.0\% & 392.3\% \\
 \bottomrule
 \end{tabular}}
-\caption{Five readings of our second idea, each started from the two
-furthest cities.}
+\caption{Four readings of our second idea, each started from the two
+furthest cities, against the published optimum.}
 \label{tab:second-idea}
 \end{table}
 
 \textbf{What it says}:
 \begin{itemize}
-  \item the idea, the furthest again and again, wins against nearest
-    neighbour on all 15, and finds the optimum of burma14, ulysses16 and gr21;
-  \item the AI's first reading loses to the idea on all 15, and even to
-    nearest neighbour on 13: its loop closes with the edge between the two
-    furthest cities, the longest of the graph by construction;
+  \item the idea, the furthest again and again, stays within 12.8\% of the
+    optimum on all 15, and finds it on burma14, ulysses16 and gr21;
+  \item the AI's first reading is longer than the idea on all 15: its loop
+    closes with the edge between the two furthest cities, the longest of the
+    graph by construction;
   \item a sort cannot bring it under $n^2$, since each insertion scans the
     tour's edges, $n^2/2$ in all; and an order fixed before the tour exists
     doubles the worst case.
@@ -218,9 +217,7 @@ furthest cities.}
     it~\cite{rosenkrantz1977analysis}, started from the two furthest cities,
     as the idea did; that the idea rediscovers a classic says it is sound;
   \item its header holds the contract and the paper's pseudocode, and names
-    the paper; declared D2 with its roles said (\S\ref{sec:ai-who});
-  \item after a pass of 2-opt its tours sit 4.3\% above the optimum, as a
-    median: a good start, if 2-opt follows.
+    the paper; declared D2 with its roles said (\S\ref{sec:ai-who}).
 \end{itemize}
 \end{decision}
 
@@ -251,7 +248,8 @@ branch \texttt{third-method}, folder \texttt{plans/\allowbreak third-method/\all
   \item test it: a tour visiting each city once, never shorter than the
     published optimum, and on the handout's four-city example the best tour,
     of length 18, checked by hand;
-  \item measure it beside Held-Karp and nearest neighbour, in the evaluation.
+  \item measure it in the evaluation, beside the solver's other methods
+    (issue~\#3).
 \end{enumerate}
 
 \subsubsection{Planned: the evaluation, then the final report and the defense}
@@ -260,6 +258,9 @@ branch \texttt{third-method}, folder \texttt{plans/\allowbreak third-method/\all
 
 The protocol:
 \begin{itemize}
+  \item the methods: only those the solver runs, from Held-Karp to a seeded
+    random tour, listed in issue~\#3; nothing is compared against a method
+    we did not write;
   \item time, from the \texttt{release} build;
   \item quality, as the gap above the published optimum, in percent;
   \item scaling, on the provided instances and on generated ones, which the
