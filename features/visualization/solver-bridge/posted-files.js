@@ -67,13 +67,14 @@ const posts = {
         acceptedName: /^[A-Za-z0-9._-]+\.tsp$/,
         handle: (session, name, body) => translateInto(session, name, body)
     },
-    // A tour chosen as an instance names one: the provided instance of that exact name, read, never written, then translated.
+    // A tour chosen as an instance names one: the provided instance of that name, or of that name without its method,
+    // read, never written, then translated under the instance's own name.
     "/translate-instance": {
         acceptedName: /^[A-Za-z0-9._-]+$/,
         handle: (session, name) => {
             const instance = fileListing.instanceNamed(name);
             return instance === null ? { status: 404, reply: { error: "no instance of that name" } }
-                : translateInto(session, name + ".tsp", fileSystem.readFileSync(instance));
+                : translateInto(session, path.basename(instance), fileSystem.readFileSync(instance));
         }
     },
     "/copy-tour": {

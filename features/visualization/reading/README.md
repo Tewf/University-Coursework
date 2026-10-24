@@ -7,6 +7,7 @@ Turns what the solver writes, and what is pasted by hand, into checked data the 
 | `graph-file-reader.js` | a graph file, written by `build/TSPgraph`, turned into a checked graph; a file that is not one is said so |
 | `graph-weights.js` | the weight between two cities, and the length of a tour, from the file's weights |
 | `tour-reader.js` | a `.tour` file turned into positions, with its checks |
+| `tour-instance-names.js` | the instance names a tour's name points to, in order: as it is, then without its method, `berlin52-trivial` then `berlin52`; the server reads the same file |
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
 | `server-requests.js` | the page's requests to its own server, when served: translate a `.tsp`, copy a local tour, list and load suggestions; the page's only `fetch()` calls |
 
