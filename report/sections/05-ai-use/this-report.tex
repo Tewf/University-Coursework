@@ -1,30 +1,36 @@
-% How this report is written: what is ours, what the AI does, and its level.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-18 to 2026-10-24. DALIA D2, see section 5.
+% How this report is written: what is ours, what the AI does, and why it is
+% declared at D3 when the code is D2.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-18 to 2026-10-24. DALIA D3, see section 5.
 \subsection{This report}
 \label{sec:ai-report}
 
-The words the report is made of are ours before the AI sees them:
+\textbf{What is ours}:
 \begin{itemize}
-  \item the outline of the sections, and what each one rests on;
-  \item the header comments of the code: the contracts and the pseudocode,
-    after the outside-reader pass (\S\ref{sec:ai-pass});
-  \item the commit messages, written in our own words as the work happened,
-    each saying why a change was made;
-  \item for this section, our own account of the workflow, written after the
-    teacher's questions.
+  \item the template: the sections, and what each one rests on;
+  \item the content: the decisions, the measurements, the comments of the
+    code;
+  \item the prompts, and some paragraphs, like the account of the workflow in
+    \S\ref{sec:ai-who} to~\ref{sec:ai-final-call}.
 \end{itemize}
 
-\textbf{The AI assembles that material} into the \LaTeX{} of each section. It
-chooses the order and the phrasing of sentences whose content we had already
-written, and it writes nothing we have not recorded.
+\textbf{What the AI does}: it writes most of the text, from that material.
+Its small improvements cannot be ignored: like the outside-reader pass, they
+show where what looks clean and obvious to us is not intuitive to an outsider.
 
-\textbf{We then read every section} against what was actually done, and
-change what does not match. The text handed in passes through our hands
-twice: before, as the record; after, as the correction.
+\textbf{What we do then}: we read every section against what was actually
+done, and change what does not match. The final call is ours.
 
-\textbf{The level is D2}, AI-augmented, as for the code: ideation and the
-final call are ours; the execution is ours in substance, and the AI's in
-assembly.
+\textbf{Why D3, and not D2.} The questionnaire returned D2, but it treats a
+text as either the human's or the AI's. Ours is always reworked by the AI and
+validated by us, to lower the risk of an error.
+\begin{itemize}
+  \item not D2: the AI writes more than the small gaps D2 allows;
+  \item not D4: it does not write from orders alone, it reworks text and
+    comments we wrote first;
+  \item D3, guided creation: the AI builds on our base, and we change it.
+\end{itemize}
+Writing a whole codebase comes easier to us than writing a report, so the
+AI's share is larger here than in the code, which stays at D2.
 
-Each \LaTeX{} file opens, like the source files, with its purpose and the
-dated line.
+Each \LaTeX{} file of the report opens with its purpose and its dated line,
+like the source files.
