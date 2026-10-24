@@ -114,23 +114,29 @@ function readInstance(text) {
     return instance;
 }
 
-// Refuses `order` unless it visits each city of `instance` exactly once; the Error names the city.
-function checkVisitsEachCityOnce(order, instance) {
+// Refuses `order`, positions from 0, unless it visits each city of `instance` exactly once.
+// The Error names the city as the person counted: `firstNumber` is 1 for a .tour file, 0 for Tour in the code.
+function checkVisitsEachCityOnce(order, instance, firstNumber) {
+    if (order.length > instance.cityCount) {
+        throw new Error("the tour lists " + order.length + " cities, the instance has " + instance.cityCount
+            + ": they do not belong together");
+    }
     var visited = new Array(instance.cityCount).fill(false);
     for (var i = 0; i < order.length; i++) {
         var city = order[i];
         if (city < 0 || city >= instance.cityCount) {
-            throw new Error("the tour visits city " + (city + 1) + ", outside 1 to " + instance.cityCount);
+            throw new Error("the tour visits city " + (city + firstNumber) + ", outside "
+                + firstNumber + " to " + (instance.cityCount - 1 + firstNumber));
         }
         if (visited[city]) {
-            throw new Error("the tour visits city " + (city + 1) + " twice");
+            throw new Error("the tour visits city " + (city + firstNumber) + " twice");
         }
         visited[city] = true;
     }
     var missing = visited.indexOf(false);
     if (missing >= 0) {
         throw new Error("the tour visits " + order.length + " of the " + instance.cityCount
-            + " cities; city " + (missing + 1) + " is missing");
+            + " cities; city " + (missing + firstNumber) + " is missing");
     }
 }
 
@@ -159,6 +165,6 @@ function readTour(text, instance) {
         order.push(Number(word) - 1);
         word = wordReader.nextWord();
     }
-    checkVisitsEachCityOnce(order, instance);
+    checkVisitsEachCityOnce(order, instance, 1);
     return order;
 }

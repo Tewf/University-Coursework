@@ -76,3 +76,38 @@ h1 {
     stroke: var(--colour-tourEdge);
     stroke-linejoin: round;
 }
+
+/* The paste box: the text area across the page, the counting choice and the button on one row below it. */
+.paste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin: 0 0 16px;
+}
+
+.paste > label {
+    flex-basis: 100%;
+    font-weight: 600;
+}
+
+.paste textarea {
+    flex-basis: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, monospace;
+}
+
+.counting {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.counting legend {
+    float: left;
+    margin-right: 8px;
+    padding: 0;
+}

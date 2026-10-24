@@ -1,5 +1,5 @@
 <!-- Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. -->
-<!-- The page's structure: two file inputs, the instance's facts, a message line and the drawing. -->
+<!-- The page's structure: two file inputs, a paste box, the instance's facts, a message line and the drawing. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,7 +11,7 @@
 <body>
 <header>
   <h1>TSP tour viewer</h1>
-  <p>Pick an instance, then a tour the solver wrote for it. The files are read here; nothing leaves this machine.</p>
+  <p>Pick an instance, then a tour the solver wrote for it, or paste one. The files are read here; nothing leaves this machine.</p>
 </header>
 
 <section class="controls">
@@ -23,10 +23,22 @@
   </label>
 </section>
 
+<section class="paste">
+  <label for="pasted-tour">Or paste a tour: the text of a .tour file, or city numbers separated by spaces, commas or new lines</label>
+  <textarea id="pasted-tour" rows="4" spellcheck="false"></textarea>
+  <fieldset class="counting">
+    <legend>Plain numbers count</legend>
+    <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
+    <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
+  </fieldset>
+  <button type="button" id="draw-pasted-tour">Draw</button>
+</section>
+
 <dl class="facts">
   <dt>Name</dt><dd id="instance-name">-</dd>
   <dt>Cities</dt><dd id="city-count">-</dd>
   <dt>Weights</dt><dd id="weight-type">-</dd>
+  <dt>Tour</dt><dd id="tour-source">none yet</dd>
   <dt>Tour length</dt><dd id="tour-length">-</dd>
 </dl>
 
@@ -38,6 +50,7 @@
 <script src="viewer-settings.js"></script>
 <script src="tsplib-distances.js"></script>
 <script src="tsplib-reader.js"></script>
+<script src="pasted-tour-reader.js"></script>
 <script src="tour-drawing.js"></script>
 <script src="viewer.js"></script>
 </body>
