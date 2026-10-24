@@ -120,12 +120,13 @@ visualization/
 │   ├── drawing-navigation.js  the drawing panned and zoomed
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-├── third-party/               d3-force and the three modules it needs, as published on npm, ISC: the springs' engine
+├── third-party/               other people's code, as published on npm: d3-force, and 3d-force-graph
 │   ├── README.md              each one's version, licence and hash, and how to fetch them again
 │   ├── d3-force/              d3-force.min.js 3.0.0 and its LICENSE
 │   ├── d3-dispatch/           d3-dispatch.min.js 3.0.1 and its LICENSE
 │   ├── d3-quadtree/           d3-quadtree.min.js 3.0.1 and its LICENSE
-│   └── d3-timer/              d3-timer.min.js 3.0.1 and its LICENSE
+│   ├── d3-timer/              d3-timer.min.js 3.0.1 and its LICENSE
+│   └── 3d-force-graph/        3d-force-graph.min.js 1.80.1, its LICENSE, and bundled/: the licences of what it carries
 ├── graphs/                    the graph files: data only, momentary, ignored by git
 │   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files
