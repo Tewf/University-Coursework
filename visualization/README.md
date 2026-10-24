@@ -27,51 +27,20 @@ A graph translated by `solver-bridge/translate-to-graphs.js` carries `"translate
 
 ## What it shows
 
-One panel per instance, one screen tall; scrolling the page snaps from one panel to the next. Above them, the open files list each instance once: `panel/README.md` says how.
+One panel per instance, one screen tall; scrolling the page snaps from one panel to the next. Above them, the open files list each instance once.
 Inside a panel, side by side:
 
 | Left | Right |
 |---|---|
 | the instance's name and facts, the legend of its tours, its tour inputs, its messages | the drawing, filling the panel's height, and the weight matrix beside it |
 
-Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
+Each part says how it works in its own folder's README:
 
-- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, what its coordinates are;
-- the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
-- every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
-- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
-
-The colours come in turn from a palette in `viewer-settings.js`. Geographic coordinates come latitude first: the page draws the longitude across and the latitude up, so north is up.
-
-## The drawing and the matrix
-
-| Part | Shown for |
+| Part | Where it is told |
 |---|---|
-| the cities, from the file's coordinates, or placed from the weights (classical MDS) with a line saying the layout is not a map | every instance |
-| the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
-| each edge's weight at its middle, above the tours so a tour edge's weight stays readable | up to 15 cities |
-| each city's number from 1; beyond, under the pointer | up to 100 cities |
-| the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
-
-The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
-
-**Moving the drawing**, as in a graph view: press a city and drag it anywhere, its edges, weights and tours follow; drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back. It changes the display only, never a weight, and lasts as long as the page, a closed panel included.
-
-## Pasting a tour
-
-Each panel's paste box takes either form:
-
-- the text of a `.tour` file, from `TOUR_SECTION` to `-1`: read exactly as the file would be, counted from 1;
-- a plain list of city numbers, separated by spaces, commas or new lines; a `-1` ends it, as in a file.
-
-The choice beside it says how a plain list counts:
-
-| Choice | Matches |
-|---|---|
-| from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
-| from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
-
-Every tour given is kept and drawn, files and pastes alike, until its x is pressed.
+| the panel, its tours, the paste box, the open files and their order | `panel/README.md` |
+| the drawing, the matrix, moving cities, panning and zooming | `drawing/README.md` |
+| the + buttons and their suggestions | `choosing/README.md` |
 
 One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
 
@@ -85,12 +54,6 @@ A picked file that is not a graph file gets an entry in the open files instead o
 |---|---|
 | from its server | "translating ... through TSPgraph", then "translated: the graph file is visualization/graphs/<name>.json", and its panel opens |
 | from the file | how to translate it, or to open the page from its server instead |
-
-A tour that does not belong to its panel's instance is named in red and not added; the other files picked with it still are. It is refused for:
-
-- a `DIMENSION` other than the instance's;
-- a city twice, a city missing, or a number out of range, the city counted as the tour counts;
-- two cities one after the other that the graph does not join: the message names both.
 
 ## How to test
 

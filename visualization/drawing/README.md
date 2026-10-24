@@ -10,4 +10,18 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the drawing's strokes and labels, the matrix |
 
+## What it shows
+
+| Part | Shown for |
+|---|---|
+| the cities, from the file's coordinates, or placed from the weights (classical MDS) with a line saying the layout is not a map | every instance |
+| the connections, every edge faint; a missing edge, `null` in the file, is not drawn | up to 60 cities |
+| each edge's weight at its middle, above the tours so a tour edge's weight stays readable | up to 15 cities |
+| each city's number from 1; beyond, under the pointer | up to 100 cities |
+| the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
+
+The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
+
+**Moving the drawing**, as in a graph view: press a city and drag it anywhere, its edges, weights and tours follow; drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back. It changes the display only, never a weight, and lasts as long as the page, a closed panel included.
+
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
