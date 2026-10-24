@@ -8,7 +8,7 @@
 \widebox{\resizebox{\widecolumn}{!}{%
 \begin{tikzpicture}[x=1cm, y=1cm]
   % --- Row 1: from nothing to a reader -----------------------------------
-  \node[rowtitle] at (-1.3, 1.65) {Row 1 \quad 14 to 28 September: before any solver, a reader for all fifteen instances};
+  \node[rowtitle] at (-1.3, 1.65) {Row 1 \quad \firstrowtitle};
   \node[bubble] (plan) at (0, 0)
     {\hyperref[sec:plan]{\textbf{Opening plan}}\\[2pt] \bubbledate{14 Sept}\\[2pt] shared repository before any code};
   \node[milestone] (start) at (3.55, 0)
@@ -22,7 +22,7 @@
   \draw[flow] (skeleton) -- node[carried] {question} (distance);
 
   % --- Row 2: the chain end to end, for the checkpoint --------------------
-  \node[rowtitle] at (-1.3, -3.1) {Row 2 \quad 4 to 18 October: the chain from instance file to tour file, for the mid-term checkpoint};
+  \node[rowtitle] at (-1.3, -3.1) {Row 2 \quad \secondrowtitle};
   \node[bubble] (matrix) at (0, -4.7)
     {\hyperref[sec:matrix]{\textbf{Flat triangle, a main}}\\[2pt] \bubbledate{4 Oct}\\[2pt] one storage; the build links end to end};
   \node[bubble] (cli) at (3.7, -4.7)
@@ -39,7 +39,7 @@
   \draw[flow] (limit) -- node[carried] {limit} (midterm);
 
   % --- Row 3: the feedback, then what remains ----------------------------
-  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad 18 October to 23 November: the feedback, then what remains, in order (planned, dashed)};
+  \node[rowtitle] at (-1.3, -7.8) {Row 3 \quad \thirdrowtitle (planned, dashed)};
   \node[bubble] (feedback) at (0, -9.4)
     {\hyperref[sec:feedback]{\textbf{Mid-term feedback}}\\[2pt] \bubbledate{22 Oct}\\[2pt] specs met; clarify text, AI use, heuristic};
   \node[planned] (hk) at (3.7, -9.4)
