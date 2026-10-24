@@ -26,9 +26,10 @@ var viewerSettings = {
         // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.
         graphEdge: "#d7d9e2",
         weightLabel: "#5d6178", // 6.09:1
-        // The weight matrix, one hue: white at weight 0 to navy at the largest weight.
+        // The weight matrix, one hue: white at weight 0 to the university's cyan at the
+        // largest weight. Navy read as black over a whole matrix; cyan stays a colour.
         matrixLow: "#ffffff",
-        matrixHigh: universityColours.navy
+        matrixHigh: universityColours.cyan
     },
     // Up to this many cities, the drawing shows every edge with its weight and every city's
     // number; beyond it, a heat map of the weights takes their place beside the drawing.
