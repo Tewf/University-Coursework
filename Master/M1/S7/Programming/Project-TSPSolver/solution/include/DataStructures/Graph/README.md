@@ -13,3 +13,5 @@ what they keep in memory, so the reader picks the cheapest one for the file.
 | `AdjacencyMatrix.h` | the lower-triangle matrix `CompleteMatrixGraph` stores its weights in | n² / 2 |
 
 Every storage has `copy()`, which copies deeply; `AdjacencyListGraph` and `CompleteMatrixGraph` also have a constructor from any other `Graph`. Copying a `SubgraphView` gives an `AdjacencyListGraph`, since a view cannot be copied without its parent.
+
+Generated with Claude Code (Anthropic) on 2026-10-06 and 2026-10-17. DALIA D3, see the report.
