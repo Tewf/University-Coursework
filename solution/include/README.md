@@ -50,3 +50,5 @@ partner or to an AI on named elements. Here it stayed D2 by choice: the
 pseudocode is written by hand, the AI turns it into lines, and every line is
 reviewed before it is committed, as the report's AI-use section declares. A
 file that carries no such line was written without AI: D0 by default.
+
+Generated with Claude Code (Anthropic) from 2026-10-06 to 2026-10-18. DALIA D3, see the report.

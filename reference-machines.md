@@ -19,3 +19,5 @@ here. Add a row when you measure on yours.
 
 The budget is `heldKarpMemoryFraction` (0.5) of physical memory; the formula
 and the settings are in `solution/include/SolvingMethods/Exact/HeldKarp.h`.
+
+Generated with Claude Code (Anthropic) on 2026-10-13. DALIA D3, see the report.

@@ -88,3 +88,5 @@ CMake trees and `report/.gitignore` the LaTeX droppings.
 
 Open questions are issues on the repository rather than remarks in a commit,
 so that the answer arrives somewhere both of us will find it.
+
+Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-18. DALIA D3, see the report.

@@ -37,3 +37,5 @@ presets.
 
 Before packing, remove `scrub.pattern` from the clone's git config: the
 heuristic is handed in at this stage, and the pattern would refuse it.
+
+Generated with Claude Code (Anthropic) on 2026-10-18 and 2026-10-24. DALIA D3, see the report.

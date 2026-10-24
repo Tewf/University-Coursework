@@ -72,3 +72,5 @@ follow, is in [`include/`](include/). No instance-specific constant inside
 
 Why a design is the way it is does not belong here: that is what
 [`../report/`](../report/) is for.
+
+Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-18. DALIA D3, see the report.

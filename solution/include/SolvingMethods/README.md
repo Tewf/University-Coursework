@@ -11,3 +11,5 @@ the method's function with its contract and plans it in pseudocode.
 Adding a method: its header here, its `.cpp` under `src/SolvingMethods/`, and
 one row in the table of `src/SolvingMethods.cpp`, plus its `#include` in
 `SolvingMethods.h`. Nothing else changes.
+
+Generated with Claude Code (Anthropic) on 2026-10-06 and 2026-10-17. DALIA D3, see the report.
