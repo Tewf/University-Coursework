@@ -70,6 +70,8 @@ Every tour given is kept and drawn, files and pastes alike, until its x is press
 
 One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
 
+The colours are the university's: navy for text, orange as the accent, cyan as the second, read from its own colour logo and site, and defined once in `viewer-settings.js` with each contrast ratio. Navy text is 13.31:1 on white; orange (3.80:1) and cyan (3.67:1) carry only marks, lines, borders and button fills, never small text.
+
 ## What it refuses
 
 A picked file that is not a graph file gets a plain notice in place of a panel, "not supported format" unless it is a `.tsp`:
@@ -115,7 +117,7 @@ visualization/
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
-├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
+├── viewer-settings.js         the tunables: the university's palette, colours by kind, the tours' colours, sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
 │   ├── graph-file-reader.js   a graph file turned into a checked graph
