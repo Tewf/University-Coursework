@@ -24,8 +24,15 @@
     list-style: none;
 }
 
-/* An entry: the instance's name, its state after it, at least 24 px tall (WCAG 2.5.8). */
+/* While an entry or a panel is dragged to a new place. */
+.is-reordering,
+.is-reordering * {
+    cursor: grabbing;
+}
+
+/* An entry: the instance's name, its state after it, at least 24 px tall (WCAG 2.5.8); dragged, it moves. */
 .open-file-button {
+    touch-action: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;

@@ -22,6 +22,21 @@
     gap: 8px;
 }
 
+/* The grab handle before the name: a panel dragged by it moves among the others, at least 24 px (WCAG 2.5.8). */
+.panel-grab {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 4px;
+    border: 1px solid var(--colour-frame);
+    border-radius: 4px;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font-size: 1rem;
+    letter-spacing: -0.3em;
+    cursor: grab;
+    touch-action: none;
+}
+
 /* The panel's x, at the far end of its heading. */
 .panel-remove {
     margin-left: auto;

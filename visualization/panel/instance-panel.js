@@ -103,6 +103,8 @@ function createInstancePanel(graph) {
         mark.dataset.tooltip = said;
         mark.hidden = false;
     }
+    // Its grab handle moves it among the others, by dragging or by Alt and an arrow key (panel/reordering.js).
+    panel.element.querySelector(".panel-grab").setAttribute("aria-label", "move " + graph.name + ": drag, or Alt and an arrow key");
     // Its x takes the whole panel out of the page.
     var remove = panel.element.querySelector(".panel-remove");
     remove.setAttribute("aria-label", "remove " + graph.name + " from the page");
