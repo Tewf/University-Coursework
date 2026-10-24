@@ -45,7 +45,7 @@ function fileNotice(fileName, error, text) {
         return makeFileNotice(fileName, "not supported format");
     }
     var notice = makeFileNotice(fileName, "not a graph file yet: put it in visualization/graphs/ and run "
-        + "node visualization/graphs/translate-to-graphs.js");
+        + "node visualization/solver-bridge/translate-to-graphs.js");
     if (pageIsServed()) {
         translateIntoPanel(notice, text, fileName);
     } else {

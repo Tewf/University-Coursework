@@ -5,8 +5,8 @@
 const fileSystem = require("fs");
 const http = require("http");
 const path = require("path");
-const translation = require("../graphs/translate-to-graphs.js");
-const pageScripts = require("./page-scripts.js");
+const translation = require("./translate-to-graphs.js");
+const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
 const settings = pageScripts.loadPageScripts(["viewer-settings.js"]).viewerSettings.server;
