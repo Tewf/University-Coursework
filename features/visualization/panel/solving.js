@@ -1,7 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Solves a panel's instance from the page: a method's card asks where the tour goes, the server runs the solver, a
+// Solves a panel's instance from the page: a method's row asks where the tour goes, the server runs the solver, a
 // notice says so, then the tour joins the panel once written, or the notice says why not, in plain words.
-// Needs reading/, panel/instance-panel.js loaded first; method-slide.js wires each card through wireSolveCard.
+// Needs reading/, panel/instance-panel.js loaded first; method-list.js wires each row that can run through wireSolveRow.
 
 // Adds to the panel's notices one saying `text`, a problem when `isProblem`, with an x that takes it away; returns it.
 function addPanelNotice(panel, text, isProblem) {
@@ -33,21 +33,22 @@ function solvePanel(panel, method, output) {
     });
 }
 
-// Wires the card `card` of the method `method` to solve with it: its button opens a small field for where the tour
-// goes, prefilled with `folder`, so that TSPsolver names the file itself, <instance>-<method>.tour; a file path typed
-// there is kept as typed. "solve", or Enter in the field, starts it.
-function wireSolveCard(panel, card, method, folder) {
-    var solve = card.querySelector(".method-solve");
-    var field = card.querySelector(".solve-output");
+// Wires the row `row` of the method `method` to solve with it: its "solve" opens a small field under it for where the
+// tour goes, prefilled with `folder`, so that TSPsolver names the file itself, <instance>-<method>.tour; a file path
+// typed there is kept as typed. "run", or Enter in the field, starts it.
+function wireSolveRow(panel, row, method, folder) {
+    var open = row.querySelector(".solve-open");
+    var field = row.querySelector(".solve-output");
     var start = function () { solvePanel(panel, method, field.value.trim()); };
-    solve.hidden = false;
-    card.querySelector(".solve-method").textContent = method;
+    open.hidden = false;
+    open.setAttribute("aria-label", "solve with " + method);
+    row.querySelector(".solve-start").setAttribute("aria-label", "run " + method);
     field.value = folder;
-    card.querySelector(".solve-open").addEventListener("click", function () {
-        card.querySelector(".solve-form").hidden = false;
+    open.addEventListener("click", function () {
+        row.querySelector(".solve-form").hidden = false;
         field.focus();
     });
-    card.querySelector(".solve-start").addEventListener("click", start);
+    row.querySelector(".solve-start").addEventListener("click", start);
     field.addEventListener("keydown", function (event) {
         // The panel is a form: Enter here would send it, and reload the page.
         if (event.key === "Enter") {

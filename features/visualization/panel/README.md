@@ -6,9 +6,9 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 |---|---|
 | `instance-panel.js` | builds a panel from the template, marks a translated graph, wires its x and its tour inputs, keeps its tours, facts, message and drawing current |
 | `tour-legend.js` | the legend: one entry per tour, its colour, short name and length, and an x that removes it |
-| `method-slide.js` | the slide of the solver's methods under the facts: one card per method the server lists, the first suggested shown first |
-| `method-slide.css` | the slide's look: its bar, turns and dots, its cards, a card not suggested greyed; a card's solve, and the notices |
-| `solving.js` | a solve from the page: a card's "solve with" asks where the tour goes, the server runs the solver, a notice says so, and the tour joins the panel once written |
+| `method-list.js` | the list of the solver's methods under the facts, every one at once: one row per method the server lists, in its order |
+| `method-list.css` | the list's look: its rows as entries, a row that cannot run greyed; a row's solve, and the notices |
+| `solving.js` | a solve from the page: a row's "solve" asks where the tour goes, the server runs the solver, a notice says so, and the tour joins the panel once written |
 | `open-files.js` | the list of open files at the top: one entry per instance, never two, and the order the panels follow |
 | `reordering.js` | moves an entry and its panel together: an entry or a panel's grab handle dragged, or Alt and an arrow key |
 | `open-files.css` | the list's look: a row of entries under the bar, and the line of the latest news |
@@ -19,7 +19,7 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
 
 - the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, and that it is placed from the weights, the others following a city dragged;
-- the solver's methods, a slide of cards (below);
+- the solver's methods, a list (below);
 - the tours: one row, "Tours" and its +; under it one entry per tour, or "No tour yet"; under them "paste a tour", folded until opened;
 - every tour added, drawn in its own colour, a ring around its start city.
 
@@ -37,20 +37,18 @@ The colours come in turn from a palette in `viewer-settings.js`.
 
 ## The methods
 
-Under the facts, a slide of the solver's methods, one card at a time: ‹ and › turn it, so do the arrow keys once it has the focus, and a dot per card leads to it. The list is the solver's own table, `build/TSPmethods <cities>` run by the server: the page keeps none of its own.
+Under the facts, the list of the solver's methods, every one at once, in the order of the solver's own table, `build/TSPmethods <cities>` run by the server: the page keeps none of its own. Each row has the look of an entry in the tours and the open files.
 
-| On a card | What it says |
+| In a row | What it says |
 |---|---|
-| the name, and "suggested" or why not | suggested when the method is written and fits this machine; otherwise "not written yet", "too large for this machine: up to N cities", or both, the card greyed |
-| the idea | one line, from the method's header |
+| the name, and "suggested" or why it cannot run | suggested when the method is written and fits this machine; otherwise "not written yet", "too large: up to N cities", or both, the row greyed and without "solve" |
 | time and memory | as formulas in n |
-| expected here | the time formula's count of steps for this instance, "1.4 × 10¹⁸ steps", and "not measured yet": no seconds without a measured rate |
-| memory here | the bytes its tables take for this instance, "920 PB" |
-| this machine, written | whether it fits, else up to how many cities; whether it is written |
+| here | the time formula's count of steps for this instance, "1.4 × 10¹⁸ steps", "not measured yet": no seconds without a measured rate; then the bytes its tables take, "920 PB" |
+| its tooltip | the method's idea, one line from its header |
 
-Served, each card has "solve with <method>": it opens a small field for where the tour goes, prefilled with the folder `out/tours/<subfolder>/`, the instance's own under `solution/TSP-instances/`, or `out/tours/other/`, so that `TSPsolver` names the file itself, `berlin52-trivial.tour`; a file path typed there is kept. "solve", or Enter, starts it: a notice "solving berlin52 with trivial", with its x, while the solver runs; then the tour joins the panel as any tour does, and the notice says "written to out/tours/coord/berlin52-trivial.tour". A refusal or a failure is said in its place, in red: the solver's own words, as held-karp's "not implemented yet", an output outside `out/`, or the server's time limit. A card not suggested can still be tried, and says why it fails.
+A row that can run has its own "solve": it opens a small field under the row for where the tour goes, prefilled with the folder `out/tours/<subfolder>/`, the instance's own under `solution/TSP-instances/`, or `out/tours/other/`, so that `TSPsolver` names the file itself, `berlin52-trivial.tour`; a file path typed there is kept. "run", or Enter, starts it: a notice "solving berlin52 with trivial", with its x, while the solver runs; then the tour joins the panel as any tour does, and the notice says "written to out/tours/coord/berlin52-trivial.tour". A refusal or a failure is said in its place, in red, in the solver's own words, or as the server's time limit. Tab goes from one "solve" to the next.
 
-The slide opens on the first card suggested. N is found by the server: TSPmethods asked for the size halfway between one that fits and one that does not, until they meet, its `fits` read; held-karp fits up to 27 cities on this machine. Opened from the file, the page has no server to ask: its one card says so, with the command lines that list the methods and solve by hand.
+N is found by the server: TSPmethods asked for the size halfway between one that fits and one that does not, until they meet, its `fits` read; held-karp fits up to 27 cities on this machine. Opened from the file, the page has no server to ask: the list says so, with the command lines that list the methods and solve by hand.
 
 ## Pasting a tour
 
