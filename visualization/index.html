@@ -67,7 +67,8 @@
     </form>
     <div class="panel-view">
       <div class="drawing-area">
-        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them"></svg>
+        <button type="button" class="reset-layout" title="put every city back, and the view at rest">reset layout</button>
+        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city to move it, the background to pan, the wheel to zoom"></svg>
         <p class="drawing-note"></p>
       </div>
       <figure class="matrix-area">
@@ -125,6 +126,7 @@
 <script src="choosing/suggestion-box.js"></script>
 <script src="choosing/file-picking.js"></script>
 <script src="drawing/city-placement.js"></script>
+<script src="drawing/drawing-navigation.js"></script>
 <script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>

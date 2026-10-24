@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Draws an instance into an SVG element, whatever its storage: its connections, every tour in its colour, the cities and their numbers.
-// Needs viewer-settings.js, graph-weights.js and city-placement.js loaded first.
+// Needs viewer-settings.js, graph-weights.js, city-placement.js and drawing-navigation.js loaded first.
 
 // A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
 function degreesFromDegreesAndMinutes(degreesAndMinutes) {
@@ -56,11 +56,11 @@ function makeSvgText(svgElement, className, x, y, size, content) {
     return text;
 }
 
-// Draws the connections of `graph` faint: an edge for every two cities joined, none where the weight is null.
+// Draws into `parent` the connections of `graph` faint: an edge for every two cities joined, none where the weight is null.
 // Returns their weights, each at its edge's middle, to draw later over the tours, while the graph has
 // at most viewerSettings.weightLabelsMaxVertexCount cities; null beyond.
-function drawConnections(svgElement, graph, positions) {
-    var labels = graph.vertexCount <= viewerSettings.weightLabelsMaxVertexCount ? makeSvgElement(svgElement, "g", {}) : null;
+function drawConnections(parent, graph, positions) {
+    var labels = graph.vertexCount <= viewerSettings.weightLabelsMaxVertexCount ? makeSvgElement(parent, "g", {}) : null;
     for (var first = 1; first < graph.vertexCount; first++) {
         for (var second = 0; second < first; second++) {
             var weight = weightBetween(graph, first, second);
@@ -69,11 +69,11 @@ function drawConnections(svgElement, graph, positions) {
             }
             var a = positions[first];
             var b = positions[second];
-            svgElement.appendChild(makeSvgElement(svgElement, "line", {
+            parent.appendChild(makeSvgElement(parent, "line", {
                 "class": "graph-edge", x1: a.x, y1: a.y, x2: b.x, y2: b.y
             }));
             if (labels !== null) {
-                labels.appendChild(makeSvgText(svgElement, "weight-label", (a.x + b.x) / 2, (a.y + b.y) / 2,
+                labels.appendChild(makeSvgText(parent, "weight-label", (a.x + b.x) / 2, (a.y + b.y) / 2,
                     viewerSettings.weightLabelSize, weight));
             }
         }
@@ -86,39 +86,43 @@ function drawConnections(svgElement, graph, positions) {
 //   each tour of `tours`, {order, colour}, a closed path a little transparent, a ring around its start city
 //   the connections' weights, readable over the tours, up to weightLabelsMaxVertexCount cities
 //   the cities, with their numbers from 1 up to numbersMaxVertexCount cities, beyond that under the pointer
+// All of it in one group, panned and zoomed as drawing-navigation.js says, each city where it was left by hand.
 function drawInstance(svgElement, graph, tours) {
     svgElement.replaceChildren();
     svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
-    var positions = drawingPositions(graph);
+    var content = makeSvgElement(svgElement, "g", { transform: viewTransform(graph) });
+    svgElement.appendChild(content);
+    var positions = navigatedPositions(graph, drawingPositions(graph));
     var weightLabels = graph.vertexCount <= viewerSettings.connectionsMaxVertexCount
-        ? drawConnections(svgElement, graph, positions) : null;
+        ? drawConnections(content, graph, positions) : null;
     tours.forEach(function (tour) {
         var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
         var start = positions[tour.order[0]];
-        svgElement.appendChild(makeSvgElement(svgElement, "polygon", {
+        content.appendChild(makeSvgElement(content, "polygon", {
             "class": "tour-edge", points: corners.join(" "), stroke: tour.colour,
             "stroke-width": viewerSettings.tourEdgeWidth, "stroke-opacity": viewerSettings.tourOpacity
         }));
-        svgElement.appendChild(makeSvgElement(svgElement, "circle", {
+        content.appendChild(makeSvgElement(content, "circle", {
             "class": "tour-start", cx: start.x, cy: start.y, r: viewerSettings.tourStartRingRadius,
             stroke: tour.colour, "stroke-width": viewerSettings.tourEdgeWidth
         }));
     });
     if (weightLabels !== null) {
-        svgElement.appendChild(weightLabels);
+        content.appendChild(weightLabels);
     }
     positions.forEach(function (position, city) {
-        var circle = makeSvgElement(svgElement, "circle", {
-            "class": "city", cx: position.x, cy: position.y, r: viewerSettings.cityRadius
+        // data-city: what a press on the city grabs, to drag it.
+        var circle = makeSvgElement(content, "circle", {
+            "class": "city", cx: position.x, cy: position.y, r: viewerSettings.cityRadius, "data-city": city
         });
         // Hovering a city shows its number, from 1 as in the files.
-        var title = makeSvgElement(svgElement, "title", {});
+        var title = makeSvgElement(content, "title", {});
         title.textContent = "city " + (city + 1);
         circle.appendChild(title);
-        svgElement.appendChild(circle);
+        content.appendChild(circle);
         if (graph.vertexCount <= viewerSettings.numbersMaxVertexCount) {
             var offset = viewerSettings.vertexNumberOffset;
-            svgElement.appendChild(makeSvgText(svgElement, "vertex-number", position.x + offset, position.y - offset,
+            content.appendChild(makeSvgText(content, "vertex-number", position.x + offset, position.y - offset,
                 viewerSettings.vertexNumberSize, city + 1));
         }
     });

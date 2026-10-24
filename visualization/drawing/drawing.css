@@ -10,16 +10,43 @@
 }
 
 .drawing-area {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
 }
 
+/* The drawing takes the pointer: no page scroll or pinch under it; the background pans, a city moves. */
 .drawing {
     flex: 1;
     width: 100%;
     min-height: 0;
     border: 1px solid var(--colour-frame);
+    cursor: grab;
+    touch-action: none;
+}
+
+.drawing:active {
+    cursor: grabbing;
+}
+
+.drawing .city {
+    cursor: move;
+}
+
+/* Lines keep their width whatever the zoom; the cities and the digits grow with it, as on a map. */
+.graph-edge,
+.tour-edge,
+.tour-start {
+    vector-effect: non-scaling-stroke;
+}
+
+/* "reset layout", in the drawing's top right corner. */
+.reset-layout {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-height: 24px;
 }
 
 /* Under a drawing placed from the weights, the plain line that says so. */
