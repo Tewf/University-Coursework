@@ -44,6 +44,36 @@ Our heuristic is intriguing but not a standard approach in the TSP
 \wheretoseeit{in this report: section 5, and the plan of our heuristic,
 \S\ref{sec:plan-heuristic}.}
 
+\subsubsection{The feedback answered, and the extras}
+\label{sec:answered}
+\entrydate{24 October 2026}
+
+Two days after the feedback, two of its three requests were answered, and the
+visualization the evaluation will need got its first form:
+\begin{itemize}
+  \item the report reworked to our text style: one skeleton per entry, no
+    block past three lines, the decisions gathered in section 1;
+  \item section 5 rewritten part by part, and the report declared at D3
+    (\S\ref{sec:ai-report});
+  \item the heuristic's precise definition: not yet written
+    (\S\ref{sec:plan-heuristic}).
+\end{itemize}
+
+\begin{decision}[The extras go in features/, beside solution/]
+\texttt{solution/} stays what the subject asks for; what goes beyond it is
+handed in apart, in \texttt{features/}:
+\begin{itemize}
+  \item \texttt{TSPgraph} writes an instance's graph as JSON, from the
+    solver's own reader;
+  \item the visualization page reads only those files, so every weight it
+    shows is the solver's;
+  \item the page is declared D4, an extra (\S\ref{sec:ai-who}).
+\end{itemize}
+\end{decision}
+
+\wheretoseeit{\texttt{solution/apps/TSPgraph.cpp}, \texttt{features/}, and
+the extras of \S\ref{sec:beyond}.}
+
 \subsubsection{Planned: Held-Karp}
 \label{sec:plan-heldkarp}
 \entrydate{first, after the mid-term checkpoint}
