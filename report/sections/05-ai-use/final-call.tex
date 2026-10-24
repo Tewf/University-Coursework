@@ -12,11 +12,17 @@ Whatever the AI writes or corrects lands only after three checks of ours:
   \item nothing is kept that we could not explain, and defend, in a session.
 \end{enumerate}
 
-\textbf{One dated line per touched file} names the tool, in the form the
-handout asks for. A file without it was written without AI: D0.
+\textbf{One dated line per touched file} names the tool and the date, as the
+handout asks, and the level. It has two forms:
+\begin{itemize}
+  \item ``AI-assisted'', D2: we wrote the file, and the AI corrected it;
+  \item ``Generated'', D3: the AI wrote the file whole, from our text.
+\end{itemize}
+A file without the line was written without AI: D0.
 
 \begin{wide}
 \begin{lstlisting}
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05. DALIA D3, see the report.
 \end{lstlisting}
 \end{wide}
