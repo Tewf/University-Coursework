@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Wires the page together: the colours, and the bar's + whose files open in the list of open files.
 // Loaded last, after every other script of the page.
 

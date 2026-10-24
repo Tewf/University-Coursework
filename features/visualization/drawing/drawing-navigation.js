@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Moving cities by hand, panning and zooming a drawing, kept for the page's life: display only, the weights never change.
 // Needs viewer-settings.js loaded first.
 

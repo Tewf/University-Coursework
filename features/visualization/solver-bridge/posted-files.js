@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // What the page posts to its server: a .tsp to translate into graphs/, a provided instance to translate by its name,
 // a tour from the local disk to copy into tours/.
 // Every file written is the session's, and marked, momentary; a file of that name put there by hand is left alone.

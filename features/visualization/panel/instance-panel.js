@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
 // Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and choosing/file-picking.js loaded first,
 // and makeTranslationIcon from opening-files.js by the time a panel is built.

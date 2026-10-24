@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Draws an instance into an SVG element, whatever its storage: its connections, every tour in its colour, the cities and their numbers.
 // Needs viewer-settings.js, graph-weights.js, city-placement.js and drawing-navigation.js loaded first.
 

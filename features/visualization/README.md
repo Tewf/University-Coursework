@@ -3,7 +3,7 @@
 A page that draws the tours the solver wrote over the instances it solved, one panel per instance.
 It opens from the file, offline, in Chrome or Firefox; or from its own small server on this machine, which also translates a picked `.tsp` by itself.
 
-**Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
+**An extra, handed in.** The final archive holds this folder in `features/`, apart from `solution/`; nothing here is compiled, and the build does not read it.
 
 ## How to open
 
@@ -142,4 +142,4 @@ Each Node file sits where its imports reach only down, or up to a folder that ho
 - No address outside this machine: the only ones written here are the server's own, 127.0.0.1 and localhost. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

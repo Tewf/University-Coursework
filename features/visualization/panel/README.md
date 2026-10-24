@@ -55,4 +55,4 @@ A tour that does not belong to its panel's instance is named in red and not adde
 - The line after the entries says the latest news in full: what was translated, and where its graph file is.
 - The list and the panels share one order. Drag an entry along the list, or a panel by the grab handle before its name onto the list or another panel; with the keyboard, Alt and an arrow key move a focused entry or handle one place.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

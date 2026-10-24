@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // The page's tunables in one place: colours by kind, the drawing's size, margins and strokes.
 
 // The university's colours, read on 2026-10-24 from its own files: navy and orange are the two fills

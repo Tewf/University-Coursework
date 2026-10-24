@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives.
 // Run with Node from anywhere: node features/visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
 
