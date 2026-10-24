@@ -22,12 +22,18 @@ sources that are handed in: the script refuses otherwise.
 | Added | Why |
 |---|---|
 | `report/main.pdf` | the report, as the handout asks; the PDF only, not the LaTeX |
+| `solution/README.md` and the `README.md` of each folder handed in | they document the code, so the report points to them instead of repeating them |
 | the methods written by then: Held-Karp's body and our own heuristic, with their tests | they are the features |
 | the instances we generate for the evaluation, if the report quotes them | so every figure can be reproduced from the archive |
 
-Still out: every `README.md` and the presets (the build does not read them),
+Still out: the presets (the build does not read them),
 `handout/` and `provided-files/` (the teacher's own), the provided instances
 (the teacher has them).
+
+Before packing, each README handed in must name only what the archive holds.
+Two do not yet: `solution/README.md` names the presets, the provided
+instances, the build folders and `../report/`; `cmake/README.md` names the
+presets.
 
 Before packing, remove `scrub.pattern` from the clone's git config: the
 heuristic is handed in at this stage, and the pattern would refuse it.
