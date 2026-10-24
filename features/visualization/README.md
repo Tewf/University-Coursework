@@ -66,7 +66,7 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
 3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed in 3D from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s. A second column gives the plane's correlation, for comparison.
 4. Run the springs' check: `node features/visualization/check-force-layout.js`. It opens the page in a headless Chrome, and on gr17, berlin52 and dantzig42 drags the first city half the drawing away with the mouse, holds it, then lets go; the edges' 3D lengths must correlate with the weights at 0.9 or more, held and settled, and the page must throw nothing.
-5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate, list of the solver's methods, solve and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays. A second server, its time limit a millisecond, checks that a solve past it is stopped.
 6. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package, and the springs' check a Chrome or Chromium on the PATH, to run the page in; without `build/TSPgraph`, `build/TSPsolver` or the browser they say so and stop.
@@ -105,6 +105,9 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
 │   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
+│   ├── method-slide.js        the solver's methods, one card at a time: idea, costs, fits, written
+│   ├── method-slide.css       the slide's look: its bar, dots and cards, the ones not suggested greyed; solves, notices
+│   ├── solving.js             a solve from the page: the output asked, the notice, the tour added once written
 │   ├── open-files.js          the open files at the top: one entry per instance, the panels' order
 │   ├── reordering.js          an entry and its panel moved together: dragged, or Alt and an arrow key
 │   ├── open-files.css         the list's look: a row of entries under the bar, and the latest news
@@ -140,7 +143,8 @@ visualization/
     ├── serve-page.js          serves the page on 127.0.0.1, its files and the files its suggestions name
     ├── posted-files.js        what the page posts: a .tsp to translate, a local tour to copy
     ├── file-listing.js        the graphs and tours the page may suggest, by path: graphs by creation, tours by last access
-    └── momentary-files.js     graphs/ and tours/: the session's files and every marked one, removed at start and end
+    ├── momentary-files.js     graphs/ and tours/: the session's files and every marked one, removed at start and end
+    └── solver-runs.js         the solver's own programs run for the page: TSPmethods for the costs, TSPsolver for a tour
 ```
 
 **The graph files and the tour copies are momentary**: `graphs/` and `tours/` are empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md` and `tours/README.md`.
