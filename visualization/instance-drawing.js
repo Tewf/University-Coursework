@@ -1,22 +1,26 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Draws an instance's cities into an SVG element, and a tour over them when one is given.
-// Needs viewer-settings.js and tsplib-distances.js loaded first.
+// Needs viewer-settings.js loaded first.
 
-// The positions to draw the cities at, in SVG pixels, or null when the file gives none.
-//   NODE_COORD_SECTION first, else DISPLAY_DATA_SECTION, else null
-//   GEO lists latitude first: across is the longitude, the second number, so a map is not mirrored
-//   scaled uniformly into the drawing minus its margin; up is north, or larger y, as on a map
-function drawingPositions(instance) {
-    var source = instance.coordinates !== null ? instance.coordinates : instance.displayCoordinates;
-    if (source === null) {
+// A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
+function degreesFromDegreesAndMinutes(degreesAndMinutes) {
+    var degrees = Math.trunc(degreesAndMinutes);
+    return degrees + (degreesAndMinutes - degrees) * 100 / 60;
+}
+
+// The positions to draw the cities of `graph` at, in SVG pixels, or null when it has no coordinates.
+//   geographic: across is the longitude, the second number, up is the latitude, so north is up
+//   otherwise across is x, up is y, as on a plotted plane
+//   scaled uniformly into the drawing minus its margin, keeping the instance's proportions
+function drawingPositions(graph) {
+    if (graph.coordinates === null) {
         return null;
     }
-    var isGeographical = instance.coordinates !== null && instance.weightType === "GEO";
-    var points = source.map(function (city) {
-        if (isGeographical) {
-            return { across: geographicalToRadians(city.y), up: geographicalToRadians(city.x) };
+    var points = graph.coordinates.map(function (pair) {
+        if (graph.geographic) {
+            return { across: degreesFromDegreesAndMinutes(pair[1]), up: degreesFromDegreesAndMinutes(pair[0]) };
         }
-        return { across: city.x, up: city.y };
+        return { across: pair[0], up: pair[1] };
     });
     var acrossValues = points.map(function (point) { return point.across; });
     var upValues = points.map(function (point) { return point.up; });
@@ -46,13 +50,13 @@ function makeSvgElement(svgElement, tagName, attributes) {
     return element;
 }
 
-// Draws `instance` into `svgElement`, replacing what was there: the closed tour
+// Draws `graph` into `svgElement`, replacing what was there: the closed tour
 // `order` first when it is not null, then the cities over it, the start city larger.
-//   returns false and leaves the drawing empty when the instance has no positions to draw
-function drawInstance(svgElement, instance, order) {
+//   returns false and leaves the drawing empty when the graph has no coordinates
+function drawInstance(svgElement, graph, order) {
     svgElement.replaceChildren();
     svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
-    var positions = drawingPositions(instance);
+    var positions = drawingPositions(graph);
     if (positions === null) {
         return false;
     }
