@@ -164,11 +164,14 @@ The same evening, Mohamed proposed another heuristic for the third method:
     tour;
   \item start from the two cities furthest apart, as one explores a place
     from its edges, so as not to go back and forth;
-  \item add the cities nearest to those ends, and solve the rest the same way.
+  \item then take the city furthest from those already taken, and again: the
+    same step, furthest, applied to what is left until every city is in.
 \end{itemize}
 By the rule of section 5 it was measured before it was planned, on a branch:
 five readings of the idea, each started from the two furthest cities, on the
-15 instances with a published optimum.
+15 instances with a published optimum. The AI first read the last step as
+the cities nearest to the two ends; that reading is measured too, and it is
+not the idea.
 
 \begin{table}[H]
 \centering\small
@@ -176,9 +179,9 @@ five readings of the idea, each started from the two furthest cities, on the
 \toprule
 Reading of the idea & Median over the optimum & Worst \\
 \midrule
-As stated: a path grown from both ends by nearest city, closed by their edge & 43.1\% & 68.1\% \\
+The AI's first reading: a path grown from both ends by nearest city, closed by their edge & 43.1\% & 68.1\% \\
 Nearest neighbour, the baseline & 24.9\% & 38.7\% \\
-An outline filled in: the city farthest from the tour, inserted where it adds least & 7.6\% & 12.8\% \\
+The idea: the city furthest from the tour, again and again, each inserted where it adds least & 7.6\% & 12.8\% \\
 The same, in an order fixed by one sort & 7.7\% & 24.6\% \\
 One sweep from end to end and back, a bitonic tour (the 10 instances with coordinates) & 54.0\% & 392.3\% \\
 \bottomrule
@@ -190,11 +193,11 @@ furthest cities.}
 
 \textbf{What it says}:
 \begin{itemize}
-  \item as a path, it loses to nearest neighbour on 13 of the 15: the loop
-    closes with the edge between the two furthest cities, the longest of the
-    graph by construction;
-  \item as an outline, it wins on all 15, and finds the optimum of burma14,
-    ulysses16 and gr21;
+  \item the idea, the furthest again and again, wins against nearest
+    neighbour on all 15, and finds the optimum of burma14, ulysses16 and gr21;
+  \item the AI's first reading loses to the idea on all 15, and even to
+    nearest neighbour on 13: its loop closes with the edge between the two
+    furthest cities, the longest of the graph by construction;
   \item a sort cannot bring it under $n^2$, since each insertion scans the
     tour's edges, $n^2/2$ in all; and an order fixed before the tour exists
     doubles the worst case.
@@ -202,9 +205,9 @@ furthest cities.}
 
 \begin{decision}[Our heuristic: insertion from the two furthest cities]
 \begin{itemize}
-  \item the outline is kept: farthest insertion~\cite{rosenkrantz1977analysis},
-    started from the two furthest cities; the idea rediscovers a classic,
-    which says it is sound;
+  \item the idea is kept as it was meant: it is farthest
+    insertion~\cite{rosenkrantz1977analysis}, started from the two furthest
+    cities; it rediscovers a classic, which says it is sound;
   \item its header holds the contract and the pseudocode of that published
     method~\cite{rosenkrantz1977analysis}, started from the furthest pair,
     and names the paper; declared D2 with its roles said
