@@ -29,7 +29,7 @@
 
 .translated-mark {
     display: inline-flex;
-    color: var(--colour-text);
+    color: var(--colour-accent);
     cursor: help;
 }
 

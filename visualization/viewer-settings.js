@@ -1,22 +1,34 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // The page's tunables in one place: colours by kind, the drawing's size, margins and strokes.
 
+// The university's colours, read on 2026-10-24 from its own files: navy and orange are the two fills
+// of the colour logo on univ-grenoble-alpes.fr, cyan the colour of the site's header and menus.
+// Contrast on white (WCAG 2.2): navy 13.31:1, orange 3.80:1, cyan 3.67:1. So navy carries text;
+// orange and cyan, under the 4.5:1 small text needs, carry marks, lines and borders (3:1, WCAG 1.4.11).
+var universityColours = { navy: "#2a2e46", orange: "#e84e0f", cyan: "#0091b5" };
+
 // Every value here is PROVISIONAL: chosen by eye, to be changed freely.
 var viewerSettings = {
     // One colour per kind of thing on the page; viewer.js hands them to
-    // page.css as the CSS variables --colour-<kind>.
+    // page.css as the CSS variables --colour-<kind>. Ratios are against the white background.
     colours: {
-        background: "#fbfaf7",
-        text: "#1f2933",
-        frame: "#d5d0c4",
-        city: "#2b2b2b",
-        problem: "#b03a2e",
-        // The whole graph's edges and weights, drawn under and among the tours.
-        graphEdge: "#d9d3c7",
-        weightLabel: "#7a7264",
-        // The weight matrix, from the lightest at weight 0 to the darkest at the largest weight.
-        matrixLow: "#f7fbff",
-        matrixHigh: "#08306b"
+        background: "#ffffff",
+        text: universityColours.navy,
+        // The + and x buttons and the translated mark; their glyph is onAccent, white on orange 3.80:1,
+        // enough for the bold 19 px glyph, which counts as large text (3:1).
+        accent: universityColours.orange,
+        onAccent: "#ffffff",
+        // The second accent: the line under the bar, and the keyboard focus ring.
+        secondAccent: universityColours.cyan,
+        frame: "#8b8fa3", // 3.20:1
+        city: universityColours.navy,
+        problem: "#a8380a", // a darker orange, for text: 6.49:1
+        // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.
+        graphEdge: "#d7d9e2",
+        weightLabel: "#5d6178", // 6.09:1
+        // The weight matrix, one hue: white at weight 0 to navy at the largest weight.
+        matrixLow: "#ffffff",
+        matrixHigh: universityColours.navy
     },
     // Up to this many cities, the drawing shows every edge with its weight and every city's
     // number; beyond it, a heat map of the weights takes their place beside the drawing.
@@ -30,9 +42,12 @@ var viewerSettings = {
     weightLabelSize: 10,
     vertexNumberSize: 14,
     vertexNumberOffset: 7,
-    // One colour per tour, given in turn, then again from the start: Okabe and Ito's
-    // colour-blind-safe palette, without its yellow, which is too pale on this background.
-    tourPalette: ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"],
+    // One colour per tour, given in turn, then again from the start: the university's three, then four
+    // chosen so that the closest two of all seven stay 20 apart (CIE76 delta E) in normal, deuteranopic and
+    // protanopic vision. On white: orange 3.80, cyan 3.67, navy 13.31, violet 7.64, magenta 5.49,
+    // dark red 10.01, royal blue 6.78, each above the 3:1 a line needs.
+    tourPalette: [universityColours.orange, universityColours.cyan, universityColours.navy,
+        "#6a3d9a", "#c51b7d", "#8b0000", "#1f4fd1"],
     // Below 1, so where two tours share an edge both stay readable.
     tourOpacity: 0.75,
     // The drawing, in SVG pixels: cities are scaled into the width and height

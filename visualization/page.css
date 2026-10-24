@@ -27,7 +27,7 @@ body {
     height: var(--page-bar-height);
     padding: 0 16px;
     background: var(--colour-background);
-    border-bottom: 1px solid var(--colour-frame);
+    border-bottom: 2px solid var(--colour-secondAccent);
 }
 
 h1 {
@@ -65,6 +65,7 @@ h2 {
 
 .file-notice-icon {
     display: inline-flex;
+    color: var(--colour-accent);
 }
 
 /* While the server translates, the icon breathes; still for those who ask for less motion. */
@@ -96,15 +97,26 @@ h2 {
     font-weight: 600;
 }
 
-/* The + and x buttons, one look everywhere: at least 24 px square, the target size of WCAG 2.5.8. */
+/* The + and x buttons, one look everywhere: at least 24 px square, the target size of WCAG 2.5.8,
+   an orange fill (3.80:1 on white) and a white bold glyph of 19 px, large text for WCAG (3:1). */
 .icon-button {
     min-width: 24px;
     min-height: 24px;
     padding: 0 6px;
+    border: none;
+    border-radius: 4px;
+    background: var(--colour-accent);
+    color: var(--colour-onAccent);
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
+}
+
+/* The keyboard focus, in the second accent: cyan, 3.67:1 on white. */
+:focus-visible {
+    outline: 2px solid var(--colour-secondAccent);
+    outline-offset: 2px;
 }
 
 .empty-hint {
