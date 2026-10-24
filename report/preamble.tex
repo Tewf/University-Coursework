@@ -31,14 +31,13 @@
 \newcommand{\widebox}[1]{\makebox[\textwidth][c]{#1}}
 \newenvironment{wide}{\begin{adjustwidth}{-1.55cm}{-1.55cm}}{\end{adjustwidth}}
 
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{array}
 % L{width}: a table column whose text is left-aligned, like the prose.
 \newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \usepackage{enumitem}
 \usepackage{caption}
-\usepackage{subcaption}
 \usepackage{float}  % [H]: a table stays under the sentence that introduces it
 \usepackage{xcolor}
 \usepackage[linesnumbered,ruled,vlined]{algorithm2e}
@@ -106,7 +105,6 @@
 
 % --- Notation ------------------------------------------------------------
 \newcommand{\weighttype}{\texttt{EDGE\_WEIGHT\_TYPE}}
-\SetKwProg{Fn}{Function}{:}{}
 
 % A section the handout asks for but that is not written yet: grey, upright,
 % since a term is bold and nothing is italic.
