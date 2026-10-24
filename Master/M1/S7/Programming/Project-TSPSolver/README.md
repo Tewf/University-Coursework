@@ -38,6 +38,7 @@ work; these files are the course's, not ours.
 bash build-TSPsolver.sh                       # -> build/TSPsolver and build/tests
 ./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour
 ./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour -m held-karp
+./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/tours/           # a folder: writes out/tours/burma14-trivial.tour
 ./build/tests
 ```
 
