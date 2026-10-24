@@ -1,0 +1,64 @@
+# visualization/: the TSP tour viewer
+
+A page that draws a tour the solver wrote over the instance it solved.
+It opens from the file, offline, in Chrome or Firefox: no server, no install, no network.
+
+**Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
+
+## Opening it
+
+1. Build and run the solver from the project root:
+   `bash build-TSPsolver.sh`, then `./build/TSPsolver <instance>.tsp out/<name>.tour`.
+2. Double-click `visualization/index.html`, or run `firefox visualization/index.html`.
+3. Pick the `.tsp`, then the `.tour` the solver wrote for it.
+
+## What it reads
+
+| File | Part | Read as |
+|---|---|---|
+| `.tsp` | `NODE_COORD_SECTION` | `EUC_2D`, `GEO` or `ATT`, as the solver reads them |
+| `.tsp` | `EDGE_WEIGHT_SECTION` | `LOWER_DIAG_ROW` weights as given |
+| `.tsp` | `DISPLAY_DATA_SECTION` | after the weights: the positions to draw, as in `dantzig42` |
+| `.tour` | `TOUR_SECTION` | city numbers from 1, ended by `-1` or `EOF` |
+
+Cities are matched by line position, as the solver's reader does. A generated instance, numbered from 0, reads the same way.
+
+## What it shows
+
+- the instance's name, its number of cities and its weight type;
+- the cities, and the closed tour over them; the start city is larger, and hovering a city shows its number;
+- the tour's length, with the solver's own distances: the number `TSPsolver` prints.
+
+`GEO` files list the latitude first. The page draws the longitude across, so a map is not mirrored.
+
+## What it refuses
+
+A tour that does not belong to the instance is named in red and not drawn:
+
+- a `DIMENSION` other than the instance's;
+- a city twice, a city missing, or a number outside 1 to n.
+
+## Not yet
+
+- `gr17`, `gr21`, `gr24` and `gr48` give distances only: their length is shown, their cities are not drawn. Placing them from the distances is the next step.
+- No animation, no second tour, no plots.
+
+## Files
+
+| File | Role |
+|---|---|
+| `index.html` | the page's structure: two file inputs, the facts, a message line, the drawing |
+| `page.css` | the page's look: layout and type |
+| `viewer-settings.js` | the tunables: colours by kind, the drawing's size, margins and strokes |
+| `tsplib-distances.js` | distances between two cities and along a tour, ported from `solution/src/DistanceFunctions.cpp` |
+| `tsplib-reader.js` | the text of a `.tsp` or `.tour` file turned into data, cities by position |
+| `tour-drawing.js` | the cities, and a tour over them, drawn into the SVG |
+| `viewer.js` | the wiring: file inputs to reader, reader to facts, message and drawing |
+
+## Rules for this folder
+
+- Plain `<script src>` only. From a file, Chrome refuses modules and `fetch()`.
+- No external address, and no `.cpp`: nothing here may join the solver's build.
+- Tunables live in `viewer-settings.js` only.
+
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
