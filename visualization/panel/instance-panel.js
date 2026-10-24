@@ -1,6 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
-// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and file-picking.js loaded first.
+// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and file-picking.js loaded first,
+// and makeTranslationIcon from file-notices.js by the time a panel is built.
 
 // What a graph's coordinates are, in words: geographic, on a plane, or none.
 function describeCoordinates(graph) {
@@ -89,6 +90,7 @@ function createInstancePanel(graph) {
     if (graph.translatedFrom !== null) {
         var mark = panel.element.querySelector(".translated-mark");
         var said = "translated from " + graph.translatedFrom + " by TSPgraph";
+        mark.appendChild(makeTranslationIcon());
         mark.setAttribute("aria-label", said);
         mark.dataset.tooltip = said;
         mark.hidden = false;

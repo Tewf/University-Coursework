@@ -21,6 +21,12 @@ var viewerSettings = {
     // Up to this many cities, the drawing shows every edge with its weight and every city's
     // number; beyond it, a heat map of the weights takes their place beside the drawing.
     wholeGraphMaxVertexCount: 15,
+    // The page's own server, solver-bridge/serve-page.js: the port it listens on, on 127.0.0.1 only
+    // (8788 and 8789 are taken by local apps), and the largest .tsp it accepts to translate.
+    server: {
+        port: 8796,
+        largestTranslationBytes: 20 * 1024 * 1024
+    },
     weightLabelSize: 10,
     vertexNumberSize: 14,
     vertexNumberOffset: 7,
