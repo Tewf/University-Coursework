@@ -47,11 +47,12 @@ function addTour(panel, label, order) {
     panel.coloursUsed++;
 }
 
-// Wires the panel's tour inputs: .tour files, several at once, and the paste box's button.
+// Wires the panel's tour inputs: its + for .tour files, several at once, and the paste box's button.
 // Each tour is checked as it comes; one refused is named in the message and not added.
 function wireTourInputs(panel) {
     var element = panel.element;
     var refused = [];
+    openPickerFrom(element.querySelector(".add-tours"), element.querySelector(".tour-file"));
     whenFilesPicked(element.querySelector(".tour-file"), function (text, fileName) {
         addTour(panel, fileName, readTour(text, panel.graph));
     }, function (fileName, error) {
@@ -95,6 +96,13 @@ function createInstancePanel(graph) {
         mark.dataset.tooltip = said;
         mark.hidden = false;
     }
+    // Its x takes the whole panel out of the page.
+    var remove = panel.element.querySelector(".panel-remove");
+    remove.setAttribute("aria-label", "remove " + graph.name + " from the page");
+    remove.title = "remove " + graph.name + " from the page";
+    remove.addEventListener("click", function () {
+        panel.element.remove();
+    });
     showFact(panel, "city-count", String(graph.vertexCount));
     showFact(panel, "coordinates-kind", describeCoordinates(graph));
     // The weights: on the drawing when the graph is drawn whole, in the matrix otherwise.

@@ -30,8 +30,11 @@
     margin: 0;
 }
 
+/* A city: a navy dot, ringed in the background's colour so it reads over any tour, the navy one included. */
 .city {
     fill: var(--colour-city);
+    stroke: var(--colour-background);
+    stroke-width: 1;
 }
 
 /* A tour's colour and transparency are set on each path from viewer-settings.js. */

@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Checks solver-bridge/serve-page.js on a free port: what it serves, what it translates, and every request it must refuse.
+// Checks solver-bridge/serve-page.js on a free port: what it serves and translates, every request it must refuse, and that its graph files go when it ends.
 // Run with Node from anywhere: node visualization/check-page-server.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
@@ -12,7 +12,8 @@ const translation = require("./solver-bridge/translate-to-graphs.js");
 const host = "127.0.0.1";
 const projectRoot = path.resolve(__dirname, "..");
 const sampleInstance = path.join(projectRoot, "solution", "TSP-instances", "coord", "burma14.tsp");
-const sampleName = "server-check-burma14.tsp"; // removed from graphs/ when the check ends
+const sampleName = "server-check-burma14.tsp"; // translated by the server, and removed by it when it ends
+const serverScript = path.join(__dirname, "solver-bridge", "serve-page.js");
 
 // A port nobody listens on now: the system picks one, and it is let go at once.
 function findFreePort() {
@@ -70,27 +71,80 @@ function checks(port) {
     ];
 }
 
+// Polls `condition` every 50 ms, up to 10 s; resolves to its last answer.
+async function until(condition) {
+    for (let i = 0; i < 200 && !condition(); i++) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    return condition();
+}
+
+// Starts serve-page.js on `port`; resolves once it serves, with {process, output}, output.text all it printed.
+async function startServer(port) {
+    const server = { process: childProcess.spawn(process.execPath, [serverScript, "--port", String(port)]), output: { text: "" } };
+    server.process.stdout.on("data", (chunk) => { server.output.text += chunk; });
+    await until(() => server.output.text.includes("Serving visualization/"));
+    return server;
+}
+
+// Ends `server` with `signal`, and resolves once it has ended.
+function stopServer(server, signal) {
+    return new Promise((resolve) => {
+        server.process.once("exit", resolve);
+        server.process.kill(signal);
+    });
+}
+
+// The graph files are momentary: what a session writes goes when it ends, by Ctrl+C or by the next
+// session after a kill, and a file put in graphs/ by hand is never touched. Returns [passed, description] pairs.
+async function cleanupChecks(port) {
+    const inGraphs = (name) => fileSystem.existsSync(path.join(translation.graphsFolder, name));
+    const post = (name) => send(port, "POST", "/translate?name=" + name, { Host: host + ":" + port }, fileSystem.readFileSync(sampleInstance));
+    const byHand = path.join(translation.graphsFolder, "server-check-by-hand.json");
+    fileSystem.writeFileSync(byHand, "{\"put\": \"by hand\"}");
+    const results = [];
+    let server = await startServer(port);
+    const interrupted = (await post("server-check-interrupted.tsp")).status === 200 && inGraphs("server-check-interrupted.json");
+    const clash = await post("server-check-by-hand.tsp");
+    results.push([clash.status === 409 && fileSystem.readFileSync(byHand, "utf8") === "{\"put\": \"by hand\"}",
+        "POST a .tsp whose .json was put there by hand: 409, the hand file untouched"]);
+    await stopServer(server, "SIGINT");
+    results.push([interrupted && !inGraphs("server-check-interrupted.tsp") && !inGraphs("server-check-interrupted.json")
+        && server.output.text.includes("removed server-check-interrupted.tsp, server-check-interrupted.json"),
+        "Ctrl+C (SIGINT): the session's .tsp and .json removed, and said"]);
+    server = await startServer(port);
+    await post("server-check-killed.tsp");
+    await stopServer(server, "SIGKILL");
+    const leftBehind = inGraphs("server-check-killed.tsp") && inGraphs("server-check-killed.json");
+    server = await startServer(port);
+    results.push([leftBehind && !inGraphs("server-check-killed.tsp") && !inGraphs("server-check-killed.json")
+        && server.output.text.includes("ended without cleaning"),
+        "killed (SIGKILL), then started again: the leftovers removed at start, and said"]);
+    await stopServer(server, "SIGTERM");
+    results.push([fileSystem.existsSync(byHand), "the file put in graphs/ by hand survived all of it"]);
+    fileSystem.rmSync(byHand);
+    return results;
+}
+
 (async () => {
     if (!fileSystem.existsSync(translation.graphWriter)) {
         console.log("build/TSPgraph is missing: run bash build-TSPsolver.sh from the project root first.");
         process.exit(2);
     }
     const port = await findFreePort();
-    const server = childProcess.spawn(process.execPath, [path.join(__dirname, "solver-bridge", "serve-page.js"), "--port", String(port)]);
-    await new Promise((resolve) => server.stdout.once("data", resolve));
-    let passed = 0;
-    const all = checks(port);
-    for (const [description, request, test] of all) {
+    const server = await startServer(port);
+    const results = [];
+    for (const [description, request, test] of checks(port)) {
         const [method, requestPath, headers, body] = request;
         const answer = await send(port, method, requestPath, Object.assign({ Host: host + ":" + port }, headers), body);
-        const ok = test(answer);
-        passed += ok ? 1 : 0;
-        console.log((ok ? "  pass  " : "  FAIL  ") + description + " (" + answer.status + ")");
+        results.push([test(answer), description + " (" + answer.status + ")"]);
     }
-    server.kill();
-    for (const leftover of [sampleName, sampleName.replace(".tsp", ".json")]) {
-        fileSystem.rmSync(path.join(translation.graphsFolder, leftover), { force: true });
-    }
-    console.log("\npage server on port " + port + ": " + passed + " of " + all.length + " checks pass.");
-    process.exit(passed === all.length ? 0 : 1);
+    await stopServer(server, "SIGTERM");
+    results.push([[sampleName, sampleName.replace(".tsp", ".json")].every((name) => !fileSystem.existsSync(path.join(translation.graphsFolder, name))),
+        "SIGTERM: the files the checks above translated are gone"]);
+    results.push(...await cleanupChecks(port));
+    results.forEach((result) => console.log((result[0] ? "  pass  " : "  FAIL  ") + result[1]));
+    const passed = results.filter((result) => result[0]).length;
+    console.log("\npage server on port " + port + ": " + passed + " of " + results.length + " checks pass.");
+    process.exit(passed === results.length ? 0 : 1);
 })();

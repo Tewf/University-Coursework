@@ -7,11 +7,11 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 ## How to open
 
-1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
-2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js`.
-3. Double-click `visualization/index.html`; or run `node visualization/solver-bridge/serve-page.js` and open the address it prints, so that a picked `.tsp` is translated by itself.
-4. In the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
-5. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
+1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`.
+2. Run `node visualization/solver-bridge/serve-page.js` and open the address it prints.
+3. In the bar, press + and pick `.tsp` files, from `solution/TSP-instances/` or anywhere, several at once: each is translated by itself, and its graph file lasts as long as the server. Press + again later to add more; a panel's x takes it off the page.
+4. Without the server, double-click `index.html` and pick graph files instead: drop a `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js` first.
+5. In an instance's panel, press its + and pick the `.tour` files the solver wrote for it, or paste a tour (below).
 
 ## What it reads
 
@@ -38,7 +38,7 @@ In each panel:
 - the instance's name, its number of cities and what its coordinates are;
 - the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
 - every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
-- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and a remove button.
+- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
 
 The colours come in turn from a palette in `viewer-settings.js`. Geographic coordinates come latitude first: the page draws the longitude across and the latitude up, so north is up.
 
@@ -66,7 +66,11 @@ The choice beside it says how a plain list counts:
 | from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
 | from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
 
-Every tour given is kept and drawn, files and pastes alike, until its remove button is pressed. The tour input takes several `.tour` files at once.
+Every tour given is kept and drawn, files and pastes alike, until its x is pressed.
+
+One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
+
+The colours are the university's: navy for text, orange as the accent, cyan as the second, read from its own colour logo and site, and defined once in `viewer-settings.js` with each contrast ratio. Navy text is 13.31:1 on white; orange (3.80:1) and cyan (3.67:1) carry only marks, lines, borders and button fills, never small text.
 
 ## What it refuses
 
@@ -86,12 +90,12 @@ A tour that does not belong to its panel's instance is named in red and not adde
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
 2. Run the check: `node visualization/check-against-solver.js`.
-   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into `visualization/graphs/`, as the translator does, and writes the trivial tour into `out/tours/`.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own, removed when it ends, and writes the trivial tour into `out/tours/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port and tries what it must serve, translate and refuse.
-4. Open `index.html`, pick graphs from `visualization/graphs/`, then in each panel its tour from `out/tours/`; or paste one.
+3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+4. Open the page from the server, pick `.tsp` files, then in each panel its tour from `out/tours/`; or paste one.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
@@ -113,33 +117,36 @@ visualization/
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
-├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
+├── viewer-settings.js         the tunables: the university's palette, colours by kind, the tours' colours, sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
 │   ├── graph-file-reader.js   a graph file turned into a checked graph
 │   ├── graph-weights.js       the weight between two cities, and a tour's length
 │   ├── tour-reader.js         a .tour file turned into positions, with its checks
 │   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
-│   ├── file-picking.js        the files picked in an input, read one by one
+│   ├── file-picking.js        the pickers: opened by their +, files read one by one
 │   └── translation-request.js asks the page's server to translate a .tsp, when served
 ├── panel/                     one instance's panel
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
-│   ├── tour-legend.js         the legend: colour, label, length, remove button
+│   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
 │   └── panel.css              the panel's two columns and its left one
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-├── graphs/                    the graph files: data only, generated and ignored by git
-│   ├── README.md              the folder's role, and the command that fills it
+├── graphs/                    the graph files: data only, momentary, ignored by git
+│   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files
 └── solver-bridge/             the Node programs that run TSPgraph for the page
     ├── README.md              the folder's role, one row per file
     ├── translate-to-graphs.js a .tsp into a graph file, through TSPgraph: the one translation
-    └── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
+    ├── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
+    └── session-files.js       the files a server session writes into graphs/, removed when it ends
 ```
+
+**The graph files are momentary**: `graphs/` is empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md`.
 
 Each Node file sits where its imports reach only down, or up to a folder that holds them: the checks and `page-scripts.js` at the top, since they use `reading/`, `drawing/` and `solver-bridge/`; `serve-page.js` needs only its neighbour and `../page-scripts.js`. No file imports from a sibling folder.
 

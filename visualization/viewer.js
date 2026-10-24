@@ -9,9 +9,10 @@ function applyColours() {
     });
 }
 
-// Adds, in the order picked, a panel per graph file and a notice per file refused.
+// The + of the bar opens the picker; then, in the order picked, a panel per graph file and a notice per file refused.
 function wireGraphInput() {
     var panels = document.getElementById("panels");
+    openPickerFrom(document.getElementById("add-instances"), document.getElementById("graph-files"));
     whenFilesPicked(document.getElementById("graph-files"), function (text) {
         panels.appendChild(createInstancePanel(readGraphFile(text)).element);
     }, function (fileName, error, text) {

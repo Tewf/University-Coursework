@@ -4,6 +4,7 @@
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
+const operatingSystem = require("os");
 const path = require("path");
 const translation = require("./solver-bridge/translate-to-graphs.js");
 const pageScripts = require("./page-scripts.js");
@@ -23,11 +24,17 @@ function findInstances(folder) {
         .map((name) => path.join(folder, name));
 }
 
-// Translates the instance into graphs/<name>.json, as translate-to-graphs.js does for a dropped .tsp, and
-// writes its trivial tour into out/tours/, under the instance's own subfolder. Returns both paths and the length the solver printed.
+// The graphs are momentary: the check translates into a temporary folder of its own, removed when it ends
+// however it ends, so it never leaves a graph behind, nor touches a file of graphs/ it did not write.
+const momentaryGraphs = fileSystem.mkdtempSync(path.join(operatingSystem.tmpdir(), "tsp-check-graphs-"));
+process.on("exit", () => fileSystem.rmSync(momentaryGraphs, { recursive: true, force: true }));
+
+// Translates the instance into the momentary folder, as translate-to-graphs.js does for a dropped .tsp, and
+// writes its trivial tour into out/tours/, each under the instance's own subfolder. Returns both paths and the length the solver printed.
 function writeGraphAndTour(instanceFile) {
-    const graphFile = path.join(translation.graphsFolder, path.basename(instanceFile, ".tsp") + ".json");
-    const tourFile = path.join(projectRoot, "out", "tours", path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, ".tour"));
+    const relative = path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, "");
+    const graphFile = path.join(momentaryGraphs, relative + ".json");
+    const tourFile = path.join(projectRoot, "out", "tours", relative + ".tour");
     translation.translateInstance(instanceFile, graphFile);
     const printed = childProcess.execFileSync(solver, [instanceFile, tourFile, "-m", "trivial"], { encoding: "utf8" });
     const found = printed.match(/tour length (\d+)/);
@@ -74,16 +81,10 @@ const page = pageScripts.loadPageScripts(checkedScripts);
 let matches = 0;
 let differences = 0;
 let firstChecked = null;
-const namesSeen = new Set();
 console.log("instance".padEnd(26) + "cities".padStart(7) + "drawn".padStart(7) + "solver".padStart(10) + "page".padStart(10) + "  result");
 for (const instanceFile of findInstances(instancesFolder)) {
     const name = path.relative(instancesFolder, instanceFile);
     try {
-        // graphs/ is flat: two instances of one name would share a graph file.
-        if (namesSeen.has(path.basename(instanceFile))) {
-            throw new Error("another instance has this name, and graphs/ holds one file per name");
-        }
-        namesSeen.add(path.basename(instanceFile));
         const written = writeGraphAndTour(instanceFile);
         const graph = page.readGraphFile(fileSystem.readFileSync(written.graphFile, "utf8"));
         const length = page.tourLength(graph, page.readTour(fileSystem.readFileSync(written.tourFile, "utf8"), graph));
