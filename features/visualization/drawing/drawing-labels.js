@@ -78,20 +78,3 @@ function placeLabels(drawing) {
         moveLabel(ring.element, onScreen(drawing, drawing.nodes[ring.city]), 0, 0);
     });
 }
-
-// Moves the labels of `drawing` with its cities and its camera, once a frame, as long as it is in view.
-function followWithLabels(drawing) {
-    if (drawing.following) {
-        return;
-    }
-    drawing.following = true;
-    var frame = function () {
-        if (!drawing.visible) {
-            drawing.following = false;
-            return;
-        }
-        placeLabels(drawing);
-        window.requestAnimationFrame(frame);
-    };
-    window.requestAnimationFrame(frame);
-}

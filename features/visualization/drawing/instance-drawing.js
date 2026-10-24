@@ -1,7 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Draws an instance in 3D, whatever its storage: its cities placed from the weights, its connections, every tour in its colour.
-// Needs viewer-settings.js, graph-weights.js, city-placement.js, third-party/'s 3d-force-graph, force-layout.js
-// and drawing-labels.js loaded first.
+// Needs viewer-settings.js, graph-weights.js, city-placement.js, third-party/'s 3d-force-graph, force-layout.js,
+// drawing-labels.js, blender-navigation.js and axis-gizmo.js loaded first.
 
 // The placement of `graph` scaled into the scene, {positions, unitsPerWeight}: the cities placed from its weights
 // (city-placement.js), centred, and scaled uniformly so the farthest is viewerSettings.space.layoutRadius from the middle.
@@ -22,7 +22,7 @@ function placementInSpace(graph) {
     return { positions: positions, unitsPerWeight: scale };
 }
 
-// Every drawing made, found again from its element: {element, graph, nodes, springs, tours, forceGraph, labels}.
+// Every drawing made, found again from its element: {element, graph, nodes, springs, tours, forceGraph, labels, gizmo}.
 var drawingsByElement = new WeakMap();
 
 // The drawing made in `element`, or undefined.
@@ -59,19 +59,11 @@ function showTours(drawing, tours) {
     buildLabels(drawing);
 }
 
-// Shows `drawing` from the front, every city in view: its first view, and the one "reset layout" brings back.
-function viewFromFront(drawing) {
-    drawing.forceGraph.cameraPosition({ x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: 0 });
-    // The cities' boxes where they stand now, even before the scene is next rendered.
-    drawing.forceGraph.scene().updateMatrixWorld(true);
-    drawing.forceGraph.zoomToFit(0, viewerSettings.space.framePadding);
-}
-
 // Shows `drawing` from the front the first time it has both its size and its cities drawn.
 function frameFirstView(drawing) {
     if (!drawing.framed && drawing.element.querySelector(".drawing-scene").clientWidth > 0 && drawing.forceGraph.getGraphBbox() !== null) {
         drawing.framed = true;
-        viewFromFront(drawing);
+        lookFromFront(drawing);
     }
 }
 
@@ -88,9 +80,27 @@ function fitDrawingToElement(drawing) {
         drawing.visible = entries[entries.length - 1].isIntersecting;
         drawing.forceGraph[drawing.visible ? "resumeAnimation" : "pauseAnimation"]();
         if (drawing.visible) {
-            followWithLabels(drawing);
+            followEveryFrame(drawing);
         }
     }).observe(scene);
+}
+
+// Moves the labels and the axis gizmo of `drawing` with its cities and its camera, once a frame, while it is in view.
+function followEveryFrame(drawing) {
+    if (drawing.following) {
+        return;
+    }
+    drawing.following = true;
+    var frame = function () {
+        if (!drawing.visible) {
+            drawing.following = false;
+            return;
+        }
+        placeLabels(drawing);
+        drawAxisGizmo(drawing);
+        window.requestAnimationFrame(frame);
+    };
+    window.requestAnimationFrame(frame);
 }
 
 // Draws `graph` in 3D into `element`, a .drawing holding a .drawing-scene and a .drawing-labels, the same for every graph:
@@ -121,7 +131,7 @@ function createInstanceDrawing(element, graph) {
         .showNavInfo(false)
         .nodeRelSize(viewerSettings.space.cityRadius)
         .nodeVal(1)
-        .nodeColor(function () { return colours.city; })
+        .nodeColor(function (node) { return node === drawing.selected ? colours.selectedCity : colours.city; })
         .nodeOpacity(1)
         .nodeResolution(12)
         .nodeLabel(function (node) { return "city " + (node.id + 1); })
@@ -132,6 +142,8 @@ function createInstanceDrawing(element, graph) {
         // The engine stops before it moves the cities to their places for that frame: framed at the next.
         .onEngineStop(function () { window.requestAnimationFrame(function () { frameFirstView(drawing); }); });
     configureSprings(drawing);
+    wireBlenderNavigation(drawing);
+    buildAxisGizmo(drawing);
     drawingsByElement.set(element, drawing);
     showTours(drawing, []);
     fitDrawingToElement(drawing);
@@ -141,5 +153,5 @@ function createInstanceDrawing(element, graph) {
 // Puts every city of `drawing` back at its placement, and the camera back to its first view.
 function resetDrawing(drawing) {
     resetToPlacement(drawing);
-    viewFromFront(drawing);
+    lookFromFront(drawing);
 }
