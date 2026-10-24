@@ -4,8 +4,9 @@
 /* The bar stays on top; each panel fills the screen below it, and scrolling snaps from panel to panel. */
 :root {
     --page-bar-height: 3.5rem;
+    --open-files-height: 2.75rem;
     scroll-snap-type: y mandatory;
-    scroll-padding-top: var(--page-bar-height);
+    scroll-padding-top: calc(var(--page-bar-height) + var(--open-files-height));
 }
 
 body {
@@ -38,55 +39,6 @@ h1 {
 h2 {
     margin: 0;
     font-size: 1.15rem;
-}
-
-/* A notice in place of a panel: the file's name, then what is happening or what to do, in plain text.
-   A snap point too, or the snapping would scroll past it to the next panel. */
-.file-notice {
-    scroll-snap-align: start;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--colour-frame);
-}
-
-.file-notice p {
-    margin: 4px 0 0;
-}
-
-.file-notice-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.file-notice-icon:empty,
-.file-notice-hint:empty {
-    display: none;
-}
-
-.file-notice-icon {
-    display: inline-flex;
-    color: var(--colour-accent);
-}
-
-/* While the server translates, the icon breathes; still for those who ask for less motion. */
-.is-translating .file-notice-icon {
-    animation: translating 1s ease-in-out infinite alternate;
-}
-
-@keyframes translating {
-    to {
-        opacity: 0.25;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .is-translating .file-notice-icon {
-        animation: none;
-    }
-}
-
-.is-refused .file-notice-message {
-    color: var(--colour-problem);
 }
 
 /* A + that opens a hidden file picker, and what it picks, in words. */
