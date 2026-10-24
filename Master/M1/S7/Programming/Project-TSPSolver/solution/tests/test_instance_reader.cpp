@@ -1,5 +1,5 @@
 // The reader on the two data layouts, the default distance, and what it refuses.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05, 2026-10-06 and 2026-10-18. DALIA D2, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05, 2026-10-06 and 2026-10-18. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
