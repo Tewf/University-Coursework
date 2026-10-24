@@ -1,6 +1,6 @@
 # visualization/: the TSP tour viewer
 
-A page that draws a tour the solver wrote over the instance it solved.
+A page that draws the tours the solver wrote over the instances it solved, one panel per instance.
 It opens from the file, offline, in Chrome or Firefox: no server, no install, no network.
 
 **Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
@@ -11,8 +11,8 @@ It opens from the file, offline, in Chrome or Firefox: no server, no install, no
    `bash build-TSPsolver.sh`, then `./build/TSPgraph <instance>.tsp out/graphs/<name>.json`
    and `./build/TSPsolver <instance>.tsp out/tours/<name>.tour`.
 2. Double-click `visualization/index.html`, or run `firefox visualization/index.html`.
-3. Pick the graph file: its cities are drawn alone.
-4. Pick the `.tour` the solver wrote for it, or paste a tour (below).
+3. In the bar at the top, pick one or more graph files at once; pick again later to add more.
+4. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
 
 ## What it reads
 
@@ -27,6 +27,15 @@ Every length is a sum of the graph file's weights: the page computes no distance
 
 ## What it shows
 
+One panel per instance, one screen tall; scrolling the page snaps from one panel to the next.
+Inside a panel, side by side:
+
+| Left | Right |
+|---|---|
+| the instance's name and facts, its tour inputs, its messages | the drawing, filling the panel's height |
+
+In each panel:
+
 - the instance's name, its number of cities and what its coordinates are;
 - the cities alone, until a tour is given; the length line then says "no tour yet";
 - the closed tour over the cities; the start city is larger, and hovering a city shows its number;
@@ -36,7 +45,7 @@ Geographic coordinates come latitude first. The page draws the longitude across 
 
 ## Pasting a tour
 
-The box under the file inputs takes either form:
+Each panel's paste box takes either form:
 
 - the text of a `.tour` file, from `TOUR_SECTION` to `-1`: read exactly as the file would be, counted from 1;
 - a plain list of city numbers, separated by spaces, commas or new lines; a `-1` ends it, as in a file.
@@ -48,11 +57,12 @@ The choice beside it says how a plain list counts:
 | from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
 | from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
 
-**The last tour given is the one drawn**, file or paste: pressing Draw replaces a picked file, and picking a file replaces a paste.
+**The last tour given is the one drawn**, file or paste, in each panel: pressing Draw replaces a picked file, and picking a file replaces a paste.
 
 ## What it refuses
 
-A tour that does not belong to the instance, picked or pasted, is named in red and not drawn:
+A graph file that is not one, a `.tsp` for instance, is named in red in the bar and gets no panel.
+A tour that does not belong to its panel's instance, picked or pasted, is named in red and not drawn:
 
 - a `DIMENSION` other than the instance's;
 - a city twice, a city missing, or a number out of range.
@@ -67,7 +77,7 @@ The message names a city the way the tour counts it: from 0 for a list pasted as
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Open `index.html`, pick a graph from `out/graphs/` and its tour from `out/tours/`, under the same subfolder and name; or paste one.
+3. Open `index.html`, pick graphs from `out/graphs/`, then in each panel its tour from `out/tours/`, under the same subfolder and name; or paste one.
 
 `out/` is ignored by git. The check needs Node only, no package; without `build/TSPgraph` or `build/TSPsolver` it says so and stops.
 
@@ -80,7 +90,7 @@ The message names a city the way the tour counts it: from 0 for a list pasted as
 
 | File | Role |
 |---|---|
-| `index.html` | the page's structure: the graph and tour inputs, a paste box, the facts, a message line, the drawing |
+| `index.html` | the page's structure: the bar with the graph input, the panels' place, and the template of one panel |
 | `page.css` | the page's look: layout and type |
 | `viewer-settings.js` | the tunables: colours by kind, the drawing's size, margins and strokes |
 | `graph-file-reader.js` | a graph file turned into a checked graph |
@@ -88,7 +98,9 @@ The message names a city the way the tour counts it: from 0 for a list pasted as
 | `tour-reader.js` | a `.tour` file turned into positions, with its checks |
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
 | `instance-drawing.js` | the cities, and a tour over them, drawn into the SVG |
-| `viewer.js` | the wiring: inputs and paste box to the readers, readers to facts, message and drawing |
+| `file-picking.js` | the files picked in an input, read as text one by one |
+| `instance-panel.js` | one instance's panel: built from the template, its tour inputs wired, its facts, message and drawing kept current |
+| `viewer.js` | the page's wiring: the colours, and the graph input that adds one panel per instance |
 | `check-against-solver.js` | the test: the page's length against the solver's, on every instance, with Node |
 
 ## Rules for this folder
