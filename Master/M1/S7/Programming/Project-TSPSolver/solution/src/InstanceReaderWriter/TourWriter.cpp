@@ -1,5 +1,5 @@
 // Implements include/InstanceReaderWriter/TourWriter.h.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-10-13. DALIA D2, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05, 2026-10-13 and 2026-10-24. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/TourWriter.h"
 
@@ -29,4 +29,19 @@ void writeTour(const Tour& tour, const std::string& outputPath, const std::strin
     }
     file << "-1\n";
     file << "EOF\n";
+}
+
+std::string tourPath(const std::string& outputPath, const std::string& instancePath,
+                     const std::string& methodName) {
+    // A path ending with a separator is a folder even before it exists.
+    bool isFolder = !outputPath.empty() && outputPath.back() == '/';
+    if (!isFolder) {
+        std::error_code ignored;
+        isFolder = std::filesystem::is_directory(outputPath, ignored);
+    }
+    if (!isFolder) {
+        return outputPath;
+    }
+    const std::string fileName = std::filesystem::path(instancePath).stem().string() + "-" + methodName + ".tour";
+    return (std::filesystem::path(outputPath) / fileName).string();
 }

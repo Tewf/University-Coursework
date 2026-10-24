@@ -1,6 +1,7 @@
 // TSPsolver <instance_path> <output_path> [-m <method>]  (subject, section 2.1)
 // Reads the instance, solves it, writes the tour; exit 1 with the reason on stderr.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-04 and 2026-10-05. DALIA D2, see the report.
+// An extra: a folder as <output_path> gets <instance>-<method>.tour in it.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-04, 2026-10-05 and 2026-10-24. DALIA D2, see the report.
 
 #include "InstanceReaderWriter/InstanceReader.h"
 #include "InstanceReaderWriter/TourWriter.h"
@@ -55,9 +56,10 @@ int main(int argumentCount, char* argumentValues[]) {
         SolvingMethod solve = solvingMethodNamed(arguments.methodName);
         std::unique_ptr<Graph> graph = readGraph(arguments.instancePath);
         Tour tour = solve(*graph);
-        writeTour(tour, arguments.outputPath, std::filesystem::path(arguments.outputPath).filename().string());
+        const std::string outputPath = tourPath(arguments.outputPath, arguments.instancePath, arguments.methodName);
+        writeTour(tour, outputPath, std::filesystem::path(outputPath).filename().string());
         std::cout << arguments.methodName << ": " << graph->vertexCount() << " cities, tour length "
-                  << tour.length(*graph) << ", written to " << arguments.outputPath << "\n";
+                  << tour.length(*graph) << ", written to " << outputPath << "\n";
     } catch (const std::exception& error) {
         std::cerr << "TSPsolver: " << error.what() << "\n";
         return 1;
