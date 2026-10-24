@@ -7,7 +7,7 @@
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{@{}p{0.4\textwidth}p{0.52\textwidth}@{}}
+\widebox{\begin{tabular}{@{}L{0.38\widecolumn}L{0.58\widecolumn}@{}}
 \toprule
 Challenge & How it was overcome \\
 \midrule
@@ -21,7 +21,7 @@ A size limit that was true of one machine only
   & Computed from the machine at run time, with a fallback (\S\ref{sec:limit}) \\
 
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Each row points at the subsection where the detail is.}
 \end{table}
 
@@ -69,7 +69,7 @@ the design would have gone straight to its second form.
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{@{}lp{0.64\textwidth}@{}}
+\widebox{\begin{tabular}{@{}lL{0.7\widecolumn}@{}}
 \toprule
 Tool & Used for \\
 \midrule
@@ -84,7 +84,7 @@ TSPLIB 95~\cite{reinelt1991tsplib} & the format and the distance definitions \\
 LaTeX, TikZ & this report \\
 Claude (Anthropic) & the AI tool, declared in \S\ref{sec:ai-use} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{No library beyond the standard one is linked into the solver.}
 \end{table}
 

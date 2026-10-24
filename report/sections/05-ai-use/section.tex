@@ -13,14 +13,14 @@ components of one work to carry different levels.
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{@{}p{0.2\textwidth}p{0.14\textwidth}p{0.2\textwidth}p{0.1\textwidth}p{0.26\textwidth}@{}}
+\widebox{\begin{tabular}{@{}L{0.2\widecolumn}L{0.14\widecolumn}L{0.28\widecolumn}L{0.1\widecolumn}L{0.2\widecolumn}@{}}
 \toprule
 Component & Ideation & Execution & Final call & Level \\
 \midrule
 The solver (\texttt{solution/}) & Human & Human, AI on named elements & Human & \textbf{D2}, AI-augmented \\
 This report (\texttt{report/}) & Human, the outline & Human, the words; AI, their assembly into \LaTeX{}; then us & Human & \textbf{D2}, AI-augmented \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Declared per component; one level for the whole project. At the end, the whole project was run through the scale's own questionnaire on daliascale.org, which placed it at D2.}
 \end{table}
 
@@ -29,9 +29,11 @@ names the tool and the dates it was used on.
 
 \textbf{The code, D2.} Every file an AI touched carries, in its header comment, a line of the form the handout asks for; a file without that line was written without AI, D0 by default:
 
+\begin{wide}
 \begin{lstlisting}
 // AI-assisted with Claude Code (Anthropic) on 2026-09-28. DALIA D2, see the report.
 \end{lstlisting}
+\end{wide}
 
 The ideas and the design are ours and are written first, as the contract and
 the pseudocode of each header; the AI's part is on named elements that do not change what the code does,
