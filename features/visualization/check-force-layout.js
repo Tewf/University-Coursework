@@ -14,6 +14,9 @@ const instancesFolder = path.join(translation.projectRoot, "solution", "TSP-inst
 const checkedInstances = ["lower_diag/gr17.tsp", "coord/berlin52.tsp", "lower_diag/dantzig42.tsp"];
 // Below this correlation the layout would mislead more than it shows, as for the placement. PROVISIONAL.
 const smallestCorrelation = 0.9;
+// Let go, the dragged city must stay at least this fraction of its drag away from its placement: the drag deforms the
+// graph and the shape stays, nothing pulls it back. PROVISIONAL.
+const smallestStay = 0.5;
 // The drag, as a hand would: the city carried half the drawing's width away from the middle in half a second,
 // in 30 moves, held there a second and a half, then let go. PROVISIONAL.
 const carryingMoves = 30;
@@ -111,6 +114,7 @@ async function dragFirstCity(browser, reader, graphFile) {
         return {
             placed: drawnAgainstWeights(reader, graph, before), held: drawnAgainstWeights(reader, graph, held),
             settled: drawnAgainstWeights(reader, graph, settled), dragged: moved(0), followed: othersMoved / (moved(0) || 1),
+            stayed: Math.hypot(...settled[0].map((coordinate, axis) => coordinate - before[0][axis])) / (moved(0) || 1),
             frameMilliseconds: frameMilliseconds, errors: page.errors
         };
     } finally {
@@ -127,19 +131,21 @@ async function dragFirstCity(browser, reader, graphFile) {
     const reader = pageScripts.loadPageScripts(["reading/graph-file-reader.js", "reading/graph-weights.js"]);
     let passed = 0;
     console.log("instance".padEnd(26) + "cities".padStart(7) + "placed".padStart(9) + "held".padStart(9) + "settled".padStart(9)
-        + "followed".padStart(10) + "frame, ms".padStart(11) + "  result");
+        + "followed".padStart(10) + "stayed".padStart(8) + "frame, ms".padStart(11) + "  result");
     for (const relative of checkedInstances) {
         const graphFile = path.join(momentaryGraphs, path.basename(relative, ".tsp") + ".json");
         translation.translateInstance(path.join(instancesFolder, relative), graphFile);
         const drag = await dragFirstCity(browser, reader, graphFile);
-        const ok = drag.dragged > 0 && drag.held >= smallestCorrelation && drag.settled >= smallestCorrelation && drag.errors.length === 0;
+        const ok = drag.dragged > 0 && drag.held >= smallestCorrelation && drag.settled >= smallestCorrelation
+            && drag.stayed >= smallestStay && drag.errors.length === 0;
         passed += ok ? 1 : 0;
         console.log(relative.padEnd(26) + String(reader.readGraphFile(fileSystem.readFileSync(graphFile, "utf8")).vertexCount).padStart(7)
             + drag.placed.toFixed(4).padStart(9) + drag.held.toFixed(4).padStart(9) + drag.settled.toFixed(4).padStart(9)
-            + ((drag.followed * 100).toFixed(0) + "%").padStart(10) + drag.frameMilliseconds.toFixed(1).padStart(11) + (ok ? "  pass" : "  FAIL"));
+            + ((drag.followed * 100).toFixed(0) + "%").padStart(10) + ((drag.stayed * 100).toFixed(0) + "%").padStart(8) + drag.frameMilliseconds.toFixed(1).padStart(11) + (ok ? "  pass" : "  FAIL"));
         drag.errors.forEach((error) => console.log("  the page threw: " + error));
     }
     console.log("\nsprings: " + passed + " of " + checkedInstances.length + " instances keep a correlation of at least " + smallestCorrelation
-        + " between the edges' 3D lengths and the weights, the first city dragged half the drawing away, held, and let go.");
+        + " between the edges' 3D lengths and the weights, the first city dragged half the drawing away, held, and let go,"
+        + " and the dragged city stays at least " + (smallestStay * 100) + "% of its drag away once settled.");
     process.exit(passed === checkedInstances.length ? 0 : 1);
 })();

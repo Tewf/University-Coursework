@@ -50,7 +50,7 @@ Drawn without depth, the tours are layered in a fixed order instead: each edge's
 
 The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' inner products, not the distances themselves. numpy's full eigendecomposition gives the same four figures; the springs then refine the layout once a city is dragged.
 
-**Moving a city**, as in Obsidian's graph view: press a city and drag it, in the plane facing you, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the layout glides back to its placement. "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
+**Moving a city**, as in Obsidian's graph view: press a city and drag it, in the plane facing you, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the new shape stays: the springs settle it, nothing pulls it back, so a drag deforms the graph while the distances hold. "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
 
 **Moving the view**, as in Blender's viewport, said again by the "?" in the drawing's corner:
 
@@ -77,7 +77,7 @@ The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' in
 | a spring along every edge | up to 150 cities; its rest length is the weight times the placement's own scale, `unitsPerWeight` |
 | a spring to each city's 8 nearest by weight | always; alone beyond 150 cities, so pr1002 stays fluid; every link solved 8 times a tick |
 | a city held | moved in the plane facing the camera (the 3D build's drag), the simulation at its hottest, alpha 1; nothing holds the others back, so they follow keeping their distances |
-| a city let go | free again; every city pulled back towards its placed position, the simulation cooling to a stop in about 5 s |
+| a city let go | free again; the springs alone settle the new shape, the simulation cooling to a stop in about 5 s; nothing pulls the layout back |
 
 `check-force-layout.js` drags the first city of gr17, berlin52 and dantzig42 half the drawing away in the real page, in headless Chrome: the others follow 92 to 99% of the way, and the edges' 3D lengths correlate with the weights at 0.997 or more, held and settled. Why these settings and not d3's own, measured in 2D on a 300 px drag held 2 s:
 
