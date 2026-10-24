@@ -1,0 +1,68 @@
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Translates what is dropped into this folder into graph files the page reads: a .tsp, through build/TSPgraph.
+// Run with Node from anywhere: node visualization/graphs/translate-to-graphs.js. Node's own modules only, no package.
+
+const childProcess = require("child_process");
+const fileSystem = require("fs");
+const path = require("path");
+
+const graphsFolder = __dirname;
+const graphWriter = path.resolve(__dirname, "..", "..", "build", "TSPgraph");
+// This folder's own files, which are not dropped there and never translated.
+const ownFiles = ["README.md", ".gitignore", path.basename(__filename)];
+
+// Writes the graph of the .tsp `instanceFile` into `graphFile` through build/TSPgraph, then adds
+// "translatedFrom": the .tsp's file name, as the first field, so TSPgraph's layout stays as it wrote it.
+// Throws when TSPgraph refuses the instance, with its reason.
+function translateInstance(instanceFile, graphFile) {
+    childProcess.execFileSync(graphWriter, [instanceFile, graphFile], { encoding: "utf8", stdio: "pipe" });
+    const written = fileSystem.readFileSync(graphFile, "utf8");
+    const opening = written.indexOf("{") + 1;
+    const marked = written.slice(0, opening) + "\n  \"translatedFrom\": " + JSON.stringify(path.basename(instanceFile))
+        + "," + written.slice(opening);
+    JSON.parse(marked); // never leave a file the page could not read
+    fileSystem.writeFileSync(graphFile, marked);
+}
+
+// Translates every file of this folder that is not a graph file yet, one line per file, then a summary.
+// Returns the number of .tsp files TSPgraph refused.
+function translateFolder() {
+    const counts = { translated: 0, graphs: 0, unsupported: 0, refused: 0 };
+    for (const name of fileSystem.readdirSync(graphsFolder).sort()) {
+        const file = path.join(graphsFolder, name);
+        if (ownFiles.includes(name) || fileSystem.statSync(file).isDirectory()) {
+            continue;
+        }
+        const extension = path.extname(name).toLowerCase();
+        if (extension === ".json") {
+            counts.graphs++;
+            console.log("graph file, left as it is: " + name);
+        } else if (extension === ".tsp") {
+            const graphName = path.basename(name, path.extname(name)) + ".json";
+            try {
+                translateInstance(file, path.join(graphsFolder, graphName));
+                counts.translated++;
+                console.log("translated: " + name + " -> " + graphName);
+            } catch (error) {
+                counts.refused++;
+                console.log("not translated: " + name + ", " + String(error.stderr || error.message).trim());
+            }
+        } else {
+            counts.unsupported++;
+            console.log("not supported format: " + name);
+        }
+    }
+    console.log(counts.translated + " translated, " + counts.refused + " refused by TSPgraph, " + counts.unsupported
+        + " not supported, " + counts.graphs + " graph files left as they are.");
+    return counts.refused;
+}
+
+module.exports = { graphWriter: graphWriter, graphsFolder: graphsFolder, translateInstance: translateInstance };
+
+if (require.main === module) {
+    if (!fileSystem.existsSync(graphWriter)) {
+        console.log("build/TSPgraph is missing: run bash build-TSPsolver.sh from the project root first.");
+        process.exit(2);
+    }
+    process.exit(translateFolder() === 0 ? 0 : 1);
+}
