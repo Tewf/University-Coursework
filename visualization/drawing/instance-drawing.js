@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Draws an instance into an SVG element: the whole graph with its weights when it is small, every tour in its colour, the cities.
-// Needs viewer-settings.js and graph-weights.js loaded first.
+// Needs viewer-settings.js, graph-weights.js and city-placement.js loaded first.
 
 // A GEO coordinate, DDD.MM (degrees, then minutes after the point), in decimal degrees.
 function degreesFromDegreesAndMinutes(degreesAndMinutes) {
@@ -8,16 +8,15 @@ function degreesFromDegreesAndMinutes(degreesAndMinutes) {
     return degrees + (degreesAndMinutes - degrees) * 100 / 60;
 }
 
-// The positions to draw the cities of `graph` at, in SVG pixels, or null when it has no coordinates.
+// The positions to draw the cities of `graph` at, in SVG pixels.
+//   no coordinates in the file: the cities placed from the weights (city-placement.js)
 //   geographic: across is the longitude, the second number, up is the latitude, so north is up
 //   otherwise across is x, up is y, as on a plotted plane
 //   scaled uniformly into the drawing minus its margin, keeping the instance's proportions
 function drawingPositions(graph) {
-    if (graph.coordinates === null) {
-        return null;
-    }
-    var points = graph.coordinates.map(function (pair) {
-        if (graph.geographic) {
+    var pairs = graph.coordinates !== null ? graph.coordinates : placeCities(graph);
+    var points = pairs.map(function (pair) {
+        if (graph.coordinates !== null && graph.geographic) {
             return { across: degreesFromDegreesAndMinutes(pair[1]), up: degreesFromDegreesAndMinutes(pair[0]) };
         }
         return { across: pair[0], up: pair[1] };
@@ -83,14 +82,10 @@ function drawWholeGraph(svgElement, graph, positions) {
 // Draws `graph` into `svgElement`, replacing what was there, bottom to top: the whole graph's edges
 // when it is small; each tour of `tours`, {order, colour}, as a closed path a little transparent with a
 // ring around its start city; the weights, readable over the tours; the cities, and their numbers when small.
-//   returns false and leaves the drawing empty when the graph has no coordinates
 function drawInstance(svgElement, graph, tours) {
     svgElement.replaceChildren();
     svgElement.setAttribute("viewBox", "0 0 " + viewerSettings.drawingWidth + " " + viewerSettings.drawingHeight);
     var positions = drawingPositions(graph);
-    if (positions === null) {
-        return false;
-    }
     var weightLabels = showsWholeGraph(graph) ? drawWholeGraph(svgElement, graph, positions) : null;
     tours.forEach(function (tour) {
         var corners = tour.order.map(function (city) { return positions[city].x + "," + positions[city].y; });
@@ -122,5 +117,4 @@ function drawInstance(svgElement, graph, tours) {
                 viewerSettings.vertexNumberSize, city + 1));
         }
     });
-    return true;
 }
