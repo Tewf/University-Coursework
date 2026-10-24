@@ -21,6 +21,8 @@
     flex: 1;
     width: 100%;
     min-height: 0;
+    /* What is dragged past the frame is cut, never painted over the matrix. */
+    overflow: hidden;
     border: 1px solid var(--colour-frame);
     cursor: grab;
     touch-action: none;
