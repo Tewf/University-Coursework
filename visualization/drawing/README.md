@@ -4,6 +4,7 @@ The right of a panel: the instance drawn with its tours, and its weights, on the
 
 | File | Role |
 |---|---|
+| `city-placement.js` | the cities of a graph without coordinates placed from its weights: classical MDS, two eigenvectors by power iteration |
 | `instance-drawing.js` | the SVG drawing: the whole graph with its weights when small, every tour in its colour, the cities |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the drawing's strokes and labels, the matrix |

@@ -14,7 +14,7 @@ const solver = path.join(projectRoot, "build", "TSPsolver");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
 // The page's reading, measuring and placing code: what the check runs, exactly as the page does.
 const checkedScripts = ["viewer-settings.js", "reading/graph-file-reader.js", "reading/graph-weights.js",
-    "reading/tour-reader.js", "reading/pasted-tour-reader.js", "drawing/instance-drawing.js"];
+    "reading/tour-reader.js", "reading/pasted-tour-reader.js", "drawing/city-placement.js", "drawing/instance-drawing.js"];
 
 // Every .tsp under `folder`, at any depth and sorted, so an instance added later is checked too.
 function findInstances(folder) {
@@ -62,13 +62,11 @@ function checkPasteReader(page, graph, solverLength) {
     ];
 }
 
-// What the drawing gets for `graph`: as many positions as vertices, or none for a graph without coordinates.
+// What the drawing gets for `graph`: as many positions as vertices, from the file or placed from the weights.
 function describeDrawing(page, graph) {
     const positions = page.drawingPositions(graph);
-    if (positions === null) {
-        return { agrees: graph.coordinates === null, text: "none" };
-    }
-    return { agrees: positions.length === graph.vertexCount, text: String(positions.length) };
+    const source = graph.coordinates !== null ? "" : " placed";
+    return { agrees: positions.length === graph.vertexCount, text: positions.length + source };
 }
 
 for (const program of [translation.graphWriter, solver]) {
@@ -81,7 +79,7 @@ const page = pageScripts.loadPageScripts(checkedScripts);
 let matches = 0;
 let differences = 0;
 let firstChecked = null;
-console.log("instance".padEnd(26) + "cities".padStart(7) + "drawn".padStart(7) + "solver".padStart(10) + "page".padStart(10) + "  result");
+console.log("instance".padEnd(26) + "cities".padStart(7) + "drawn".padStart(13) + "solver".padStart(10) + "page".padStart(10) + "  result");
 for (const instanceFile of findInstances(instancesFolder)) {
     const name = path.relative(instancesFolder, instanceFile);
     try {
@@ -98,7 +96,7 @@ for (const instanceFile of findInstances(instancesFolder)) {
         if (firstChecked === null) {
             firstChecked = { graph: graph, length: written.length, name: name };
         }
-        console.log(name.padEnd(26) + String(graph.vertexCount).padStart(7) + drawing.text.padStart(7)
+        console.log(name.padEnd(26) + String(graph.vertexCount).padStart(7) + drawing.text.padStart(13)
             + String(written.length).padStart(10) + String(length).padStart(10) + (agrees ? "  match" : "  DIFFERS"));
     } catch (error) {
         differences++;

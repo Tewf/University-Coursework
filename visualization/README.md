@@ -48,7 +48,7 @@ The colours come in turn from a palette in `viewer-settings.js`. Geographic coor
 |---|---|
 | at most 15 cities, with coordinates | the whole graph under the tours: every edge faint, its weight at its middle, each city's number from 1 |
 | more cities | a heat map of the n by n weights beside the drawing, light at 0, dark at the largest; pointing at it reads out row, column and weight |
-| weights only, no coordinates | the heat map alone, and a sentence saying the drawing waits for the placement commit |
+| weights only, no coordinates | the heat map, beside a drawing whose cities are placed from the weights (classical MDS), with a line saying the layout is not a map |
 
 The weights are drawn above the tours, so the weight of a tour's edge stays readable. The limit of 15 is `wholeGraphMaxVertexCount` in `viewer-settings.js`.
 
@@ -94,14 +94,15 @@ A tour that does not belong to its panel's instance is named in red and not adde
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
-4. Open the page from the server, pick `.tsp` files, then in each panel its tour from `out/tours/`; or paste one.
+3. Run the placement check: `node visualization/check-city-placement.js`. Each instance, its coordinates taken away, is placed from its weights, and the placed distances must correlate with the weights at 0.9 or more.
+4. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+5. Open the page from the server, pick `.tsp` files, then in each panel its tour from `out/tours/`; or paste one.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
 ## Not yet
 
-- No placement yet for the five instances with weights only, `dantzig42` and `gr17` to `gr48`; no animation, no plots.
+- No animation, no plots.
 
 ## The tree
 
@@ -117,6 +118,7 @@ visualization/
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
 ├── check-against-solver.js    the test: the page's lengths against the solver's, on every instance
 ├── check-page-server.js       the test: what the server serves, translates and refuses
+├── check-city-placement.js    the test: placed cities' distances against the weights, on every instance
 ├── viewer-settings.js         the tunables: the university's palette, colours by kind, the tours' colours, sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
@@ -133,6 +135,7 @@ visualization/
 │   └── panel.css              the panel's two columns and its left one
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
+│   ├── city-placement.js      cities without coordinates placed from the weights (classical MDS)
 │   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix

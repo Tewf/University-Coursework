@@ -6,7 +6,7 @@
 // What a graph's coordinates are, in words: geographic, on a plane, or none.
 function describeCoordinates(graph) {
     if (graph.coordinates === null) {
-        return "none: weights only";
+        return "none: placed from the weights";
     }
     return graph.geographic ? "geographic: latitude, longitude" : "on a plane: x, y";
 }
@@ -24,15 +24,12 @@ function showFact(panel, fact, text) {
 }
 
 // Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
-// A graph without coordinates gets no drawing, and a plain sentence saying why in its place.
+// A graph without coordinates is drawn too, its cities placed from the weights, and says so under the drawing.
 function refreshPanel(panel) {
     fillTourLegend(panel);
-    var drawing = panel.element.querySelector(".drawing");
-    var hasDrawing = drawInstance(drawing, panel.graph, panel.tours);
-    drawing.classList.toggle("no-coordinates", !hasDrawing);
-    panel.element.querySelector(".drawing-note").textContent = hasDrawing ? "" : panel.graph.name
-        + " has weights only, no coordinates: its drawing waits for the placement commit, which will place"
-        + " the cities from their distances.";
+    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours);
+    panel.element.querySelector(".drawing-note").textContent = panel.graph.coordinates !== null ? ""
+        : "placed from the distances (classical MDS): the layout is not a map";
 }
 
 // Adds the tour `order`, already checked against the graph, under `label`, in the next colour of the palette.
