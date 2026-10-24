@@ -5,7 +5,7 @@ const fileSystem = require("fs");
 const path = require("path");
 const virtualMachine = require("vm");
 
-const visualizationFolder = path.resolve(__dirname, "..");
+const visualizationFolder = __dirname;
 
 // A context holding what `files` define, paths relative to visualization/, loaded in that order into
 // one global scope: viewerSettings, readGraphFile and the others become its properties.

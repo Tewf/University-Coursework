@@ -1,16 +1,16 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Checks serve-page.js on a free port: what it serves, what it translates, and every request it must refuse.
-// Run with Node from anywhere: node visualization/solver-bridge/check-page-server.js. Node's own modules only, no package.
+// Checks solver-bridge/serve-page.js on a free port: what it serves, what it translates, and every request it must refuse.
+// Run with Node from anywhere: node visualization/check-page-server.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
 const http = require("http");
 const net = require("net");
 const path = require("path");
-const translation = require("../graphs/translate-to-graphs.js");
+const translation = require("./solver-bridge/translate-to-graphs.js");
 
 const host = "127.0.0.1";
-const projectRoot = path.resolve(__dirname, "..", "..");
+const projectRoot = path.resolve(__dirname, "..");
 const sampleInstance = path.join(projectRoot, "solution", "TSP-instances", "coord", "burma14.tsp");
 const sampleName = "server-check-burma14.tsp"; // removed from graphs/ when the check ends
 
@@ -76,7 +76,7 @@ function checks(port) {
         process.exit(2);
     }
     const port = await findFreePort();
-    const server = childProcess.spawn(process.execPath, [path.join(__dirname, "serve-page.js"), "--port", String(port)]);
+    const server = childProcess.spawn(process.execPath, [path.join(__dirname, "solver-bridge", "serve-page.js"), "--port", String(port)]);
     await new Promise((resolve) => server.stdout.once("data", resolve));
     let passed = 0;
     const all = checks(port);

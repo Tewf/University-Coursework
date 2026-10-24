@@ -1,15 +1,13 @@
-# solver-bridge/: the Node programs between the page and the solver
+# solver-bridge/: the Node programs that run TSPgraph for the page
 
-The Node programs that run the solver's own programs for the page, built with Node's own modules only, no package.
+The Node programs that run the solver's own TSPgraph for the page, built with Node's own modules only, no package.
 
 | File | Role |
 |---|---|
+| `translate-to-graphs.js` | the one translation: a `.tsp` into a graph file through `build/TSPgraph`; as a command, it translates what is dropped into `../graphs/` |
 | `serve-page.js` | serves `visualization/` on 127.0.0.1, and translates a `.tsp` the page posts to `/translate` |
-| `check-against-solver.js` | the test: on every instance, the page's length against the one `build/TSPsolver` prints |
-| `check-page-server.js` | the test: starts the server on a free port, tries what it must serve, translate and refuse |
-| `page-scripts.js` | loads the page's plain scripts into one Node context, so these programs run the page's own code |
 
-The translation of a `.tsp` is written once, in `../graphs/translate-to-graphs.js`; the programs here call it.
+The two checks that drive these programs, and `page-scripts.js`, which both checks and the server use, sit one level up: each file sits where its imports only reach down, or up to the folder that holds them all.
 
 ## The server, in plain words
 

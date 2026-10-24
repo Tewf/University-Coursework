@@ -1,11 +1,11 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Checks the page against the solver: on every instance, the length the page computes must be the one TSPsolver prints.
-// Run with Node from anywhere: node visualization/solver-bridge/check-against-solver.js. Node's own modules only, no package.
+// Run with Node from anywhere: node visualization/check-against-solver.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
 const path = require("path");
-const translation = require("../graphs/translate-to-graphs.js");
+const translation = require("./solver-bridge/translate-to-graphs.js");
 const pageScripts = require("./page-scripts.js");
 
 const projectRoot = path.resolve(pageScripts.visualizationFolder, "..");

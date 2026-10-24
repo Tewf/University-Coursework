@@ -1,15 +1,16 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Translates what is dropped into this folder into graph files the page reads: a .tsp, through build/TSPgraph.
-// Run with Node from anywhere: node visualization/graphs/translate-to-graphs.js. Node's own modules only, no package.
+// Translates what is dropped into visualization/graphs/ into graph files the page reads: a .tsp, through build/TSPgraph.
+// Run with Node from anywhere: node visualization/solver-bridge/translate-to-graphs.js. Node's own modules only, no package.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
 const path = require("path");
 
-const graphsFolder = __dirname;
+// The folder of graph files: data this program writes into, not code it loads.
+const graphsFolder = path.resolve(__dirname, "..", "graphs");
 const graphWriter = path.resolve(__dirname, "..", "..", "build", "TSPgraph");
-// This folder's own files, which are not dropped there and never translated.
-const ownFiles = ["README.md", ".gitignore", path.basename(__filename)];
+// The graphs folder's own files, which are not dropped there and never translated.
+const ownFiles = ["README.md", ".gitignore"];
 
 // Writes the graph of the .tsp `instanceFile` into `graphFile` through build/TSPgraph, then adds
 // "translatedFrom": the .tsp's file name, as the first field, so TSPgraph's layout stays as it wrote it.
@@ -24,7 +25,7 @@ function translateInstance(instanceFile, graphFile) {
     fileSystem.writeFileSync(graphFile, marked);
 }
 
-// Translates every file of this folder that is not a graph file yet, one line per file, then a summary.
+// Translates every file of the graphs folder that is not a graph file yet, one line per file, then a summary.
 // Returns the number of .tsp files TSPgraph refused.
 function translateFolder() {
     const counts = { translated: 0, graphs: 0, unsupported: 0, refused: 0 };
