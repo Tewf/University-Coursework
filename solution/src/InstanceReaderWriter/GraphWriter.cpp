@@ -7,11 +7,9 @@
 #include "DataStructures/Graph/CompleteMatrixGraph.h"
 #include "DataStructures/Graph/CoordinatesGraph.h"
 #include "DataStructures/Graph/SubgraphView.h"
-#include "DistanceFunctions.h"
 
 #include <filesystem>
 #include <fstream>
-#include <iomanip>
 #include <stdexcept>
 
 std::string storageName(const Graph& graph) {
@@ -57,30 +55,6 @@ void writeGraph(const Graph& graph, const std::string& outputPath, const std::st
         file << "  \"complete\": false,\n";
     }
     file << "  \"vertexCount\": " << n << ",\n";
-
-    // Only a CoordinatesGraph has coordinates; a matrix instance has none.
-    const CoordinatesGraph* cities = dynamic_cast<const CoordinatesGraph*>(&graph);
-    if (cities == nullptr) {
-        file << "  \"coordinates\": null,\n";
-        file << "  \"geographic\": false,\n";
-    } else {
-        // Ten significant digits keep every coordinate of the archive as written.
-        file << std::setprecision(10);
-        file << "  \"coordinates\": [";
-        for (int u = 0; u < n; u++) {
-            if (u > 0) {
-                file << ", ";
-            }
-            const City city = cities->city(u);
-            file << "[" << city.x << ", " << city.y << "]";
-        }
-        file << "],\n";
-        if (cities->distanceFunction() == geographicalDistance) {
-            file << "  \"geographic\": true,\n";
-        } else {
-            file << "  \"geographic\": false,\n";
-        }
-    }
 
     // The lower triangle: row i holds the weights from i to every j < i, and
     // null where the two are not joined.

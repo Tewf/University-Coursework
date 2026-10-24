@@ -1,6 +1,6 @@
 // Writes a Graph as one JSON object, for the visualization page: the class
-// that holds it, its vertices, their coordinates when the instance gives them,
-// and every weight.
+// that holds it, whether it is complete, and every weight. Nothing else: the
+// page places the cities from the weights, and they can be moved by hand.
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see the report.
 
 #pragma once
@@ -22,8 +22,6 @@ std::string storageName(const Graph& graph);
 //     "storage": storageName(graph),
 //     "complete": graph.isComplete(),
 //     "vertexCount": n,
-//     "coordinates": [[x, y], ...] for a CoordinatesGraph, null otherwise,
-//     "geographic": true when those are GEO coordinates, x the latitude,
 //     "weights": [[], [w(1,0)], [w(2,0), w(2,1)], ...] }
 //   row i of "weights" holds weight(i, j) for every j < i, or null where i
 //   and j are not joined: the lower triangle
