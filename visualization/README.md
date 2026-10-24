@@ -9,8 +9,8 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`.
 2. Run `node visualization/solver-bridge/serve-page.js` and open the address it prints.
-3. In the bar, press +: it suggests the graph files of this session, the latest first, filtered as you type; its last entry, "browse local files", picks `.tsp` or graph files from anywhere, several at once. A `.tsp` is translated by itself, its graph file lasting as long as the server. A panel's x takes it off the page.
-4. A panel's + suggests the tours under `out/tours/` the same way, then the local files.
+3. In the bar, press +: it suggests the graph files by their path, filtered as you type; its last entry, "browse local files", picks `.tsp` or graph files from anywhere, several at once. A `.tsp` is translated by itself, its graph file lasting as long as the server. A panel's x takes it off the page.
+4. A panel's + suggests the tours by their path the same way, then the local files; `choosing/README.md` gives the order.
 5. Without the server, double-click `index.html`: each + opens the local files at once. Translate a `.tsp` first by dropping it into `visualization/graphs/` and running `node visualization/solver-bridge/translate-to-graphs.js`.
 6. Or paste a tour into a panel's box (below).
 
@@ -95,7 +95,7 @@ visualization/
 │   ├── graph-weights.js       the weight between two cities, and a tour's length
 │   ├── tour-reader.js         a .tour file turned into positions, with its checks
 │   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
-│   └── translation-request.js asks the page's server to translate a .tsp, when served
+│   └── server-requests.js     the page's requests to its server: translate, copy, list, load
 ├── panel/                     one instance's panel
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
@@ -107,8 +107,7 @@ visualization/
 ├── choosing/                  choosing a file: suggestions first, then local files
 │   ├── README.md              the folder's role, one row per file
 │   ├── file-picking.js        a + and its input: the suggestion box when served, the local files otherwise
-│   ├── suggestion-box.js      the box: listed files, the latest first, filtered, then "browse local files"
-│   ├── opened-history.js      what this browser opened, and when, to rank the suggestions
+│   ├── suggestion-box.js      the box: listed files by path, in the server's order, filtered, then local files
 │   └── suggestion-box.css     the box's look
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
@@ -120,21 +119,25 @@ visualization/
 ├── graphs/                    the graph files: data only, momentary, ignored by git
 │   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files
+├── tours/                     copies of the tours chosen from the local disk: momentary, ignored by git
+│   ├── README.md              the folder's role
+│   └── .gitignore             tracks only these two files
 └── solver-bridge/             the Node programs that run TSPgraph for the page
     ├── README.md              the folder's role, one row per file
     ├── translate-to-graphs.js a .tsp into a graph file, through TSPgraph: the one translation
-    ├── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
-    ├── file-listing.js        the graphs and tours the page may suggest, newest first, read-only
-    └── session-files.js       the files a server session writes into graphs/, removed when it ends
+    ├── serve-page.js          serves the page on 127.0.0.1, its files and the files its suggestions name
+    ├── posted-files.js        what the page posts: a .tsp to translate, a local tour to copy
+    ├── file-listing.js        the graphs and tours the page may suggest, by path: graphs by creation, tours by last access
+    └── session-files.js       the files a server session writes into graphs/ and tours/, removed when it ends
 ```
 
-**The graph files are momentary**: `graphs/` is empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md`.
+**The graph files and the tour copies are momentary**: `graphs/` and `tours/` are empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md` and `tours/README.md`.
 
 Each Node file sits where its imports reach only down, or up to a folder that holds them: the checks and `page-scripts.js` at the top, since they use `reading/`, `drawing/` and `solver-bridge/`; `serve-page.js` needs only its neighbour and `../page-scripts.js`. No file imports from a sibling folder.
 
 ## Rules for this folder
 
-- Plain `<script src>` only: from a file, Chrome refuses modules and `fetch()`. `fetch()` runs only when the page is served, to its own server: `/translate`, the two listings and the files they name.
+- Plain `<script src>` only: from a file, Chrome refuses modules and `fetch()`. `fetch()` runs only when the page is served, to its own server, all in `reading/server-requests.js`.
 - No address outside this machine: the only ones written here are the server's own, 127.0.0.1 and localhost. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 

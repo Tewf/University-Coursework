@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// The files one server session writes into graphs/: recorded, in memory and on disk, and removed when the session ends.
+// The files one server session writes into graphs/ and tours/: recorded, in memory and on disk, and removed when the session ends.
 // A session killed before it could clean leaves its record; the next session removes what that record lists.
 
 const fileSystem = require("fs");
@@ -7,6 +7,9 @@ const path = require("path");
 const translation = require("./translate-to-graphs.js");
 
 const graphsFolder = translation.graphsFolder;
+// The files are named by their path in visualization/: "graphs/gr48.json", "tours/mine.tour".
+const visualizationFolder = path.resolve(__dirname, "..");
+const writablePath = /^(graphs\/[A-Za-z0-9._-]+\.(tsp|json)|tours\/[A-Za-z0-9._-]+\.tour)$/;
 // One record per server process, named by its process number: .serve-page-session-<pid>.json in graphs/.
 // It starts with a dot, so git, the translator and a person browsing the folder pass it by.
 const recordPrefix = ".serve-page-session-";
@@ -21,12 +24,12 @@ function isRunning(processNumber) {
     }
 }
 
-// Removes from graphs/ the files `names` lists that are still there; returns the names removed.
-// A name in a record is a plain file name the server wrote, never a path: anything else is passed by.
+// Removes the files `names` lists that are still there; returns the names removed. A name in a record is
+// the path in visualization/ of a file the server wrote, in graphs/ or tours/ and nowhere deeper: anything else is passed by.
 function removeListed(names) {
     return names.filter((name) => {
-        const file = path.join(graphsFolder, name);
-        if (!/^[A-Za-z0-9._-]+\.(tsp|json)$/.test(name) || !fileSystem.existsSync(file)) {
+        const file = path.join(visualizationFolder, name);
+        if (!writablePath.test(name) || !fileSystem.existsSync(file)) {
             return false;
         }
         fileSystem.rmSync(file);
@@ -51,14 +54,15 @@ function removeLeftovers() {
         const removed = removeListed(names);
         fileSystem.rmSync(recordFile);
         console.log("A session that ended without cleaning (process " + processNumber + ") left "
-            + (removed.length > 0 ? removed.join(", ") : "nothing") + " in visualization/graphs/: removed.");
+            + (removed.length > 0 ? removed.join(", ") : "nothing") + " in visualization/: removed.");
     }
 }
 
 // Starts this session: the leftovers of ended sessions removed first, then every file it writes recorded,
 // and all of them removed when the server ends, by Ctrl+C (SIGINT), SIGTERM or a normal exit.
-//   mayWrite(name): true when graphs/<name> is free or this session's own; a file put there otherwise is never overwritten
-//   recordWritten(name): records graphs/<name> before it is written, so a crash during the write still lists it
+//   mayWrite(name): true when the file `name`, "graphs/gr48.json" for instance, is free or this session's own;
+//     a file put there otherwise is never overwritten
+//   recordWritten(name): records `name` before it is written, so a crash during the write still lists it
 function startSession() {
     removeLeftovers();
     const recordFile = path.join(graphsFolder, recordPrefix + process.pid + ".json");
@@ -72,7 +76,7 @@ function startSession() {
         ended = true;
         const removed = removeListed([...written]);
         fileSystem.rmSync(recordFile, { force: true });
-        console.log("Session ended: removed " + (removed.length > 0 ? removed.join(", ") : "nothing") + " from visualization/graphs/.");
+        console.log("Session ended: removed " + (removed.length > 0 ? removed.join(", ") : "nothing") + " from visualization/.");
     };
     process.on("exit", end);
     for (const signal of ["SIGINT", "SIGTERM"]) {
@@ -83,7 +87,7 @@ function startSession() {
     }
     saveRecord();
     return {
-        mayWrite: (name) => written.has(name) || !fileSystem.existsSync(path.join(graphsFolder, name)),
+        mayWrite: (name) => written.has(name) || !fileSystem.existsSync(path.join(visualizationFolder, name)),
         recordWritten: (name) => {
             written.add(name);
             saveRecord();

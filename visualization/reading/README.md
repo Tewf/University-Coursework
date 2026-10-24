@@ -8,6 +8,6 @@ Turns what the solver writes, and what is pasted by hand, into checked data the 
 | `graph-weights.js` | the weight between two cities, and the length of a tour, from the file's weights |
 | `tour-reader.js` | a `.tour` file turned into positions, with its checks |
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
-| `translation-request.js` | asks the page's own server to translate a picked `.tsp`, when the page is served; the page's only `fetch()` |
+| `server-requests.js` | the page's requests to its own server, when served: translate a `.tsp`, copy a local tour, list and load suggestions; the page's only `fetch()` calls |
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
