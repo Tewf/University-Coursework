@@ -43,6 +43,19 @@ var viewerSettings = {
     zoomPerWheelStep: 0.0015,
     smallestZoom: 0.25,
     largestZoom: 20,
+    // The springs that keep the distances while a city is dragged, drawing/force-layout.js. A spring joins every two
+    // cities up to everyEdgeMaxVertexCount; a stiffer one, its links solved nearestIterations times a tick, joins each
+    // city to its nearestCount nearest by weight, alone beyond. heldAlphaTarget: how hot the simulation runs while a
+    // city is held, d3-force's alpha from 0 to 1; measured, 1 makes the others follow about twice as far as d3's 0.3.
+    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position, d3's
+    // forceX and forceY strength; none while a city is held. Measured at 0.1, its middle is back within 2 px.
+    springs: {
+        everyEdgeMaxVertexCount: 150,
+        nearestCount: 8,
+        nearestIterations: 8,
+        heldAlphaTarget: 1,
+        releasedPull: 0.1
+    },
     weightLabelsMaxVertexCount: 15,
     numbersMaxVertexCount: 100,
     // The page's own server, solver-bridge/serve-page.js: the port it listens on, on 127.0.0.1 only

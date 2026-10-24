@@ -75,8 +75,8 @@
     </form>
     <div class="panel-view">
       <div class="drawing-area">
-        <button type="button" class="reset-layout" title="put every city back, and the view at rest">reset layout</button>
-        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city to move it, the background to pan, the wheel to zoom"></svg>
+        <button type="button" class="reset-layout" title="put every city back where it was placed, the springs stopped, and the view at rest">reset layout</button>
+        <svg class="drawing" role="img" aria-label="The cities of the instance and its tours over them; drag a city and the others follow, keeping their distances; drag the background to pan, the wheel to zoom"></svg>
         <p class="drawing-note"></p>
       </div>
       <figure class="matrix-area">
@@ -122,7 +122,12 @@
   </li>
 </template>
 
-<!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served. -->
+<!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(); fetch() is used only when served.
+     First the vendored d3-force and the three it needs, as published (third-party/README.md), then the page's own. -->
+<script src="third-party/d3-dispatch/d3-dispatch.min.js"></script>
+<script src="third-party/d3-quadtree/d3-quadtree.min.js"></script>
+<script src="third-party/d3-timer/d3-timer.min.js"></script>
+<script src="third-party/d3-force/d3-force.min.js"></script>
 <script src="viewer-settings.js"></script>
 <script src="reading/graph-file-reader.js"></script>
 <script src="reading/graph-weights.js"></script>
@@ -134,6 +139,7 @@
 <script src="drawing/city-placement.js"></script>
 <script src="drawing/drawing-navigation.js"></script>
 <script src="drawing/instance-drawing.js"></script>
+<script src="drawing/force-layout.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
 <script src="panel/instance-panel.js"></script>
