@@ -105,8 +105,8 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
 │   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
-│   ├── method-slide.js        the solver's methods, one card at a time: idea, costs, fits, written
-│   ├── method-slide.css       the slide's look: its bar, dots and cards, the ones not suggested greyed; solves, notices
+│   ├── method-list.js         the solver's methods, every one at once: costs, state, a "solve" for each that runs
+│   ├── method-list.css        the list's look: rows as entries, the ones that cannot run greyed; solves, notices
 │   ├── solving.js             a solve from the page: the output asked, the notice, the tour added once written
 │   ├── open-files.js          the open files at the top: one entry per instance, the panels' order
 │   ├── reordering.js          an entry and its panel moved together: dragged, or Alt and an arrow key

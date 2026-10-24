@@ -109,8 +109,8 @@ function createInstancePanel(graph) {
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
         matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
-    // The solver's methods for this instance, one card at a time.
-    buildMethodSlide(panel);
+    // The solver's methods for this instance, every one at once.
+    buildMethodList(panel);
     // The drawing in 3D: a city dragged pulls the others by the springs; "reset layout" undoes it, the view too.
     panel.drawing = createInstanceDrawing(panel.element.querySelector(".drawing"), graph);
     panel.element.querySelector(".reset-layout").addEventListener("click", function () {
