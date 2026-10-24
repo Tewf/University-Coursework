@@ -17,32 +17,10 @@ const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
 const methodsTimeLimit = 10000;
 
 // The solver's methods for `cityCount` cities, as build/TSPmethods prints them, its own table, never a list kept
-// here: {cityCount, methods: [{name, idea, time, memory, steps, bytes, fits, written}]}. Throws its reason on failure.
+// here: {cityCount, methods: [{name, idea, time, memory, steps, seconds, bytes, fitsUpTo, fits, written}]}. Throws its
+// reason on failure.
 function describeMethods(cityCount) {
     return JSON.parse(childProcess.execFileSync(methodsProgram, [String(cityCount)], { encoding: "utf8", timeout: methodsTimeLimit }));
-}
-
-// The largest number of cities each method fits this machine for, by its name, found once and kept for the run.
-const largestFitting = new Map();
-
-// The largest number of cities the method `name` fits this machine for, `refusedSize` being one it does not:
-// TSPmethods asked for the size halfway between one that fits and one that does not, until they meet, its "fits" read.
-function largestFittingSize(name, refusedSize) {
-    if (!largestFitting.has(name)) {
-        let fitting = 1;
-        let refused = refusedSize;
-        while (refused - fitting > 1) {
-            const middle = Math.floor((fitting + refused) / 2);
-            const method = describeMethods(middle).methods.find((described) => described.name === name);
-            if (method !== undefined && method.fits) {
-                fitting = middle;
-            } else {
-                refused = middle;
-            }
-        }
-        largestFitting.set(name, fitting);
-    }
-    return largestFitting.get(name);
 }
 
 // The .tsp of the instance `instance`, a panel's graph: the copy translated into graphs/ when `instance` names one,
@@ -67,8 +45,8 @@ function outputFolderFor(file) {
 }
 
 // The answer to GET /methods?cities=<n>&instance=<name>, {status, reply}: the methods for n cities as TSPmethods
-// describes them, each one too large with `fitsUpTo`, the largest size it fits; and `outputFolder`, the folder to offer
-// for a tour of the instance, null when its .tsp is nowhere the server can read.
+// describes them, and `outputFolder`, the folder to offer for a tour of the instance, null when its .tsp is nowhere
+// the server can read.
 function methodsAnswer(query) {
     const cityCount = Number(query.get("cities"));
     if (!Number.isInteger(cityCount) || cityCount < 1) {
@@ -78,9 +56,6 @@ function methodsAnswer(query) {
         return { status: 503, reply: { error: "build/TSPmethods is missing: run bash build-TSPsolver.sh from the project root" } };
     }
     const described = describeMethods(cityCount);
-    described.methods.filter((method) => !method.fits).forEach((method) => {
-        method.fitsUpTo = largestFittingSize(method.name, cityCount);
-    });
     const file = instanceFile(query.get("instance") || "");
     described.outputFolder = file === null ? null : outputFolderFor(file);
     return { status: 200, reply: described };
