@@ -10,7 +10,8 @@ It opens from the file, offline, in Chrome or Firefox: no server, no install, no
 1. Build and run the solver from the project root:
    `bash build-TSPsolver.sh`, then `./build/TSPsolver <instance>.tsp out/<name>.tour`.
 2. Double-click `visualization/index.html`, or run `firefox visualization/index.html`.
-3. Pick the `.tsp`, then the `.tour` the solver wrote for it.
+3. Pick the `.tsp`: its cities are drawn alone.
+4. Pick the `.tour` the solver wrote for it, or paste a tour (below).
 
 ## What it reads
 
@@ -26,17 +27,36 @@ Cities are matched by line position, as the solver's reader does. A generated in
 ## What it shows
 
 - the instance's name, its number of cities and its weight type;
-- the cities, and the closed tour over them; the start city is larger, and hovering a city shows its number;
-- the tour's length, with the solver's own distances: the number `TSPsolver` prints.
+- the cities alone, until a tour is given; the length line then says "no tour yet";
+- the closed tour over the cities; the start city is larger, and hovering a city shows its number;
+- where the tour came from, a file or the paste box, and its length with the solver's own distances: the number `TSPsolver` prints.
 
 `GEO` files list the latitude first. The page draws the longitude across, so a map is not mirrored.
 
+## Pasting a tour
+
+The box under the file inputs takes either form:
+
+- the text of a `.tour` file, from `TOUR_SECTION` to `-1`: read exactly as the file would be, counted from 1;
+- a plain list of city numbers, separated by spaces, commas or new lines; a `-1` ends it, as in a file.
+
+The choice beside it says how a plain list counts:
+
+| Choice | Matches |
+|---|---|
+| from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
+| from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
+
+**The last tour given is the one drawn**, file or paste: pressing Draw replaces a picked file, and picking a file replaces a paste.
+
 ## What it refuses
 
-A tour that does not belong to the instance is named in red and not drawn:
+A tour that does not belong to the instance, picked or pasted, is named in red and not drawn:
 
 - a `DIMENSION` other than the instance's;
-- a city twice, a city missing, or a number outside 1 to n.
+- a city twice, a city missing, or a number out of range.
+
+The message names a city the way the tour counts it: from 0 for a list pasted as counted from 0.
 
 ## Not yet
 
@@ -47,13 +67,14 @@ A tour that does not belong to the instance is named in red and not drawn:
 
 | File | Role |
 |---|---|
-| `index.html` | the page's structure: two file inputs, the facts, a message line, the drawing |
+| `index.html` | the page's structure: two file inputs, a paste box, the facts, a message line, the drawing |
 | `page.css` | the page's look: layout and type |
 | `viewer-settings.js` | the tunables: colours by kind, the drawing's size, margins and strokes |
 | `tsplib-distances.js` | distances between two cities and along a tour, ported from `solution/src/DistanceFunctions.cpp` |
 | `tsplib-reader.js` | the text of a `.tsp` or `.tour` file turned into data, cities by position |
+| `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
 | `tour-drawing.js` | the cities, and a tour over them, drawn into the SVG |
-| `viewer.js` | the wiring: file inputs to reader, reader to facts, message and drawing |
+| `viewer.js` | the wiring: file inputs and paste box to the readers, readers to facts, message and drawing |
 
 ## Rules for this folder
 
