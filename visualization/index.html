@@ -1,5 +1,5 @@
 <!-- Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. -->
-<!-- The page's structure: two file inputs, a paste box, the instance's facts, a message line and the drawing. -->
+<!-- The page's structure: a bar to add instances, then one panel per instance, built from the template below. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,42 +9,46 @@
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header>
+<header class="page-bar">
   <h1>TSP tour viewer</h1>
-  <p>Pick an instance's graph file, written by TSPgraph, then a tour the solver wrote for it, or paste one. The files are read here; nothing leaves this machine.</p>
+  <label>Add instances: graph files (.json), from TSPgraph
+    <input type="file" id="graph-files" accept=".json" multiple>
+  </label>
+  <p id="page-message" role="status"></p>
 </header>
 
-<section class="controls">
-  <label>Instance graph (.json)
-    <input type="file" id="graph-file" accept=".json">
-  </label>
-  <label>Tour (.tour)
-    <input type="file" id="tour-file" accept=".tour">
-  </label>
-</section>
+<main id="panels">
+  <p class="empty-hint">Pick one or more graph files above. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
+</main>
 
-<section class="paste">
-  <label for="pasted-tour">Or paste a tour: the text of a .tour file, or city numbers separated by spaces, commas or new lines</label>
-  <textarea id="pasted-tour" rows="4" spellcheck="false"></textarea>
-  <fieldset class="counting">
-    <legend>Plain numbers count</legend>
-    <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
-    <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
-  </fieldset>
-  <button type="button" id="draw-pasted-tour">Draw</button>
-</section>
-
-<dl class="facts">
-  <dt>Name</dt><dd id="instance-name">-</dd>
-  <dt>Cities</dt><dd id="city-count">-</dd>
-  <dt>Coordinates</dt><dd id="coordinates-kind">-</dd>
-  <dt>Tour</dt><dd id="tour-source">none yet</dd>
-  <dt>Tour length</dt><dd id="tour-length">-</dd>
-</dl>
-
-<p id="message" role="status"></p>
-
-<svg id="drawing" role="img" aria-label="The cities of the instance and the tour over them"></svg>
+<!-- One instance's panel. A form of its own, so each panel's counting choice is its own radio group. -->
+<template id="instance-panel-template">
+  <section class="instance-panel">
+    <form class="panel-side">
+      <h2 class="panel-title"></h2>
+      <dl class="facts">
+        <dt>Cities</dt><dd data-fact="city-count"></dd>
+        <dt>Coordinates</dt><dd data-fact="coordinates-kind"></dd>
+        <dt>Tour</dt><dd data-fact="tour-source"></dd>
+        <dt>Tour length</dt><dd data-fact="tour-length"></dd>
+      </dl>
+      <label class="stacked">Tour (.tour)
+        <input type="file" class="tour-file" accept=".tour">
+      </label>
+      <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
+        <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
+      </label>
+      <fieldset class="counting">
+        <legend>Plain numbers count</legend>
+        <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
+        <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
+      </fieldset>
+      <button type="button" class="draw-pasted-tour">Draw</button>
+      <p class="panel-message" role="status"></p>
+    </form>
+    <svg class="drawing" role="img" aria-label="The cities of the instance and the tour over them"></svg>
+  </section>
+</template>
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(). -->
 <script src="viewer-settings.js"></script>
@@ -53,6 +57,8 @@
 <script src="tour-reader.js"></script>
 <script src="pasted-tour-reader.js"></script>
 <script src="instance-drawing.js"></script>
+<script src="file-picking.js"></script>
+<script src="instance-panel.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>
