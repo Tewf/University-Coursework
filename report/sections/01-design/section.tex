@@ -24,6 +24,7 @@ of the shared trunk, unpacked in an empty folder, built there and its tests
 run before it is written, so what the teacher receives is known to build. At
 the mid-term it is 87 files, 42 of them the vendored Google Test:
 
+\begin{wide}
 \begin{lstlisting}
 build-TSPsolver.sh     configures and builds solution/ into build/: TSPsolver and tests
 solution/
@@ -56,6 +57,7 @@ solution/
   src/                 one .cpp per header, in the same folders; a method not written yet throws
   tests/               Google Test, one file per unit under test: nine files, 40 tests
 \end{lstlisting}
+\end{wide}
 
 A header sits beside the folder it introduces, \texttt{SolvingMethods.h}
 next to \texttt{SolvingMethods/}, the way Boost lays out \texttt{graph.hpp}
@@ -80,6 +82,7 @@ every figure of this report can be reproduced from the archive alone.
 The archive is cut from a repository that holds more, because developing
 needs more than running does:
 
+\begin{wide}
 \begin{lstlisting}
 handout/               the subject and the TSPLIB 95 specification, each with a plain-text extraction
 provided-files/        the subject's files as downloaded: the generator, the checker, the instances
@@ -92,6 +95,7 @@ CONTRIBUTING.md        the two routes to one trunk and the three branches
 .vscode/               the editor settings both of us share
 build/, out/           generated: the build and the tours written; never committed
 \end{lstlisting}
+\end{wide}
 
 \textbf{The header is written before the code.} Work goes from the goal
 down to the machine in three steps:

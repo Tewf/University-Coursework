@@ -8,13 +8,33 @@
 \usepackage{lmodern}
 \usepackage[english]{babel}
 \usepackage{microtype}
-% Entries are short and dated; spacing separates them better than indents.
+% --- Page ----------------------------------------------------------------
+% A line of prose holds about 72 characters, inside the 55 to 75 that read
+% best (Dyson 2004); figures, tables and code take the wide column. Prose is
+% left-aligned, at one and a half lines, and paragraphs are separated by
+% space rather than indents.
 \usepackage{parskip}
 \usepackage{geometry}
-\geometry{margin=2.2cm}
+\geometry{textwidth=13.5cm, vmargin=2.5cm}
+\usepackage{ragged2e}
+% A line may end up to 4em short, so a long code name moves down whole.
+\setlength{\RaggedRightRightskip}{0pt plus 4em}
+\AtBeginDocument{\RaggedRight}
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{changepage}
+\newlength{\widecolumn}
+\setlength{\widecolumn}{16.6cm}
+% \widebox centres a float's content on the wide column; wide does the same
+% for a passage of the text, such as a code listing.
+\newcommand{\widebox}[1]{\makebox[\textwidth][c]{#1}}
+\newenvironment{wide}{\begin{adjustwidth}{-1.55cm}{-1.55cm}}{\end{adjustwidth}}
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{array}
+% L{width}: a table column whose text is left-aligned, like the prose.
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{subcaption}
@@ -54,7 +74,7 @@
   boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
   left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
   title={#1}, fonttitle=\bfseries\small, coltitle=decisionink!75!black,
-  attach title to upper=\par}
+  attach title to upper=\par, halign=flush left}
 
 % --- Entry heading -------------------------------------------------------
 % Every entry carries the date of the step it tells.
@@ -67,7 +87,8 @@
 \setlist{noitemsep, topsep=3pt, leftmargin=1.4em}
 
 % --- Code ----------------------------------------------------------------
-\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true,
+% Code keeps single spacing: a tree reads as one block.
+\lstset{basicstyle=\setstretch{1}\ttfamily\fontsize{8.5}{10.5}\selectfont, breaklines=true,
         frame=leftline, framesep=6pt, rulecolor=\color{black!25},
         backgroundcolor=\color{quietgrey}, showstringspaces=false,
         columns=fullflexible, keepspaces=true}
