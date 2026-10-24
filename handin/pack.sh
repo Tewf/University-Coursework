@@ -13,19 +13,21 @@
 # or an uncommitted edit. Before it is written, the archive is unpacked into a
 # temporary folder, built there and its tests run: one that fails is refused.
 #
-# AI-assisted with Claude Code (Anthropic) on 2026-10-14 and 2026-10-18. Tooling
+# AI-assisted with Claude Code (Anthropic) on 2026-10-14, 2026-10-18 and 2026-10-24. Tooling
 # for the hand-in, not part of the solver.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DEADLINE="${1:-}"; REF="${2:-HEAD}"
-# What build-TSPsolver.sh reads, from the project root. Docs and presets are
-# filtered out below: the build does not read them.
+# What build-TSPsolver.sh reads, from the project root. The presets (.json)
+# are left out: the build does not read them. The mid-term archive held the
+# code alone; from the final on the READMEs go in too, since they document the
+# code and the report points to them instead of repeating them.
 NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
-  midterm) ;;
-  final)   NEEDED+=(report/main.pdf) ;;
+  midterm) LEFT_OUT='\.(md|json)$' ;;
+  final)   NEEDED+=(solution/README.md report/main.pdf); LEFT_OUT='\.json$' ;;
   *) echo "usage: bash handin/pack.sh <midterm|final> [ref]" >&2; exit 2 ;;
 esac
 OUTPUT="TSPsolver-$DEADLINE.zip"
@@ -41,7 +43,7 @@ else
 fi
 
 mapfile -t FILES < <(git -C "$TOP" ls-tree -r --name-only "$TREE" -- "${NEEDED[@]}" \
-                     | grep -vE '\.(md|json)$')
+                     | grep -vE "$LEFT_OUT")
 [ "${#FILES[@]}" -gt 0 ] || { echo "pack: nothing to pack at $REF" >&2; exit 1; }
 if [ "$DEADLINE" = final ] && ! printf '%s\n' "${FILES[@]}" | grep -qx report/main.pdf; then
   echo "pack: report/main.pdf is not committed at $REF; build it and commit it first." >&2; exit 1
