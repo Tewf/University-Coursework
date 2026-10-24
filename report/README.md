@@ -85,7 +85,8 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 
 | Component | Level | |
 |---|---|---|
-| `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader, corrects the code, and wrote whole only the trivial method, the tests and the build script; every file it touched says which tool, on which dates |
+| `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader and corrects the code; those files say "AI-assisted" in their dated line |
+| what the AI generates whole | **D3** guided creation | the trivial method's body, the tests, the build script and every Markdown page, written by the AI from our text; those files say "Generated" in their dated line |
 | `report/` (this report) | **D3** guided creation | the template, the content, the prompts and some paragraphs are ours; the AI writes most of the text from that material, and we read every section back and change what does not match. The scale's questionnaire returned D2, but it treats a text as either the human's or the AI's; section 5.5 says why D3 |
 
 ## Where the numbers come from
