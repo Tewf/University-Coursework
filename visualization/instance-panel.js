@@ -1,0 +1,101 @@
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
+// Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and file-picking.js loaded first.
+
+// What a graph's coordinates are, in words: geographic, on a plane, or none.
+function describeCoordinates(graph) {
+    if (graph.coordinates === null) {
+        return "none: weights only";
+    }
+    return graph.geographic ? "geographic: latitude, longitude" : "on a plane: x, y";
+}
+
+// Writes `text` in the panel's message line; `isProblem` colours it as an error.
+function showPanelMessage(panel, text, isProblem) {
+    var message = panel.element.querySelector(".panel-message");
+    message.textContent = text;
+    message.classList.toggle("problem", isProblem);
+}
+
+// Writes `text` into the panel's fact named `fact` (the data-fact of its <dd>).
+function showFact(panel, fact, text) {
+    panel.element.querySelector("[data-fact=" + fact + "]").textContent = text;
+}
+
+// Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
+// A graph without coordinates gets no drawing, and a plain sentence saying why in its place.
+function refreshPanel(panel) {
+    fillTourLegend(panel);
+    var drawing = panel.element.querySelector(".drawing");
+    var hasDrawing = drawInstance(drawing, panel.graph, panel.tours);
+    drawing.classList.toggle("no-coordinates", !hasDrawing);
+    panel.element.querySelector(".drawing-note").textContent = hasDrawing ? "" : panel.graph.name
+        + " has weights only, no coordinates: its drawing waits for the placement commit, which will place"
+        + " the cities from their distances.";
+}
+
+// Adds the tour `order`, already checked against the graph, under `label`, in the next colour of the palette.
+function addTour(panel, label, order) {
+    var palette = viewerSettings.tourPalette;
+    panel.tours.push({
+        label: label,
+        order: order,
+        length: tourLength(panel.graph, order),
+        colour: palette[panel.coloursUsed % palette.length]
+    });
+    panel.coloursUsed++;
+}
+
+// Wires the panel's tour inputs: .tour files, several at once, and the paste box's button.
+// Each tour is checked as it comes; one refused is named in the message and not added.
+function wireTourInputs(panel) {
+    var element = panel.element;
+    var refused = [];
+    whenFilesPicked(element.querySelector(".tour-file"), function (text, fileName) {
+        addTour(panel, fileName, readTour(text, panel.graph));
+    }, function (fileName, error) {
+        refused.push(fileName + " refused: " + error.message + ".");
+    }, function () {
+        showPanelMessage(panel, refused.join(" "), refused.length > 0);
+        refused = [];
+        refreshPanel(panel);
+    });
+    element.querySelector(".add-pasted-tour").addEventListener("click", function () {
+        var text = element.querySelector(".pasted-tour").value;
+        var firstNumber = Number(element.querySelector("input[name=counting]:checked").value);
+        try {
+            addTour(panel, "pasted " + (panel.pastedCount + 1), readPastedTour(text, panel.graph, firstNumber));
+            panel.pastedCount++;
+            showPanelMessage(panel, "", false);
+        } catch (error) {
+            showPanelMessage(panel, "Pasted tour refused: " + error.message + ".", true);
+        }
+        refreshPanel(panel);
+    });
+}
+
+// A new panel for `graph`, built from the template #instance-panel-template and drawn; the caller places it.
+//   tours: {label, order, length, colour} in the order given; pastedCount numbers the pasted ones
+function createInstancePanel(graph) {
+    var template = document.getElementById("instance-panel-template");
+    var panel = {
+        element: template.content.firstElementChild.cloneNode(true),
+        graph: graph,
+        tours: [],
+        pastedCount: 0,
+        coloursUsed: 0
+    };
+    panel.element.querySelector(".panel-title").textContent = graph.name;
+    showFact(panel, "city-count", String(graph.vertexCount));
+    showFact(panel, "coordinates-kind", describeCoordinates(graph));
+    // The weights: on the drawing when the graph is drawn whole, in the matrix otherwise.
+    var matrixArea = panel.element.querySelector(".matrix-area");
+    matrixArea.classList.toggle("not-needed", showsWholeGraph(graph));
+    if (!showsWholeGraph(graph)) {
+        drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
+            matrixArea.querySelector(".matrix-readout"), graph);
+    }
+    wireTourInputs(panel);
+    refreshPanel(panel);
+    return panel;
+}

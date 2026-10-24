@@ -1,0 +1,100 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
+/* The left of a panel: its title, facts, legend, tour inputs, paste box and message. */
+
+.panel-side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 600;
+}
+
+.stacked textarea {
+    font-family: ui-monospace, monospace;
+    font-weight: normal;
+}
+
+/* The facts read as a two-column table: the name of a fact, then its value. */
+.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 2px 16px;
+    margin: 0;
+}
+
+.facts dt {
+    font-weight: 600;
+}
+
+.facts dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.counting {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.counting legend {
+    padding: 0;
+    font-weight: 600;
+}
+
+.add-pasted-tour {
+    align-self: flex-start;
+}
+
+/* The legend: one row per tour, its colour, label and length, its remove button at the end. */
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.legend-row {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr max-content max-content;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-swatch {
+    height: 0.5rem;
+    border-radius: 2px;
+}
+
+.legend-label {
+    overflow-wrap: anywhere;
+}
+
+.legend-length {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Shown only while the legend is empty. */
+.legend:not(:empty) + .no-tour-yet {
+    display: none;
+}
+
+.no-tour-yet {
+    margin: 0;
+}
+
+.panel-message {
+    margin: 0;
+}

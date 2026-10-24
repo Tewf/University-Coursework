@@ -1,113 +1,72 @@
 /* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
-/* The page's look: layout and type. Colours come from viewer-settings.js as --colour-<kind>. */
+/* The page's frame: type, the bar, the panels one screen tall and the snapping between them. Colours come from viewer-settings.js as --colour-<kind>. */
+
+/* The bar stays on top; each panel fills the screen below it, and scrolling snaps from panel to panel. */
+:root {
+    --page-bar-height: 3.5rem;
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--page-bar-height);
+}
 
 body {
-    margin: 0 auto;
-    max-width: 960px;
-    padding: 16px;
+    margin: 0;
     background: var(--colour-background);
     color: var(--colour-text);
     font-family: system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: 1.4;
+}
+
+.page-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+    height: var(--page-bar-height);
+    padding: 0 16px;
+    background: var(--colour-background);
+    border-bottom: 1px solid var(--colour-frame);
 }
 
 h1 {
-    margin: 0 0 4px;
-    font-size: 1.4rem;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 32px;
-    margin: 16px 0;
-}
-
-.controls label {
-    display: flex;
-    flex-direction: column;
-    font-weight: 600;
-}
-
-/* The facts read as a two-column table: the name of a fact, then its value. */
-.facts {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 2px 16px;
-    margin: 0 0 8px;
-}
-
-.facts dt {
-    font-weight: 600;
-}
-
-.facts dd {
     margin: 0;
-    font-variant-numeric: tabular-nums;
+    font-size: 1.2rem;
 }
 
-#message {
-    min-height: 1.5em;
-    margin: 0 0 8px;
+h2 {
+    margin: 0;
+    font-size: 1.15rem;
 }
 
-#message.problem {
+.page-bar label {
+    font-weight: 600;
+}
+
+.empty-hint {
+    max-width: 40rem;
+    margin: 24px 16px;
+}
+
+/* Hidden as soon as a panel follows it. */
+.empty-hint:not(:only-child) {
+    display: none;
+}
+
+/* One instance: the controls and facts on the left, the drawing on the right, filling the height. */
+.instance-panel {
+    display: grid;
+    grid-template-columns: minmax(16rem, 24rem) 1fr;
+    gap: 16px;
+    box-sizing: border-box;
+    height: calc(100vh - var(--page-bar-height));
+    padding: 12px 16px;
+    scroll-snap-align: start;
+    border-bottom: 1px solid var(--colour-frame);
+}
+
+.problem {
     color: var(--colour-problem);
     font-weight: 600;
-}
-
-#drawing {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--colour-frame);
-}
-
-.city {
-    fill: var(--colour-city);
-}
-
-.start-city {
-    fill: var(--colour-startCity);
-}
-
-.tour-edge {
-    fill: none;
-    stroke: var(--colour-tourEdge);
-    stroke-linejoin: round;
-}
-
-/* The paste box: the text area across the page, the counting choice and the button on one row below it. */
-.paste {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-    margin: 0 0 16px;
-}
-
-.paste > label {
-    flex-basis: 100%;
-    font-weight: 600;
-}
-
-.paste textarea {
-    flex-basis: 100%;
-    box-sizing: border-box;
-    font-family: ui-monospace, monospace;
-}
-
-.counting {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.counting legend {
-    float: left;
-    margin-right: 8px;
-    padding: 0;
 }
