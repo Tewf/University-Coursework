@@ -7,7 +7,7 @@ It opens from the file, offline, in Chrome or Firefox: no server, no install, no
 
 ## How to open
 
-1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
+1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/solver-bridge/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
 2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/graphs/translate-to-graphs.js`.
 3. Double-click `visualization/index.html`, or run `firefox visualization/index.html`; in the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
 4. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
@@ -78,7 +78,7 @@ A tour that does not belong to its panel's instance is named in red and not adde
 ## How to test
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
-2. Run the check: `node visualization/check-against-solver.js`.
+2. Run the check: `node visualization/solver-bridge/check-against-solver.js`.
    - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into `visualization/graphs/`, as the translator does, and writes the trivial tour into `out/tours/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
@@ -102,7 +102,6 @@ visualization/
 ├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
 ├── viewer.js                  the page's wiring: the colours, the graph input, a panel or a notice per file
 ├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
-├── check-against-solver.js    the test: the page's lengths against the solver's, with Node, graphs into graphs/
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
 │   ├── graph-file-reader.js   a graph file turned into a checked graph
@@ -120,13 +119,17 @@ visualization/
 │   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-└── graphs/                    where the graph files live, generated and ignored by git
-    ├── README.md              the folder's role, and the command that fills it
-    ├── .gitignore             tracks only these three files
-    └── translate-to-graphs.js a dropped .tsp into a graph file, through TSPgraph
+├── graphs/                    where the graph files live, generated and ignored by git
+│   ├── README.md              the folder's role, and the command that fills it
+│   ├── .gitignore             tracks only these three files
+│   └── translate-to-graphs.js a .tsp into a graph file, through TSPgraph: the one translation
+└── solver-bridge/             the Node programs that run the solver's own programs for the page
+    ├── README.md              the folder's role, one row per file
+    ├── check-against-solver.js the test: the page's lengths against the solver's
+    └── page-scripts.js        loads the page's scripts into Node, for the programs here
 ```
 
-The check sits at the top because it loads files from `reading/`, `drawing/`, `graphs/` and the settings: this folder is their common ancestor.
+`solver-bridge/` loads the page's own scripts from `reading/`, `drawing/` and the settings, and the translation from `graphs/`, so the check runs exactly the page's code.
 
 ## Rules for this folder
 
