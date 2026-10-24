@@ -95,6 +95,8 @@ function placementPull() {
 
 // Sets the engine of `drawing` up for its springs: its link force on their rest lengths and strengths, its charge
 // and centre forces off, the pull towards the placement added; frozen at the placement until a city is pressed.
+// The link force is renamed "springs" and given the springs alone: the 3D build feeds the force named "link" every
+// link it draws, tours included, and the springs need not be drawn, nor the tours pull.
 // While a city is held the simulation runs hot, nothing holding the others back; let go, the city is free again
 // (the 3D build's own drag), and the layout is pulled back towards its placement until the simulation cools.
 function configureSprings(drawing) {
@@ -104,8 +106,14 @@ function configureSprings(drawing) {
     drawing.held = false;
     forceGraph.d3Force("charge", null).d3Force("center", null).d3Force("placement", drawing.pull)
         .cooldownTime(Infinity).d3AlphaDecay(settings.alphaDecay).d3AlphaMin(frozenAlphaMin);
-    forceGraph.d3Force("link").distance(function (link) { return link.rest; })
+    // Ends given as the nodes themselves: the force reads them at once, before the engine has any node to look up.
+    drawing.springs.forEach(function (link) {
+        link.source = drawing.nodes[link.source];
+        link.target = drawing.nodes[link.target];
+    });
+    var springs = forceGraph.d3Force("link").links(drawing.springs).distance(function (link) { return link.rest; })
         .strength(function (link) { return link.springStrength; }).iterations(settings.nearestIterations);
+    forceGraph.d3Force("link", null).d3Force("springs", springs);
     // The first move of a held city wakes the engine at its hottest, alpha 1, kept there while the city is held
     // (no decay); a press elsewhere leaves the engine as it is. Let go, it cools at d3's own pace.
     forceGraph.onNodeDrag(function () {

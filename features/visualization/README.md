@@ -121,6 +121,7 @@ visualization/
 │   ├── drawing-labels.js      the labels over the scene: numbers, weights, start rings
 │   ├── blender-navigation.js  the view moved as in Blender: orbit, pan, zoom, numpad views, framing
 │   ├── axis-gizmo.js          Blender's axis gizmo in a corner, turning with the camera
+│   ├── tour-styling.js        a tour over its graph: thick, on top, outlined, arrowheads, one standing out
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the scene and its labels, the matrix
 ├── third-party/               other people's code, as published on npm
