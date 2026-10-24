@@ -9,6 +9,6 @@ Turns what the solver writes, and what is pasted by hand, into checked data the 
 | `tour-reader.js` | a `.tour` file turned into positions, with its checks |
 | `tour-instance-names.js` | the instance names a tour's name points to, in order: as it is, then without its method, `berlin52-trivial` then `berlin52`; the server reads the same file |
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
-| `server-requests.js` | the page's requests to its own server, when served: translate a `.tsp`, copy a local tour, list and load suggestions, the solver's methods; the page's only `fetch()` calls |
+| `server-requests.js` | the page's requests to its own server, when served: translate a `.tsp`, copy a local tour, list and load suggestions, the solver's methods, a solve; the page's only `fetch()` calls |
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

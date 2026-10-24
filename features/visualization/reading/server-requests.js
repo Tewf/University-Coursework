@@ -65,3 +65,11 @@ function requestListedFile(path) {
 function requestMethods(cityCount, instance) {
     return serverAnswer(fetch("/methods?cities=" + cityCount + "&instance=" + encodeURIComponent(instance)));
 }
+
+// Has the server run the solver on `instance`, the graph's .tsp or name, with `method`, the tour written to `output`,
+// a folder inside out/ or a .tour file there. Resolves to {printed, path, text}: the solver's line, the tour's path
+// in the project and its text; rejects with the reason in plain words, the solver's own when it refused.
+function requestSolve(instance, method, output) {
+    return serverAnswer(fetch("/solve?instance=" + encodeURIComponent(instance) + "&method=" + encodeURIComponent(method)
+        + "&output=" + encodeURIComponent(output), { method: "POST" }));
+}

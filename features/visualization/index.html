@@ -66,6 +66,8 @@
         </div>
         <div class="method-cards" aria-live="polite"></div>
       </section>
+      <!-- What a solve from the page says: running, then written, or why not; each with its x. -->
+      <ul class="panel-notices" aria-live="polite"></ul>
       <!-- The tours: one row with its +, the list, and the paste box folded under it, closed at first. -->
       <div class="picker">
         <button type="button" class="icon-button add-button add-tours" aria-label="add tours: .tour files, several at once" title="add tours: .tour files, several at once">+</button>
@@ -162,7 +164,21 @@
       <dt>This machine</dt><dd class="method-fits"></dd>
       <dt>Written</dt><dd class="method-written"></dd>
     </dl>
+    <!-- Served, a solve with this method, panel/solving.js: the button opens the field for where the tour goes. -->
+    <div class="method-solve" hidden>
+      <button type="button" class="solve-open">solve with <span class="solve-method"></span></button>
+      <div class="solve-form" hidden>
+        <label>tour written to <input type="text" class="solve-output" spellcheck="false"></label>
+        <button type="button" class="solve-start">solve</button>
+      </div>
+    </div>
+    <p class="method-unsolvable" hidden>The server finds no .tsp for this instance, so it cannot solve it.</p>
   </article>
+</template>
+
+<!-- A notice in a panel, of a solve: what it says, and its x. -->
+<template id="panel-notice-template">
+  <li class="panel-notice"><span class="panel-notice-text"></span><button type="button" class="icon-button remove-button panel-notice-dismiss">&times;</button></li>
 </template>
 
 <!-- The slide's one card from the file: the server runs the solver, so without it, the command lines to type. -->
@@ -208,6 +224,7 @@
 <script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>
 <script src="panel/tour-legend.js"></script>
+<script src="panel/solving.js"></script>
 <script src="panel/method-slide.js"></script>
 <script src="panel/instance-panel.js"></script>
 <script src="panel/open-files.js"></script>
