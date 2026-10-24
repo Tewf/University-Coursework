@@ -5,11 +5,13 @@
 \label{sec:beyond}
 
 \texttt{solution/} is what the subject asks for; the archive's
-\texttt{features/} holds the extras, beside it. Two extras exist, one on each
-side:
+\texttt{features/} holds the extras, beside it. Three extras exist, two of
+them in \texttt{solution/}, since the solver's build makes them:
 \begin{itemize}
-  \item \texttt{TSPgraph}, in \texttt{solution/apps/}, since the solver's
-    build makes it;
+  \item \texttt{TSPsolver} given a folder instead of a file as
+    \texttt{<output\_path>} names the tour after the instance and the method,
+    \texttt{berlin52-trivial.tour}; a file path is kept as the subject asks;
+  \item \texttt{TSPgraph}, in \texttt{solution/apps/};
   \item the visualization page, in \texttt{features/visualization/}, which
     reads what \texttt{TSPgraph} writes.
 \end{itemize}
