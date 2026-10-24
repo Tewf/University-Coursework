@@ -138,6 +138,7 @@ visualization/
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
 │   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
 │   ├── open-files.js          the open files at the top: one entry per instance, the panels' order
+│   ├── reordering.js          an entry and its panel moved together: dragged, or Alt and an arrow key
 │   ├── open-files.css         the list's look: a row of entries under the bar, and the latest news
 │   └── panel.css              the panel's two columns and its left one
 ├── choosing/                  choosing a file: suggestions first, then local files

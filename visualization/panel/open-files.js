@@ -54,6 +54,23 @@ function placePanels() {
     });
 }
 
+// Moves `entry` to `place`, from 0, in the list, and its panel with it: the list and the panels share one order.
+// Says where it went on the list's line.
+function moveOpenFile(entry, place) {
+    var target = Math.max(0, Math.min(openFiles.length - 1, place));
+    openFiles.splice(openFiles.indexOf(entry), 1);
+    openFiles.splice(target, 0, entry);
+    var list = document.querySelector(".open-files-list");
+    openFiles.forEach(function (each) { list.appendChild(each.element); });
+    placePanels();
+    showOpenFilesMessage(entry.key + " moved to place " + (target + 1) + " of " + openFiles.length, false);
+}
+
+// The entry whose panel is `panelElement`, or null.
+function openFileOfPanel(panelElement) {
+    return openFiles.find(function (entry) { return entry.panel !== null && entry.panel.element === panelElement; }) || null;
+}
+
 // Opens `graph` in `entry`: its panel is made once; a graph already open keeps its panel, brought into view.
 function openGraphInEntry(entry, graph) {
     if (entry.panel === null) {
@@ -82,8 +99,8 @@ function showOpenFile(entry) {
 
 // A panel's x closes it: its entry stays, says so, and opens it again when chosen.
 document.addEventListener("panel-closed", function (event) {
-    var entry = openFiles.find(function (candidate) { return candidate.panel !== null && candidate.panel.element === event.target; });
-    if (entry !== undefined) {
+    var entry = openFileOfPanel(event.target);
+    if (entry !== null) {
         entry.element.querySelector(".open-file-status").textContent = "closed";
     }
 });
