@@ -9,11 +9,11 @@ function applyColours() {
     });
 }
 
-// The + of the bar opens the picker; then, in the order picked, a panel per graph file and a notice per file refused.
+// The + of the bar chooses graph files, suggested or local; then, in the order chosen, a panel per graph
+// file and a notice per file refused.
 function wireGraphInput() {
     var panels = document.getElementById("panels");
-    openPickerFrom(document.getElementById("add-instances"), document.getElementById("graph-files"));
-    whenFilesPicked(document.getElementById("graph-files"), function (text) {
+    wireFileChooser(document.getElementById("add-instances"), document.getElementById("graph-files"), "graphs", function (text) {
         panels.appendChild(createInstancePanel(readGraphFile(text)).element);
     }, function (fileName, error, text) {
         panels.appendChild(fileNotice(fileName, error, text));

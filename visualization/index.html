@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="panel/panel.css">
 <link rel="stylesheet" href="drawing/drawing.css">
+<link rel="stylesheet" href="choosing/suggestion-box.css">
 </head>
 <body>
 <header class="page-bar">
@@ -19,6 +20,13 @@
     <input type="file" id="graph-files" accept=".json" multiple hidden>
   </div>
 </header>
+
+<!-- The suggestion box of every +, when the page is served: the latest files first, filtered as one types,
+     then the local files. A popover: the browser closes it on Escape or a click outside. -->
+<div id="suggestion-box" class="suggestion-box" popover>
+  <input type="search" class="suggestion-filter" aria-label="filter the suggestions" placeholder="filter">
+  <ul class="suggestion-list"></ul>
+</div>
 
 <main id="panels">
   <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
@@ -91,6 +99,11 @@
   </svg>
 </template>
 
+<!-- One entry of the suggestion box: a file's name and when it was opened or written. -->
+<template id="suggestion-template">
+  <li><button type="button" class="suggestion"><span class="suggestion-name"></span><span class="suggestion-when"></span></button></li>
+</template>
+
 <!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
 <template id="legend-row-template">
   <li class="legend-row">
@@ -107,8 +120,10 @@
 <script src="reading/graph-weights.js"></script>
 <script src="reading/tour-reader.js"></script>
 <script src="reading/pasted-tour-reader.js"></script>
-<script src="reading/file-picking.js"></script>
 <script src="reading/translation-request.js"></script>
+<script src="choosing/opened-history.js"></script>
+<script src="choosing/suggestion-box.js"></script>
+<script src="choosing/file-picking.js"></script>
 <script src="drawing/city-placement.js"></script>
 <script src="drawing/instance-drawing.js"></script>
 <script src="drawing/weight-matrix.js"></script>

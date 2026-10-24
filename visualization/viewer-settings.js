@@ -21,6 +21,8 @@ var viewerSettings = {
         // The second accent: the line under the bar, and the keyboard focus ring.
         secondAccent: universityColours.cyan,
         frame: "#8b8fa3", // 3.20:1
+        // Under the pointer or the keyboard focus, in a list: navy text 11.47:1 on it, weight labels 5.25:1.
+        highlight: "#eceef3",
         city: universityColours.navy,
         problem: "#a8380a", // a darker orange, for text: 6.49:1
         // The whole graph's edges, faint on purpose (1.41:1): the weights they carry are in the labels.

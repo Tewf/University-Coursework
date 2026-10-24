@@ -7,6 +7,7 @@ const http = require("http");
 const path = require("path");
 const translation = require("./translate-to-graphs.js");
 const sessionFiles = require("./session-files.js");
+const fileListing = require("./file-listing.js");
 const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
@@ -19,7 +20,7 @@ const projectRoot = path.resolve(pageScripts.visualizationFolder, "..");
 const contentTypes = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml",
-    ".png": "image/png", ".tsp": "text/plain; charset=utf-8"
+    ".png": "image/png", ".tsp": "text/plain; charset=utf-8", ".tour": "text/plain; charset=utf-8"
 };
 
 // Whether `request` comes from this server's own page, or says nothing of where it comes from.
@@ -43,20 +44,52 @@ function answer(response, status, contentType, body) {
     response.end(body);
 }
 
-// Serves the file the path names, under visualization/ only: anything outside it, a folder,
-// or a file that does not exist is 404, whatever ".." or encoding the path holds.
-function serveFile(response, pathname) {
-    let file;
-    try {
-        const decoded = decodeURIComponent(pathname);
-        file = fileSystem.realpathSync(path.resolve(servedFolder, decoded === "/" ? "index.html" : decoded.slice(1)));
-    } catch (error) {
-        return answer(response, 404, "text/plain; charset=utf-8", "not found");
-    }
-    if (!file.startsWith(servedFolder + path.sep) || !fileSystem.statSync(file).isFile()) {
+// Serves `file`, a real file already checked, with its content type; null is 404.
+function serveChecked(response, file) {
+    if (file === null) {
         return answer(response, 404, "text/plain; charset=utf-8", "not found");
     }
     answer(response, 200, contentTypes[path.extname(file)] || "application/octet-stream", fileSystem.readFileSync(file));
+}
+
+// Serves a page file under visualization/: anything outside it, hidden, a folder, or missing is 404,
+// whatever ".." or encoding the path holds. graphs/ is not served from here, but by fileListing.
+function servePageFile(response, decoded) {
+    try {
+        const file = fileSystem.realpathSync(path.resolve(servedFolder, decoded === "/" ? "index.html" : decoded.slice(1)));
+        const relative = path.relative(servedFolder, file);
+        const servable = file.startsWith(servedFolder + path.sep) && !relative.split(path.sep).some((part) => part.startsWith("."))
+            && !relative.startsWith("graphs" + path.sep) && fileSystem.statSync(file).isFile();
+        serveChecked(response, servable ? file : null);
+    } catch (error) {
+        serveChecked(response, null);
+    }
+}
+
+// Every GET: the two listings the suggestions read, a listed graph or tour, or a page file.
+//   /list/graphs, /list/tours: JSON [{name, path, modified}], newest first
+//   /graphs/<name>.json and /tours/<path>.tour: read-only, only what the listings could name
+function serveGet(response, pathname) {
+    let decoded;
+    try {
+        decoded = decodeURIComponent(pathname);
+    } catch (error) {
+        return serveChecked(response, null);
+    }
+    const json = "application/json; charset=utf-8";
+    if (decoded === "/list/graphs") {
+        return answer(response, 200, json, JSON.stringify(fileListing.listGraphs()));
+    }
+    if (decoded === "/list/tours") {
+        return answer(response, 200, json, JSON.stringify(fileListing.listTours()));
+    }
+    if (decoded.startsWith("/graphs/")) {
+        return serveChecked(response, fileListing.graphFile(decoded.slice("/graphs/".length)));
+    }
+    if (decoded.startsWith("/tours/")) {
+        return serveChecked(response, fileListing.tourFile(decoded.slice("/tours/".length)));
+    }
+    servePageFile(response, decoded);
 }
 
 // Translates the .tsp in the request's body, named by ?name=: writes it into graphs/, runs the one
@@ -116,7 +149,7 @@ const server = http.createServer((request, response) => {
         return translatePosted(request, response, new URLSearchParams(query || "").get("name") || "");
     }
     if (request.method === "GET") {
-        return serveFile(response, pathname);
+        return serveGet(response, pathname);
     }
     request.resume();
     answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST /translate");

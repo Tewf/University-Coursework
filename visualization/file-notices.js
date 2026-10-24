@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // A notice in place of a panel, for a picked file the page cannot read as it is: what it is, what to do, or its translation as it happens.
-// Needs reading/translation-request.js and panel/instance-panel.js loaded first.
+// Needs reading/translation-request.js, choosing/opened-history.js and panel/instance-panel.js loaded first.
 
 // A copy of the translation icon, the page-and-arrow drawn once in #translation-icon-template.
 function makeTranslationIcon() {
@@ -24,6 +24,7 @@ function translateIntoPanel(notice, text, fileName) {
     message.textContent = "translating " + fileName + " through TSPgraph";
     requestTranslation(text, fileName).then(function (translated) {
         message.textContent = "translated: the graph file is " + translated.path;
+        rememberOpened("graphs", translated.path);
         notice.after(createInstancePanel(translated.graph).element);
     }).catch(function (error) {
         notice.classList.add("is-refused");
