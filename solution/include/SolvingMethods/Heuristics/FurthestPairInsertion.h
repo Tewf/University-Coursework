@@ -6,8 +6,10 @@
 #include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 
-// A tour of `graph` visiting every city once, starting at city 0, built from the two
-// cities furthest apart: no guarantee on its length. Time O(n^2), memory O(n).
+// Farthest insertion, published by Rosenkrantz, Stearns and Lewis (1977, see the
+// report), started here from the two cities furthest apart.
+// A tour of `graph` visiting every city once, starting at city 0: no guarantee on its
+// length. Time O(n^2), memory O(n).
 // invalid_argument if the graph is not complete.
 //   if not graph.isComplete(): std::invalid_argument
 //   n <= 3: the cities in order
