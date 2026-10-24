@@ -5,26 +5,35 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 | File | Role |
 |---|---|
 | `instance-panel.js` | builds a panel from the template, marks a translated graph, wires its x and its tour inputs, keeps its tours, facts, message and drawing current |
-| `tour-legend.js` | the legend: one row per tour, its colour, label, length and an x that removes it |
+| `tour-legend.js` | the legend: one entry per tour, its colour, short name and length, and an x that removes it |
 | `open-files.js` | the list of open files at the top: one entry per instance, never two, and the order the panels follow |
 | `reordering.js` | moves an entry and its panel together: an entry or a panel's grab handle dragged, or Alt and an arrow key |
 | `open-files.css` | the list's look: a row of entries under the bar, and the line of the latest news |
-| `panel.css` | the panel's two columns, one screen tall, and the left one: title and its mark, facts, legend, inputs, message |
+| `panel.css` | the panel's two columns, one screen tall, and the left one: title and its mark, facts, tours, paste box, message |
 
 ## What a panel shows
 
 Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
 
 - the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, and that it is placed from the weights, the others following a city dragged;
-- the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
-- every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
-- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
+- the tours: one row, "Tours" and its +; under it one entry per tour, or "No tour yet"; under them "paste a tour", folded until opened;
+- every tour added, drawn in its own colour, a ring around its start city.
+
+Each tour's entry looks like an instance's in the open files, one look for one thing: a rounded frame at least 28 px tall, the highlight under the pointer, the cyan focus ring, its x after it. Inside:
+
+| Part | What it is |
+|---|---|
+| a round chip, 12 px | the tour's colour, as drawn |
+| its short name, in bold | the file's name without its folders and without `.tour`, "berlin52"; "pasted 1", "pasted 2" for a pasted one; two of the same name get their folder in brackets, "berlin52 (coord)", or their rank where the folder does not tell them apart |
+| its length | as `TSPsolver` prints it, right-aligned in figures of one width |
+
+The full name, a path when the server suggested the file, is in the entry's tooltip and in what a screen reader says, with the length.
 
 The colours come in turn from a palette in `viewer-settings.js`.
 
 ## Pasting a tour
 
-Each panel's paste box takes either form:
+"paste a tour" opens the paste box, its counting choice and its button; closed at first, it leaves the column to the tours. The box takes either form:
 
 - the text of a `.tour` file, from `TOUR_SECTION` to `-1`: read exactly as the file would be, counted from 1;
 - a plain list of city numbers, separated by spaces, commas or new lines; a `-1` ends it, as in a file.
