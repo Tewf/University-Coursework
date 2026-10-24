@@ -117,6 +117,12 @@ visualization/
 │   ├── drawing-navigation.js  cities dragged by hand, the drawing panned and zoomed
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
+├── third-party/               d3-force and the three modules it needs, as published on npm, ISC
+│   ├── README.md              each one's version, licence and hash, and how to fetch them again
+│   ├── d3-force/              d3-force.min.js 3.0.0 and its LICENSE
+│   ├── d3-dispatch/           d3-dispatch.min.js 3.0.1 and its LICENSE
+│   ├── d3-quadtree/           d3-quadtree.min.js 3.0.1 and its LICENSE
+│   └── d3-timer/              d3-timer.min.js 3.0.1 and its LICENSE
 ├── graphs/                    the graph files: data only, momentary, ignored by git
 │   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files
@@ -139,7 +145,7 @@ Each Node file sits where its imports reach only down, or up to a folder that ho
 ## Rules for this folder
 
 - Plain `<script src>` only: from a file, Chrome refuses modules and `fetch()`. `fetch()` runs only when the page is served, to its own server, all in `reading/server-requests.js`.
-- No address outside this machine: the only ones written here are the server's own, 127.0.0.1 and localhost. No `.cpp`: nothing here may join the solver's build.
+- No address outside this machine is ever reached: the only ones the page's own code writes are the server's, 127.0.0.1 and localhost. The vendored files in `third-party/` name their project's site in a first-line comment, as published. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 
 Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
