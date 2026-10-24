@@ -1,6 +1,6 @@
 # Project report, LaTeX source
 
-The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. Only the chronology and the AI declaration are written at the mid-term state; the three other sections are in place and empty until the final submission.
+The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. At the mid-term state the structure, the chronology and the AI declaration are written; the features and the evaluation are in place and empty until the final submission.
 
 ## Dated entries that read without the repository
 
@@ -22,24 +22,26 @@ make clean
 ```
 
 `latexmk` and `pdflatex` come from the TinyTeX install; beyond a base TeX
-Live, the packages used are `algorithm2e`, `float`, `import`, `pgfplots`,
-`tcolorbox`, `tikz` and `listings`.
+Live, the packages used are `algorithm2e`, `changepage`, `float`, `import`,
+`listings`, `needspace`, `pgfplots`, `ragged2e`, `setspace`, `tcolorbox` and
+`tikz`.
 
 ## Layout
 
-`main.tex` holds no prose: it sets the title and pulls in `preamble/`, then
+`main.tex` holds no prose: it sets the title and pulls in `preamble.tex`, then
 one folder per section with `\subimport`: the structure first, so a reader
 has the map before the journey, then the chronology, then the handout's
 remaining headings. One file has one role, and no file passes about eighty statements.
 
 ```
 main.tex  references.bib  Makefile
-preamble/packages.tex         the packages and the page setup
-         styles.tex           the palette, the emphasis devices, the entry heading, the code style, the notation
-         timeline-styles.tex  the TikZ styles of the figure and the row lead-ins
+preamble.tex                  the packages, the page, the palette, the emphasis devices, the entry skeleton
 sections/01-design/           what is handed in (production) and the repository behind it (development)
+           figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
+           figure-header-first.tex    the three steps from the goal down to the lines
          02-chronology/
-           section.tex        the opening, how we work as a team, then one \input per row
+           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row
+           timeline-styles.tex  the TikZ styles of the figure and of the row lead-ins
            timeline.tex       the figure: three rows, one bubble per subsection
            row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
            row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
@@ -55,9 +57,20 @@ knows which file to open.
 
 ## Conventions inside the sections
 
-Each bubble of the chronology carries its date. Anything enumerated or explained in parts is a list, numbered when the order matters, or a tree when it is a layout; never a sentence of commas. One callout is used; the only other emphasis is a bold lead-in to a paragraph:
+Every entry of the chronology has the four parts the section's opening lists:
+`\entrydate`, the step, a `decision` box when one was taken, and
+`\wheretoseeit`. Anything enumerated or explained in parts is a list, numbered
+when the order matters, or a tree when it is a layout; never a sentence of
+commas. No block of prose runs past three lines.
 
-- **decision** (green): a choice made and acted on, that a later paragraph can point back to.
+Emphasis is bold, never italic. One callout is used, and a colour has one
+meaning:
+
+- **decision** (green): a choice made and acted on, that a later paragraph can point back to;
+- **deadline** (purple, in the timeline only): a deadline of the handout.
+
+A line of prose holds about 72 characters, left-aligned, at one and a half
+lines; figures, tables and code take the wide column (`\widebox`, `wide`).
 
 ## Declared use of AI
 
