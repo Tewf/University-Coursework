@@ -105,6 +105,8 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
 │   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
+│   ├── method-slide.js        the solver's methods, one card at a time: idea, costs, fits, written
+│   ├── method-slide.css       the slide's look: its bar, dots and cards, the ones not suggested greyed
 │   ├── open-files.js          the open files at the top: one entry per instance, the panels' order
 │   ├── reordering.js          an entry and its panel moved together: dragged, or Alt and an arrow key
 │   ├── open-files.css         the list's look: a row of entries under the bar, and the latest news
@@ -140,7 +142,8 @@ visualization/
     ├── serve-page.js          serves the page on 127.0.0.1, its files and the files its suggestions name
     ├── posted-files.js        what the page posts: a .tsp to translate, a local tour to copy
     ├── file-listing.js        the graphs and tours the page may suggest, by path: graphs by creation, tours by last access
-    └── momentary-files.js     graphs/ and tours/: the session's files and every marked one, removed at start and end
+    ├── momentary-files.js     graphs/ and tours/: the session's files and every marked one, removed at start and end
+    └── solver-runs.js         the solver's own programs run for the page: TSPmethods for the methods' costs
 ```
 
 **The graph files and the tour copies are momentary**: `graphs/` and `tours/` are empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md` and `tours/README.md`.
