@@ -79,6 +79,7 @@ CMake trees and `report/.gitignore` the LaTeX droppings.
 | Path | What it is |
 |---|---|
 | `solution/` | the C++ project: library in `src/`, programs in `apps/`, tests in `tests/` |
+| `features/` | the extras beyond the subject: the visualization page; handed in beside `solution/` |
 | `report/` | the logbook, one folder per entry — `make` builds `main.pdf` |
 | `handout/` | the subject and the TSPLIB 95 format specification, each with a greppable `.txt` |
 | `provided-files/` | what the course gave, as downloaded: the instances archive, the generator, the tour checker |
