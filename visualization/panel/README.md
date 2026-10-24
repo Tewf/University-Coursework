@@ -51,6 +51,7 @@ A tour that does not belong to its panel's instance is named in red and not adde
 - One entry per instance, by its name: a file chosen again, or a `.tsp` translated again, updates its entry and keeps its one panel, brought into view.
 - Choosing an entry brings its panel into view; a panel closed with its x stays in the list as "closed", and choosing it opens the panel again, tours and moved cities kept.
 - A file that opens no panel has its entry too, saying why: "not supported format", "not a graph file yet", "not translated".
+- Every entry has its x, labelled "dismiss <name>": it takes the entry off the list and leaves its panel, which has its own x. Chosen again, the entry comes back with that same panel, never a second one.
 - The line after the entries says the latest news in full: what was translated, and where its graph file is.
 - The list and the panels share one order. Drag an entry along the list, or a panel by the grab handle before its name onto the list or another panel; with the keyboard, Alt and an arrow key move a focused entry or handle one place.
 
