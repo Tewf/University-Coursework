@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Weights of a graph read from a graph file: between two cities, and summed along a closed tour.
 // The page computes no distance of its own: every weight is the one the solver wrote.
 

@@ -24,4 +24,4 @@ The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` a
 
 **Moving the drawing**, as in a graph view: press a city and drag it anywhere, its edges, weights and tours follow; drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back. It changes the display only, never a weight, and lasts as long as the page, a closed panel included.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

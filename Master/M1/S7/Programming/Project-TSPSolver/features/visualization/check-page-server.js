@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Checks solver-bridge/serve-page.js on a free port: what it serves and translates, every request it must refuse, and that its graph files go when it ends.
 // Run with Node from anywhere: node features/visualization/check-page-server.js. Node's own modules only, no package.
 

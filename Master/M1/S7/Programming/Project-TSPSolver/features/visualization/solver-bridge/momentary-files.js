@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // The momentary files of graphs/ and tours/, removed when a server starts and when it ends: those this session
 // wrote, recorded in memory and on disk, and every file marked as a translation or a copy, whoever wrote it.
 // A file without the mark, put there by hand, is never overwritten or removed.

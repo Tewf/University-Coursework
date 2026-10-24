@@ -22,4 +22,4 @@ A server removes every marked pair when it starts, so what an older server, a ki
 `check-against-solver.js` translates into a temporary folder of its own, never here.
 Each running server keeps its record here, a hidden `.serve-page-session-<process>.json` listing what it wrote.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.

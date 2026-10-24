@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Turns the text of a graph file, the JSON that build/TSPgraph writes, into a checked graph.
 // The format is the contract of solution/include/InstanceReaderWriter/GraphWriter.h.
 

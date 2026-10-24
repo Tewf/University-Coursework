@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // The files the server may hand the page, read-only: the suggestions, by their path in the project (graphs by
 // creation, tours by last access), and the provided instance of an exact name.
 

@@ -10,4 +10,4 @@ Turns what the solver writes, and what is pasted by hand, into checked data the 
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
 | `server-requests.js` | the page's requests to its own server, when served: translate a `.tsp`, copy a local tour, list and load suggestions; the page's only `fetch()` calls |
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
