@@ -76,12 +76,22 @@
 \definecolor{keyink}{HTML}{263238}
 \newcommand{\keyterm}[1]{\textbf{\textcolor{keyink}{#1}}}
 
-\newtcolorbox{decision}[1][]{%
+\newtcolorbox{decisionbox}[1][]{%
   enhanced, breakable, colback=decisionink!4, colframe=decisionink!65,
   boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
   left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
   title={#1}, fonttitle=\bfseries\small, coltitle=decisionink!75!black,
   attach title to upper=\par, halign=flush left}
+% A decision also enters the list of decisions that section 1 prints, like a
+% table of contents: the design's reasons gathered there, each title written
+% once, in the box.
+\newenvironment{decision}[1][]{%
+  \addcontentsline{dec}{decision}{\protect\numberline{\thesubsubsection}#1}%
+  \begin{decisionbox}[#1]}{\end{decisionbox}}
+\makeatletter
+\newcommand{\listofdecisions}{\begingroup\hyphenpenalty=10000\@starttoc{dec}\endgroup}
+\newcommand*{\l@decision}{\@dottedtocline{1}{0pt}{3.2em}}
+\makeatother
 
 % --- Entry skeleton ------------------------------------------------------
 % Every entry of the chronology has the same parts, in this order: its date,
