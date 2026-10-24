@@ -86,6 +86,13 @@ function createInstancePanel(graph) {
         coloursUsed: 0
     };
     panel.element.querySelector(".panel-title").textContent = graph.name;
+    if (graph.translatedFrom !== null) {
+        var mark = panel.element.querySelector(".translated-mark");
+        var said = "translated from " + graph.translatedFrom + " by TSPgraph";
+        mark.setAttribute("aria-label", said);
+        mark.dataset.tooltip = said;
+        mark.hidden = false;
+    }
     showFact(panel, "city-count", String(graph.vertexCount));
     showFact(panel, "coordinates-kind", describeCoordinates(graph));
     // The weights: on the drawing when the graph is drawn whole, in the matrix otherwise.

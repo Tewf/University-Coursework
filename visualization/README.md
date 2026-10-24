@@ -5,13 +5,11 @@ It opens from the file, offline, in Chrome or Firefox: no server, no install, no
 
 **Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
 
-## Opening it
+## How to open
 
-1. From the project root, build, then write the instance's graph file and a tour:
-   `bash build-TSPsolver.sh`, then `./build/TSPgraph <instance>.tsp out/graphs/<name>.json`
-   and `./build/TSPsolver <instance>.tsp out/tours/<name>.tour`.
-2. Double-click `visualization/index.html`, or run `firefox visualization/index.html`.
-3. In the bar at the top, pick one or more graph files at once; pick again later to add more.
+1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
+2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/graphs/translate-to-graphs.js`.
+3. Double-click `visualization/index.html`, or run `firefox visualization/index.html`; in the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
 4. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
 
 ## What it reads
@@ -22,6 +20,8 @@ The page never reads a `.tsp`, and computes no distance of its own: every length
 |---|---|---|
 | graph file, `.json` | `build/TSPgraph` | the name, n, the coordinates or `null`, whether they are geographic, the lower triangle of the weights; the contract is `solution/include/InstanceReaderWriter/GraphWriter.h` |
 | `.tour` | `build/TSPsolver` | `TOUR_SECTION`: city numbers from 1, ended by `-1` or `EOF` |
+
+A graph translated by `graphs/translate-to-graphs.js` carries `"translatedFrom"`: its panel shows a small page-and-arrow mark beside the name, whose tooltip says "translated from <file> by TSPgraph".
 
 ## What it shows
 
@@ -69,7 +69,7 @@ Every tour given is kept and drawn, files and pastes alike, until its remove but
 
 ## What it refuses
 
-A graph file that is not one, a `.tsp` for instance, is named in red in the bar and gets no panel.
+A picked file that is not a graph file gets a plain notice in place of a panel: for a `.tsp`, how to translate it; for anything else, "not supported format".
 A tour that does not belong to its panel's instance is named in red and not added; the other files picked with it still are. It is refused for:
 
 - a `DIMENSION` other than the instance's;
@@ -79,38 +79,54 @@ A tour that does not belong to its panel's instance is named in red and not adde
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
 2. Run the check: `node visualization/check-against-solver.js`.
-   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it writes the graph file into `out/graphs/` and the trivial tour into `out/tours/`.
-   - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into `visualization/graphs/`, as the translator does, and writes the trivial tour into `out/tours/`.
+   - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Open `index.html`, pick graphs from `out/graphs/`, then in each panel its tour from `out/tours/`, under the same subfolder and name; or paste one.
+3. Open `index.html`, pick graphs from `visualization/graphs/`, then in each panel its tour from `out/tours/`; or paste one.
 
-`out/` is ignored by git. The check needs Node only, no package; without `build/TSPgraph` or `build/TSPsolver` it says so and stops.
+`out/` and the graphs are ignored by git. Both scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
 ## Not yet
 
 - No placement yet for the five instances with weights only, `dantzig42` and `gr17` to `gr48`; no animation, no plots.
 
-## Files
+## The tree
 
-| File | Role |
-|---|---|
-| `index.html` | the page's structure: the bar with the graph input, the panels' place, and the template of one panel |
-| `page.css` | the page's frame: type, the bar, the panels one screen tall and the snapping between them |
-| `panel-controls.css` | the left of a panel: title, facts, legend, tour inputs, paste box, message |
-| `drawing.css` | the right of a panel: the drawing, its graph, tours and cities, and the weight matrix |
-| `viewer-settings.js` | the tunables: colours by kind, the tours' palette, the whole-graph limit, the drawing's size, margins, strokes and labels |
-| `graph-file-reader.js` | a graph file turned into a checked graph |
-| `graph-weights.js` | the weight between two cities, and the length of a tour, from the file's weights |
-| `tour-reader.js` | a `.tour` file turned into positions, with its checks |
-| `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
-| `instance-drawing.js` | the drawing in the SVG: the whole graph with its weights when small, every tour in its colour, the cities |
-| `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
-| `file-picking.js` | the files picked in an input, read as text one by one |
-| `tour-legend.js` | a panel's legend: one row per tour, its colour, label, length and remove button |
-| `instance-panel.js` | one instance's panel: built from the template, its tour inputs wired, its tours, facts, message and drawing kept current |
-| `viewer.js` | the page's wiring: the colours, and the graph input that adds one panel per instance |
-| `check-against-solver.js` | the test: the page's length against the solver's, on every instance, with Node |
+Grouped by purpose: each folder has a README with one row per file.
+
+```
+visualization/
+├── README.md                  this page: what the viewer does, how to open it, how to test it
+├── index.html                 the page's structure: the bar, the panels' place, the templates
+├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
+├── viewer.js                  the page's wiring: the colours, the graph input, a panel or a notice per file
+├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
+├── check-against-solver.js    the test: the page's lengths against the solver's, with Node, graphs into graphs/
+├── reading/                   the solver's files, turned into data
+│   ├── README.md              the folder's role, one row per file
+│   ├── graph-file-reader.js   a graph file turned into a checked graph
+│   ├── graph-weights.js       the weight between two cities, and a tour's length
+│   ├── tour-reader.js         a .tour file turned into positions, with its checks
+│   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
+│   └── file-picking.js        the files picked in an input, read one by one
+├── panel/                     one instance's panel
+│   ├── README.md              the folder's role, one row per file
+│   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
+│   ├── tour-legend.js         the legend: colour, label, length, remove button
+│   └── panel.css              the panel's two columns and its left one
+├── drawing/                   what a panel shows on its right
+│   ├── README.md              the folder's role, one row per file
+│   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
+│   ├── weight-matrix.js       the weights as a heat map, with a readout
+│   └── drawing.css            the right column, the drawing, the matrix
+└── graphs/                    where the graph files live, generated and ignored by git
+    ├── README.md              the folder's role, and the command that fills it
+    ├── .gitignore             tracks only these three files
+    └── translate-to-graphs.js a dropped .tsp into a graph file, through TSPgraph
+```
+
+The check sits at the top because it loads files from `reading/`, `drawing/`, `graphs/` and the settings: this folder is their common ancestor.
 
 ## Rules for this folder
 
