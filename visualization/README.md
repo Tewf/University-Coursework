@@ -58,6 +58,17 @@ A tour that does not belong to the instance, picked or pasted, is named in red a
 
 The message names a city the way the tour counts it: from 0 for a list pasted as counted from 0.
 
+## How to test
+
+1. Build the solver, from the project root: `bash build-TSPsolver.sh`.
+2. Run the check: `node visualization/check-against-solver.js`.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it writes the trivial tour into `out/tours/` and compares the solver's length with the page's.
+   - It also checks the paste box on one tour, counted from 1 and from 0.
+   - One line per instance, then a summary; the exit code is 0 only when everything matches.
+3. Open `index.html`, pick a `.tsp` from `solution/TSP-instances/` and its tour from `out/tours/`, under the same subfolder and name; or paste one.
+
+`out/` is ignored by git. The check needs Node only, no package; without `build/TSPsolver` it says so and stops.
+
 ## Not yet
 
 - `gr17`, `gr21`, `gr24` and `gr48` give distances only: their length is shown, their cities are not drawn. Placing them from the distances is the next step.
@@ -75,6 +86,7 @@ The message names a city the way the tour counts it: from 0 for a list pasted as
 | `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
 | `tour-drawing.js` | the cities, and a tour over them, drawn into the SVG |
 | `viewer.js` | the wiring: file inputs and paste box to the readers, readers to facts, message and drawing |
+| `check-against-solver.js` | the test: the page's length against the solver's, on every instance, with Node |
 
 ## Rules for this folder
 
