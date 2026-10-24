@@ -9,10 +9,15 @@
 #   bash workbench/sync-to-main.sh              carry it, push main, move the tag
 #
 # The tag synced-to-main marks how far tewfik has been considered. Commits
-# whose patch is already on main (git cherry) are skipped, so a main merged
-# back into tewfik does not bounce.
+# whose patch is already on main (git cherry) are skipped, and commits of main
+# itself are never candidates, so a main merged back into tewfik does not bounce.
 #
-# AI-assisted with Claude Code (Anthropic) on 2026-10-18. Tooling, not part of the solver.
+# Last, main is recorded as merged into tewfik, so that the next merge between
+# them does not meet every carried commit twice, under two hashes: only when
+# main holds nothing tewfik lacks, held-back paths and the rebuilt PDF aside.
+# Otherwise main has work of its own (Yousra's), merged into tewfik by hand.
+#
+# AI-assisted with Claude Code (Anthropic) on 2026-10-18 and 2026-10-24. Tooling, not part of the solver.
 set -euo pipefail
 HELD_BACK='^workbench/|^\.cache/|[Ii]somorphic'
 REMOTE="${TSP_REMOTE:-$(git remote | grep -x tsp || echo origin)}"
@@ -25,7 +30,7 @@ declare -A on_main=()
 while read -r mark sha; do [ "$mark" = "-" ] && on_main[$sha]=1; done < <(git cherry "$MAIN" "$TEWFIK")
 
 PICK=()
-for c in $(git rev-list --reverse --no-merges "$FROM..$TEWFIK"); do
+for c in $(git rev-list --reverse --no-merges "$TEWFIK" "^$FROM" "^$MAIN"); do
   [ -n "${on_main[$c]:-}" ] && { echo "already $(git log -1 --format='%h %s' "$c")"; continue; }
   files="$(git diff-tree --no-commit-id --name-only -r "$c")"
   held="$(grep -cE "$HELD_BACK" <<<"$files" || true)"; total="$(grep -c . <<<"$files" || true)"
@@ -57,5 +62,19 @@ for c in ${PICK[@]+"${PICK[@]}"}; do
 done
 git -C "$WORK" push -q "$REMOTE" HEAD:main
 git worktree remove --force "$WORK"
+git fetch -q "$REMOTE"
+if git diff --name-only "$MAIN" "$TEWFIK" | grep -vqE "$HELD_BACK|^report/main\.pdf$"; then
+  echo "sync-to-main: main holds changes tewfik lacks (Yousra's?); merge main into tewfik by hand." >&2
+  git tag -f synced-to-main "$TEWFIK" >/dev/null && git push -q -f "$REMOTE" synced-to-main
+  exit 1
+fi
+BACK="$(mktemp -d)"
+git worktree add -q --detach "$BACK" "$TEWFIK"
+git -C "$BACK" merge -q -s ours --no-edit -m "Record main as merged into tewfik" \
+  -m "Every commit of main is already on tewfik, carried by sync-to-main.sh under another hash; the merge keeps tewfik's tree and lets the next merge between them start from here." "$MAIN"
+git -C "$BACK" push -q "$REMOTE" HEAD:tewfik
+git worktree remove --force "$BACK"
+git fetch -q "$REMOTE"
 git tag -f synced-to-main "$TEWFIK" >/dev/null && git push -q -f "$REMOTE" synced-to-main
-echo "main is at $(git rev-parse --short "$MAIN" 2>/dev/null); ${#PICK[@]} carried; synced-to-main at $(git rev-parse --short "$TEWFIK")"
+echo "main is at $(git rev-parse --short "$MAIN"); ${#PICK[@]} carried; main recorded in tewfik at $(git rev-parse --short "$TEWFIK")"
+echo "in the coursework tree, take it with: git subtree pull --prefix=Master/M1/S7/Programming/Project-TSPSolver $REMOTE tewfik"

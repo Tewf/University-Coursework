@@ -21,7 +21,7 @@ shared paths. Push `tewfik`, then:
 
 ```bash
 bash workbench/sync-to-main.sh --dry-run   # what would be carried to main
-bash workbench/sync-to-main.sh             # carry it, push main, move the tag
+bash workbench/sync-to-main.sh             # carry it, push main, record main in tewfik
 ```
 
 To take `main`'s changes (Yousra's work): `git merge origin/main` in a clone;
