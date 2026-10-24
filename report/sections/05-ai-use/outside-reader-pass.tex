@@ -1,0 +1,24 @@
+% The outside-reader pass: how the AI is used on what we write in words, and
+% what it changes in the code's design.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D2, see section 5.
+\subsection{The outside-reader pass}
+\label{sec:ai-pass}
+
+\input{figure-outside-reader-pass.tex}
+
+\textbf{Where we use it}: on everything we write before the code
+(Figure~\ref{fig:outside-reader-pass}).
+\begin{itemize}
+  \item in \texttt{apps/}, the program's comments: what it will do, as an
+    abstract and a plan;
+  \item in \texttt{include/}, the headers: everything as pseudocode, at a
+    more abstract level than the code.
+\end{itemize}
+
+\textbf{What it buys}: we work on the code in abstraction, and that shows how
+to factor it.
+\begin{itemize}
+  \item the result, first a list of integers, became a word of the
+    pseudocode, ``path'', and then a class of its own, now \texttt{Tour};
+  \item parts that repeated became one, and the headers better organised.
+\end{itemize}

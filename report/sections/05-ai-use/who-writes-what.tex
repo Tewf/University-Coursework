@@ -1,0 +1,42 @@
+% Who writes each part of the code, and what the AI does to it: the answer to
+% the teacher's first two questions after the mid-term.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D2, see section 5.
+\subsection{Who writes what}
+\label{sec:ai-who}
+
+After the mid-term, the teacher asked which parts are ours and which are the
+AI's. Table~\ref{tab:ai-who} answers part by part, in the order the work goes
+(Figure~\ref{fig:header-first}). It replaces the mid-term version of this
+section, which the teacher found not precise enough.
+
+\begin{table}[H]
+\centering\small
+\widebox{\begin{tabular}{@{}L{0.36\widecolumn}L{0.14\widecolumn}L{0.46\widecolumn}@{}}
+\toprule
+Part & Written by & The AI's part \\
+\midrule
+The comments of \texttt{apps/}: the program's abstract and plan
+  & us & the outside-reader pass (\S\ref{sec:ai-pass}) \\
+The headers of \texttt{include/}: the contracts, and the steps as pseudocode
+  & us & the outside-reader pass \\
+The code of \texttt{src/}
+  & us & a correction: a few small errors, or none, or more explicit names \\
+The trivial method, the tests, \texttt{build-TSPsolver.sh}
+  & the AI, whole & all of it, checked as \S\ref{sec:ai-final-call} says \\
+\texttt{cmake/} and \texttt{CMakeLists.txt}
+  & us & none: D0 \\
+\bottomrule
+\end{tabular}}
+\caption{Who writes each part, and what the AI does to it.}
+\label{tab:ai-who}
+\end{table}
+
+\textbf{The definitions and the implementations are ours.} The AI reads the
+first as an outside reader, and corrects the second. It writes whole only
+three parts:
+\begin{itemize}
+  \item the trivial method, too plain to tell its author: asking who wrote it
+    is asking who wrote a \texttt{for} loop;
+  \item the test files;
+  \item the build script.
+\end{itemize}
