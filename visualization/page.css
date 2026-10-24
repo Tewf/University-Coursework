@@ -1,0 +1,113 @@
+/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README. */
+/* The page's look: layout and type. Colours come from viewer-settings.js as --colour-<kind>. */
+
+body {
+    margin: 0 auto;
+    max-width: 960px;
+    padding: 16px;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 16px 0;
+}
+
+.controls label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+}
+
+/* The facts read as a two-column table: the name of a fact, then its value. */
+.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 2px 16px;
+    margin: 0 0 8px;
+}
+
+.facts dt {
+    font-weight: 600;
+}
+
+.facts dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#message {
+    min-height: 1.5em;
+    margin: 0 0 8px;
+}
+
+#message.problem {
+    color: var(--colour-problem);
+    font-weight: 600;
+}
+
+#drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--colour-frame);
+}
+
+.city {
+    fill: var(--colour-city);
+}
+
+.start-city {
+    fill: var(--colour-startCity);
+}
+
+.tour-edge {
+    fill: none;
+    stroke: var(--colour-tourEdge);
+    stroke-linejoin: round;
+}
+
+/* The paste box: the text area across the page, the counting choice and the button on one row below it. */
+.paste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin: 0 0 16px;
+}
+
+.paste > label {
+    flex-basis: 100%;
+    font-weight: 600;
+}
+
+.paste textarea {
+    flex-basis: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, monospace;
+}
+
+.counting {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.counting legend {
+    float: left;
+    margin-right: 8px;
+    padding: 0;
+}
