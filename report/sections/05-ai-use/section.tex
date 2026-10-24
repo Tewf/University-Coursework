@@ -1,15 +1,20 @@
 % Section 5: the declaration of AI use the handout requires (section 4),
 % on the DALIA scale, per component.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D2, see section 5.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D2, see section 5.
 \section{Use of AI tools}
 \label{sec:ai-use}
 
-The handout asks that any use of AI tools be documented, that any part of
-the code touched by one carry a comment naming the tool and the date, and
-that the use be self-reported on the DALIA scale
-(\url{https://daliascale.org/}, v1.0), which grades who finds the idea, who
-creates the work and who makes the final call, and allows different
-components of one work to carry different levels.
+The handout asks three things of any use of AI tools:
+\begin{itemize}
+  \item that it be documented in the report;
+  \item that any part of the code touched by one carry a comment naming the
+    tool and the date;
+  \item that it be self-reported on the DALIA scale
+    (\url{https://daliascale.org/}, v1.0).
+\end{itemize}
+The scale grades who finds the idea, who creates the work and who makes the
+final call, and it allows the components of one work to carry different
+levels.
 
 \begin{table}[H]
 \centering\small
@@ -21,13 +26,37 @@ The solver (\texttt{solution/}) & Human & Human, AI on named elements & Human & 
 This report (\texttt{report/}) & Human, the outline & Human, the words; AI, their assembly into \LaTeX{}; then us & Human & \textbf{D2}, AI-augmented \\
 \bottomrule
 \end{tabular}}
-\caption{Declared per component; one level for the whole project. At the end, the whole project was run through the scale's own questionnaire on daliascale.org, which placed it at D2.}
+\caption{Declared per component; one level for the whole project. At the end,
+the whole project was run through the scale's own questionnaire on
+daliascale.org, which placed it at D2.}
 \end{table}
 
-\textbf{The tool.} Claude Code, by Anthropic, inside VS Code; each file
-names the tool and the dates it was used on.
+\textbf{The tool}: Claude Code, by Anthropic, inside VS Code.
 
-\textbf{The code, D2.} Every file an AI touched carries, in its header comment, a line of the form the handout asks for; a file without that line was written without AI, D0 by default:
+\subsection{How we work with it}
+\label{sec:ai-conventions}
+
+Four rules, so that the declaration can be checked against the code:
+\begin{enumerate}
+  \item \textbf{The header comes first.} The contract and the pseudocode of
+    each declaration are written by hand, before any line of code, and they
+    are what the AI receives.
+  \item \textbf{The AI's work is a named element}, which does not choose what
+    the code does:
+    \begin{itemize}
+      \item a function body in \texttt{src/}, turned from the pseudocode of
+        its header;
+      \item the port of the graph and the subset classes we had written
+        before, to the project's names;
+      \item the test files, and the build script;
+      \item reading the code back, and reporting defects.
+    \end{itemize}
+  \item \textbf{Every line it writes is read}, and changed where needed,
+    before it is committed: the final call on every line is ours.
+  \item \textbf{One dated line per touched file}, naming the tool. A file
+    without that line was written without AI: D0.
+\end{enumerate}
+The dated line has the form the handout asks for:
 
 \begin{wide}
 \begin{lstlisting}
@@ -35,41 +64,29 @@ names the tool and the dates it was used on.
 \end{lstlisting}
 \end{wide}
 
-The ideas and the design are ours and are written first, as the contract and
-the pseudocode of each header; the AI's part is on named elements that do not change what the code does,
-each carrying the dated line:
-\begin{itemize}
-  \item the function bodies in \texttt{src/}, turned from the pseudocode of their headers;
-  \item the port of the graph and the subset classes we had written before, to the project's names;
-  \item the test files and the build script;
-  \item reading the code back and reporting defects.
-\end{itemize} The final call on every line is ours, in
-the review before each change lands.
+\subsection{This report}
+\label{sec:ai-report}
 
-\subsection{How we work with it}
-\label{sec:ai-conventions}
-
-Four rules, so that the declaration above can be checked against the code:
+The words the report is made of are ours before the AI sees them:
 \begin{itemize}
-  \item the header comes first: the contract and the pseudocode of each declaration are written by hand, before any line of code, and they are what the AI receives;
-  \item the AI's work is a named element: a function body turned from the pseudocode above it, a test case, a port to the project's names, a read-back for defects; it does not choose what the code does;
-  \item every line it writes is read, and changed where needed, before it is committed;
-  \item one dated line per touched file, naming the tool; no line means no AI.
+  \item the outline of the sections, and what each one rests on;
+  \item the header comments of the code: the contracts and the pseudocode,
+    written by hand;
+  \item the commit messages, written in our own words as the work happened,
+    each saying why a change was made.
 \end{itemize}
 
-\textbf{This report, D2.} The words the report is made of are ours before
-the AI sees them: the outline of the sections and what each one rests on; the
-header comments of the code, the contract and the pseudocode written by hand
-(\S\ref{sec:ai-conventions}); and the commit messages, written in our own
-words as the work happened, each saying why a change was made. The AI's part
-is to assemble that material into the \LaTeX{} of each section: it chooses the
-order and the phrasing of sentences whose content we had already written, and
-it writes nothing we have not recorded. We then read every section against
-what was actually done and change what does not match, so the text handed in
-has passed through our hands twice, before as the record and after as the
-correction. Ideation and the final call are ours, and the execution is ours
-in substance and the AI's in assembly, a named element like a function body
-turned from its pseudocode: that is what the scale calls D2, AI-augmented,
-the level the code carries, and what the scale's questionnaire returned for
-the whole project. Each \LaTeX{} file of the report opens, like the source
-files, with its purpose and a dated line naming the tool, at D2.
+\textbf{The AI assembles that material} into the \LaTeX{} of each section. It
+chooses the order and the phrasing of sentences whose content we had already
+written, and it writes nothing we have not recorded.
+
+\textbf{We then read every section} against what was actually done, and
+change what does not match. The text handed in passes through our hands
+twice: before, as the record; after, as the correction.
+
+\textbf{The level is D2}, AI-augmented, as for the code: ideation and the
+final call are ours; the execution is ours in substance, and the AI's in
+assembly.
+
+Each \LaTeX{} file opens, like the source files, with its purpose and the
+dated line.

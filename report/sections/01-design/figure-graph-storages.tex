@@ -1,0 +1,44 @@
+% The Graph hierarchy: what every solver takes, the storages behind it, and
+% the two the instance reader returns.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D2, see section 5.
+\definecolor{readerink}{HTML}{2A78D6}  % a storage the instance reader returns
+\begin{figure}[htbp]
+\centering
+\widebox{\begin{tikzpicture}[
+    class/.style={draw=keyink!70, fill=keyink!4, rounded corners=2pt,
+      line width=0.6pt, align=center, inner sep=4pt, font=\footnotesize,
+      text width=3.6cm},
+    abstract/.style={class, dashed},
+    returned/.style={class, draw=readerink, fill=readerink!10, line width=0.9pt},
+    branch/.style={line width=0.6pt, draw=keyink!70},
+    extends/.style={branch, -{Triangle[open, length=6pt, width=6pt]}},
+    holds/.style={branch, {Diamond[length=7pt, width=5pt]}-}]
+  \node[abstract] (graph) at (0, 0)
+    {\texttt{\textbf{Graph}}\\ any undirected weighted graph: what every solver takes};
+  \node[abstract] (complete) at (-4.1, -2.1)
+    {\texttt{\textbf{CompleteGraph}}\\ complete by construction};
+  \node[class] (list) at (0, -2.1)
+    {\texttt{\textbf{AdjacencyListGraph}}\\ $O(n+m)$ space};
+  \node[class] (view) at (4.1, -2.1)
+    {\texttt{\textbf{SubgraphView}}\\ $O(k)$, copies nothing};
+  \node[returned] (matrix) at (-6.1, -4.4)
+    {\texttt{\textbf{CompleteMatrixGraph}}\\ $n(n+1)/2$ integers,\\ for explicit weights};
+  \node[returned] (coordinates) at (-2.1, -4.4)
+    {\texttt{\textbf{CoordinatesGraph}}\\ $n$ cities, distances on demand, for coordinates};
+  \node[class] (triangle) at (-6.1, -6.7)
+    {\texttt{\textbf{AdjacencyMatrix}}\\ the lower triangle, one flat vector};
+  % One arrow into each parent; the children's lines meet on its way.
+  \draw[branch] (complete.north) |- (0, -1.15);
+  \draw[branch] (view.north) |- (0, -1.15);
+  \draw[extends] (list.north) -- (graph.south);
+  \draw[branch] (matrix.north) |- (-4.1, -3.25);
+  \draw[branch] (coordinates.north) |- (-4.1, -3.25);
+  \draw[extends] (-4.1, -3.25) -- (complete.south);
+  \draw[holds] (matrix.south) -- (triangle.north);
+\end{tikzpicture}}
+\caption{The instance is a graph. For $n$ cities and $m$ edges, and a view on
+$k$ of the vertices: a dashed class is abstract; an open arrow points to the
+class extended; the diamond marks the matrix a storage holds. The two blue
+storages are what the reader returns, one per kind of file.}
+\label{fig:graph-storages}
+\end{figure}

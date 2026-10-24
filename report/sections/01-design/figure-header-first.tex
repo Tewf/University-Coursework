@@ -1,0 +1,36 @@
+% The three steps of the header-first method, from the goal down to the
+% machine, and the one way back up.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D2, see section 5.
+\begin{figure}[htbp]
+\centering
+\widebox{\begin{tikzpicture}[
+    stage/.style={draw=keyink!70, fill=keyink!4, rounded corners=3pt,
+      line width=0.6pt, text width=3.7cm, align=left, inner sep=5pt,
+      font=\footnotesize, minimum height=4.9cm, anchor=north},
+    forward/.style={-{Stealth[length=5pt]}, line width=0.7pt, draw=black!60},
+    back/.style={forward, dashed}]
+  \node[stage] (goal) at (0, 0)
+    {\textbf{1.\ The goal}, \texttt{apps/}\\[3pt]
+     the program says what the project does, in the problem's words: read an
+     instance, solve it, write the tour};
+  \node[stage] (design) at (4.6, 0)
+    {\textbf{2.\ The design}, \texttt{include/}\\[3pt]
+     what a thing is, before what it holds; under each declaration, the claim
+     it rests on, its cost, and its steps as pseudocode that names only what
+     headers declare};
+  \node[stage] (lines) at (9.2, 0)
+    {\textbf{3.\ The lines}, \texttt{src/}\\[3pt]
+     written close to mechanically, each step becoming the lines under it;
+     the machine's facts enter here};
+  \draw[forward] (goal) -- (design);
+  \draw[forward] (design) -- (lines);
+  \draw[back] (lines.south) -- ++(0, -0.4) coordinate (turn) -| (design.south);
+  \node[below=2pt, font=\scriptsize, text=black!65, align=center]
+    at ($(turn)!0.5!(turn -| design.south)$)
+    {a fact that decides a contract goes back up as a named constant,\\
+     like Held-Karp's size limit, never a number in a \texttt{.cpp}};
+\end{tikzpicture}}
+\caption{The header is written before the code. Until a header's pseudocode
+is settled, its \texttt{.cpp} throws \texttt{std::logic\_error}.}
+\label{fig:header-first}
+\end{figure}

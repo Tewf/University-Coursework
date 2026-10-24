@@ -1,45 +1,57 @@
-% Section 2: the chronological documentation the handout asks for (3.2), told
-% in dated entries, one per step: the process, the team, the challenges, the
-% tools, the use of AI.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-18. DALIA D2, see section 5.
+% Section 2: the chronological documentation the handout asks for (3.2), in
+% dated entries, one per step, each with the skeleton set in preamble.tex.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D2, see section 5.
 \section{Chronological documentation}
 \label{sec:chronology}
 \input{timeline-styles.tex}
 
-This section goes through the project in the order it happened, in the three rows of Figure~\ref{fig:timeline}: one bubble per subsection, one purple box per
-deadline of the handout. Each bubble gives the idea behind a step, the
-challenge it met and where to see the result in the code, not the detail of
-the change.
+This section goes through the project in the order it happened, in the three
+rows of Figure~\ref{fig:timeline}. A bubble of the figure is a subsection
+below, and a purple box is a deadline of the handout.
+
+\textbf{How to read an entry.} Each has the same four parts, in this order:
+\begin{enumerate}
+  \item its date;
+  \item the step: the idea behind it, and the challenge it met;
+  \item the decision taken, in a green box, when there was one;
+  \item where to see the result in the code.
+\end{enumerate}
+An entry gives the reasons of a step, not the detail of the change. A planned
+entry, dashed in the figure, has no result yet, so it stops at the step.
 
 \input{timeline.tex}
 
 \subsection{How we work as a team}
 \label{sec:howwework}
 
-\textbf{One repository, from the first line.} The project is a private
-repository on GitHub, shared by the two of us and reached from two clones. Three rules, written down at the root of the repository, keep two routes to
-one trunk from colliding:
+\textbf{One repository, from the first line.} A private repository on GitHub,
+shared by the two of us and reached from two clones. Three rules, written at
+its root, keep two routes to one trunk from colliding:
 \begin{itemize}
   \item pull at the start of a session;
   \item push at the end of it;
-  \item never force-push \texttt{main}.
+  \item never force-push the trunk.
 \end{itemize}
 
-\textbf{The trunk is the hand-in, and it always builds.} Nothing lands on
-it that is not meant for the teacher. Each of us has a working branch where
-anything goes; a finished piece is carried to the trunk commit by commit, by
-a script that refuses a commit mixing finished and unfinished work, and the
-trunk is merged back. The Graph redesign of \S\ref{sec:graph} lived on a
-branch until it built and passed its tests.
+\textbf{The trunk always builds.} Nothing lands on it that is not meant for
+the teacher:
+\begin{itemize}
+  \item each of us has a working branch, where anything goes;
+  \item a finished piece is carried to the trunk commit by commit, by a script
+    that refuses a commit mixing finished and unfinished work;
+  \item the trunk is then merged back into the working branches.
+\end{itemize}
+The Graph redesign (\S\ref{sec:graph}) lived on a working branch until it
+built and passed its tests.
 
-\textbf{Decisions are written where both of us will find them.} A question
-neither of us can settle alone is written down as an issue on the repository, where the answer lands
-(\S\ref{sec:distance}). A decision taken is written down with the change that
-applies it; this report gathers those decisions and the measurements behind
-them.
-
-How the code itself is written, header first and under which rules, is
-\S\ref{sec:development}.
+\textbf{Decisions are written where both of us will find them.}
+\begin{itemize}
+  \item a question neither of us can settle alone becomes an issue on the
+    repository, where the answer lands (\S\ref{sec:distance});
+  \item a decision taken is written down with the change that applies it;
+  \item this report gathers those decisions and the measurements behind them.
+\end{itemize}
+How the code itself is written, header first, is \S\ref{sec:development}.
 
 \input{row1-reader.tex}
 \input{row2-chain.tex}
