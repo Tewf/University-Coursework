@@ -94,8 +94,8 @@ function openTourOfInstance(text, fileName) {
         if (addTourToEntry(entry, text, fileName)) {
             setOpenFileStatus(entry, "translated", "translated: the graph file is " + translated.path + "; " + fileName + " added", false);
         }
-    }).catch(function () {
-        setOpenFileStatus(entry, "no instance", refusal, true);
+    }).catch(function (error) {
+        setOpenFileStatus(entry, "no instance", error.message === olderServerSentence ? fileName + ": " + error.message : refusal, true);
     });
 }
 

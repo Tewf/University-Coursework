@@ -3,7 +3,7 @@
 // Needs reading/server-requests.js loaded first; fills #suggestion-box from #suggestion-template, both in index.html.
 
 // What the one box of the page shows now: every + opens the same box, with its own kind and handlers.
-var suggestionBox = { kind: "graphs", handlers: null, suggestions: [] };
+var suggestionBox = { kind: "graphs", handlers: null, suggestions: [], problem: "" };
 
 // A time in words, short: "24/10/2026, 17:05" in the browser's own way of writing dates.
 function shortTime(milliseconds) {
@@ -29,6 +29,12 @@ function fillSuggestionList() {
     var filter = box.querySelector(".suggestion-filter").value.trim().toLowerCase();
     var list = box.querySelector(".suggestion-list");
     list.replaceChildren();
+    if (suggestionBox.problem !== "") {
+        var said = document.createElement("li");
+        said.className = "suggestion-problem problem";
+        said.textContent = "No suggestions: " + suggestionBox.problem + ".";
+        list.appendChild(said);
+    }
     suggestionBox.suggestions.filter(function (suggestion) {
         return suggestion.name.toLowerCase().includes(filter);
     }).forEach(function (suggestion) {
@@ -50,6 +56,7 @@ function openSuggestionBox(button, kind, handlers) {
     suggestionBox.kind = kind;
     suggestionBox.handlers = handlers;
     suggestionBox.suggestions = [];
+    suggestionBox.problem = "";
     box.setAttribute("aria-label", kind === "graphs" ? "add instances" : "add tours");
     box.querySelector(".suggestion-filter").value = "";
     box.style.top = (place.bottom + 4) + "px";
@@ -60,8 +67,10 @@ function openSuggestionBox(button, kind, handlers) {
     requestSuggestions(kind).then(function (listed) {
         suggestionBox.suggestions = listed;
         fillSuggestionList();
-    }).catch(function () {
-        // No list: "browse local files" stays, alone.
+    }).catch(function (error) {
+        // No list: why, in words, and "browse local files", alone.
+        suggestionBox.problem = error.message;
+        fillSuggestionList();
     });
 }
 
