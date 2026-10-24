@@ -30,6 +30,13 @@
     cursor: grabbing;
 }
 
+/* An entry and its x side by side. */
+.open-file {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
 /* An entry: the instance's name, its state after it, at least 24 px tall (WCAG 2.5.8); dragged, it moves. */
 .open-file-button {
     touch-action: none;

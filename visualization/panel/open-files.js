@@ -5,6 +5,9 @@
 // The entries, in the order shown, which is the panels' order too:
 // {key, element, panel (null until its graph is open), status, message}.
 var openFiles = [];
+// The panels of entries dismissed with their x, by key: the panel stays on the page, and the entry, chosen
+// again, takes it back rather than opening a second one.
+var panelsOfDismissedEntries = new Map();
 
 // The entry of `key`, an instance's name, or null.
 function findOpenFile(key) {
@@ -16,10 +19,15 @@ function findOpenFile(key) {
 function openFileEntry(key, source) {
     var entry = findOpenFile(key);
     if (entry === null) {
-        entry = { key: key, element: null, panel: null, status: "", message: "" };
+        entry = { key: key, element: null, panel: panelsOfDismissedEntries.get(key) || null, status: "", message: "" };
+        panelsOfDismissedEntries.delete(key);
         entry.element = document.getElementById("open-file-template").content.firstElementChild.cloneNode(true);
         entry.element.querySelector(".open-file-name").textContent = key;
         entry.element.querySelector(".open-file-button").addEventListener("click", function () { showOpenFile(entry); });
+        var dismiss = entry.element.querySelector(".open-file-dismiss");
+        dismiss.setAttribute("aria-label", "dismiss " + key);
+        dismiss.title = "dismiss " + key + "; its panel, if open, stays";
+        dismiss.addEventListener("click", function () { dismissOpenFile(entry); });
         openFiles.push(entry);
         document.querySelector(".open-files-list").appendChild(entry.element);
     }
@@ -64,6 +72,16 @@ function moveOpenFile(entry, place) {
     openFiles.forEach(function (each) { list.appendChild(each.element); });
     placePanels();
     showOpenFilesMessage(entry.key + " moved to place " + (target + 1) + " of " + openFiles.length, false);
+}
+
+// Takes `entry` off the list. Its panel, if it has one, stays where it is: the panel has its own x.
+function dismissOpenFile(entry) {
+    openFiles.splice(openFiles.indexOf(entry), 1);
+    entry.element.remove();
+    if (entry.panel !== null) {
+        panelsOfDismissedEntries.set(entry.key, entry.panel);
+    }
+    showOpenFilesMessage(entry.key + " dismissed from the list", false);
 }
 
 // The entry whose panel is `panelElement`, or null.
