@@ -44,3 +44,5 @@ is refused too.
 
 It needs `git`, `unzip`, CMake 3.16 or later and a C++20 compiler. Google
 Test is vendored, so the build needs neither network nor a package.
+
+Generated with Claude Code (Anthropic) from 2026-10-14 to 2026-10-18. DALIA D3, see the report.

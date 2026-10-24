@@ -15,3 +15,5 @@ Google Test, one file per unit under test; every `.cpp` here joins the
 | `test_solving_methods.cpp` | the method table and the trivial method |
 | `test_held_karp.cpp` | the memory-sized limit of Held-Karp |
 | `test_distance_functions.cpp` | the three distance functions against the specification, GEO against burma14's published optimum |
+
+Generated with Claude Code (Anthropic) on 2026-10-06 and 2026-10-17. DALIA D3, see the report.

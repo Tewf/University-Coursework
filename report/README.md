@@ -91,3 +91,5 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 ## Where the numbers come from
 
 Every measurement quoted is reproducible from [`../solution/`](../solution/) and the instances in `../solution/TSP-instances/`; the build and test state quoted in the chronology was verified on 13 October 2026 with `bash build-TSPsolver.sh` and `./build/tests`. The optima the report compares against are the published TSPLIB optimal tours, which are cited and not claimed.
+
+Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-24. DALIA D3, see the report.

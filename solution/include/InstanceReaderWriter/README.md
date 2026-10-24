@@ -6,3 +6,5 @@ The two ends of the program.
 |---|---|
 | `InstanceReader.h` | reads a TSPLIB 95 `.tsp` file into the cheapest `Graph` storage for it |
 | `TourWriter.h` | writes a `Tour` in the TOUR format the subject specifies |
+
+Generated with Claude Code (Anthropic) on 2026-10-06. DALIA D3, see the report.
