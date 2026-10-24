@@ -33,30 +33,30 @@ The documentation of AI use does not show which parts are human and which
     (\S\ref{sec:ai-report}) \\
 Our heuristic is intriguing but not a standard approach in the TSP
   literature; its feasibility and workload are in doubt
-  & a precise definition and a roadmap, asked for before it is discussed
-    again (\S\ref{sec:plan-heuristic}) \\
+  & measured at D4 on a branch, then dropped: most of its tours end more
+    than 30\% above the optimum (\S\ref{sec:heuristic-measured}) \\
 \bottomrule
 \end{tabular}}
 \caption{The mid-term feedback; a dash: nothing to change.}
 \label{tab:feedback}
 \end{table}
 
-\wheretoseeit{in this report: section 5, and the plan of our heuristic,
-\S\ref{sec:plan-heuristic}.}
+\wheretoseeit{in this report: section 5, and our heuristic measured,
+\S\ref{sec:heuristic-measured}.}
 
 \subsubsection{The feedback answered, and the extras}
 \label{sec:answered}
 \entrydate{24 October 2026}
 
-Two days after the feedback, two of its three requests were answered, and the
+Two days after the feedback, its three requests were answered, and the
 visualization the evaluation will need got its first form:
 \begin{itemize}
   \item the report reworked to our text style: one skeleton per entry, no
     block past three lines, the decisions gathered in section 1;
   \item section 5 rewritten part by part, and the report declared at D3
     (\S\ref{sec:ai-report});
-  \item the heuristic's precise definition: not yet written
-    (\S\ref{sec:plan-heuristic}).
+  \item the heuristic's feasibility: measured rather than argued, and the
+    heuristic dropped (\S\ref{sec:heuristic-measured}).
 \end{itemize}
 
 \begin{decision}[The extras go in features/, beside solution/]
@@ -74,6 +74,80 @@ handed in apart, in \texttt{features/}:
 \wheretoseeit{\texttt{solution/apps/TSPgraph.cpp}, \texttt{features/}, and
 the extras of \S\ref{sec:beyond}.}
 
+\subsubsection{Our own heuristic, measured and dropped}
+\label{sec:plan-heuristic}
+\label{sec:heuristic-measured}
+\entrydate{24 October 2026}
+
+The teacher found our heuristic intriguing but doubted its feasibility
+(\S\ref{sec:feedback}). Rather than argue, we measured it, at D4 on a branch,
+as section 5 allows for a costly method with a high risk (\S\ref{sec:ai-who}).
+The subject asks that our own method be discussed before it is coded: this
+code is not the method, it is the measurement we bring to that discussion.
+The idea:
+\begin{itemize}
+  \item Held-Karp's programme, where two subsets whose subgraphs, seen from
+    city 0, are alike enough by a similarity score share one solution;
+  \item the solution of one is carried to the other through the renumbering
+    that aligns them; Umeyama's weighted graph
+    matching~\cite{umeyama1988eigendecomposition} was planned, and a simpler
+    alignment, by distance to city 0, was enough to decide;
+  \item two knobs: the threshold of the score, and the width of a layer, the
+    number of subsets kept per size.
+\end{itemize}
+
+\textbf{What we ran}: 181 runs on the 13 instances with a published optimum,
+burma14 to ch130, with thresholds from 1 to 0.5 and widths of none, 10, 100
+or 1000. Each run sits beside the same width without any comparison:
+restricted dynamic programming~\cite{malandraki1996restricted}, the baseline.
+With threshold 1 and no width the code is Held-Karp, and it reproduces the
+optima of burma14, ulysses16, gr17 and gr21.
+
+\begin{table}[H]
+\centering\small
+\widebox{\begin{tabular}{@{}L{0.46\widecolumn}L{0.1\widecolumn}L{0.14\widecolumn}L{0.26\widecolumn}@{}}
+\toprule
+Runs with merging, threshold below 1 & Runs & Over 30\% & Slower than the baseline \\
+\midrule
+No width: Held-Karp, up to 21 cities & 16 & 1 & 15, median $2.2\times$ \\
+A width, threshold 0.99: 40\% of subsets copied & 21 & 6 & 21, median $30\times$ \\
+A width, threshold 0.95 or below: 98\% copied & 74 & 65 & 74, median $15\times$ \\
+\bottomrule
+\end{tabular}}
+\caption{Our heuristic against restricted dynamic programming alone. Ten
+more runs passed the five-minute limit, all with merging.}
+\label{tab:heuristic-measured}
+\end{table}
+
+\textbf{Why it fails}, for a subset of $k$ cities among $n$:
+\begin{itemize}
+  \item two alike subsets never become one state: their unvisited cities
+    differ, so the copy is still kept and extended, and only the width lowers
+    the number of subsets;
+  \item the merge thus saves one subset's recursion, about $k n$ readings,
+    while one comparison reads the $k(k+1)/2$ weights of each subgraph, and a
+    subset meets many: 386 on average on dantzig42 at width 1000;
+  \item a copied path is optimal for other cities: renumbered, it is valid
+    but not good, and every later layer builds on it;
+  \item exact twins, the only copies that lose nothing, are rare: on 5 of the
+    13 instances, and at most 0.7\% of the subsets.
+\end{itemize}
+
+\begin{decision}[Our heuristic is dropped]
+By the rule of section 5: 72 of the 111 finished runs with merging end more
+than 30\% above the optimum, and the others buy nothing.
+\begin{itemize}
+  \item 109 of the 111 are beaten by a run without merging, in both time and
+    length; the other two tie on time and lose on length;
+  \item the width alone did well: 11.9\% above the optimum at width 1000, as a
+    median, in at most 6 seconds;
+  \item the third method is chosen again, and the teacher sees this
+    measurement with it.
+\end{itemize}
+\end{decision}
+
+script that draws the figures.}
+
 \subsubsection{Planned: Held-Karp}
 \label{sec:plan-heldkarp}
 \entrydate{first, after the mid-term checkpoint}
@@ -87,29 +161,9 @@ the extras of \S\ref{sec:beyond}.}
     predict it.
 \end{enumerate}
 
-\subsubsection{Planned: our own heuristic}
-\label{sec:plan-heuristic}
-\entrydate{second}
-
-After the mid-term, the teacher asked for a precise definition of it and a
-roadmap, before discussing it further (\S\ref{sec:feedback}). The idea so far:
-a heuristic built on Held-Karp's dynamic programme that does not enumerate
-every subset:
-\begin{itemize}
-  \item two subsets whose induced subgraphs are alike enough, by a similarity
-    score, are treated as one state;
-  \item the solution of one is carried to the other through the permutation
-    that maps the subgraphs: Umeyama's weighted graph
-    matching~\cite{umeyama1988eigendecomposition};
-  \item its two knobs, the threshold and the width of a layer, are set from
-    measurement, against plain Held-Karp on the instances small enough for it.
-\end{itemize}
-As the subject asks, the idea will be discussed with the teacher before it is
-coded.
-
 \subsubsection{Planned: the evaluation, then the final report and the defense}
 \label{sec:plan-evaluation}
-\entrydate{third, before 15 November 2026}
+\entrydate{second, before 15 November 2026}
 
 The protocol:
 \begin{itemize}
