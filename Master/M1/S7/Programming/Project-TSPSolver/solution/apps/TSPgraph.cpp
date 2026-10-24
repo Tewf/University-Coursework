@@ -24,8 +24,13 @@ int main(int argumentCount, char* argumentValues[]) {
         // The instance's name is its file name without .tsp: berlin52.
         const std::string name = std::filesystem::path(instancePath).stem().string();
         writeGraph(*graph, outputPath, name);
-        std::cout << name << ": " << graph->vertexCount() << " cities, graph written to "
-                  << outputPath << "\n";
+        // Which class holds the graph, and whether it is complete, as the file says.
+        std::string completeness = "not complete";
+        if (graph->isComplete()) {
+            completeness = "complete";
+        }
+        std::cout << name << ": " << storageName(*graph) << ", " << completeness << ", "
+                  << graph->vertexCount() << " cities, graph written to " << outputPath << "\n";
     } catch (const std::exception& error) {
         std::cerr << "TSPgraph: " << error.what() << "\n";
         return 1;
