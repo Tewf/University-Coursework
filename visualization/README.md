@@ -20,7 +20,7 @@ The page never reads a `.tsp`, and computes no distance of its own: every length
 
 | File | Written by | Read as |
 |---|---|---|
-| graph file, `.json` | `build/TSPgraph` | the name, n, the coordinates or `null`, whether they are geographic, the lower triangle of the weights; the contract is `solution/include/InstanceReaderWriter/GraphWriter.h` |
+| graph file, `.json` | `build/TSPgraph` | the name, the storage, whether it is complete, n, and the lower triangle of the weights, `null` for a missing edge; no coordinates, since every graph is placed from its weights; the contract is `solution/include/InstanceReaderWriter/GraphWriter.h` |
 | `.tour` | `build/TSPsolver` | `TOUR_SECTION`: city numbers from 1, ended by `-1` or `EOF` |
 
 A graph translated by `solver-bridge/translate-to-graphs.js` carries `"translatedFrom"`: its panel shows a small page-and-arrow mark beside the name, whose tooltip says "translated from <file> by TSPgraph".
@@ -64,7 +64,7 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the placement check: `node visualization/check-city-placement.js`. Each instance, its coordinates taken away, is placed from its weights, and the placed distances must correlate with the weights at 0.9 or more.
+3. Run the placement check: `node visualization/check-city-placement.js`. Each instance is placed from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s.
 4. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
 5. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
@@ -112,7 +112,7 @@ visualization/
 │   └── suggestion-box.css     the box's look
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file
-│   ├── city-placement.js      cities without coordinates placed from the weights (classical MDS)
+│   ├── city-placement.js      every graph's cities placed from its weights (classical MDS)
 │   ├── instance-drawing.js    the SVG, the same for every graph: connections, tours, cities, numbers
 │   ├── drawing-navigation.js  cities dragged by hand, the drawing panned and zoomed
 │   ├── weight-matrix.js       the weights as a heat map, with a readout

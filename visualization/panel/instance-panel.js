@@ -3,14 +3,6 @@
 // Needs every reader, instance-drawing.js, weight-matrix.js, tour-legend.js and choosing/file-picking.js loaded first,
 // and makeTranslationIcon from opening-files.js by the time a panel is built.
 
-// What a graph's coordinates are, in words: geographic, on a plane, or none.
-function describeCoordinates(graph) {
-    if (graph.coordinates === null) {
-        return "none: placed from the weights";
-    }
-    return graph.geographic ? "geographic: latitude, longitude" : "on a plane: x, y";
-}
-
 // The class that held the graph in the solver, and whether every two cities are joined: "CompleteMatrixGraph, complete".
 function describeStorage(graph) {
     var completeness = graph.complete === null ? "completeness not given" : (graph.complete ? "complete" : "not complete");
@@ -35,12 +27,11 @@ function redrawDrawing(panel) {
 }
 
 // Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
-// A graph without coordinates is drawn too, its cities placed from the weights, and says so under the drawing.
+// Every graph is placed from its weights, and the line under the drawing says so.
 function refreshPanel(panel) {
     fillTourLegend(panel);
     redrawDrawing(panel);
-    panel.element.querySelector(".drawing-note").textContent = panel.graph.coordinates !== null ? ""
-        : "placed from the distances (classical MDS): the layout is not a map";
+    panel.element.querySelector(".drawing-note").textContent = "placed from the distances (classical MDS): the layout is not a map";
 }
 
 // Adds the tour `order`, already checked against the graph, under `label`, in the next colour of the palette.
@@ -116,7 +107,7 @@ function createInstancePanel(graph) {
     });
     showFact(panel, "storage", describeStorage(graph));
     showFact(panel, "city-count", String(graph.vertexCount));
-    showFact(panel, "coordinates-kind", describeCoordinates(graph));
+    showFact(panel, "layout", "placed from the weights; drag a city to move it");
     // Every weight, in the matrix beside the drawing, for every graph.
     var matrixArea = panel.element.querySelector(".matrix-area");
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),

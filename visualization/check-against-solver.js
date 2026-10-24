@@ -67,7 +67,7 @@ function checkPasteReader(page, graph, solverLength) {
 // Returns one [passed, description] pair per check.
 function checkMissingEdges(page) {
     const graph = page.readGraphFile(JSON.stringify({ name: "gap", storage: "AdjacencyListGraph", complete: false,
-        vertexCount: 4, coordinates: null, geographic: false, weights: [[], [3], [4, 5], [6, null, 7]] }));
+        vertexCount: 4, weights: [[], [3], [4, 5], [6, null, 7]] }));
     const lengthOf = (text) => {
         try {
             return page.tourLength(graph, page.readPastedTour(text, graph, 1));
@@ -84,11 +84,10 @@ function checkMissingEdges(page) {
     ];
 }
 
-// What the drawing gets for `graph`: as many positions as vertices, from the file or placed from the weights.
+// What the drawing gets for `graph`: as many positions as vertices, placed from the weights.
 function describeDrawing(page, graph) {
     const positions = page.drawingPositions(graph);
-    const source = graph.coordinates !== null ? "" : " placed";
-    return { agrees: positions.length === graph.vertexCount, text: positions.length + source };
+    return { agrees: positions.length === graph.vertexCount, text: positions.length + " placed" };
 }
 
 for (const program of [translation.graphWriter, solver]) {
