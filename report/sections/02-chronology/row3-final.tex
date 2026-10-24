@@ -154,7 +154,7 @@ seconds, with the lengths and counts the sweep recorded.
 
 numbers and its test, instance by instance; the tests in
 
-\subsubsection{Our second idea, measured, then planned}
+\subsubsection{Our second idea, found in the literature, then planned}
 \label{sec:second-idea}
 \entrydate{24 October 2026}
 
@@ -167,11 +167,20 @@ The same evening, Mohamed proposed another heuristic for the third method:
   \item then take the city furthest from those already taken, and again: the
     same step, furthest, applied to what is left until every city is in.
 \end{itemize}
-By the rule of section 5 it was measured before it was planned, on a branch:
-five readings of the idea, each started from the two furthest cities, on the
-15 instances with a published optimum. The AI first read the last step as
-the cities nearest to the two ends; that reading is measured too, and it is
-not the idea.
+\textbf{Found in the literature.} Before building it, we searched with the
+AI whether it existed. It does: it is farthest insertion, published by
+Rosenkrantz, Stearns and Lewis in 1977~\cite{rosenkrantz1977analysis}:
+\begin{itemize}
+  \item the tour grows from a start, here the two furthest cities;
+  \item at each step, the city furthest from the tour is inserted where it
+    lengthens the tour least.
+\end{itemize}
+So we implement the published method, not a version of our own.
+
+\textbf{Checked before it was planned.} By the rule of section 5 it was
+measured on a branch, beside nearest neighbour and other readings, on the 15
+instances with a published optimum. One row is the AI's first reading of the
+idea, the cities nearest to the two ends, which is not the idea.
 
 \begin{table}[H]
 \centering\small
@@ -203,15 +212,13 @@ furthest cities.}
     doubles the worst case.
 \end{itemize}
 
-\begin{decision}[Our heuristic: insertion from the two furthest cities]
+\begin{decision}[We implement the published method: farthest insertion]
 \begin{itemize}
-  \item the idea is kept as it was meant: it is farthest
-    insertion~\cite{rosenkrantz1977analysis}, started from the two furthest
-    cities; it rediscovers a classic, which says it is sound;
-  \item its header holds the contract and the pseudocode of that published
-    method~\cite{rosenkrantz1977analysis}, started from the furthest pair,
-    and names the paper; declared D2 with its roles said
-    (\S\ref{sec:ai-who});
+  \item farthest insertion as Rosenkrantz, Stearns and Lewis published
+    it~\cite{rosenkrantz1977analysis}, started from the two furthest cities,
+    as the idea did; that the idea rediscovers a classic says it is sound;
+  \item its header holds the contract and the paper's pseudocode, and names
+    the paper; declared D2 with its roles said (\S\ref{sec:ai-who});
   \item after a pass of 2-opt its tours sit 4.3\% above the optimum, as a
     median: a good start, if 2-opt follows.
 \end{itemize}
