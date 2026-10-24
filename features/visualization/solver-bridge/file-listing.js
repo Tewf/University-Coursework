@@ -5,6 +5,10 @@
 const fileSystem = require("fs");
 const path = require("path");
 const translation = require("./translate-to-graphs.js");
+const pageScripts = require("../page-scripts.js");
+
+// The page's own rule for the instance of a tour's name, as it is, then without its method.
+const tourNames = pageScripts.loadPageScripts(["reading/tour-instance-names.js"]);
 
 const projectRoot = translation.projectRoot;
 // The folders the suggestions may name, by their path in the project, and the one kind of file each keeps.
@@ -70,16 +74,23 @@ function listedFile(projectPath) {
     }
 }
 
-// The provided instance named `name` exactly, "dantzig42" for solution/TSP-instances/lower_diag/dantzig42.tsp, at any
-// depth under solution/TSP-instances/; null when none is, or when `name` is not a plain name.
+// The provided instance named `name`, "dantzig42" for solution/TSP-instances/lower_diag/dantzig42.tsp, at any depth
+// under solution/TSP-instances/; a tour's name with its method finds it too, "dantzig42-trivial", the name as it is
+// tried first. Null when none is, or when `name` is not a plain name.
 function instanceNamed(name) {
     if (!/^[A-Za-z0-9._-]+$/.test(name)) {
         return null;
     }
     const instances = path.join(projectRoot, "solution", "TSP-instances");
-    const found = fileSystem.readdirSync(instances, { recursive: true })
-        .find((relative) => path.basename(relative) === name + ".tsp" && !relative.split(path.sep).some((part) => part.startsWith(".")));
-    return found === undefined ? null : path.join(instances, found);
+    const files = fileSystem.readdirSync(instances, { recursive: true })
+        .filter((relative) => relative.endsWith(".tsp") && !relative.split(path.sep).some((part) => part.startsWith(".")));
+    for (const candidate of tourNames.instanceNameCandidates(name)) {
+        const found = files.find((relative) => path.basename(relative) === candidate + ".tsp");
+        if (found !== undefined) {
+            return path.join(instances, found);
+        }
+    }
+    return null;
 }
 
 // Remembers that the tour `projectPath` was opened now, so it comes first among the suggestions.
