@@ -12,4 +12,4 @@ $(MAIN).pdf: $(MAIN).tex preamble.tex $(wildcard sections/*/*.tex)
 
 clean:
 	latexmk -C
-	rm -f *.aux *.log *.out *.toc *.fls *.fdb_latexmk *.synctex.gz
+	rm -f *.aux *.log *.out *.toc *.dec *.fls *.fdb_latexmk *.synctex.gz
