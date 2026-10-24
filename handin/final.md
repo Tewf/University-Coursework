@@ -23,6 +23,7 @@ sources that are handed in: the script refuses otherwise.
 |---|---|
 | `report/main.pdf` | the report, as the handout asks; the PDF only, not the LaTeX |
 | `solution/README.md` and the `README.md` of each folder handed in | they document the code, so the report points to them instead of repeating them |
+| `features/`, with the `README.md` of each of its folders | the extras beyond the subject, apart from `solution/`: the visualization page; nothing in it is compiled |
 | the methods written by then: Held-Karp's body and our own heuristic, with their tests | they are the features |
 | the instances we generate for the evaluation, if the report quotes them | so every figure can be reproduced from the archive |
 
@@ -34,6 +35,10 @@ Before packing, each README handed in must name only what the archive holds.
 Two do not yet: `solution/README.md` names the presets, the provided
 instances, the build folders and `../report/`; `cmake/README.md` names the
 presets.
+
+The page's READMEs in `features/` name `solution/TSP-instances/` for their
+checks, and the archive leaves the instances out: before packing, they must
+say that the teacher has them in the provided archive.
 
 Before packing, fix the report's live values: replace "Draft of \today" in
 `report/main.tex` by the hand-in date, and rewrite the abstract's three

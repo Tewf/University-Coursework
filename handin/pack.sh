@@ -22,12 +22,13 @@ DEADLINE="${1:-}"; REF="${2:-HEAD}"
 # What build-TSPsolver.sh reads, from the project root. The presets (.json)
 # are left out: the build does not read them. The mid-term archive held the
 # code alone; from the final on the READMEs go in too, since they document the
-# code and the report points to them instead of repeating them.
+# code and the report points to them instead of repeating them, and so does
+# features/, the extras beyond the subject, apart from solution/.
 NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
   midterm) LEFT_OUT='\.(md|json)$' ;;
-  final)   NEEDED+=(solution/README.md report/main.pdf); LEFT_OUT='\.json$' ;;
+  final)   NEEDED+=(solution/README.md features report/main.pdf); LEFT_OUT='\.json$' ;;
   *) echo "usage: bash handin/pack.sh <midterm|final> [ref]" >&2; exit 2 ;;
 esac
 OUTPUT="TSPsolver-$DEADLINE.zip"
