@@ -11,8 +11,8 @@ const projectRoot = path.resolve(__dirname, "..");
 const graphWriter = path.join(projectRoot, "build", "TSPgraph");
 const solver = path.join(projectRoot, "build", "TSPsolver");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
-const pageScripts = ["viewer-settings.js", "graph-file-reader.js", "graph-weights.js", "tour-reader.js",
-    "pasted-tour-reader.js", "instance-drawing.js"];
+const pageScripts = ["viewer-settings.js", "reading/graph-file-reader.js", "reading/graph-weights.js",
+    "reading/tour-reader.js", "reading/pasted-tour-reader.js", "drawing/instance-drawing.js"];
 
 // The page's reading, measuring and placing code, loaded as the browser loads it: plain scripts sharing one global scope.
 function loadPageScripts() {

@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TSP tour viewer</title>
 <link rel="stylesheet" href="page.css">
-<link rel="stylesheet" href="panel-controls.css">
-<link rel="stylesheet" href="drawing.css">
+<link rel="stylesheet" href="panel/panel.css">
+<link rel="stylesheet" href="drawing/drawing.css">
 </head>
 <body>
 <header class="page-bar">
@@ -76,15 +76,15 @@
 
 <!-- Plain scripts, in this order: from a file, browsers refuse modules and fetch(). -->
 <script src="viewer-settings.js"></script>
-<script src="graph-file-reader.js"></script>
-<script src="graph-weights.js"></script>
-<script src="tour-reader.js"></script>
-<script src="pasted-tour-reader.js"></script>
-<script src="instance-drawing.js"></script>
-<script src="weight-matrix.js"></script>
-<script src="file-picking.js"></script>
-<script src="tour-legend.js"></script>
-<script src="instance-panel.js"></script>
+<script src="reading/graph-file-reader.js"></script>
+<script src="reading/graph-weights.js"></script>
+<script src="reading/tour-reader.js"></script>
+<script src="reading/pasted-tour-reader.js"></script>
+<script src="reading/file-picking.js"></script>
+<script src="drawing/instance-drawing.js"></script>
+<script src="drawing/weight-matrix.js"></script>
+<script src="panel/tour-legend.js"></script>
+<script src="panel/instance-panel.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>
