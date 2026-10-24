@@ -23,6 +23,11 @@ work; these files are the course's, not ours.
 - `provided-files/TSP-instances.zip`, unpacked into
   `solution/TSP-instances/coord/` and `solution/TSP-instances/lower_diag/`,
   where the program reads them by a path inside the project
+- `provided-files/CHALL.zip`, the five challenge instances, `CHALL1` to
+  `CHALL5`, of 50 to 250 cities
+- `provided-files/leaderboard.py`, which submits a tour for a challenge and
+  shows the standings; like the checker, it answers only from the university
+  network or VPN
 
 `handout/` holds the subject and the TSPLIB 95 format specification it cites
 (`tsplib95.pdf`), each beside a `.txt` extraction that makes it greppable.
