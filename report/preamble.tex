@@ -1,23 +1,51 @@
-% What an entry uses: the palette, the emphasis devices, the entry heading, the
-% code style, the notation and the placeholder for a section not written yet.
-% Entries declare nothing of their own, so one edit here restyles the document.
-% AI-assisted with Claude Code (Anthropic) from 2026-09-21 to 2026-10-18. DALIA D2, see section 5.
+% Everything the report needs before its first section. Sections declare
+% nothing of their own, so one edit here restyles the whole report; the
+% timeline's styles live with the chronology, the only section that draws it.
+% AI-assisted with Claude Code (Anthropic) from 2026-09-21 to 2026-10-24. DALIA D2, see section 5.
 
-% --- Shared palette ------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+% Entries are short and dated; spacing separates them better than indents.
+\usepackage{parskip}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}  % [H]: a table stays under the sentence that introduces it
+\usepackage{xcolor}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,backgrounds}
+\usepackage{import}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% --- Palette -------------------------------------------------------------
 % Named by the role the colour plays, not by the colour itself, so changing
 % the palette does not turn a caption into a lie.
 \definecolor{linkblue}{HTML}{1F4E79}
 \definecolor{decisionink}{HTML}{2E7D32}  % a choice made and acted on
-\definecolor{openink}{HTML}{C62828}      % a question still open
 \definecolor{quietgrey}{HTML}{ECEFF1}
 
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
 
 % --- Emphasis ------------------------------------------------------------
-% Three devices, and no more, so emphasis keeps meaning something:
-%   \keyterm   a term where it is defined -- never twice in a paragraph;
-%   decision   the box a later entry can point back to: what was chosen, and why;
-%   open       a question raised and not yet answered, so it stays visible.
+% Two devices, and no more, so emphasis keeps meaning something:
+%   \keyterm   a term where it is defined, once;
+%   decision   the box a later entry can point back to: what was chosen, and why.
 \definecolor{keyink}{HTML}{263238}
 \newcommand{\keyterm}[1]{\textbf{\textcolor{keyink}{#1}}}
 
@@ -26,13 +54,6 @@
   boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
   left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
   title={#1}, fonttitle=\bfseries\small, coltitle=decisionink!75!black,
-  attach title to upper=\par}
-
-\newtcolorbox{openquestion}[1][]{%
-  enhanced, breakable, colback=openink!4, colframe=openink!65,
-  boxrule=0pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
-  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
-  title={#1}, fonttitle=\bfseries\small, coltitle=openink!75!black,
   attach title to upper=\par}
 
 % --- Entry heading -------------------------------------------------------
@@ -52,14 +73,8 @@
         columns=fullflexible, keepspaces=true}
 
 % --- Notation ------------------------------------------------------------
-% The report says "the distance matrix" and "the instance" constantly; these
-% keep the symbols identical in prose, in displays and in pseudocode.
-\newcommand{\cities}{V}
-\newcommand{\dist}[2]{d(#1,#2)}
-\newcommand{\tour}{T}
 \newcommand{\weighttype}{\texttt{EDGE\_WEIGHT\_TYPE}}
 \SetKwProg{Fn}{Function}{:}{}
-
 
 % A section the handout asks for but that is not written yet.
 \newcommand{\tobewritten}[1]{%
