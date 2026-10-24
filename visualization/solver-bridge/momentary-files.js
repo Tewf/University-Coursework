@@ -1,6 +1,7 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// The files one server session writes into graphs/ and tours/: recorded, in memory and on disk, and removed when the session ends.
-// A session killed before it could clean leaves its record; the next session removes what that record lists.
+// The momentary files of graphs/ and tours/, removed when a server starts and when it ends: those this session
+// wrote, recorded in memory and on disk, and every file marked as a translation or a copy, whoever wrote it.
+// A file without the mark, put there by hand, is never overwritten or removed.
 
 const fileSystem = require("fs");
 const path = require("path");
@@ -37,6 +38,41 @@ function removeListed(names) {
     });
 }
 
+// The first line of a tour copied into tours/ by posted-files.js: a TSPLIB comment, which every tour reader passes by.
+const tourCopyMark = "COMMENT : a copy kept by visualization/solver-bridge/posted-files.js, momentary";
+
+// The .tsp a graph file names in its "translatedFrom", the translator's mark, put first by translate-to-graphs.js;
+// null for a graph without the mark. Only the file's head is read: the mark opens it.
+function translatedFrom(graphFile) {
+    const head = Buffer.alloc(400);
+    const descriptor = fileSystem.openSync(graphFile, "r");
+    const length = fileSystem.readSync(descriptor, head, 0, head.length, 0);
+    fileSystem.closeSync(descriptor);
+    const found = head.toString("utf8", 0, length).match(/^\{\s*"translatedFrom": "([A-Za-z0-9._-]+\.tsp)"/);
+    return found === null ? null : found[1];
+}
+
+// True when the tour file starts with the copy mark.
+function isMarkedCopy(tourFile) {
+    return fileSystem.readFileSync(tourFile, "utf8").split(/\r?\n/, 1)[0] === tourCopyMark;
+}
+
+// Every marked file there now, as paths in visualization/: each graph carrying "translatedFrom" and the .tsp it
+// names beside it, whoever translated them, and each tour copy carrying the mark.
+function markedFiles() {
+    const inFolder = (folder, extension) => fileSystem.readdirSync(path.join(visualizationFolder, folder))
+        .filter((name) => name.endsWith(extension) && !name.startsWith(".")).map((name) => folder + "/" + name);
+    const marked = [];
+    inFolder("graphs", ".json").forEach((name) => {
+        const instance = translatedFrom(path.join(visualizationFolder, name));
+        if (instance !== null) {
+            marked.push(name, "graphs/" + instance);
+        }
+    });
+    inFolder("tours", ".tour").filter((name) => isMarkedCopy(path.join(visualizationFolder, name))).forEach((name) => marked.push(name));
+    return marked;
+}
+
 // Removes what the records of sessions no longer running list, then those records, and says so.
 function removeLeftovers() {
     for (const recordName of fileSystem.readdirSync(graphsFolder).filter((name) => name.startsWith(recordPrefix))) {
@@ -58,13 +94,18 @@ function removeLeftovers() {
     }
 }
 
-// Starts this session: the leftovers of ended sessions removed first, then every file it writes recorded,
-// and all of them removed when the server ends, by Ctrl+C (SIGINT), SIGTERM or a normal exit.
-//   mayWrite(name): true when the file `name`, "graphs/gr48.json" for instance, is free or this session's own;
-//     a file put there otherwise is never overwritten
+// Starts this session: the leftovers of ended sessions and every marked file removed first, then every file it
+// writes recorded, and all of them, with every marked file, removed when the server ends, by Ctrl+C (SIGINT),
+// SIGTERM or a normal exit.
+//   mayWrite(name): true when the file `name`, "graphs/gr48.json" for instance, is free, this session's own,
+//     or marked; a file put there by hand, without the mark, is never overwritten
 //   recordWritten(name): records `name` before it is written, so a crash during the write still lists it
 function startSession() {
     removeLeftovers();
+    const stale = removeListed(markedFiles());
+    if (stale.length > 0) {
+        console.log("Removed at start, momentary files an earlier server or translation left: " + stale.join(", ") + ".");
+    }
     const recordFile = path.join(graphsFolder, recordPrefix + process.pid + ".json");
     const written = new Set();
     const saveRecord = () => fileSystem.writeFileSync(recordFile, JSON.stringify([...written]));
@@ -74,7 +115,7 @@ function startSession() {
             return;
         }
         ended = true;
-        const removed = removeListed([...written]);
+        const removed = removeListed([...new Set([...written, ...markedFiles()])]);
         fileSystem.rmSync(recordFile, { force: true });
         console.log("Session ended: removed " + (removed.length > 0 ? removed.join(", ") : "nothing") + " from visualization/.");
     };
@@ -87,7 +128,7 @@ function startSession() {
     }
     saveRecord();
     return {
-        mayWrite: (name) => written.has(name) || !fileSystem.existsSync(path.join(visualizationFolder, name)),
+        mayWrite: (name) => written.has(name) || !fileSystem.existsSync(path.join(visualizationFolder, name)) || markedFiles().includes(name),
         recordWritten: (name) => {
             written.add(name);
             saveRecord();
@@ -95,4 +136,4 @@ function startSession() {
     };
 }
 
-module.exports = { startSession: startSession };
+module.exports = { startSession: startSession, tourCopyMark: tourCopyMark };

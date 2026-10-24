@@ -128,7 +128,7 @@ visualization/
     ├── serve-page.js          serves the page on 127.0.0.1, its files and the files its suggestions name
     ├── posted-files.js        what the page posts: a .tsp to translate, a local tour to copy
     ├── file-listing.js        the graphs and tours the page may suggest, by path: graphs by creation, tours by last access
-    └── session-files.js       the files a server session writes into graphs/ and tours/, removed when it ends
+    └── momentary-files.js     graphs/ and tours/: the session's files and every marked one, removed at start and end
 ```
 
 **The graph files and the tour copies are momentary**: `graphs/` and `tours/` are empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md` and `tours/README.md`.
