@@ -7,10 +7,10 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 ## How to open
 
-1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
-2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js`.
-3. Double-click `visualization/index.html`; or run `node visualization/solver-bridge/serve-page.js` and open the address it prints, so that a picked `.tsp` is translated by itself.
-4. In the bar, press + and pick graph files, several at once; press it again later to add more. A panel's x takes it off the page.
+1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which writes every instance's trivial tour into `out/tours/`.
+2. Run `node visualization/solver-bridge/serve-page.js` and open the address it prints.
+3. In the bar, press + and pick `.tsp` files, from `solution/TSP-instances/` or anywhere, several at once: each is translated by itself, and its graph file lasts as long as the server. Press + again later to add more; a panel's x takes it off the page.
+4. Without the server, double-click `index.html` and pick graph files instead: drop a `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js` first.
 5. In an instance's panel, press its + and pick the `.tour` files the solver wrote for it, or paste a tour (below).
 
 ## What it reads
@@ -88,12 +88,12 @@ A tour that does not belong to its panel's instance is named in red and not adde
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
 2. Run the check: `node visualization/check-against-solver.js`.
-   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into `visualization/graphs/`, as the translator does, and writes the trivial tour into `out/tours/`.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own, removed when it ends, and writes the trivial tour into `out/tours/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
-3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port and tries what it must serve, translate and refuse.
-4. Open `index.html`, pick graphs from `visualization/graphs/`, then in each panel its tour from `out/tours/`; or paste one.
+3. Run the server's check: `node visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate and refuse, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays.
+4. Open the page from the server, pick `.tsp` files, then in each panel its tour from `out/tours/`; or paste one.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package; without `build/TSPgraph` or `build/TSPsolver` they say so and stop.
 
@@ -134,14 +134,17 @@ visualization/
 │   ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
-├── graphs/                    the graph files: data only, generated and ignored by git
-│   ├── README.md              the folder's role, and the command that fills it
+├── graphs/                    the graph files: data only, momentary, ignored by git
+│   ├── README.md              the folder's role, and why its files are momentary
 │   └── .gitignore             tracks only these two files
 └── solver-bridge/             the Node programs that run TSPgraph for the page
     ├── README.md              the folder's role, one row per file
     ├── translate-to-graphs.js a .tsp into a graph file, through TSPgraph: the one translation
-    └── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
+    ├── serve-page.js          serves the page on 127.0.0.1, and translates a .tsp it is sent
+    └── session-files.js       the files a server session writes into graphs/, removed when it ends
 ```
+
+**The graph files are momentary**: `graphs/` is empty at rest, and what the server wrote there goes when it ends; the reason, and who writes what, is in `graphs/README.md`.
 
 Each Node file sits where its imports reach only down, or up to a folder that holds them: the checks and `page-scripts.js` at the top, since they use `reading/`, `drawing/` and `solver-bridge/`; `serve-page.js` needs only its neighbour and `../page-scripts.js`. No file imports from a sibling folder.
 
