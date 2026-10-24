@@ -16,6 +16,28 @@ function countInWords(count) {
     return (count / Math.pow(10, power)).toFixed(1) + " × 10" + exponent;
 }
 
+// `seconds` for a person, in hours, minutes and seconds: "under 1 s", "42 s", "3 min 5 s", "2 h 13 min 5 s"; from
+// 100 000 hours on, the hours as countInWords writes them, "2.9 × 10⁶ h".
+function durationInWords(seconds) {
+    if (seconds < 1) {
+        return "under 1 s";
+    }
+    var hours = Math.floor(seconds / 3600);
+    if (hours >= 1e5) {
+        return countInWords(seconds / 3600) + " h";
+    }
+    var minutes = Math.floor((seconds % 3600) / 60);
+    var parts = [];
+    if (hours > 0) {
+        parts.push(hours + " h");
+    }
+    if (hours > 0 || minutes > 0) {
+        parts.push(minutes + " min");
+    }
+    parts.push(Math.floor(seconds % 60) + " s");
+    return parts.join(" ");
+}
+
 // `bytes` for a person, in the decimal units, to two figures past the bytes themselves: "208 B", "8.4 MB", "920 PB".
 function bytesInWords(bytes) {
     var units = ["B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
@@ -37,15 +59,19 @@ function methodReason(method) {
 }
 
 // Fills the row `row`, from #method-row-template, with `method` as described for this instance: its name and state,
-// its formulas, then its counts here. The expected time is a count of steps only: no seconds without a measured rate.
+// its formulas, then its time and memory here. The time is an estimate, its steps times one step timed on this
+// machine by TSPmethods: the tooltip gives both, after the method's idea.
 function fillMethodRow(row, method) {
     var reason = methodReason(method);
-    row.title = method.name + ": " + method.idea;
+    var known = method.steps > 0;
+    row.title = method.name + ": " + method.idea + (known ? "\nhere " + countInWords(method.steps) + " steps of "
+        + (method.seconds / method.steps * 1e9).toFixed(1) + " ns, one step as timed on this machine" : "");
     row.querySelector(".method-name").textContent = method.name;
     row.querySelector(".method-state").textContent = reason === "" ? "suggested" : reason;
     row.querySelector(".method-formulas").textContent = "time " + method.time + ", memory " + method.memory;
-    row.querySelector(".method-here").textContent = method.steps > 0
-        ? "here " + countInWords(method.steps) + " steps, not measured yet, and " + bytesInWords(method.bytes) : "here not known yet";
+    row.querySelector(".method-here").textContent = known
+        ? "here " + (method.seconds < 1 ? "" : "about ") + durationInWords(method.seconds) + " and " + bytesInWords(method.bytes)
+        : "here not known yet";
     row.classList.toggle("is-suggested", reason === "");
 }
 

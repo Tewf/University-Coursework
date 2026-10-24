@@ -118,11 +118,12 @@ function checks(port, serverProcessNumber) {
         ["POST /translate-instance named ../burma14: not supported format", ["POST", "/translate-instance?name=..%2Fburma14", {}, ""], (a) => a.status === 400],
         ["POST /translate-instance named coord/burma14: only an exact name, not a path", ["POST", "/translate-instance?name=coord%2Fburma14", {}, ""], (a) => a.status === 400],
         ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403],
-        ["GET /methods?cities=52 for berlin52: TSPmethods' own list, a method too large with the largest size it fits, the folder out/tours/coord/",
+        ["GET /methods?cities=52 for berlin52: TSPmethods' own list, each with its time, a method too large with the largest size it fits, the folder out/tours/coord/",
             ["GET", "/methods?cities=52&instance=berlin52", {}], (a) => {
                 const reply = JSON.parse(a.body);
                 const own = methodsTable(52).methods.map((method) => method.name);
                 return a.status === 200 && JSON.stringify(reply.methods.map((method) => method.name)) === JSON.stringify(own)
+                    && reply.methods.every((method) => typeof method.seconds === "number" && method.seconds >= 0)
                     && reply.methods.filter((method) => !method.fits).every((method) => method.fitsUpTo < 52
                         && methodsTable(method.fitsUpTo).methods.find((same) => same.name === method.name).fits
                         && !methodsTable(method.fitsUpTo + 1).methods.find((same) => same.name === method.name).fits)

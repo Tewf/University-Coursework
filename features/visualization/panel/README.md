@@ -43,12 +43,12 @@ Under the facts, the list of the solver's methods, every one at once, in the ord
 |---|---|
 | the name, and "suggested" or why it cannot run | suggested when the method is written and fits this machine; otherwise "not written yet", "too large: up to N cities", or both, the row greyed and without "solve" |
 | time and memory | as formulas in n |
-| here | the time formula's count of steps for this instance, "1.4 × 10¹⁸ steps", "not measured yet": no seconds without a measured rate; then the bytes its tables take, "920 PB" |
-| its tooltip | the method's idea, one line from its header |
+| here | the time it would take on this instance, in hours, minutes and seconds, "about 1 min 19 s", "under 1 s", past 100 000 hours "about 2.9 × 10⁶ h"; then the bytes its tables take, "920 PB" |
+| its tooltip | the method's idea, one line from its header; then its steps here and the time of one |
 
 A row that can run has its own "solve": it opens a small field under the row for where the tour goes, prefilled with the folder `out/tours/<subfolder>/`, the instance's own under `solution/TSP-instances/`, or `out/tours/other/`, so that `TSPsolver` names the file itself, `berlin52-trivial.tour`; a file path typed there is kept. "run", or Enter, starts it: a notice "solving berlin52 with trivial", with its x, while the solver runs; then the tour joins the panel as any tour does, and the notice says "written to out/tours/coord/berlin52-trivial.tour". A refusal or a failure is said in its place, in red, in the solver's own words, or as the server's time limit. Tab goes from one "solve" to the next.
 
-N is found by the server: TSPmethods asked for the size halfway between one that fits and one that does not, until they meet, its `fits` read; held-karp fits up to 27 cities on this machine. Opened from the file, the page has no server to ask: the list says so, with the command lines that list the methods and solve by hand.
+The time and N come from TSPmethods, as everything else in a row. The time is an estimate: the formula's count of steps for this instance times one step timed on this machine, the same stand-in for every method, so that one not yet written gets a time; `solution/include/SolvingMethods/MethodDescriptions.h` says what a step does. N is the solver's own limit; held-karp fits up to 27 cities on this machine. Opened from the file, the page has no server to ask: the list says so, with the command lines that list the methods and solve by hand.
 
 ## Pasting a tour
 
