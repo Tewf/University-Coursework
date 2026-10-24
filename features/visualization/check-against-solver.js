@@ -29,14 +29,17 @@ function findInstances(folder) {
 const momentaryGraphs = fileSystem.mkdtempSync(path.join(operatingSystem.tmpdir(), "tsp-check-graphs-"));
 process.on("exit", () => fileSystem.rmSync(momentaryGraphs, { recursive: true, force: true }));
 
-// Translates the instance into the momentary folder, as translate-to-graphs.js does for a dropped .tsp, and
-// writes its trivial tour into out/tours/, each under the instance's own subfolder. Returns both paths and the length the solver printed.
+// Translates the instance into the momentary folder, as translate-to-graphs.js does for a dropped .tsp, and has
+// TSPsolver write its trivial tour into out/tours/, under the instance's own subfolder: given that folder, the solver
+// names the tour after the instance and the method, out/tours/coord/berlin52-trivial.tour. Returns both paths and
+// the length the solver printed.
 function writeGraphAndTour(instanceFile) {
     const relative = path.relative(instancesFolder, instanceFile).replace(/\.tsp$/, "");
     const graphFile = path.join(momentaryGraphs, relative + ".json");
-    const tourFile = path.join(projectRoot, "out", "tours", relative + ".tour");
+    const tourFolder = path.join(projectRoot, "out", "tours", path.dirname(relative)) + path.sep;
+    const tourFile = path.join(tourFolder, path.basename(relative) + "-trivial.tour");
     translation.translateInstance(instanceFile, graphFile);
-    const printed = childProcess.execFileSync(solver, [instanceFile, tourFile, "-m", "trivial"], { encoding: "utf8" });
+    const printed = childProcess.execFileSync(solver, [instanceFile, tourFolder, "-m", "trivial"], { encoding: "utf8" });
     const found = printed.match(/tour length (\d+)/);
     return { graphFile: graphFile, tourFile: tourFile, length: found !== null ? Number(found[1]) : null };
 }
