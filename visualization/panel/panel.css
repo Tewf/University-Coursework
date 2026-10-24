@@ -22,6 +22,11 @@
     gap: 8px;
 }
 
+/* The panel's x, at the far end of its heading. */
+.panel-remove {
+    margin-left: auto;
+}
+
 .translated-mark {
     display: inline-flex;
     color: var(--colour-text);

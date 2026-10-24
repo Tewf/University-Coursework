@@ -13,7 +13,7 @@ function fillTourLegend(panel) {
         row.querySelector(".legend-label").textContent = tour.label;
         row.querySelector(".legend-length").textContent = String(tour.length);
         var remove = row.querySelector(".legend-remove");
-        remove.setAttribute("aria-label", "Remove " + tour.label);
+        remove.setAttribute("aria-label", "remove " + tour.label);
         remove.addEventListener("click", function () {
             panel.tours.splice(panel.tours.indexOf(tour), 1);
             refreshPanel(panel);

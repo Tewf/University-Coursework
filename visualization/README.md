@@ -10,8 +10,8 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 1. From the project root: `bash build-TSPsolver.sh`, then `node visualization/check-against-solver.js`, which fills `visualization/graphs/` with every instance's graph and `out/tours/` with its trivial tour.
 2. For an instance of your own: drop its `.tsp` into `visualization/graphs/` and run `node visualization/solver-bridge/translate-to-graphs.js`.
 3. Double-click `visualization/index.html`; or run `node visualization/solver-bridge/serve-page.js` and open the address it prints, so that a picked `.tsp` is translated by itself.
-4. In the bar, pick graph files from `visualization/graphs/`, several at once, and again later to add more.
-5. In an instance's panel, pick the `.tour` the solver wrote for it, or paste a tour (below).
+4. In the bar, press + and pick graph files, several at once; press it again later to add more. A panel's x takes it off the page.
+5. In an instance's panel, press its + and pick the `.tour` files the solver wrote for it, or paste a tour (below).
 
 ## What it reads
 
@@ -38,7 +38,7 @@ In each panel:
 - the instance's name, its number of cities and what its coordinates are;
 - the cities, which show their number from 1 under the pointer, and "No tour yet" until a tour is added;
 - every tour added, a closed path in its own colour, a little transparent so shared edges stay readable, with a ring around its start city;
-- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and a remove button.
+- a legend, one row per tour: its colour, its label (its file name, or "pasted 1", "pasted 2"), its length as `TSPsolver` prints it, and an x that removes it.
 
 The colours come in turn from a palette in `viewer-settings.js`. Geographic coordinates come latitude first: the page draws the longitude across and the latitude up, so north is up.
 
@@ -66,7 +66,9 @@ The choice beside it says how a plain list counts:
 | from 1, as in a `.tour` file (the default) | a `.tour` file, and what `Tour`'s `operator<<` prints |
 | from 0, as `Tour` in the code | `Tour::order()`: `solution/include/DataStructures/Tour.h` numbers cities from 0, like `Graph` |
 
-Every tour given is kept and drawn, files and pastes alike, until its remove button is pressed. The tour input takes several `.tour` files at once.
+Every tour given is kept and drawn, files and pastes alike, until its x is pressed.
+
+One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
 
 ## What it refuses
 
@@ -120,12 +122,12 @@ visualization/
 │   ├── graph-weights.js       the weight between two cities, and a tour's length
 │   ├── tour-reader.js         a .tour file turned into positions, with its checks
 │   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
-│   ├── file-picking.js        the files picked in an input, read one by one
+│   ├── file-picking.js        the pickers: opened by their +, files read one by one
 │   └── translation-request.js asks the page's server to translate a .tsp, when served
 ├── panel/                     one instance's panel
 │   ├── README.md              the folder's role, one row per file
 │   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
-│   ├── tour-legend.js         the legend: colour, label, length, remove button
+│   ├── tour-legend.js         the legend: colour, label, length, and an x per tour
 │   └── panel.css              the panel's two columns and its left one
 ├── drawing/                   what a panel shows on its right
 │   ├── README.md              the folder's role, one row per file

@@ -1,5 +1,12 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Reads the files picked in a file input as text, one by one, in the order picked.
+// The page's file pickers: opened by their + button, the files picked read as text one by one, in the order picked.
+
+// Makes `button`, a +, open the picker of `input`, which stays hidden: one look for every picker of the page.
+function openPickerFrom(button, input) {
+    button.addEventListener("click", function () {
+        input.click();
+    });
+}
 
 // On each pick in `input`: calls use(text, fileName) for every file, then whenDone().
 // A file `use` refuses, by throwing, goes to refuse(fileName, error, text) and the others still go through;
