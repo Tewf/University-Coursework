@@ -16,6 +16,7 @@ const sampleName = "server-check-burma14.tsp"; // translated by the server, and 
 const serverScript = path.join(__dirname, "solver-bridge", "serve-page.js");
 // A tour, and a file that is not one, put under out/tours/ for the listing checks, removed at the end.
 const sampleToursFolder = path.join(projectRoot, "out", "tours", "server-check");
+const sampleTour = "NAME : sample\nTYPE : TOUR\nDIMENSION : 3\nTOUR_SECTION\n1\n2\n3\n-1\nEOF\n";
 
 // A port nobody listens on now: the system picks one, and it is let go at once.
 function findFreePort() {
@@ -70,19 +71,33 @@ function checks(port, serverProcessNumber) {
         ["POST with Origin null, a page opened from a file: 403", ["POST", "/translate?name=" + sampleName, { Origin: "null" }, instance], (a) => a.status === 403],
         ["GET with a foreign Referer: 403", ["GET", "/", { Referer: foreign + "/" }], (a) => a.status === 403],
         ["GET with a foreign Host, as a rebound name would send: 403", ["GET", "/", { Host: "elsewhere.invalid:" + port }], (a) => a.status === 403],
-        ["GET /list/graphs lists the translated graph, newest first", ["GET", "/list/graphs", {}],
-            (a) => a.status === 200 && JSON.parse(a.body)[0].path === "graphs/" + sampleName.replace(".tsp", ".json")],
-        ["GET a listed graph serves it", ["GET", "/graphs/" + sampleName.replace(".tsp", ".json"), {}],
+        ["POST the .tsp again, after the broken one", ["POST", "/translate?name=" + sampleName, {}, instance], translated],
+        ["POST a second .tsp: /list/graphs gives it first, by path, the most recently created first",
+            ["POST", "/translate?name=server-check-second.tsp", {}, instance], (a) => a.status === 200],
+        ["  ...", ["GET", "/list/graphs", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === "visualization/graphs/server-check-second.json"
+            && JSON.parse(a.body)[1].name === "visualization/graphs/" + sampleName.replace(".tsp", ".json")],
+        ["GET a listed graph by its path serves it", ["GET", "/files/visualization/graphs/" + sampleName.replace(".tsp", ".json"), {}],
             (a) => a.status === 200 && JSON.parse(a.body).translatedFrom === sampleName],
-        ["GET /list/tours lists the tour under out/tours/, not the .txt", ["GET", "/list/tours", {}], (a) => a.status === 200
-            && JSON.parse(a.body).some((entry) => entry.path === "tours/server-check/sample.tour")
+        ["POST /copy-tour keeps a local tour in visualization/tours/", ["POST", "/copy-tour?name=server-check-copied.tour", {}, sampleTour],
+            (a) => a.status === 200 && JSON.parse(a.body).path === "visualization/tours/server-check-copied.tour"
+            && fileSystem.existsSync(path.join(projectRoot, "visualization", "tours", "server-check-copied.tour"))],
+        ["GET /list/tours: the copied tour first, opened last; the out/tours/ tour listed; the .txt not",
+            ["GET", "/list/tours", {}], (a) => a.status === 200 && JSON.parse(a.body)[0].name === "visualization/tours/server-check-copied.tour"
+            && JSON.parse(a.body).some((entry) => entry.name === "out/tours/server-check/sample.tour")
             && !JSON.parse(a.body).some((entry) => entry.name.endsWith(".txt"))],
-        ["GET a listed tour serves it", ["GET", "/tours/server-check/sample.tour", {}], (a) => a.status === 200 && a.body.includes("TOUR_SECTION")],
-        ["GET a .txt under out/tours/ is 404", ["GET", "/tours/server-check/notes.txt", {}], (a) => a.status === 404],
-        ["GET /tours/../../build-TSPsolver.sh is 404", ["GET", "/tours/../../build-TSPsolver.sh", {}], (a) => a.status === 404],
-        ["GET /tours/%2e%2e/%2e%2e/build-TSPsolver.sh is 404", ["GET", "/tours/%2e%2e/%2e%2e/build-TSPsolver.sh", {}], (a) => a.status === 404],
-        ["GET /graphs/README.md is 404: graphs/ serves .json only", ["GET", "/graphs/README.md", {}], (a) => a.status === 404],
-        ["GET the server's hidden session record is 404", ["GET", "/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
+        ["GET the out/tours/ tour serves it, and counts as opened", ["GET", "/files/out/tours/server-check/sample.tour", {}],
+            (a) => a.status === 200 && a.body.includes("TOUR_SECTION")],
+        ["  ... /list/tours now gives it first: the most recently opened first", ["GET", "/list/tours", {}],
+            (a) => JSON.parse(a.body)[0].name === "out/tours/server-check/sample.tour"],
+        ["POST /copy-tour named ../escape.tour: not supported format", ["POST", "/copy-tour?name=..%2Fescape.tour", {}, sampleTour],
+            (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, "visualization", "escape.tour"))],
+        ["POST /copy-tour of a .txt: not supported format", ["POST", "/copy-tour?name=notes.txt", {}, "a note"], (a) => a.status === 400],
+        ["GET a .txt under out/tours/ is 404", ["GET", "/files/out/tours/server-check/notes.txt", {}], (a) => a.status === 404],
+        ["GET /files/out/tours/../../build-TSPsolver.sh is 404", ["GET", "/files/out/tours/../../build-TSPsolver.sh", {}], (a) => a.status === 404],
+        ["GET /files/out/tours/%2e%2e/%2e%2e/build-TSPsolver.sh is 404", ["GET", "/files/out/tours/%2e%2e/%2e%2e/build-TSPsolver.sh", {}], (a) => a.status === 404],
+        ["GET /files/visualization/viewer-settings.js is 404: not a listed folder", ["GET", "/files/visualization/viewer-settings.js", {}], (a) => a.status === 404],
+        ["GET /files/visualization/graphs/README.md is 404: graphs/ serves .json only", ["GET", "/files/visualization/graphs/README.md", {}], (a) => a.status === 404],
+        ["GET the server's hidden session record is 404", ["GET", "/files/visualization/graphs/.serve-page-session-" + serverProcessNumber + ".json", {}],
             (a) => a.status === 404],
         ["GET /list/tours from a foreign page: 403", ["GET", "/list/tours", { Referer: foreign + "/" }], (a) => a.status === 403]
     ];
@@ -127,7 +142,7 @@ async function cleanupChecks(port) {
         "POST a .tsp whose .json was put there by hand: 409, the hand file untouched"]);
     await stopServer(server, "SIGINT");
     results.push([interrupted && !inGraphs("server-check-interrupted.tsp") && !inGraphs("server-check-interrupted.json")
-        && server.output.text.includes("removed server-check-interrupted.tsp, server-check-interrupted.json"),
+        && server.output.text.includes("removed graphs/server-check-interrupted.tsp, graphs/server-check-interrupted.json"),
         "Ctrl+C (SIGINT): the session's .tsp and .json removed, and said"]);
     server = await startServer(port);
     await post("server-check-killed.tsp");
@@ -150,7 +165,7 @@ async function cleanupChecks(port) {
     }
     const port = await findFreePort();
     fileSystem.mkdirSync(sampleToursFolder, { recursive: true });
-    fileSystem.writeFileSync(path.join(sampleToursFolder, "sample.tour"), "NAME : sample\nTYPE : TOUR\nDIMENSION : 3\nTOUR_SECTION\n1\n2\n3\n-1\nEOF\n");
+    fileSystem.writeFileSync(path.join(sampleToursFolder, "sample.tour"), sampleTour);
     fileSystem.writeFileSync(path.join(sampleToursFolder, "notes.txt"), "not a tour");
     const server = await startServer(port);
     const results = [];
@@ -161,8 +176,9 @@ async function cleanupChecks(port) {
     }
     await stopServer(server, "SIGTERM");
     fileSystem.rmSync(sampleToursFolder, { recursive: true, force: true });
-    results.push([[sampleName, sampleName.replace(".tsp", ".json")].every((name) => !fileSystem.existsSync(path.join(translation.graphsFolder, name))),
-        "SIGTERM: the files the checks above translated are gone"]);
+    results.push([["graphs/" + sampleName, "graphs/" + sampleName.replace(".tsp", ".json"), "graphs/server-check-second.json", "tours/server-check-copied.tour"]
+        .every((name) => !fileSystem.existsSync(path.join(projectRoot, "visualization", name))),
+        "SIGTERM: the graphs translated and the tour copied above are gone"]);
     results.push(...await cleanupChecks(port));
     results.forEach((result) => console.log((result[0] ? "  pass  " : "  FAIL  ") + result[1]));
     const passed = results.filter((result) => result[0]).length;

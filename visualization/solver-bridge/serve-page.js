@@ -1,5 +1,5 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
-// Serves the page on 127.0.0.1, and translates a .tsp the page sends through TSPgraph, so a picked .tsp opens by itself.
+// Serves the page on 127.0.0.1, its files and the files its suggestions name; what the page posts, posted-files.js receives.
 // Run with Node from anywhere: node visualization/solver-bridge/serve-page.js [--port N]. Node's own modules only, no package.
 
 const fileSystem = require("fs");
@@ -8,6 +8,7 @@ const path = require("path");
 const translation = require("./translate-to-graphs.js");
 const sessionFiles = require("./session-files.js");
 const fileListing = require("./file-listing.js");
+const postedFiles = require("./posted-files.js");
 const pageScripts = require("../page-scripts.js");
 
 const host = "127.0.0.1"; // this machine only: never every interface
@@ -53,22 +54,23 @@ function serveChecked(response, file) {
 }
 
 // Serves a page file under visualization/: anything outside it, hidden, a folder, or missing is 404,
-// whatever ".." or encoding the path holds. graphs/ is not served from here, but by fileListing.
+// whatever ".." or encoding the path holds. graphs/ and tours/ are not served from here, but by fileListing.
 function servePageFile(response, decoded) {
     try {
         const file = fileSystem.realpathSync(path.resolve(servedFolder, decoded === "/" ? "index.html" : decoded.slice(1)));
         const relative = path.relative(servedFolder, file);
         const servable = file.startsWith(servedFolder + path.sep) && !relative.split(path.sep).some((part) => part.startsWith("."))
-            && !relative.startsWith("graphs" + path.sep) && fileSystem.statSync(file).isFile();
+            && !relative.startsWith("graphs" + path.sep) && !relative.startsWith("tours" + path.sep) && fileSystem.statSync(file).isFile();
         serveChecked(response, servable ? file : null);
     } catch (error) {
         serveChecked(response, null);
     }
 }
 
-// Every GET: the two listings the suggestions read, a listed graph or tour, or a page file.
-//   /list/graphs, /list/tours: JSON [{name, path, modified}], newest first
-//   /graphs/<name>.json and /tours/<path>.tour: read-only, only what the listings could name
+// Every GET: the two listings the suggestions read, a listed file, or a page file.
+//   /list/graphs: JSON [{name, path, created, modified, accessed}], the most recently created first
+//   /list/tours: the same, the most recently opened first, then the most recently written
+//   /files/<path in the project>: read-only, only what the listings could name; a tour served counts as opened
 function serveGet(response, pathname) {
     let decoded;
     try {
@@ -83,60 +85,15 @@ function serveGet(response, pathname) {
     if (decoded === "/list/tours") {
         return answer(response, 200, json, JSON.stringify(fileListing.listTours()));
     }
-    if (decoded.startsWith("/graphs/")) {
-        return serveChecked(response, fileListing.graphFile(decoded.slice("/graphs/".length)));
-    }
-    if (decoded.startsWith("/tours/")) {
-        return serveChecked(response, fileListing.tourFile(decoded.slice("/tours/".length)));
+    if (decoded.startsWith("/files/")) {
+        const projectPath = decoded.slice("/files/".length);
+        const file = fileListing.listedFile(projectPath);
+        if (file !== null && file.endsWith(".tour")) {
+            fileListing.recordAccess(projectPath);
+        }
+        return serveChecked(response, file);
     }
     servePageFile(response, decoded);
-}
-
-// Translates the .tsp in the request's body, named by ?name=: writes it into graphs/, runs the one
-// translation, and answers JSON {path, graph}, the path relative to the project, or {error}.
-// Both files are this session's, removed when the server ends; a file of that name it did not write is left alone.
-function translatePosted(request, response, name) {
-    const json = "application/json; charset=utf-8";
-    if (!/^[A-Za-z0-9._-]+\.tsp$/.test(name)) {
-        request.resume();
-        return answer(response, 400, json, JSON.stringify({ error: "not supported format" }));
-    }
-    // Past the limit, the rest of the body is read and dropped, so the answer still reaches the page.
-    const chunks = [];
-    let received = 0;
-    request.on("data", (chunk) => {
-        received += chunk.length;
-        if (received <= settings.largestTranslationBytes) {
-            chunks.push(chunk);
-        }
-    });
-    request.on("end", () => {
-        if (received > settings.largestTranslationBytes) {
-            return answer(response, 413, json, JSON.stringify({ error: "the file is larger than the server accepts" }));
-        }
-        const graphName = name.replace(/\.tsp$/, ".json");
-        const taken = [name, graphName].find((fileName) => !session.mayWrite(fileName));
-        if (taken !== undefined) {
-            return answer(response, 409, json, JSON.stringify({ error: "visualization/graphs/" + taken
-                + " is already there and was not written by this server: it is left alone" }));
-        }
-        const instanceFile = path.join(translation.graphsFolder, name);
-        const graphFile = path.join(translation.graphsFolder, graphName);
-        try {
-            session.recordWritten(name);
-            session.recordWritten(graphName);
-            fileSystem.writeFileSync(instanceFile, Buffer.concat(chunks));
-            translation.translateInstance(instanceFile, graphFile);
-            answer(response, 200, json, JSON.stringify({
-                path: path.relative(projectRoot, graphFile).split(path.sep).join("/"),
-                graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8"))
-            }));
-        } catch (error) {
-            // TSPgraph names the file by its full path: only the part inside the project is said.
-            const reason = String(error.stderr || error.message).trim().split(projectRoot + path.sep).join("");
-            answer(response, 422, json, JSON.stringify({ error: reason }));
-        }
-    });
 }
 
 const server = http.createServer((request, response) => {
@@ -145,14 +102,16 @@ const server = http.createServer((request, response) => {
         request.resume();
         return answer(response, 403, "text/plain; charset=utf-8", "refused: not from this server's own page");
     }
-    if (request.method === "POST" && pathname === "/translate") {
-        return translatePosted(request, response, new URLSearchParams(query || "").get("name") || "");
+    const name = new URLSearchParams(query || "").get("name") || "";
+    const reply = (status, object) => answer(response, status, "application/json; charset=utf-8", JSON.stringify(object));
+    if (request.method === "POST" && postedFiles.receivePost(request, pathname, name, session, settings.largestTranslationBytes, reply)) {
+        return;
     }
     if (request.method === "GET") {
         return serveGet(response, pathname);
     }
     request.resume();
-    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST /translate");
+    answer(response, 405, "text/plain; charset=utf-8", "only GET, and POST to /translate or /copy-tour");
 });
 
 if (!fileSystem.existsSync(translation.graphWriter)) {

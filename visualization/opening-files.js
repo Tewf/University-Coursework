@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
 // Opens each instance file chosen, told in its entry of the open files: a graph into its panel, a .tsp translated first when served.
-// Needs reading/, choosing/opened-history.js, panel/instance-panel.js and panel/open-files.js loaded first.
+// Needs reading/, panel/instance-panel.js and panel/open-files.js loaded first.
 
 // A copy of the translation icon, the page-and-arrow drawn once in #translation-icon-template:
 // beside a translated graph's name in its panel, and in its entry while it is translated.
@@ -31,7 +31,6 @@ function translateIntoEntry(text, fileName) {
     requestTranslation(text, fileName).then(function (translated) {
         openGraphInEntry(entry, translated.graph);
         setOpenFileStatus(entry, "translated", "translated: the graph file is " + translated.path, false);
-        rememberOpened("graphs", translated.path);
     }).catch(function (error) {
         setOpenFileStatus(entry, "not translated", fileName + " not translated: " + error.message, true);
     }).then(function () {

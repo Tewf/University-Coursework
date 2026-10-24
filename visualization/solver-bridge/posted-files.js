@@ -1,0 +1,101 @@
+// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4; not part of the hand-in, see README.
+// What the page posts to its server: a .tsp to translate into graphs/, a tour from the local disk to copy into tours/.
+// Every file written is the session's, momentary; a file of that name the server did not write is left alone.
+
+const fileSystem = require("fs");
+const path = require("path");
+const translation = require("./translate-to-graphs.js");
+const fileListing = require("./file-listing.js");
+
+const visualizationFolder = path.resolve(__dirname, "..");
+const projectRoot = path.resolve(visualizationFolder, "..");
+
+// Reads the body of `request`, at most `largest` bytes, then calls whenRead(body), or whenTooLarge() past
+// the limit. Past it, the rest is read and dropped, so the answer still reaches the page.
+function readBody(request, largest, whenRead, whenTooLarge) {
+    const chunks = [];
+    let received = 0;
+    request.on("data", (chunk) => {
+        received += chunk.length;
+        if (received <= largest) {
+            chunks.push(chunk);
+        }
+    });
+    request.on("end", () => (received > largest ? whenTooLarge() : whenRead(Buffer.concat(chunks))));
+}
+
+// The answer when one of `names`, paths in visualization/, holds a file the session did not write: 409,
+// that file left alone. Null when every name is free or the session's own.
+function takenAnswer(session, names) {
+    const taken = names.find((name) => !session.mayWrite(name));
+    return taken === undefined ? null
+        : { status: 409, reply: { error: "visualization/" + taken + " is already there and was not written by this server: it is left alone" } };
+}
+
+// Makes `name`, a path in visualization/, ready to be written by the session: recorded first, so a crash still
+// lists it, and removed, so a file written again counts as created anew. Returns its full path.
+function prepareSessionFile(session, name) {
+    session.recordWritten(name);
+    const file = path.join(visualizationFolder, name);
+    fileSystem.rmSync(file, { force: true });
+    return file;
+}
+
+// The posts, by path: the names each accepts, and what it does with a body accepted; each returns {status, reply}.
+const posts = {
+    "/translate": {
+        acceptedName: /^[A-Za-z0-9._-]+\.tsp$/,
+        handle: (session, name, body) => {
+            const instanceName = "graphs/" + name;
+            const graphName = instanceName.replace(/\.tsp$/, ".json");
+            const taken = takenAnswer(session, [instanceName, graphName]);
+            if (taken !== null) {
+                return taken;
+            }
+            const instanceFile = prepareSessionFile(session, instanceName);
+            fileSystem.writeFileSync(instanceFile, body);
+            const graphFile = prepareSessionFile(session, graphName);
+            translation.translateInstance(instanceFile, graphFile);
+            return { status: 200, reply: { path: "visualization/" + graphName, graph: JSON.parse(fileSystem.readFileSync(graphFile, "utf8")) } };
+        }
+    },
+    "/copy-tour": {
+        acceptedName: /^[A-Za-z0-9._-]+\.tour$/,
+        handle: (session, name, body) => {
+            const tourName = "tours/" + name;
+            const taken = takenAnswer(session, [tourName]);
+            if (taken !== null) {
+                return taken;
+            }
+            fileSystem.writeFileSync(prepareSessionFile(session, tourName), body);
+            fileListing.recordAccess("visualization/" + tourName);
+            return { status: 200, reply: { path: "visualization/" + tourName } };
+        }
+    }
+};
+
+// Answers a POST to `pathname` for the file `name`, through reply(status, object); false when no post has that path.
+//   a name the post does not accept: 400 "not supported format"; a body over `largest` bytes: 413
+//   TSPgraph refusing the .tsp: 422 and its reason, with only the part of a path inside the project
+function receivePost(request, pathname, name, session, largest, reply) {
+    const post = posts[pathname];
+    if (post === undefined) {
+        return false;
+    }
+    if (!post.acceptedName.test(name)) {
+        request.resume();
+        reply(400, { error: "not supported format" });
+        return true;
+    }
+    readBody(request, largest, (body) => {
+        try {
+            const result = post.handle(session, name, body);
+            reply(result.status, result.reply);
+        } catch (error) {
+            reply(422, { error: String(error.stderr || error.message).trim().split(projectRoot + path.sep).join("") });
+        }
+    }, () => reply(413, { error: "the file is larger than the server accepts" }));
+    return true;
+}
+
+module.exports = { receivePost: receivePost };
