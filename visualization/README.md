@@ -5,7 +5,7 @@ It opens from the file, offline, in Chrome or Firefox: no server, no install, no
 
 **Not part of the hand-in.** `handin/pack.sh` does not pack this folder, and nothing here is compiled.
 
-## Opening it
+## How to open
 
 1. From the project root, build, then write the instance's graph file and a tour:
    `bash build-TSPsolver.sh`, then `./build/TSPgraph <instance>.tsp out/graphs/<name>.json`
@@ -91,26 +91,38 @@ A tour that does not belong to its panel's instance is named in red and not adde
 
 - No placement yet for the five instances with weights only, `dantzig42` and `gr17` to `gr48`; no animation, no plots.
 
-## Files
+## The tree
 
-| File | Role |
-|---|---|
-| `index.html` | the page's structure: the bar with the graph input, the panels' place, and the template of one panel |
-| `page.css` | the page's frame: type, the bar, the panels one screen tall and the snapping between them |
-| `panel-controls.css` | the left of a panel: title, facts, legend, tour inputs, paste box, message |
-| `drawing.css` | the right of a panel: the drawing, its graph, tours and cities, and the weight matrix |
-| `viewer-settings.js` | the tunables: colours by kind, the tours' palette, the whole-graph limit, the drawing's size, margins, strokes and labels |
-| `graph-file-reader.js` | a graph file turned into a checked graph |
-| `graph-weights.js` | the weight between two cities, and the length of a tour, from the file's weights |
-| `tour-reader.js` | a `.tour` file turned into positions, with its checks |
-| `pasted-tour-reader.js` | a tour pasted by hand turned into positions, with the same checks as a file |
-| `instance-drawing.js` | the drawing in the SVG: the whole graph with its weights when small, every tour in its colour, the cities |
-| `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
-| `file-picking.js` | the files picked in an input, read as text one by one |
-| `tour-legend.js` | a panel's legend: one row per tour, its colour, label, length and remove button |
-| `instance-panel.js` | one instance's panel: built from the template, its tour inputs wired, its tours, facts, message and drawing kept current |
-| `viewer.js` | the page's wiring: the colours, and the graph input that adds one panel per instance |
-| `check-against-solver.js` | the test: the page's length against the solver's, on every instance, with Node |
+Grouped by purpose: each folder has a README with one row per file.
+
+```
+visualization/
+├── README.md                  this page: what the viewer does, how to open it, how to test it
+├── index.html                 the page's structure: the bar, the panels' place, the templates
+├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
+├── viewer.js                  the page's wiring: the colours, and the graph input that adds panels
+├── viewer-settings.js         the tunables: colours, the tours' palette, the whole-graph limit, sizes
+├── check-against-solver.js    the test: the page's lengths against the solver's, with Node
+├── reading/                   the solver's files, turned into data
+│   ├── README.md              the folder's role, one row per file
+│   ├── graph-file-reader.js   a graph file turned into a checked graph
+│   ├── graph-weights.js       the weight between two cities, and a tour's length
+│   ├── tour-reader.js         a .tour file turned into positions, with its checks
+│   ├── pasted-tour-reader.js  a pasted tour turned into positions, with the same checks
+│   └── file-picking.js        the files picked in an input, read one by one
+├── panel/                     one instance's panel
+│   ├── README.md              the folder's role, one row per file
+│   ├── instance-panel.js      builds a panel, wires its inputs, keeps it current
+│   ├── tour-legend.js         the legend: colour, label, length, remove button
+│   └── panel.css              the panel's two columns and its left one
+└── drawing/                   what a panel shows on its right
+    ├── README.md              the folder's role, one row per file
+    ├── instance-drawing.js    the SVG: whole graph when small, tours, cities
+    ├── weight-matrix.js       the weights as a heat map, with a readout
+    └── drawing.css            the right column, the drawing, the matrix
+```
+
+The check sits at the top because it loads files from `reading/`, `drawing/` and the settings: this folder is their common ancestor.
 
 ## Rules for this folder
 
