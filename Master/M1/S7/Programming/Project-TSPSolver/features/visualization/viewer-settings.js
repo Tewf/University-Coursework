@@ -49,14 +49,12 @@ var viewerSettings = {
     // cities up to everyEdgeMaxVertexCount; a stiffer one joins each city to its nearestCount nearest by weight,
     // alone beyond; every link is solved nearestIterations times a tick. While a city is held the simulation stays
     // at its hottest, d3-force-3d's alpha 1: measured in 2D, the others follow about twice as far as at d3's 0.3.
-    // releasedPull: once the city is let go, how hard each city is pulled back towards its placed position; none
-    // while a city is held; measured in 2D at 0.1, the layout's middle is back within 2 px. Then the simulation
-    // cools by alphaDecay a tick and stops below stopBelowAlpha, d3's own alphaDecay and alphaMin: in about 5 s.
+    // Once the city is let go, nothing pulls the layout back: the simulation cools by alphaDecay a tick and stops
+    // below stopBelowAlpha, d3's own alphaDecay and alphaMin, in about 5 s, leaving the new shape where it settled.
     springs: {
         everyEdgeMaxVertexCount: 150,
         nearestCount: 8,
         nearestIterations: 8,
-        releasedPull: 0.1,
         alphaDecay: 0.0228,
         stopBelowAlpha: 0.001
     },

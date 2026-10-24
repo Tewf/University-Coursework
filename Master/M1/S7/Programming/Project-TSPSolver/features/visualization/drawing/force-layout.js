@@ -6,8 +6,8 @@
 // Processing Letters 31(1), 1989), started from the classical MDS placement as Gansner, Koren and North start their
 // stress majorization (Graph Drawing 2004). The engine's link force moves the cities. Measured in 2D with d3-force,
 // at d3's own settings the others followed a 300 px drag by 6 to 40% in 2 s; so each city's nearest springs are
-// added and the simulation runs hotter while a city is held. Once the city is let go, a pull towards the placement
-// brings the layout back, as Obsidian's centre force does (viewerSettings.springs).
+// added and the simulation runs hotter while a city is held. Once the city is let go, nothing pulls the layout back:
+// the springs alone settle it, so a drag deforms the graph and the new shape stays (viewerSettings.springs).
 
 // Alpha never exceeds 1: with a minimum above it, the engine stops at its next frame, after drawing the cities where they are.
 var frozenAlphaMin = 1.01;
@@ -77,34 +77,17 @@ function springLinks(graph, unitsPerWeight) {
         .concat(asSprings(nearestLinks(graph, settings.nearestCount), "nearest", graph, unitsPerWeight));
 }
 
-// A force pulling each node towards its placed position, `placed`, by its strength times alpha; 0, off, at first.
-function placementPull() {
-    var nodes = [];
-    var strength = 0;
-    var force = function (alpha) {
-        nodes.forEach(function (node) {
-            node.vx += (node.placed.x - node.x) * strength * alpha;
-            node.vy += (node.placed.y - node.y) * strength * alpha;
-            node.vz += (node.placed.z - node.z) * strength * alpha;
-        });
-    };
-    force.initialize = function (simulationNodes) { nodes = simulationNodes; };
-    force.strength = function (value) { strength = value; return force; };
-    return force;
-}
-
 // Sets the engine of `drawing` up for its springs: its link force on their rest lengths and strengths, its charge
-// and centre forces off, the pull towards the placement added; frozen at the placement until a city is pressed.
+// and centre forces off; frozen at the placement until a city is pressed.
 // The link force is renamed "springs" and given the springs alone: the 3D build feeds the force named "link" every
 // link it draws, tours included, and the springs need not be drawn, nor the tours pull.
 // While a city is held the simulation runs hot, nothing holding the others back; let go, the city is free again
-// (the 3D build's own drag), and the layout is pulled back towards its placement until the simulation cools.
+// (the 3D build's own drag), and the springs alone settle the new shape until the simulation cools.
 function configureSprings(drawing) {
     var settings = viewerSettings.springs;
     var forceGraph = drawing.forceGraph;
-    drawing.pull = placementPull();
     drawing.held = false;
-    forceGraph.d3Force("charge", null).d3Force("center", null).d3Force("placement", drawing.pull)
+    forceGraph.d3Force("charge", null).d3Force("center", null)
         .cooldownTime(Infinity).d3AlphaDecay(settings.alphaDecay).d3AlphaMin(frozenAlphaMin);
     // Ends given as the nodes themselves: the force reads them at once, before the engine has any node to look up.
     drawing.springs.forEach(function (link) {
@@ -119,12 +102,10 @@ function configureSprings(drawing) {
     forceGraph.onNodeDrag(function () {
         if (!drawing.held) {
             drawing.held = true;
-            drawing.pull.strength(0);
             forceGraph.d3AlphaMin(settings.stopBelowAlpha).d3AlphaDecay(0).d3ReheatSimulation();
         }
     }).onNodeDragEnd(function () {
         drawing.held = false;
-        drawing.pull.strength(settings.releasedPull);
         forceGraph.d3AlphaDecay(settings.alphaDecay);
     });
 }
@@ -149,6 +130,5 @@ function resetToPlacement(drawing) {
         delete node.fy;
         delete node.fz;
     });
-    drawing.pull.strength(0);
     drawing.forceGraph.d3AlphaDecay(viewerSettings.springs.alphaDecay).d3AlphaMin(frozenAlphaMin).d3ReheatSimulation();
 }
