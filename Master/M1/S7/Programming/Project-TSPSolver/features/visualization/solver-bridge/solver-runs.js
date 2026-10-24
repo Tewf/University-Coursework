@@ -1,6 +1,6 @@
 // Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
 // Runs the solver's own programs for the page, directly, never through a shell: build/TSPmethods for the methods and
-// their costs on an instance's size, and the instance a panel's graph came from.
+// their costs on an instance's size; build/TSPsolver for a tour of the instance a panel's graph came from, into out/.
 
 const childProcess = require("child_process");
 const fileSystem = require("fs");
@@ -10,6 +10,8 @@ const fileListing = require("./file-listing.js");
 
 const projectRoot = translation.projectRoot;
 const methodsProgram = path.join(projectRoot, "build", "TSPmethods");
+const solverProgram = path.join(projectRoot, "build", "TSPsolver");
+const outFolder = path.join(projectRoot, "out");
 const instancesFolder = path.join(projectRoot, "solution", "TSP-instances");
 // TSPmethods answers at once; past this many ms it is stopped. PROVISIONAL.
 const methodsTimeLimit = 10000;
@@ -84,4 +86,77 @@ function methodsAnswer(query) {
     return { status: 200, reply: described };
 }
 
-module.exports = { methodsAnswer: methodsAnswer, describeMethods: describeMethods, instanceFile: instanceFile };
+// The full path `output` names, a path in the project, when it lies inside out/: a folder, ending with "/", or a .tour
+// file; whatever ".." it holds, resolved first, and the links of its nearest existing folder followed. Null otherwise.
+function checkedOutput(output) {
+    if (!output.endsWith("/") && !output.endsWith(".tour")) {
+        return null;
+    }
+    const resolved = path.resolve(projectRoot, output);
+    if (!resolved.startsWith(outFolder + path.sep) && resolved !== outFolder) {
+        return null;
+    }
+    fileSystem.mkdirSync(outFolder, { recursive: true });
+    let existing = resolved;
+    while (!fileSystem.existsSync(existing)) {
+        existing = path.dirname(existing);
+    }
+    const realOut = fileSystem.realpathSync(outFolder);
+    const real = fileSystem.realpathSync(existing);
+    if (real !== realOut && !real.startsWith(realOut + path.sep)) {
+        return null;
+    }
+    return output.endsWith("/") ? resolved + path.sep : resolved;
+}
+
+// `text` with every full path inside the project cut to its part in the project, "out/tours/...".
+function inProject(text) {
+    return text.split(projectRoot + path.sep).join("").trim();
+}
+
+// Runs build/TSPsolver on POST /solve?instance=<name>&method=<name>&output=<path>, at most `timeLimit` seconds, then
+// calls done({status, reply}). The method must be one TSPmethods lists; the instance, its .tsp found by instanceFile;
+// the output, inside out/: a folder, where the solver names the tour <instance>-<method>.tour, or a file, kept as typed.
+//   200 {printed, path, text}: the solver's line, the tour's path in the project, the tour's text
+//   400 an unknown method, or an output elsewhere; 404 no .tsp for the instance
+//   422 the solver's own refusal, as "not implemented yet"; 504 the time limit reached, the solver killed
+function solve(query, timeLimit, done) {
+    const method = query.get("method") || "";
+    const names = describeMethods(3).methods.map((described) => described.name);
+    if (!names.includes(method)) {
+        return done({ status: 400, reply: { error: "no method " + method + ": the solver has " + names.join(", ") } });
+    }
+    const file = instanceFile(query.get("instance") || "");
+    if (file === null) {
+        return done({ status: 404, reply: { error: "the server finds no .tsp for this instance" } });
+    }
+    const output = checkedOutput(query.get("output") || "");
+    if (output === null) {
+        return done({ status: 400, reply: { error: "the tour must be written inside out/: a folder ending with /, or a .tour file" } });
+    }
+    const started = Date.now();
+    childProcess.execFile(solverProgram, [file, output, "-m", method], { encoding: "utf8", timeout: timeLimit * 1000, killSignal: "SIGKILL" },
+        (error, printed, complaint) => {
+            const line = printed.match(/written to (.*)$/m);
+            // Killed at the limit, Node says so; killed before the solver had even started, it may not: the time tells.
+            if ((error !== null && error.killed) || (line === null && Date.now() - started >= timeLimit * 1000)) {
+                return done({ status: 504, reply: { error: "stopped after " + timeLimit + " s, the server's time limit for a solve" } });
+            }
+            if (error !== null) {
+                return done({ status: 422, reply: { error: inProject(complaint || error.message).replace(/^TSPsolver: /, "") } });
+            }
+            if (line === null) {
+                return done({ status: 500, reply: { error: "the solver ended without saying where it wrote: " + inProject(printed + complaint) } });
+            }
+            const written = path.resolve(line[1].trim());
+            let text;
+            try {
+                text = fileSystem.readFileSync(written, "utf8");
+            } catch (readError) {
+                return done({ status: 500, reply: { error: "the solver said it wrote the tour, which cannot be read: " + inProject(readError.message) } });
+            }
+            done({ status: 200, reply: { printed: inProject(printed), path: path.relative(projectRoot, written).split(path.sep).join("/"), text: text } });
+        });
+}
+
+module.exports = { methodsAnswer: methodsAnswer, describeMethods: describeMethods, instanceFile: instanceFile, solve: solve };
