@@ -126,7 +126,13 @@
     align-self: flex-start;
 }
 
-/* The legend: one row per tour, its colour, label and length, its remove button at the end. */
+/* The tours' row: "Tours" beside its +, the size of the panel's other titles below its name. */
+.tours-title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* The legend: one row per tour, an entry as in the open files (page.css's .entry), its x after it. */
 .legend {
     display: flex;
     flex-direction: column;
@@ -137,23 +143,52 @@
 }
 
 .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* Inside an entry: the colour, a round chip; the short name, cut with an ellipsis when too long (whole in the
+   tooltip); the length, right-aligned in figures of one width, so lengths read down the column. */
+.legend-entry {
     display: grid;
-    grid-template-columns: 1.4rem 1fr max-content max-content;
+    flex: 1;
+    grid-template-columns: 12px minmax(0, 1fr) max-content;
     align-items: center;
     gap: 8px;
+    min-width: 0;
+    cursor: default;
 }
 
 .legend-swatch {
-    height: 0.5rem;
-    border-radius: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
 }
 
 .legend-label {
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .legend-length {
     font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* "paste a tour", folded: its box, the counting and the button only once opened. */
+.paste-tour summary {
+    width: max-content;
+    min-height: 24px;
+    cursor: pointer;
+}
+
+.paste-tour[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 /* Shown only while the legend is empty. */

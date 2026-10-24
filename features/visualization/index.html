@@ -55,22 +55,26 @@
         <dt>Cities</dt><dd data-fact="city-count"></dd>
         <dt>Layout</dt><dd data-fact="layout"></dd>
       </dl>
-      <ol class="legend"></ol>
-      <p class="no-tour-yet">No tour yet.</p>
+      <!-- The tours: one row with its +, the list, and the paste box folded under it, closed at first. -->
       <div class="picker">
-        <button type="button" class="icon-button add-button add-tours" aria-label="add tours" title="add tours">+</button>
-        <span>Tours: .tour files, several at once</span>
+        <button type="button" class="icon-button add-button add-tours" aria-label="add tours: .tour files, several at once" title="add tours: .tour files, several at once">+</button>
+        <h3 class="tours-title">Tours</h3>
         <input type="file" class="tour-file" accept=".tour" multiple hidden>
       </div>
-      <label class="stacked">Or paste a tour: a .tour file's text, or city numbers separated by spaces, commas or new lines
-        <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
-      </label>
-      <fieldset class="counting">
-        <legend>Plain numbers count</legend>
-        <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
-        <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
-      </fieldset>
-      <button type="button" class="add-pasted-tour">Add the pasted tour</button>
+      <ol class="legend" aria-label="tours"></ol>
+      <p class="no-tour-yet">No tour yet.</p>
+      <details class="paste-tour">
+        <summary>paste a tour</summary>
+        <label class="stacked">A .tour file's text, or city numbers separated by spaces, commas or new lines
+          <textarea class="pasted-tour" rows="3" spellcheck="false"></textarea>
+        </label>
+        <fieldset class="counting">
+          <legend>Plain numbers count</legend>
+          <label><input type="radio" name="counting" value="1" checked> from 1, as in a .tour file</label>
+          <label><input type="radio" name="counting" value="0"> from 0, as Tour in the code</label>
+        </fieldset>
+        <button type="button" class="add-pasted-tour">Add the pasted tour</button>
+      </details>
       <p class="panel-message" role="status"></p>
     </form>
     <div class="panel-view">
@@ -114,7 +118,7 @@
 <!-- One entry of the open files: the instance's name, the translation icon while it is translated, its state. -->
 <template id="open-file-template">
   <li class="open-file">
-    <button type="button" class="open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
+    <button type="button" class="entry open-file-button"><span class="open-file-icon"></span><span class="open-file-name"></span><span class="open-file-status"></span></button>
     <button type="button" class="icon-button remove-button open-file-dismiss">&times;</button>
   </li>
 </template>
@@ -133,13 +137,16 @@
   <li><button type="button" class="suggestion"><span class="suggestion-name"></span><span class="suggestion-when"></span></button></li>
 </template>
 
-<!-- One row of a panel's legend: the tour's colour, its label, its length, and its remove button. -->
+<!-- One row of a panel's legend: an entry, its tour's colour, short name and length, the full name in its tooltip; and its x.
+     Focusable, so a keyboard reaches what hovering shows. -->
 <template id="legend-row-template">
   <li class="legend-row">
-    <span class="legend-swatch" aria-hidden="true"></span>
-    <span class="legend-label"></span>
-    <span class="legend-length"></span>
-    <button type="button" class="icon-button remove-button legend-remove" title="remove this tour">&times;</button>
+    <span class="entry legend-entry" tabindex="0">
+      <span class="legend-swatch" aria-hidden="true"></span>
+      <span class="legend-label"></span>
+      <span class="legend-length"></span>
+    </span>
+    <button type="button" class="icon-button remove-button legend-remove">&times;</button>
   </li>
 </template>
 

@@ -65,6 +65,23 @@ h2 {
     cursor: pointer;
 }
 
+/* An entry of a list, one look everywhere, an instance in the open files as a tour in a panel: a rounded
+   frame at least 28 px tall, above the 24 px of WCAG 2.5.8, its name in bold, the highlight under the pointer. */
+.entry {
+    box-sizing: border-box;
+    min-height: 28px;
+    padding: 2px 10px;
+    border: 1px solid var(--colour-frame);
+    border-radius: 14px;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font: inherit;
+}
+
+.entry:hover {
+    background: var(--colour-highlight);
+}
+
 /* The keyboard focus, in the second accent: cyan, 3.67:1 on white. */
 :focus-visible {
     outline: 2px solid var(--colour-secondAccent);
