@@ -29,11 +29,16 @@ function showFact(panel, fact, text) {
     panel.element.querySelector("[data-fact=" + fact + "]").textContent = text;
 }
 
+// Redraws the panel's drawing alone, as a city is dragged or the view moves: the legend has not changed.
+function redrawDrawing(panel) {
+    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours);
+}
+
 // Redraws the panel from its tours: the legend, then the drawing, every tour over the cities.
 // A graph without coordinates is drawn too, its cities placed from the weights, and says so under the drawing.
 function refreshPanel(panel) {
     fillTourLegend(panel);
-    drawInstance(panel.element.querySelector(".drawing"), panel.graph, panel.tours);
+    redrawDrawing(panel);
     panel.element.querySelector(".drawing-note").textContent = panel.graph.coordinates !== null ? ""
         : "placed from the distances (classical MDS): the layout is not a map";
 }
@@ -113,6 +118,12 @@ function createInstancePanel(graph) {
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
         matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
+    // The drawing's cities can be dragged, the drawing panned and zoomed; "reset layout" undoes it all.
+    wireDrawingNavigation(panel.element.querySelector(".drawing"), graph, function () { redrawDrawing(panel); });
+    panel.element.querySelector(".reset-layout").addEventListener("click", function () {
+        resetLayout(graph);
+        redrawDrawing(panel);
+    });
     refreshPanel(panel);
     return panel;
 }

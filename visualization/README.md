@@ -55,6 +55,8 @@ The colours come in turn from a palette in `viewer-settings.js`. Geographic coor
 
 The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
 
+**Moving the drawing**, as in a graph view: press a city and drag it anywhere, its edges, weights and tours follow; drag the background to pan; the wheel zooms around the pointer; "reset layout" puts every city back. It changes the display only, never a weight, and lasts as long as the page, a closed panel included.
+
 ## Pasting a tour
 
 Each panel's paste box takes either form:
@@ -146,6 +148,7 @@ visualization/
 │   ├── README.md              the folder's role, one row per file
 │   ├── city-placement.js      cities without coordinates placed from the weights (classical MDS)
 │   ├── instance-drawing.js    the SVG, the same for every graph: connections, tours, cities, numbers
+│   ├── drawing-navigation.js  cities dragged by hand, the drawing panned and zoomed
 │   ├── weight-matrix.js       the weights as a heat map, with a readout
 │   └── drawing.css            the right column, the drawing, the matrix
 ├── graphs/                    the graph files: data only, momentary, ignored by git

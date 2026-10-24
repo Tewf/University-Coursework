@@ -39,6 +39,10 @@ var viewerSettings = {
     // Up to connectionsMaxVertexCount, every edge, faint; up to weightLabelsMaxVertexCount, each edge's weight too;
     // up to numbersMaxVertexCount, every city's number, which beyond that shows under the pointer.
     connectionsMaxVertexCount: 60,
+    // The wheel zooms the drawing by this fraction per unit of wheel turn, between the two zooms below.
+    zoomPerWheelStep: 0.0015,
+    smallestZoom: 0.25,
+    largestZoom: 20,
     weightLabelsMaxVertexCount: 15,
     numbersMaxVertexCount: 100,
     // The page's own server, solver-bridge/serve-page.js: the port it listens on, on 127.0.0.1 only
