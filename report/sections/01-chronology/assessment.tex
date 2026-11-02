@@ -5,18 +5,33 @@
 \subsection{Against the assessment criteria}
 \label{sec:assessment}
 
-\textbf{Correctness and completeness (40\%).} Everything section 2 of the
-subject asks for is in place and tested (\S\ref{sec:features}): the build
-script, the command line, both data formats with every weight type of the
-archive, the \texttt{TOUR} output, the trivial method and Held-Karp, which
-reproduces the published optima it can reach.
+\textbf{Correctness and completeness (40\%).} Everything section 2 of the subject asks for is in place and tested
+(\S\ref{sec:features}):
+\begin{itemize}
+  \item the build script;
+  \item the command line;
+  \item both data formats, with every weight type of the archive;
+  \item the \texttt{TOUR} output;
+  \item the trivial method;
+  \item Held-Karp, which reproduces the published optima it can reach.
+\end{itemize}
 
-\textbf{Quality and design (50\%).} The design is in the headers: each
-method's contract, steps, invariants, cost and examples, written before its
-code. The structure and the reasons of its layout are \S\ref{sec:design};
+\textbf{Quality and design (50\%).} The design is in the headers, written before the code; each
+method's header holds:
+\begin{itemize}
+  \item its contract;
+  \item its steps;
+  \item its invariants;
+  \item its cost;
+  \item its examples, from which the tests are written.
+\end{itemize} The structure and the reasons of its layout are \S\ref{sec:design};
 the reasons of the big choices are the decisions of this section.
 
-\textbf{Performance evaluation (10\%).} Six methods on 15 provided and 48
-generated instances, for time, gap above the optimum and scaling
-(\S\ref{sec:evaluation}); every number is computed by the evaluation's
-scripts.
+\textbf{Performance evaluation (10\%).} Six methods on 15 provided and 48 generated instances
+(\S\ref{sec:evaluation}), measured for:
+\begin{itemize}
+  \item time;
+  \item the gap above the optimum;
+  \item scaling.
+\end{itemize}
+Every number is computed by the evaluation's scripts.

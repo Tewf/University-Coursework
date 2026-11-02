@@ -27,10 +27,16 @@ green box at the step where it was made. They are gathered here:
 \subsection{What is handed in: production}
 \label{sec:production}
 
-The final archive holds what \texttt{bash build-TSPsolver.sh} needs, the
-READMEs that document it, \texttt{decisions/}, \texttt{evaluation/}, this
-report, and the extras of \texttt{features/}; its root \texttt{README.md}
-says how to build, and how to put back the provided files it leaves out.
+The final archive holds:
+\begin{itemize}
+  \item what \texttt{bash build-TSPsolver.sh} needs;
+  \item the READMEs that document it;
+  \item \texttt{decisions/} and \texttt{evaluation/};
+  \item this report;
+  \item the extras of \texttt{features/};
+  \item a root \texttt{README.md}: how to build, and how to put back the
+    provided files the archive leaves out.
+\end{itemize}
 It leaves out the presets, which the build does not read, and the provided
 instances and files, which the teacher has. The instances we generate for the
 evaluation join it if the report quotes them, so that every figure can be
@@ -38,8 +44,12 @@ reproduced from the archive alone.
 
 \textbf{It is known to build.} The archive is packed from the committed state
 of the \keyterm{trunk}, the branch that holds only what the teacher receives
-(\S\ref{sec:howwework}). It is unpacked in an empty folder, built there and
-tested, before it is written.
+(\S\ref{sec:howwework}). Before it is written, it is checked in three steps:
+\begin{enumerate}
+  \item unpacked in an empty folder;
+  \item built there;
+  \item tested there.
+\end{enumerate}
 
 \input{figure-graph-storages.tex}
 
@@ -52,9 +62,14 @@ provided files as downloaded, the report's sources and the packing script.
 alternatives, with the options that lost.
 
 \textbf{The header is written before the code.} Work goes from the goal down
-to the machine, in the three steps of Figure~\ref{fig:header-first}. Each
-method's header is its specification: the contract, then the steps, the
-invariants, the cost, and the examples the tests are written from, in the
-parts of a published shape (\S\ref{sec:ai-instructions}).
+to the machine, in the three steps of Figure~\ref{fig:header-first}. Each method's header is its specification, in the parts of a published
+shape (\S\ref{sec:ai-instructions}), in this order:
+\begin{enumerate}
+  \item the contract;
+  \item the steps;
+  \item the invariants;
+  \item the cost;
+  \item the examples the tests are written from.
+\end{enumerate}
 
 \input{figure-header-first.tex}

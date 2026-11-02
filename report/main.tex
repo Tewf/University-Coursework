@@ -20,16 +20,23 @@
 \maketitle
 
 \begin{abstract}
-\textbf{Question}: how close to the optimal tour can a method come, and at
-what cost, from the exact method to the cheapest?
-\textbf{Method}: a C++ solver with six methods behind one command line,
-measured on the 15 provided instances and on 48 generated ones, for time,
-gap above the optimum and scaling.
-\textbf{Result}: Held-Karp is exact up to 27 cities on a laptop of 32~GB;
-our heuristic, farthest insertion started from the two furthest cities,
-stays within 12.8\% of the published optimum on all 15 instances, median
-7.6\%, against 19.2\% and 23.0\% for greedy edge and nearest neighbour.
-\textbf{Limit}: one machine, three generated instances per size.
+\mbox{}\vspace{-\baselineskip}% the abstract is a quotation list: start below its indented first line
+\begin{itemize}
+  \item \textbf{Question}: how close to the optimal tour can a method come,
+    and at what cost, from the exact method to the cheapest?
+  \item \textbf{Method}: a C++ solver with six methods behind one command
+    line, measured on the 15 provided instances and on 48 generated ones.
+  \item \textbf{Result}:
+  \begin{itemize}
+    \item Held-Karp is exact up to 27 cities on a laptop of 32~GB;
+    \item our heuristic, farthest insertion from the two furthest cities,
+      stays within 12.8\% of the published optimum on all 15 instances,
+      median 7.6\%;
+    \item greedy edge and nearest neighbour have medians of 19.2\% and
+      23.0\%.
+  \end{itemize}
+  \item \textbf{Limit}: one machine, three generated instances per size.
+\end{itemize}
 \end{abstract}
 
 \tableofcontents

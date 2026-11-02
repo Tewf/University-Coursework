@@ -15,10 +15,13 @@ $G = (V, E, w)$:
 \end{itemize}
 A \keyterm{tour} visits every city once and returns to the first; its
 \keyterm{length} $L$ is the sum of the weights of its $n$ edges. The
-Travelling Salesman Problem asks for a tour of least length, $L^*$. It is
-NP-hard~\cite{karp1972reducibility}: no exact method in polynomial time is
-known, and the exact one here takes exponential time, so a large instance is
-left to methods that find a short tour, not the shortest.
+Travelling Salesman Problem asks for a tour of least length, $L^*$. It is NP-hard~\cite{karp1972reducibility}, and this decides the plan:
+\begin{itemize}
+  \item no exact method in polynomial time is known;
+  \item the exact method here takes exponential time;
+  \item so a large instance is left to methods that find a short tour, not
+    the shortest.
+\end{itemize}
 
 \textbf{The objectives}, each with the test that says it is met:
 
