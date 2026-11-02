@@ -1,5 +1,5 @@
 // The method table behind -m, and the trivial method.
-// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05, 2026-10-06 and 2026-11-02. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
 
@@ -13,6 +13,7 @@ TEST(SolvingMethods, TheSubjectsTwoNamesExist) {
     EXPECT_EQ(solvingMethodNamed("trivial"), &solveTrivial);
     EXPECT_EQ(solvingMethodNamed("held-karp"), &solveHeldKarp);
     EXPECT_NO_THROW(solvingMethodNamed(defaultSolvingMethodName));
+    EXPECT_EQ(solvingMethodNamed(defaultSolvingMethodName), &solveFurthestPairInsertion);
 }
 
 TEST(SolvingMethods, UnknownNamesAreRefusedWithTheList) {
@@ -45,9 +46,4 @@ TEST(Trivial, RefusesAnIncompleteGraph) {
 
 TEST(Trivial, HandlesAnEmptyInstance) {
     EXPECT_TRUE(solveTrivial(CompleteMatrixGraph(0)).order().empty());
-}
-
-TEST(UnimplementedMethods, SayTheyAreNotImplemented) {
-    const CompleteMatrixGraph graph(3);
-    EXPECT_THROW(solveHeldKarp(graph), std::logic_error);
 }
