@@ -43,7 +43,7 @@ int heldKarpMaxCities();
 //   ending at k is built from those through S minus k (Held and Karp, 1962).
 // Steps.
 //   not complete, or n > heldKarpMaxCities(): std::invalid_argument; n == 1: {0}
-//   w = CompleteMatrixGraph(graph): the inner loop reads it n^2 2^n times
+//   w = the weights, copied once into an n x n array: the inner loop reads them n^2 2^n times
 //   S: a subset::Subset of {1 .. n-1}, indexed by S.bits(); k: a city of S
 //   cost[S][k] = "unreached", parent[S][k] = -1, for all S, k
 //   base: for k in 1 .. n-1: cost[{k}][k] = w(0, k); parent = 0
