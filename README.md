@@ -7,11 +7,11 @@ Amachat.
 
 ## State
 
-In progress. The chain from instance file to tour file works end to end.
-Four methods run: `trivial`, and three baselines to compare against,
-`random`, `nearest-neighbour` and `greedy-edge`. Held-Karp and our heuristic,
-furthest-pair insertion, are specified in their headers, not written. The
-state of each piece: [`solution/README.md`](solution/README.md).
+The six methods run: Held-Karp, the exact one, up to the machine's limit;
+furthest-pair insertion, our heuristic and the default of `-m`; and four to
+compare against, `greedy-edge`, `nearest-neighbour`, `random` and `trivial`.
+They are measured in [`evaluation/`](evaluation/README.md). The state of each
+piece: [`solution/README.md`](solution/README.md).
 
 ## What the handout provides
 
@@ -39,6 +39,7 @@ work; these files are the course's, not ours.
 bash build-TSPsolver.sh                       # -> build/TSPsolver and build/tests
 ./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour
 ./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/burma14.tour -m held-karp
+./build/TSPevaluate solution/TSP-instances/coord/*.tsp > out/evaluation.csv      # every method, timed
 ./build/TSPsolver solution/TSP-instances/coord/burma14.tsp out/tours/           # a folder: writes out/tours/burma14-trivial.tour
 ./build/tests
 ```
