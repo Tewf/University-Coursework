@@ -1,0 +1,56 @@
+% Introduction, before the handout's four parts (academic-report shape, kind PR):
+% the problem defined, the objectives with the test that says each is met, the plan.
+% AI-assisted with Claude Code (Anthropic) on 2026-11-02. DALIA D3, see section 1, use of AI tools.
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+\label{sec:introduction}
+
+\textbf{The problem.} An instance is a complete undirected graph
+$G = (V, E, w)$:
+\begin{itemize}
+  \item $V$, the $n$ \keyterm{cities}, numbered $0$ to $n-1$;
+  \item $E$, every pair $\{u, v\}$ of distinct cities;
+  \item $w(u, v) \ge 0$, the integer \keyterm{weight} of the pair, read from
+    the instance file.
+\end{itemize}
+A \keyterm{tour} visits every city once and returns to the first; its
+\keyterm{length} $L$ is the sum of the weights of its $n$ edges. The
+Travelling Salesman Problem asks for a tour of least length, $L^*$. It is
+NP-hard~\cite{karp1972reducibility}: no exact method in polynomial time is
+known, and the exact one here takes exponential time, so a large instance is
+left to methods that find a short tour, not the shortest.
+
+\textbf{The objectives}, each with the test that says it is met:
+
+\begin{table}[H]
+\centering\small
+\widebox{\begin{tabular}{@{}L{0.42\widecolumn}L{0.54\widecolumn}@{}}
+\toprule
+Objective & Met when \\
+\midrule
+the specification of the subject (its section 2): the build script, the
+  command line, both formats, the \texttt{TOUR} file, the trivial method
+  & the tests pass, and the archive builds from an empty folder \\
+the exact method, Held-Karp
+  & it reproduces the published optima it can reach \\
+at least one method of our own, discussed with the teacher before it is coded
+  & it is agreed, written, tested, and measured \\
+an evaluation: time, quality and scaling
+  & every number of section~\ref{sec:evaluation} is computed by a script
+    from a run \\
+\bottomrule
+\end{tabular}}
+\caption{The objectives of the project, from the subject, and how each is
+checked.}
+\label{tab:objectives}
+\end{table}
+
+\textbf{The plan} follows the four parts the subject asks for, in its order:
+\begin{enumerate}
+  \item the chronological documentation, ending with the use of AI tools
+    (\S\ref{sec:chronology});
+  \item the implemented features (\S\ref{sec:features});
+  \item the design choices and the structure of the code (\S\ref{sec:design});
+  \item the performance evaluation (\S\ref{sec:evaluation}).
+\end{enumerate}
+A conclusion and the contributions of each of us close the report.

@@ -1,0 +1,72 @@
+% Implemented features: asked for by the handout (section 3.2): what the subject
+% asks, in place and tested, then the extras, described in more detail.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-02. DALIA D3, see section 1, use of AI tools.
+\section{Implemented features}
+\label{sec:features}
+
+\textbf{What the subject asks for}, each in place and tested
+(\texttt{solution/tests/}, 82 tests):
+\begin{itemize}
+  \item \texttt{bash build-TSPsolver.sh}: one script builds the solver and the
+    tests, with no network and no package;
+  \item \texttt{./build/TSPsolver <instance> <tour> -m <method>}: an unknown
+    method is refused with the list of known ones;
+  \item both instance formats, with every weight type of the archive:
+    \texttt{EXPLICIT}, \texttt{EUC\_2D}, \texttt{GEO} and \texttt{ATT}
+    (\S\ref{sec:distance});
+  \item the \texttt{TOUR} output, the subject's example byte for byte;
+  \item \texttt{-m trivial}: the cities in index order;
+  \item \texttt{-m held-karp}: the optimal tour, refused above the size the
+    machine's memory allows, 27 cities on a laptop of 32~GB
+    (\S\ref{sec:heldkarp-written}).
+\end{itemize}
+
+\textbf{The methods we add}, each with its header, its tests and its row in
+the table behind \texttt{-m}:
+\begin{itemize}
+  \item \texttt{furthest-pair-insertion}, our heuristic, the default when
+    \texttt{-m} is not given (\S\ref{sec:heuristic-written});
+  \item three published baselines it is measured against:
+    \texttt{greedy-edge}, \texttt{nearest-neighbour} and \texttt{random}
+    (\S\ref{sec:baselines});
+  \item \texttt{TSPevaluate}, which runs every method on a list of instances
+    and writes their lengths and times, from which section~\ref{sec:evaluation}
+    is computed.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\widebox{\begin{tabular}{@{}L{0.25\widecolumn}L{0.39\widecolumn}L{0.13\widecolumn}L{0.09\widecolumn}L{0.08\widecolumn}@{}}
+\toprule
+\texttt{-m} & Idea & Time & Space & Source \\
+\midrule
+\texttt{held-karp} & the shortest path through each subset of cities, built from the smaller ones & $O(n^2 2^n)$ & $O(n 2^n)$ & \cite{held1962dynamic} \\
+\texttt{furthest-pair-\allowbreak insertion} & from the two furthest cities, insert the city furthest from the tour where it adds least & $O(n^2)$ & $O(n)$ & \cite{rosenkrantz1977analysis} \\
+\texttt{greedy-edge} & take the shortest edges first, while they form paths & $O(n^2 \log n)$ & $O(n^2)$ & \cite{bentley1992fast} \\
+\texttt{nearest-\allowbreak neighbour} & from city 0, always go to the closest city left & $O(n^2)$ & $O(n)$ & \cite{rosenkrantz1977analysis} \\
+\texttt{random} & a random order of the cities, seeded & $O(n)$ & $O(n)$ & \cite{durstenfeld1964algorithm} \\
+\texttt{trivial} & the cities in the file's order & $O(n)$ & $O(n)$ & the subject \\
+\bottomrule
+\end{tabular}}
+\caption{The six methods behind \texttt{-m}, with their time and space for
+$n$ cities.}
+\label{tab:methods}
+\end{table}
+
+\textbf{Our heuristic, step by step}, on the subject's four-city instance:
+$A, B, C, D$ with $AB = 5$, $AC = 8$, $AD = 6$, $BC = 4$, $BD = 7$,
+$CD = 3$. The \keyterm{cost} of inserting a city $x$ between $u$ and $v$ is
+$w(u, x) + w(x, v) - w(u, v)$.
+\begin{enumerate}
+  \item \textbf{Start from the furthest pair}: $AC = 8$, the tour $(A, C)$.
+  \item \textbf{Pick the city furthest from the tour}: $B$ is at
+    $\min(5, 4) = 4$, $D$ at $\min(6, 3) = 3$, so $B$.
+  \item \textbf{Insert it where it costs least}: both edges of $(A, C)$ cost
+    $5 + 4 - 8 = 1$; the first is taken, giving $(A, B, C)$.
+  \item \textbf{Insert the last city, $D$}: between $A, B$ it costs
+    $6 + 7 - 5 = 8$, between $B, C$ $7 + 3 - 4 = 6$, between $C, A$
+    $3 + 6 - 8 = 1$; so $(A, B, C, D)$.
+\end{enumerate}
+The tour has length $5 + 4 + 3 + 6 = 18$, the optimum Held-Karp gives.
+
+\input{beyond-the-specification.tex}
