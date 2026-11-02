@@ -1,12 +1,15 @@
 // The methods -m accepts and the signature they share. To add one: a header under
 // SolvingMethods/, its .cpp, its #include here and one row in the table of src/SolvingMethods.cpp.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-11-02. DALIA D2, see the report.
 
 #pragma once
 
 #include "DataStructures/Graph.h"
 #include "DataStructures/Tour.h"
 #include "SolvingMethods/Exact/HeldKarp.h"
+#include "SolvingMethods/Heuristics/GreedyEdge.h"
+#include "SolvingMethods/Heuristics/NearestNeighbour.h"
+#include "SolvingMethods/Heuristics/RandomTour.h"
 #include "SolvingMethods/Heuristics/Trivial.h"
 
 #include <string>
