@@ -64,6 +64,11 @@ solver's build makes it.
 there builds `main.pdf`. What is handed in at each deadline, and how the
 archive is made: [`handin/`](handin/).
 
+## The defence
+
+[`presentation/`](presentation/README.md) will hold the talk of 23 November; it stays empty until Yousra confirms the
+final state of the code and the report.
+
 ## Decisions
 
 Each choice that had alternatives has a record in
