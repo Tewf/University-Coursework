@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D4, an extra beyond the subject, see the report.
 // Checks solver-bridge/serve-page.js on a free port: what it serves, translates, lists of the solver's methods and solves,
 // every request it must refuse, and that its graph files go when it ends.
 // Run with Node from anywhere: node features/visualization/check-page-server.js. Node's own modules only, no package.
@@ -157,8 +157,9 @@ function solveChecks() {
             (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, page, "tours", "solved.tour"))],
         ["POST /solve climbing out of out/ with ..: refused, nothing written", solve("berlin52", "trivial", "out/../escaped.tour"),
             (a) => a.status === 400 && !fileSystem.existsSync(path.join(projectRoot, "escaped.tour"))],
-        ["POST /solve gr17 with held-karp: the solver's own refusal, said", solve("gr17", "held-karp", folder),
-            (a) => a.status === 422 && JSON.parse(a.body).error.includes("not implemented yet")],
+        ["POST /solve berlin52 with held-karp: the solver's own refusal, said", solve("berlin52", "held-karp", folder),
+            (a) => a.status === 422 && JSON.parse(a.body).error.includes("this machine's memory allows")],
+        ["POST /solve gr17 with held-karp: solved", solve("gr17", "held-karp", folder), (a) => a.status === 200],
         ["POST /solve for an instance nowhere: 404", solve("nowhere", "trivial", folder), (a) => a.status === 404]
     ];
 }
