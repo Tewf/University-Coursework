@@ -16,6 +16,10 @@ Google Test, one file per unit under test; every `.cpp` here joins the
 | `test_method_descriptions.cpp` | the methods described for the page: one per row of the table, trivial's costs, Held-Karp's counts and limit, the time of a step and each method's time from it |
 | `test_solving_methods.cpp` | the method table and the trivial method |
 | `test_held_karp.cpp` | the memory-sized limit of Held-Karp |
+| `test_random_tour.cpp` | the random method: a tour from city 0, the same for one seed, never below the optimum |
+| `test_nearest_neighbour.cpp` | the nearest-neighbour method on the examples of its header |
+| `test_greedy_edge.cpp` | the greedy-edge method on the examples of its header |
+| `ExampleGraphs.h` | the instances the examples are stated on: the subject's figure 2, five grid cities |
 | `test_distance_functions.cpp` | the three distance functions against the specification, GEO against burma14's published optimum |
 
-Generated with Claude Code (Anthropic) on 2026-10-06 and 2026-10-17. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-06, 2026-10-17 and 2026-11-02. DALIA D3, see the report.

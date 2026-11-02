@@ -2,7 +2,7 @@
 // its costs for a given number of cities, the time it would take here, whether
 // it fits this machine and whether it is written yet. An extra: the subject
 // does not ask for it.
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D3, see the report.
 
 #pragma once
 
@@ -39,8 +39,9 @@ double secondsPerStep();
 // instance of `cityCount` cities.
 //   idea, time, memory: from the method's header; "no description yet" for a
 //     name the descriptions do not know
-//   steps and bytes: trivial n and 4n; held-karp (n-1)(n-2) 2^(n-3) and
-//     heldKarpTableBytes(n); 0 when unknown
+//   steps and bytes: trivial and random n and 4n; held-karp (n-1)(n-2) 2^(n-3)
+//     and heldKarpTableBytes(n); nearest-neighbour n(n-1)/2 and 5n;
+//     greedy-edge m log2 m and 12m, with m = n(n-1)/2; 0 when unknown
 //   seconds: steps x secondsPerStep(); 0 when the steps are unknown
 //   fitsUpTo: held-karp heldKarpMaxCities(); 0 for the others
 //   fits: held-karp only above heldKarpMaxCities() is false
