@@ -27,6 +27,10 @@ const KnownMethod knownMethods[] = {
     {"trivial", "the cities in index order: a valid tour, nothing optimised", "O(n)", "O(n)"},
     {"held-karp", "exact: dynamic programming over the subsets of cities (Held and Karp, 1962)",
      "O(n^2 2^n)", "O(n 2^n)"},
+    {"furthest-pair-insertion",
+     "ours: from the two furthest cities, the city furthest from the tour inserted where it adds least "
+     "(farthest insertion, Rosenkrantz, Stearns and Lewis, 1977)",
+     "O(n^2)", "O(n)"},
     {"random", "a tour drawn at random from city 0: what no method at all scores (Durstenfeld, 1964)",
      "O(n)", "O(n)"},
     {"nearest-neighbour",
@@ -115,6 +119,11 @@ std::vector<MethodDescription> describeMethods(int cityCount) {
             description.bytes = static_cast<double>(heldKarpTableBytes(cityCount));
             description.fitsUpTo = heldKarpMaxCities();
             description.fits = cityCount <= heldKarpMaxCities();
+        }
+        if (name == "furthest-pair-insertion") {
+            // n insertions, each reading the tour's edges and the distances.
+            description.steps = 2 * n * n;
+            description.bytes = 2 * n * sizeof(int);
         }
         if (name == "random") {
             description.steps = n;
