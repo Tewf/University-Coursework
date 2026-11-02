@@ -29,7 +29,7 @@ every method against brute force on random small instances.
 | [`apps/`](apps/) | one `.cpp` per program: `TSPsolver` |
 | [`tests/`](tests/) | Google Test, one file per unit under test |
 | [`third_party/`](third_party/googletest/) | Google Test, vendored so the build needs no network and no package |
-| [`TSP-instances/`](TSP-instances/) | the provided instances, `coord/` and `lower_diag/` |
+| `TSP-instances/` | the provided instances, `coord/` and `lower_diag/` |
 | `build/<preset>/` | generated, never committed |
 
 Each folder's README lists what it holds, one line per file. The hand-in archive leaves out the presets, `TSP-instances/` and the build folders; how to put the instances back is in the archive's root README, `handin/archive-README.md` in the repository. A file added to
