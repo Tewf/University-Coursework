@@ -1,8 +1,10 @@
 // The three distance functions against the TSPLIB 95 specification: hand cases
 // from the formulas, and GEO against the published optimum of burma14.
-// Generated with Claude Code (Anthropic) on 2026-10-17. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-17 and 2026-11-02. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
+
+#include "ExampleGraphs.h"
 
 #include "DataStructures/Graph/CoordinatesGraph.h"
 #include "DataStructures/Tour.h"
@@ -26,13 +28,9 @@ TEST(DistanceFunctions, PseudoEuclideanRoundsUp) {
 TEST(DistanceFunctions, GeographicalReproducesBurma14) {
     // burma14.tsp: latitude and longitude as DDD.MM. The published optimal tour
     // (TSPLIB 95) has length 3323; a wrong reading of the degrees gives 30.
-    const std::vector<City> cities = {
-        {16.47, 96.10}, {16.47, 94.44}, {20.09, 92.54}, {22.39, 93.37}, {25.23, 97.24},
-        {22.00, 96.05}, {20.47, 97.02}, {17.20, 96.29}, {16.30, 97.38}, {14.05, 98.12},
-        {16.53, 97.38}, {21.52, 95.59}, {19.41, 97.13}, {20.09, 94.55}};
-    CoordinatesGraph burma14(cities, geographicalDistance);
-    Tour published({0, 1, 13, 2, 3, 4, 5, 11, 6, 12, 7, 10, 8, 9});
-    EXPECT_EQ(published.length(burma14), 3323);
+    const CoordinatesGraph graph = burma14();
+    Tour published(burma14PublishedTour());
+    EXPECT_EQ(published.length(graph), burma14Optimum);
 }
 
 TEST(DistanceFunctions, WeightTypeNamesAreResolved) {
