@@ -1,6 +1,6 @@
 % Row 3 of the timeline, 18 October to 23 November: the teacher's mid-term
 % feedback, then what remains, one entry per bubble.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D3, see section 5.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-02. DALIA D3, see section 5.
 
 \subsection[Row 3, 18 October to 23 November]{Row 3, \thirdrowtitle}
 \label{sec:row3}
@@ -225,6 +225,38 @@ furthest cities, against the published optimum.}
 \texttt{solution/\allowbreak include/\allowbreak SolvingMethods/\allowbreak Heuristics/}; the measurement on the
 branch \texttt{third-method}, folder \texttt{plans/\allowbreak third-method/\allowbreak furthest-pair/}.}
 
+\subsubsection{The teacher's answers, and three baselines}
+\label{sec:baselines}
+\entrydate{2 November 2026}
+
+The two open questions went to the teacher, who agreed to both:
+\begin{itemize}
+  \item issue~\#2: the visualization page is handed in, declared D4, as an
+    extra outside the subject;
+  \item issue~\#3: the evaluation compares only methods the solver runs,
+    from Held-Karp down to a random tour.
+\end{itemize}
+
+\begin{decision}[Three published baselines beside our heuristic]
+\begin{itemize}
+  \item \texttt{random}: a seeded random tour, what no method at all
+    scores~\cite{durstenfeld1964algorithm};
+  \item \texttt{nearest-neighbour}: always the closest city left, within
+    $\frac{1}{2}\lceil\log_2 n\rceil+\frac{1}{2}$ of the optimum on metric
+    instances~\cite{rosenkrantz1977analysis};
+  \item \texttt{greedy-edge}: the shortest edges first, while they form
+    paths~\cite{bentley1992fast,johnson2002experimental}; its worst case is
+    $\Theta(\log n)$ times the optimum~\cite{brecklinghaus2015approximation};
+  \item each header in the algorithm-specification shape
+    (\S\ref{sec:ai-instructions}), its examples written as tests; generated
+    whole from the headers, D3 (\S\ref{sec:ai-who}).
+\end{itemize}
+\end{decision}
+
+\wheretoseeit{\texttt{RandomTour.h}, \texttt{NearestNeighbour.h} and
+\texttt{GreedyEdge.h}, in \texttt{solution/\allowbreak include/\allowbreak
+SolvingMethods/\allowbreak Heuristics/}; their tests in \texttt{solution/tests/}.}
+
 \subsubsection{Planned: Held-Karp}
 \label{sec:plan-heldkarp}
 \entrydate{first, after the mid-term checkpoint}
@@ -249,7 +281,7 @@ branch \texttt{third-method}, folder \texttt{plans/\allowbreak third-method/\all
     published optimum, and on the handout's four-city example the best tour,
     of length 18, checked by hand;
   \item measure it in the evaluation, beside the solver's other methods
-    (issue~\#3).
+    (\S\ref{sec:baselines}).
 \end{enumerate}
 
 \subsubsection{Planned: the evaluation, then the final report and the defense}
@@ -258,9 +290,9 @@ branch \texttt{third-method}, folder \texttt{plans/\allowbreak third-method/\all
 
 The protocol:
 \begin{itemize}
-  \item the methods: only those the solver runs, from Held-Karp to a seeded
-    random tour, listed in issue~\#3; nothing is compared against a method
-    we did not write;
+  \item the methods: only those the solver runs, the six agreed with the
+    teacher (\S\ref{sec:baselines}), from Held-Karp to a seeded random tour;
+    nothing is compared against a method we did not write;
   \item time, from the \texttt{release} build;
   \item quality, as the gap above the published optimum, in percent;
   \item scaling, on the provided instances and on generated ones, which the
