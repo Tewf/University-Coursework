@@ -13,6 +13,7 @@ namespace {
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},
+    {"furthest-pair-insertion", solveFurthestPairInsertion},
     {"random", solveRandom},
     {"nearest-neighbour", solveNearestNeighbour},
     {"greedy-edge", solveGreedyEdge},

@@ -39,7 +39,7 @@ double secondsPerStep();
 // instance of `cityCount` cities.
 //   idea, time, memory: from the method's header; "no description yet" for a
 //     name the descriptions do not know
-//   steps and bytes: trivial and random n and 4n; held-karp (n-1)(n-2) 2^(n-3)
+//   steps and bytes: trivial and random n and 4n; furthest-pair-insertion 2n^2 and 8n; held-karp (n-1)(n-2) 2^(n-3)
 //     and heldKarpTableBytes(n); nearest-neighbour n(n-1)/2 and 5n;
 //     greedy-edge m log2 m and 12m, with m = n(n-1)/2; 0 when unknown
 //   seconds: steps x secondsPerStep(); 0 when the steps are unknown
