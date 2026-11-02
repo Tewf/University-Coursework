@@ -28,7 +28,7 @@ Live, the packages used are `algorithm2e`, `changepage`, `float`, `import`,
 
 ## Layout
 
-`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion and the contributions. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
+`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion; no contributions part, since we do not split the work between us. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
 
 ```
 main.tex  references.bib  Makefile
@@ -56,7 +56,7 @@ sections/00-introduction/     the problem defined, the objectives with their tes
            figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
            figure-header-first.tex    the three steps from the goal down to the lines
          04-evaluation/       the evaluation: gaps, times, tours, then the discussion; its data from ../evaluation/results/
-         05-conclusion/       the conclusion, standing alone, and the contributions
+         05-conclusion/       the conclusion, standing alone
 ```
 
 A row of the figure is a file and a subsection of the chronology, each bubble
@@ -85,16 +85,16 @@ lines; figures, tables and code take the wide column (`\widebox`, `wide`).
 
 ## Declared use of AI
 
-Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as the scale allows; the full statement is `sections/05-ai-use/`.
+Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as the scale allows; the full statement is `sections/01-chronology/ai-use/`.
 
 | Component | Level | |
 |---|---|---|
-| `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader and corrects the code; those files say "AI-assisted" in their dated line |
-| what the AI generates whole | **D3** guided creation | the trivial method's body, the tests, the build script and every Markdown page, written by the AI from our text; those files say "Generated" in their dated line |
+| `solution/` (the solver) and the build script | **D2** AI-augmented | the definitions, the headers and the code are ours; the AI rewrites the comments for an outside reader, corrects the code, and put the steps of Held-Karp's and our heuristic's headers into C++; those files say "AI-assisted" in their dated line |
+| what the AI generates whole | **D3** guided creation | the bodies of the trivial method and the three baselines, the tests, the code of the new features (graph export, method descriptions, evaluation) and every Markdown page, written by the AI from our text; those files say "Generated" in their dated line |
 | `report/` (this report) | **D3** guided creation | the template, the content, the prompts and some paragraphs are ours; the AI writes most of the text from that material, and we read every section back and change what does not match. The scale's questionnaire returned D2, but it treats a text as either the human's or the AI's; the part "This report" of the AI use says why D3 |
 
 ## Where the numbers come from
 
-Every measurement quoted is reproducible from [`../solution/`](../solution/) and the instances in `../solution/TSP-instances/`; the build and test state quoted in the chronology was verified on 13 October 2026 with `bash build-TSPsolver.sh` and `./build/tests`. The optima the report compares against are the published TSPLIB optimal tours, which are cited and not claimed.
+Every measurement quoted is reproducible from [`../solution/`](../solution/), the provided instances and [`../evaluation/`](../evaluation/README.md); section 4 is computed by `evaluation/run.sh` and `evaluation/summarise.py`, from the run of 2 November 2026. The optima the report compares against are the published TSPLIB optimal tours, which are cited and not claimed.
 
 Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see the report.

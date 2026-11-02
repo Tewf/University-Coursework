@@ -22,11 +22,14 @@ The headers of \texttt{include/}: the contracts, and the steps as pseudocode
 The header of our heuristic, \texttt{FurthestPairInsertion.h}
   & us, the idea and the design & the measurement of the idea, then the
     pseudocode's wording & D2 \\
-The code of \texttt{src/}, but the bodies of the methods
-  & us & a correction: a few small errors, or none, or more explicit names & D2 \\
-The bodies of the six methods, Held-Karp and our heuristic included, the
-  tests, \texttt{build-TSPsolver.sh}, \texttt{TSPgraph}, \texttt{TSPevaluate}
-  and the evaluation's scripts
+The code of \texttt{src/} and \texttt{build-TSPsolver.sh}, the bodies of
+  Held-Karp and of our heuristic included
+  & us; the two bodies and the build script, the AI from our steps
+  & a correction: a few small errors, or none, or more explicit names; for
+    the two bodies, our header's steps put into C++, line by line & D2 \\
+The bodies of the trivial method and of the three baselines, the tests, and
+  the code of the new features: \texttt{TSPgraph}, \texttt{TSPmethods},
+  \texttt{TSPevaluate} and the evaluation's scripts
   & the AI, whole & all of it, from our contracts; checked as
     \S\ref{sec:ai-final-call} says & D3 \\
 The READMEs and the other Markdown pages
@@ -93,8 +96,8 @@ is worth them:
   \item if its tours sit more than 30\% above the optimum, the chances are
     high it is not worth the weeks: we drop it, and say why in the
     chronology;
-  \item if it passes, its body is generated again, from our header and its
-    examples, at D3: the D4 code is never handed in.
+  \item if it passes, its body is written again from our header, the AI
+    putting its steps into C++, at D2: the D4 code is never handed in.
 \end{itemize}
 The first method measured this way is our own heuristic
 (\S\ref{sec:heuristic-measured}).
