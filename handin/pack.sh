@@ -25,12 +25,15 @@ DEADLINE="${1:-}"; REF="${2:-HEAD}"
 # code and the report points to them instead of repeating them, and so does
 # features/, the extras beyond the subject, apart from solution/; and
 # evaluation/ with reference-machines.md, from which section 4 of the report is
-# computed, so its every figure can be remade from the archive.
+# computed, so its every figure can be remade from the archive; and decisions/,
+# the design choices with the options that lost. The final archive's root
+# README is handin/archive-README.md, renamed: the project's own README names
+# what only the repository holds.
 NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
   midterm) LEFT_OUT='\.(md|json)$' ;;
-  final)   NEEDED+=(solution/README.md features evaluation reference-machines.md report/main.pdf); LEFT_OUT='\.json$' ;;
+  final)   NEEDED+=(solution/README.md features evaluation decisions reference-machines.md report/main.pdf); LEFT_OUT='\.json$' ;;
   *) echo "usage: bash handin/pack.sh <midterm|final> [ref]" >&2; exit 2 ;;
 esac
 OUTPUT="TSPsolver-$DEADLINE.zip"
@@ -56,6 +59,13 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 git -C "$TOP" archive --format=zip -o "$WORK/$OUTPUT" "$TREE" "${FILES[@]}"
 unzip -q "$WORK/$OUTPUT" -d "$WORK/unpacked"
+if [ "$DEADLINE" = final ]; then
+  # $TREE is either "<ref>" or "<ref>:<prefix>/", so the README's path joins it two ways.
+  case "$TREE" in *:*) README_PATH="${TREE}handin/archive-README.md" ;; *) README_PATH="$TREE:handin/archive-README.md" ;; esac
+  git -C "$TOP" show "$README_PATH" > "$WORK/unpacked/README.md"
+  rm "$WORK/$OUTPUT"
+  (cd "$WORK/unpacked" && zip -qr "../$OUTPUT" .)
+fi
 
 # A clone that keeps some work back from the hand-in names it in scrub.pattern
 # (git config); nothing it matches may be in the archive, by name or content.
@@ -72,4 +82,8 @@ echo "pack: building ${#FILES[@]} files from $REF as the teacher will..."
        trap - EXIT; exit 1; }
 
 mv "$WORK/$OUTPUT" "$OUTPUT"
-echo "pack: wrote $OUTPUT, ${#FILES[@]} files; it builds and $(grep -o '[0-9]* tests' "$WORK/tests.log" | tail -1) pass."
+# The folder handed in, unpacked beside the archive and as clean as it: no build.
+FOLDER="${OUTPUT%.zip}"
+rm -rf "$FOLDER"
+unzip -q "$OUTPUT" -d "$FOLDER"
+echo "pack: wrote $OUTPUT and $FOLDER/, ${#FILES[@]} files; it builds and $(grep -o '[0-9]* tests' "$WORK/tests.log" | tail -1) pass."

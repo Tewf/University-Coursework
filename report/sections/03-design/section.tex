@@ -28,7 +28,9 @@ green box at the step where it was made. They are gathered here:
 \label{sec:production}
 
 The final archive holds what \texttt{bash build-TSPsolver.sh} needs, the
-READMEs that document it, this report, and the extras of \texttt{features/}.
+READMEs that document it, \texttt{decisions/}, \texttt{evaluation/}, this
+report, and the extras of \texttt{features/}; its root \texttt{README.md}
+says how to build, and how to put back the provided files it leaves out.
 It leaves out the presets, which the build does not read, and the provided
 instances and files, which the teacher has. The instances we generate for the
 evaluation join it if the report quotes them, so that every figure can be
@@ -45,9 +47,9 @@ tested, before it is written.
 \label{sec:development}
 
 The archive is cut from a repository that holds more: the subject and the
-provided files as downloaded, the report's sources, the packing script, and
-\texttt{decisions/}, one record per choice that had alternatives, with the
-options that lost. The root \texttt{README.md} lists them.
+provided files as downloaded, the report's sources and the packing script.
+\texttt{decisions/}, handed in, holds one record per choice that had
+alternatives, with the options that lost.
 
 \textbf{The header is written before the code.} Work goes from the goal down
 to the machine, in the three steps of Figure~\ref{fig:header-first}. Each

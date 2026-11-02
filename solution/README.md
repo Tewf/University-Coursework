@@ -32,7 +32,7 @@ every method against brute force on random small instances.
 | [`TSP-instances/`](TSP-instances/) | the provided instances, `coord/` and `lower_diag/` |
 | `build/<preset>/` | generated, never committed |
 
-Each folder's README lists what it holds, one line per file. A file added to
+Each folder's README lists what it holds, one line per file. The hand-in archive leaves out the presets, `TSP-instances/` and the build folders; how to put the instances back is in the archive's root README, `handin/archive-README.md` in the repository. A file added to
 `src/`, `apps/` or `tests/` needs no CMake edit: the next build finds it.
 
 ## Layout choices

@@ -18,6 +18,8 @@ bash evaluation/run.sh                # minutes: Held-Karp at 24 cities dominate
 python3 evaluation/summarise.py
 ```
 
+In the hand-in archive, `run.sh` needs the provided instances and `generate.py` the provided generator back first, as the archive's root README, `handin/archive-README.md` in the repository, says.
+
 How a time is taken: one solve is repeated until the runs add up to 0.2 s, and the mean is kept, so the clock's
 resolution does not decide a time of a few microseconds. The random method uses one fixed seed, so its row is one
 draw, not a mean over draws.

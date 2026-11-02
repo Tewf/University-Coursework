@@ -20,6 +20,7 @@
 # The archives handed in: rebuilt from the sources every time by
 # handin/pack.sh, and named so none can match TSP-instances.zip.
 /TSPsolver-*.zip
+/TSPsolver-*/
 
 # The provided Python scripts in provided-files/
 __pycache__/

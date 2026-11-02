@@ -5,6 +5,9 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 
 **An extra, handed in.** The final archive holds this folder in `features/`, apart from `solution/`; nothing here is compiled, and the build does not read it.
 
+
+In the hand-in archive, the provided instances are not under `solution/TSP-instances/`; the checks below need them back, as the archive's root README, `handin/archive-README.md` in the repository, says.
+
 ## How to open
 
 1. From the project root: `bash build-TSPsolver.sh`.
@@ -158,4 +161,4 @@ Each Node file sits where its imports reach only down, or up to a folder that ho
 - No address outside this machine is ever reached: the only ones the page's own code writes are the server's, 127.0.0.1 and localhost. The vendored files in `third-party/` name their project's site in a first-line comment, as published. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D4, an extra beyond the subject, see the report.
