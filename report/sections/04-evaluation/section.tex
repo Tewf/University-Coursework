@@ -1,7 +1,7 @@
 % Performance evaluation: asked for by the handout (section 3.2). Every number and
 % figure is read from evaluation/results/, written by evaluation/run.sh and
 % evaluation/summarise.py; nothing here is typed by hand from a run.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-13, 2026-10-24 and 2026-11-02. DALIA D3, see section 5.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-13, 2026-10-24 and 2026-11-02. DALIA D3, see section 1, use of AI tools.
 \section{Performance evaluation}
 \label{sec:evaluation}
 
@@ -36,7 +36,7 @@
 \texttt{python3 evaluation/summarise.py}, from the project root; 1 minute 44
 seconds here.
 
-\subsection{Quality: the gap above the optimum}
+\subsection{Ours stays within 12.8\% of the optimum; the baselines reach 45.6\%}
 
 \begin{table}[H]
 \centering\small
@@ -87,7 +87,7 @@ gives the optimum of every one:
     every method must clear.
 \end{itemize}
 
-\subsection{Time and scaling}
+\subsection{Held-Karp's time grows as $n^2 2^n$; every heuristic stays under 0.25~s at 2000 cities}
 
 \begin{figure}[H]
 \centering
@@ -128,7 +128,7 @@ polynomial $n^k$ is a straight line of slope $k$.}
 13.0~GiB at its peak, eleven times its time at 24 cities, where $n^2 2^n$
 predicts ten (\texttt{reference-machines.md}).
 
-\subsection{Three tours of berlin52}
+\subsection{On berlin52, only our tour has no crossing}
 
 \begin{figure}[H]
 \centering
@@ -158,6 +158,35 @@ with their lengths and gaps above the published optimum, 7542.}
 \begin{itemize}
   \item ours has no two edges that cross, and its longest edge is 475;
   \item greedy edge crosses itself 6 times, with an edge of 1716, and nearest
-    neighbour 4 times, with one of 1042: the long edges that close what early
-    choices left, never revised.
+    neighbour 4 times, with one of 1042.
+\end{itemize}
+
+\subsection{Discussion: what the results mean, and their limits}
+\label{sec:discussion}
+
+\textbf{What they mean.}
+\begin{itemize}
+  \item The long crossing edges of nearest neighbour and greedy edge close
+    what their early choices left: neither method revises a choice. Ours
+    inserts each city where it adds least, so the tour is repaired as it
+    grows.
+  \item The bounds proved for the baselines are worst cases on metric
+    instances, of order $\log n$ times the optimum
+    (\S\ref{sec:baselines}); the gaps of the three heuristics measured
+    here, at most 45.6\%, are far below them, as worst cases on special instances are.
+  \item Our methods read the full weight matrix, so they are $O(n^2)$ at
+    best. Bentley's implementations run most of these heuristics in
+    $O(n \log n)$ on uniform points~\cite{bentley1992fast}: our times compare methods with each
+    other, not with the state of the art.
+\end{itemize}
+
+\textbf{What they cannot show.}
+\begin{itemize}
+  \item one machine: the times are this laptop's, and only the ratios
+    between methods carry over;
+  \item three generated instances per size, all uniform in a square: the
+    means show a trend, not a distribution;
+  \item one draw of the random tour, from a fixed seed;
+  \item Held-Karp runs up to 24 cities in the evaluation, 27 once: beyond,
+    the gaps of the generated instances have no optimum to compare with.
 \end{itemize}

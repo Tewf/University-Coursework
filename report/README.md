@@ -1,6 +1,6 @@
 # Project report, LaTeX source
 
-The report the handout asks for (section 3.2): the structure of the code, then a chronological documentation of the project in dated entries, then the features and the performance evaluation, and finally the declaration of AI use. The mid-term checkpoint is handed in, and the report is now written for the final submission: the structure, the chronology and the AI declaration are written; the features and the evaluation are in place and empty until the methods can be measured.
+The report the handout asks for (section 3.2): an introduction, then its four parts in its order, the chronological documentation with the use of AI tools, the features, the design and the structure of the code, the performance evaluation, and a conclusion. The mid-term checkpoint is handed in; every part is written, from the run of 2 November, and the report is due on 15 November.
 
 ## Dated entries that read without the repository
 
@@ -23,46 +23,45 @@ make clean
 
 `latexmk` and `pdflatex` come from the TinyTeX install; beyond a base TeX
 Live, the packages used are `algorithm2e`, `changepage`, `float`, `import`,
-`listings`, `needspace`, `pgfplots`, `ragged2e`, `setspace`, `tcolorbox` and
+`listings`, `natbib`, `needspace`, `pgfplots`, `ragged2e`, `setspace`, `tcolorbox` and
 `tikz`.
 
 ## Layout
 
-`main.tex` holds no prose: it sets the title and pulls in `preamble.tex`, then
-one folder per section with `\subimport`: the structure first, so a reader
-has the map before the journey, then the chronology, then the handout's
-remaining headings. One file has one role, and no file passes about eighty statements.
+`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion and the contributions. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
 
 ```
 main.tex  references.bib  Makefile
 preamble.tex                  the packages, the page, the palette, the emphasis devices, the entry skeleton, the list of decisions
-sections/01-design/           what is handed in (production) and the repository behind it (development)
-           figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
-           figure-header-first.tex    the three steps from the goal down to the lines
-         02-chronology/
-           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row and per look-back
+sections/00-introduction/     the problem defined, the objectives with their tests, the plan
+         01-chronology/
+           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row, the look-back, the AI use and the assessment
            timeline-styles.tex  the TikZ styles of the figure, and each row's title, written once
            timeline.tex       the figure: three rows, one bubble per subsection
            row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
            row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
-           row3-final.tex     18 October to 23 November: the mid-term feedback, then what remains
+           row3-final.tex     18 October to 23 November: the feedback, the methods, the evaluation
            looking-back.tex   after row 2: challenges, reflections, tools and libraries
+           ai-use/            the declaration of AI use, per component, on the DALIA scale
+             section.tex        the handout's three demands, the levels, then one \input per part
+             who-writes-what.tex        each part of the code, who writes it, what the AI does to it
+             outside-reader-pass.tex    the pass, where it is used, what it changes in the design
+             figure-outside-reader-pass.tex  its four steps, ours and the AI's
+             final-call.tex     the three checks before anything the AI touched lands
+             instructions.tex   the instruction files and the public conventions the AI works from
+             this-report.tex    how the report itself is written, and its level
            assessment.tex     last: the project against the assessment criteria
-         03-features/         the implemented features                      [empty until the final submission]
-         04-evaluation/       the performance evaluation                    [empty until the final submission]
-         05-ai-use/           the declaration of AI use, per component, on the DALIA scale
-           section.tex        the handout's three demands, the levels, then one \input per subsection
-           who-writes-what.tex        each part of the code, who writes it, what the AI does to it
-           outside-reader-pass.tex    the pass, where it is used, what it changes in the design
-           figure-outside-reader-pass.tex  its four steps, ours and the AI's
-           final-call.tex     the three checks before anything the AI touched lands
-           instructions.tex   the two instruction files the AI works from
-           this-report.tex    how the report itself is written, and its level
+         02-features/         the subject's features, the six methods with a worked example, the extras
+         03-design/           what is handed in (production) and the repository behind it (development)
+           figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
+           figure-header-first.tex    the three steps from the goal down to the lines
+         04-evaluation/       the evaluation: gaps, times, tours, then the discussion; its data from ../evaluation/results/
+         05-conclusion/       the conclusion, standing alone, and the contributions
 ```
 
 A row of the figure is a file and a subsection of the chronology, each bubble
 an entry under it, so a reader of the figure knows which file to open. The
-look-back sits between rows 2 and 3, and the assessment closes the section.
+look-back sits between rows 2 and 3; the AI use, then the assessment, close the section.
 
 ## Conventions inside the sections
 
@@ -72,7 +71,7 @@ Every entry of the chronology has the four parts the section's opening lists:
 when the order matters, or a tree when it is a layout; never a sentence of
 commas. No block of prose runs past three lines.
 
-A `decision` box also enters the list of decisions that section 1 prints, as
+A `decision` box also enters the list of decisions that section 3 prints, as
 a table of contents does: write a decision's title once, in its box.
 
 Emphasis is bold, never italic. One callout is used, and a colour has one
@@ -92,10 +91,10 @@ Declared on the [DALIA scale](https://daliascale.org/) v1.0, per component, as t
 |---|---|---|
 | `solution/` (the solver) | **D2** AI-augmented | the definitions and the code are ours; the AI rewrites the comments for an outside reader and corrects the code; those files say "AI-assisted" in their dated line |
 | what the AI generates whole | **D3** guided creation | the trivial method's body, the tests, the build script and every Markdown page, written by the AI from our text; those files say "Generated" in their dated line |
-| `report/` (this report) | **D3** guided creation | the template, the content, the prompts and some paragraphs are ours; the AI writes most of the text from that material, and we read every section back and change what does not match. The scale's questionnaire returned D2, but it treats a text as either the human's or the AI's; section 5.5 says why D3 |
+| `report/` (this report) | **D3** guided creation | the template, the content, the prompts and some paragraphs are ours; the AI writes most of the text from that material, and we read every section back and change what does not match. The scale's questionnaire returned D2, but it treats a text as either the human's or the AI's; the part "This report" of the AI use says why D3 |
 
 ## Where the numbers come from
 
 Every measurement quoted is reproducible from [`../solution/`](../solution/) and the instances in `../solution/TSP-instances/`; the build and test state quoted in the chronology was verified on 13 October 2026 with `bash build-TSPsolver.sh` and `./build/tests`. The optima the report compares against are the published TSPLIB optimal tours, which are cited and not claimed.
 
-Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-10-24. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see the report.

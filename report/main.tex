@@ -1,12 +1,14 @@
 % Project report -- Programming, M1 AI, UGA.
-% Skeleton only: one folder per section under sections/. The structure first,
-% so a reader has the map before the journey, then the chronology, then the
-% handout's remaining headings (section 3.2) and the declaration of AI use (4).
-% AI-assisted with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see section 5.
+% Skeleton only: one folder per section under sections/. The academic-report
+% shape of reader-ergonomics-academic, kind PR: the introduction, then the
+% handout's four parts in its order (3.2), the AI use inside the chronology as
+% the handout lists it, then the conclusion and the contributions.
+% AI-assisted with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see section 1, use of AI tools.
 \documentclass[12pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{Solving the Travelling Salesman Problem\\
+\title{Exact up to 27 cities, within 13\% beyond:\\
+       Held-Karp and farthest insertion for the TSP\\
        \large Project report, for the final submission}
 \author{Mohamed Ali Tewfik Hamlil \quad Yousra Amachat\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
@@ -17,27 +19,29 @@
 \maketitle
 
 \begin{abstract}
-The Travelling Salesman Problem, solved exactly and then approximately, and
-the two measured against each other:
-\begin{itemize}
-  \item \textbf{exact}: Held-Karp, up to 27 cities on a laptop of 32~GB;
-  \item \textbf{ours}: furthest-pair insertion, within 12.8\% of the
-    published optimum on all 15 provided instances, median 7.6\%;
-  \item \textbf{measured against} three published baselines, greedy edge,
-    nearest neighbour and a random tour, for time, gap and scaling.
-\end{itemize}
+\textbf{Question}: how close to the optimal tour can a method come, and at
+what cost, from the exact method to the cheapest?
+\textbf{Method}: a C++ solver with six methods behind one command line,
+measured on the 15 provided instances and on 48 generated ones, for time,
+gap above the optimum and scaling.
+\textbf{Result}: Held-Karp is exact up to 27 cities on a laptop of 32~GB;
+our heuristic, farthest insertion started from the two furthest cities,
+stays within 12.8\% of the published optimum on all 15 instances, median
+7.6\%, against 19.2\% and 23.0\% for greedy edge and nearest neighbour.
+\textbf{Limit}: one machine, three generated instances per size.
 \end{abstract}
 
 \tableofcontents
 \bigskip
 
-\subimport{sections/01-design/}{section.tex}
-\subimport{sections/02-chronology/}{section.tex}
-\subimport{sections/03-features/}{section.tex}
+\subimport{sections/00-introduction/}{section.tex}
+\subimport{sections/01-chronology/}{section.tex}
+\subimport{sections/02-features/}{section.tex}
+\subimport{sections/03-design/}{section.tex}
 \subimport{sections/04-evaluation/}{section.tex}
-\subimport{sections/05-ai-use/}{section.tex}
+\subimport{sections/05-conclusion/}{section.tex}
 
-\bibliographystyle{plain}
+\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}
