@@ -1,10 +1,37 @@
-% Implemented features: asked for by the handout (section 3.2). The list of the
-% subject's features waits for the final submission; the extras are described.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-13 and 2026-10-24. DALIA D3, see section 5.
+% Implemented features: asked for by the handout (section 3.2): what the subject
+% asks, in place and tested, then the extras, described in more detail.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-02. DALIA D3, see section 5.
 \section{Implemented features}
 \label{sec:features}
 
-\tobewritten{The list of the subject's features is not written yet: it waits
-for the two remaining methods. Due with the final submission, 15 November 2026.}
+\textbf{What the subject asks for}, each in place and tested
+(\texttt{solution/tests/}, 82 tests):
+\begin{itemize}
+  \item \texttt{bash build-TSPsolver.sh}: one script builds the solver and the
+    tests, with no network and no package;
+  \item \texttt{./build/TSPsolver <instance> <tour> -m <method>}: an unknown
+    method is refused with the list of known ones;
+  \item both instance formats, with every weight type of the archive:
+    \texttt{EXPLICIT}, \texttt{EUC\_2D}, \texttt{GEO} and \texttt{ATT}
+    (\S\ref{sec:distance});
+  \item the \texttt{TOUR} output, the subject's example byte for byte;
+  \item \texttt{-m trivial}: the cities in index order;
+  \item \texttt{-m held-karp}: the optimal tour, refused above the size the
+    machine's memory allows, 27 cities on a laptop of 32~GB
+    (\S\ref{sec:heldkarp-written}).
+\end{itemize}
+
+\textbf{The methods we add}, each with its header, its tests and its row in
+the table behind \texttt{-m}:
+\begin{itemize}
+  \item \texttt{furthest-pair-insertion}, our heuristic, the default when
+    \texttt{-m} is not given (\S\ref{sec:heuristic-written});
+  \item three published baselines it is measured against:
+    \texttt{greedy-edge}, \texttt{nearest-neighbour} and \texttt{random}
+    (\S\ref{sec:baselines});
+  \item \texttt{TSPevaluate}, which runs every method on a list of instances
+    and writes their lengths and times, from which section~\ref{sec:evaluation}
+    is computed.
+\end{itemize}
 
 \input{beyond-the-specification.tex}

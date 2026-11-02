@@ -257,46 +257,88 @@ The two open questions went to the teacher, who agreed to both:
 \texttt{GreedyEdge.h}, in \texttt{solution/\allowbreak include/\allowbreak
 SolvingMethods/\allowbreak Heuristics/}; their tests in \texttt{solution/tests/}.}
 
-\subsubsection{Planned: Held-Karp}
-\label{sec:plan-heldkarp}
-\entrydate{first, after the mid-term checkpoint}
+\subsubsection{Held-Karp, written}
+\label{sec:heldkarp-written}
+\entrydate{2 November 2026}
 
+The header's steps became the body, line for line, with one change:
+\begin{itemize}
+  \item the weights are copied once into a plain $n \times n$ array: the
+    inner loop reads them $n^2 2^n$ times, and a \texttt{Graph}'s
+    \texttt{weight()} is a virtual call that checks its vertices;
+  \item a subset is its integer \texttt{bits()}, which indexes the two
+    tables, as the header planned.
+\end{itemize}
+
+\textbf{Tested three ways}:
 \begin{enumerate}
-  \item turn the pseudocode of the header into code;
-  \item add the published optima of the five reachable instances to the test
-    suite as assertions, so the exact method must reproduce them or the build
-    fails;
-  \item measure the size at which it stops being runnable, rather than
-    predict it.
+  \item the examples of its header: 18 on the subject's figure~2, 16 on a
+    five-city instance where the other methods miss it;
+  \item the published optima of burma14 (3323) and ulysses16 (6859), the
+    tour's length checked, not only computed;
+  \item against brute force: on 40 random instances of 2 to 8 cities, its
+    length equals the shortest found by trying every tour, and no other
+    method is ever below it.
 \end{enumerate}
 
-\subsubsection{Planned: our heuristic's body}
-\label{sec:plan-heuristic-body}
-\entrydate{second}
+\wheretoseeit{\texttt{HeldKarp.cpp} in \texttt{solution/\allowbreak src/\allowbreak
+SolvingMethods/\allowbreak Exact/}; \texttt{test\_held\_karp.cpp} and
+\texttt{test\_methods\_against\_brute\_force.cpp} in \texttt{solution/tests/}.}
 
-\begin{enumerate}
-  \item turn the pseudocode of its header into code, and give it its row in
-    the method table;
-  \item test it: a tour visiting each city once, never shorter than the
-    published optimum, and on the handout's four-city example the best tour,
-    of length 18, checked by hand;
-  \item measure it in the evaluation, beside the solver's other methods
-    (\S\ref{sec:baselines}).
-\end{enumerate}
+\subsubsection{Our heuristic, written}
+\label{sec:heuristic-written}
+\entrydate{2 November 2026}
 
-\subsubsection{Planned: the evaluation, then the final report and the defense}
+Its header's steps, in code, with the ties its header leaves open settled:
+the first pair, the smallest city, the first edge.
+\begin{itemize}
+  \item it reproduces the measurement of 24 October on the 15 instances: a
+    median of 7.6\% above the optimum, 12.8\% at worst
+    (\S\ref{sec:heuristic-measured}, \S\ref{sec:evaluation});
+  \item it finds the optimum of both examples of its header.
+\end{itemize}
+
+\begin{decision}[Our heuristic is the default method]
+\texttt{-m} not given runs \texttt{furthest-pair-insertion}: it runs on every
+instance, in $O(n^2)$, and is the closest to the optimum of the methods that
+scale. \texttt{trivial} was the default until a method that scales existed.
+\end{decision}
+
+\wheretoseeit{\texttt{FurthestPairInsertion.cpp} in \texttt{solution/\allowbreak
+src/\allowbreak SolvingMethods/\allowbreak Heuristics/};
+\texttt{defaultSolvingMethodName} in \texttt{SolvingMethods.h}.}
+
+\subsubsection{The evaluation}
 \label{sec:plan-evaluation}
-\entrydate{third, before 15 November 2026}
+\entrydate{2 November 2026}
 
-The protocol:
+The protocol, fixed before the run:
 \begin{itemize}
   \item the methods: only those the solver runs, the six agreed with the
-    teacher (\S\ref{sec:baselines}), from Held-Karp to a seeded random tour;
-    nothing is compared against a method we did not write;
+    teacher (\S\ref{sec:baselines}); nothing is compared against a method
+    we did not write;
   \item time, from the \texttt{release} build;
-  \item quality, as the gap above the published optimum, in percent;
+  \item quality, as the gap above the optimum, in percent;
   \item scaling, on the provided instances and on generated ones, which the
     subject allows.
 \end{itemize}
-Sections~\ref{sec:features} and~\ref{sec:evaluation} are then written for
-15 November, and the program is demonstrated at the defense on 23 November.
+
+\begin{decision}[A program and two scripts make every number of section 4]
+\begin{itemize}
+  \item \texttt{TSPevaluate} runs every method on a list of instances and
+    writes one CSV row per method: length, mean time;
+  \item \texttt{evaluation/run.sh} runs it on both sets, and
+    \texttt{summarise.py} turns the rows into the data the figures read;
+  \item so a number in section~\ref{sec:evaluation} is computed, never typed.
+\end{itemize}
+\end{decision}
+
+\wheretoseeit{\texttt{solution/apps/TSPevaluate.cpp}; \texttt{evaluation/}, its
+README, the instances and the results; section~\ref{sec:evaluation}.}
+
+\subsubsection{Planned: the final report and the defense}
+\label{sec:plan-final}
+\entrydate{15 and 23 November 2026}
+
+The report and the code are handed in on 15 November; the program is
+demonstrated at the defense on 23 November.
