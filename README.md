@@ -7,10 +7,11 @@ Amachat.
 
 ## State
 
-In progress. The chain from instance file to tour file works end to end
-with the trivial method, which is what the mid-term checkpoint asks for;
-Held-Karp is declared and planned, not written. The state of each piece:
-[`solution/README.md`](solution/README.md).
+In progress. The chain from instance file to tour file works end to end.
+Four methods run: `trivial`, and three baselines to compare against,
+`random`, `nearest-neighbour` and `greedy-edge`. Held-Karp and our heuristic,
+furthest-pair insertion, are specified in their headers, not written. The
+state of each piece: [`solution/README.md`](solution/README.md).
 
 ## What the handout provides
 
@@ -62,9 +63,16 @@ solver's build makes it.
 there builds `main.pdf`. What is handed in at each deadline, and how the
 archive is made: [`handin/`](handin/).
 
+## Decisions
+
+Each choice that had alternatives has a record in
+[`decisions/`](decisions/README.md), with the options that lost: the distance
+of each file, the visualization page as an extra, the methods the evaluation
+compares, and where an algorithm's specification lives.
+
 ## Working on it
 
 Two of us, one repository: the branches and the rules are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Generated with Claude Code (Anthropic) from 2026-09-03 to 2026-10-24. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) from 2026-09-03 to 2026-11-02. DALIA D3, see the report.
