@@ -1,9 +1,163 @@
-% Performance evaluation: asked for by the handout (section 3.2), left for the final
-% submission. The heading stays so the report keeps the handout's shape.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-13 and 2026-10-24. DALIA D3, see section 5.
+% Performance evaluation: asked for by the handout (section 3.2). Every number and
+% figure is read from evaluation/results/, written by evaluation/run.sh and
+% evaluation/summarise.py; nothing here is typed by hand from a run.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-13, 2026-10-24 and 2026-11-02. DALIA D3, see section 5.
 \section{Performance evaluation}
 \label{sec:evaluation}
 
-\tobewritten{Not measured yet: only the trivial method exists. The protocol is
-fixed (\S\ref{sec:plan-evaluation}); due with the final submission,
-15 November 2026.}
+% One colour and one mark per method, the same in every figure of this section.
+\pgfplotscreateplotcyclelist{methods}{%
+  {black, mark=*, mark size=1.3pt},%
+  {decisionink, thick, mark=square*, mark size=1.3pt},%
+  {linkblue, mark=triangle*, mark size=1.6pt},%
+  {orange!80!black, mark=diamond*, mark size=1.6pt},%
+  {violet, dashed, mark=o, mark size=1.3pt},%
+  {gray, dotted, mark=x, mark size=1.8pt}}
+\newcommand{\methodlegend}{held-karp, furthest-pair-insertion (ours), greedy-edge,
+  nearest-neighbour, random, trivial}
+
+\textbf{The protocol}, fixed before the run (\S\ref{sec:plan-evaluation}):
+\begin{itemize}
+  \item \textbf{the methods}: the six of the solver, nothing else;
+  \item \textbf{the instances}: the 15 provided ones, and 48 we generate with
+    the course's generator, seeded: 3 per size, $n = 6$ to $24$ for
+    Held-Karp's range and $n = 50$ to $2000$ for the heuristics;
+  \item \textbf{the machine}: the laptop of \texttt{reference-machines.md},
+    an Intel i5-12450H with 32~GB, the \texttt{release} build;
+  \item \textbf{a time}: one solve, repeated until the runs add up to
+    0.2~s, then averaged;
+  \item \textbf{the gap} of a tour of length $L$, when the optimum $L^*$ is
+    known: $100\,(L - L^*)/L^*$, in percent. $L^*$ is the published optimum
+    of a provided instance~\cite{reinelt1991tsplib}, or Held-Karp's length on
+    a generated one.
+\end{itemize}
+
+\textbf{To reproduce it}: \texttt{bash evaluation/run.sh}, then
+\texttt{python3 evaluation/summarise.py}, from the project root; 1 minute 44
+seconds here.
+
+\subsection{Quality: the gap above the optimum}
+
+\begin{table}[H]
+\centering\small
+\input{../evaluation/results/figures/provided-gaps.tex}
+\caption{Gap above the published optimum, in percent, on the 15 provided
+instances. Held-Karp runs up to 24 cities here (--).}
+\label{tab:provided-gaps}
+\end{table}
+
+\textbf{What Table~\ref{tab:provided-gaps} says}:
+\begin{itemize}
+  \item Held-Karp gives the published optimum on all five instances it runs on;
+  \item our heuristic stays within 12.8\% of the optimum on all 15, with a
+    median of 7.6\%, and finds it on burma14, ulysses16 and gr21;
+  \item greedy edge (median 19.2\%, worst 43.5\%) and nearest neighbour
+    (23.0\%, 45.6\%) are two to three times further; greedy edge beats ours
+    on one instance only, eil76;
+  \item \texttt{trivial} scores 0\% on dantzig42 and is close on the
+    \texttt{pr} instances: their files list the cities in a good order
+    already, so trivial measures the file, not a method.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth, height=5.6cm,
+  xlabel={number of cities $n$}, ylabel={mean gap above Held-Karp (\%)},
+  ymin=0, xtick={6,8,...,24},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3}]
+\addplot[decisionink, thick, mark=square*, mark size=1.3pt] table[x=n, y=gap] {../evaluation/results/figures/gap-furthest-pair-insertion.dat};
+\addplot[linkblue, mark=triangle*, mark size=1.6pt] table[x=n, y=gap] {../evaluation/results/figures/gap-greedy-edge.dat};
+\addplot[orange!80!black, mark=diamond*, mark size=1.6pt] table[x=n, y=gap] {../evaluation/results/figures/gap-nearest-neighbour.dat};
+\legend{ours, greedy-edge, nearest-neighbour}
+\end{axis}
+\end{tikzpicture}
+\caption{The gap above the optimum on the 30 generated instances of 6 to 24
+cities, mean of 3 per size. Held-Karp is the optimum, 0\% by definition;
+random and trivial, above 100\% everywhere, are left out of the scale.}
+\label{fig:gap-small}
+\end{figure}
+
+\textbf{On random instances} (Figure~\ref{fig:gap-small}), where Held-Karp
+gives the optimum of every one:
+\begin{itemize}
+  \item ours averages 1.9\% above it, 9.8\% at worst over the 30;
+  \item greedy edge averages 7.9\% and nearest neighbour 11.6\%;
+  \item a random tour and the file's order both sit above 100\%: the floor
+    every method must clear.
+\end{itemize}
+
+\subsection{Time and scaling}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth, height=6.4cm, cycle list name=methods,
+  xlabel={number of cities $n$}, ylabel={mean time of one solve (s)},
+  xmode=log, ymode=log, log basis x=10, log basis y=10,
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3}]
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-held-karp.dat};
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-furthest-pair-insertion.dat};
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-greedy-edge.dat};
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-nearest-neighbour.dat};
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-random.dat};
+\addplot table[x=n, y=seconds] {../evaluation/results/figures/time-trivial.dat};
+\legend{held-karp, ours, greedy-edge, nearest-neighbour, random, trivial}
+\end{axis}
+\end{tikzpicture}
+\caption{The time of one solve against the number of cities, both on log
+scales, on the 48 generated instances, mean of 3 per size. On these scales a
+polynomial $n^k$ is a straight line of slope $k$.}
+\label{fig:time}
+\end{figure}
+
+\textbf{What Figure~\ref{fig:time} says}:
+\begin{itemize}
+  \item Held-Karp's curve bends upward, as $n^2 2^n$ does: from 12 cities
+    on, each two more multiply its time by 4.4 to 5.4, up to 6.87~s at 24;
+  \item ours and nearest neighbour, $O(n^2)$, are straight lines of slope 2:
+    from 1000 to 2000 cities, ours goes from 0.029 to 0.117~s, $\times 4.0$;
+  \item greedy edge, $O(n^2 \log n)$, is the slowest of them at 2000 cities,
+    0.214~s, and nearest neighbour the fastest, 0.043~s;
+  \item at 2000 cities, every heuristic answers in under a quarter of a
+    second, where Held-Karp could not hold its tables.
+\end{itemize}
+
+\textbf{Held-Karp's limit on this machine}: 27 cities, 14~GB of tables
+(\S\ref{sec:limit}). One run at that size took 1~minute 17~seconds and
+13.0~GiB at its peak, eleven times its time at 24 cities, where $n^2 2^n$
+predicts ten (\texttt{reference-machines.md}).
+
+\subsection{Three tours of berlin52}
+
+\begin{figure}[H]
+\centering
+\pgfplotsset{tourpanel/.style={scale only axis, width=0.29\textwidth,
+  axis equal image, hide axis, title style={font=\small}}}
+\begin{tikzpicture}
+\begin{axis}[tourpanel, title={ours: 8118, 7.6\%}]
+\addplot[decisionink, thick, mark=*, mark size=0.8pt] table[x=x, y=y] {../evaluation/results/figures/tour-berlin52-furthest-pair-insertion.dat};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[tourpanel, title={greedy-edge: 9951, 31.9\%}]
+\addplot[linkblue, thick, mark=*, mark size=0.8pt] table[x=x, y=y] {../evaluation/results/figures/tour-berlin52-greedy-edge.dat};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[tourpanel, title={nearest-neighbour: 8980, 19.1\%}]
+\addplot[orange!80!black, thick, mark=*, mark size=0.8pt] table[x=x, y=y] {../evaluation/results/figures/tour-berlin52-nearest-neighbour.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{The tours of three heuristics on berlin52, 52 cities of Berlin,
+with their lengths and gaps above the published optimum, 7542.}
+\label{fig:tours}
+\end{figure}
+
+\textbf{What Figure~\ref{fig:tours} shows}, counted on the tours' files:
+\begin{itemize}
+  \item ours has no two edges that cross, and its longest edge is 475;
+  \item greedy edge crosses itself 6 times, with an edge of 1716, and nearest
+    neighbour 4 times, with one of 1042: the long edges that close what early
+    choices left, never revised.
+\end{itemize}
