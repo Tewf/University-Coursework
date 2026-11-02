@@ -1,5 +1,5 @@
 // Implements include/SolvingMethods/Heuristics/FurthestPairInsertion.h.
-// Generated with Claude Code (Anthropic) on 2026-11-02, from our header's steps. DALIA D3, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-11-02: the body translated into C++ from our header's steps. DALIA D2, see the report.
 
 #include "SolvingMethods/Heuristics/FurthestPairInsertion.h"
 
