@@ -1,6 +1,6 @@
 # The final submission, 15 November 2026
 
-> The methods exist and the evaluation is run (2026-11-02); the packing is still to do.
+> Ready to pack (2026-11-02): the methods, the evaluation and the report are done.
 
 ## What the submission wants
 
@@ -25,26 +25,19 @@ sources that are handed in: the script refuses otherwise.
 | `solution/README.md` and the `README.md` of each folder handed in | they document the code, so the report points to them instead of repeating them |
 | `features/`, with the `README.md` of each of its folders | the extras beyond the subject, apart from `solution/`: the visualization page; nothing in it is compiled |
 | the six methods, Held-Karp and our heuristic among them, with their tests, and `TSPevaluate` | they are the features |
+| `decisions/`, the design choices with the options that lost | the design is graded, and its reasons are documented there |
 | `evaluation/`, with its instances and results, and `reference-machines.md` | section 4 of the report is computed from them, so every figure can be reproduced from the archive |
 
 Still out: the presets (the build does not read them),
 `handout/` and `provided-files/` (the teacher's own), the provided instances
 (the teacher has them).
 
-Before packing, each README handed in must name only what the archive holds.
-Two do not yet: `solution/README.md` names the presets, the provided
-instances, the build folders and `../report/`; `cmake/README.md` names the
-presets.
+The archive's root `README.md` is [`archive-README.md`](archive-README.md), renamed by `pack.sh`: it says
+what the archive holds, how to build and run, and how to put back the provided files it leaves out. Each README
+handed in names what the archive leaves out in one line, and points there.
 
-The page's READMEs in `features/` name `solution/TSP-instances/` for their
-checks, and the archive leaves the instances out: before packing, they must
-say that the teacher has them in the provided archive.
+`pack.sh final` also leaves the archive unpacked beside it, in `TSPsolver-final/`: the folder handed in.
 
-Before packing, fix the report's live values: replace "Draft of \today" in
-`report/main.tex` by the hand-in date, and rewrite the abstract's three
-points for the final state.
-
-Before packing, remove `scrub.pattern` from the clone's git config: the
-heuristic is handed in at this stage, and the pattern would refuse it.
+Before packing, `scrub.pattern` (git config) must match nothing in the archive: it holds back the dropped
 
 Generated with Claude Code (Anthropic) on 2026-10-18, 2026-10-24 and 2026-11-02. DALIA D3, see the report.
