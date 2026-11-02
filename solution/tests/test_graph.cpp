@@ -1,7 +1,9 @@
 // Graph and its storages on the four-city example: edges, copies, views, refusals.
-// Generated with Claude Code (Anthropic) on 2026-10-05 and 2026-10-06. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-05, 2026-10-06 and 2026-11-02. DALIA D3, see the report.
 
 #include <gtest/gtest.h>
+
+#include "ExampleGraphs.h"
 
 #include "DataStructures/Graph/AdjacencyListGraph.h"
 #include "DataStructures/Graph/CompleteMatrixGraph.h"
@@ -9,23 +11,6 @@
 #include "DataStructures/Graph/SubgraphView.h"
 
 #include <stdexcept>
-
-namespace {
-
-// The four-city instance of the subject's figure 2: A B C D with
-// AB 5, AC 8, AD 6, BC 4, BD 7, CD 3.
-CompleteMatrixGraph figureTwo() {
-    CompleteMatrixGraph graph(4);
-    graph.addEdge(0, 1, 5);
-    graph.addEdge(0, 2, 8);
-    graph.addEdge(0, 3, 6);
-    graph.addEdge(1, 2, 4);
-    graph.addEdge(1, 3, 7);
-    graph.addEdge(2, 3, 3);
-    return graph;
-}
-
-} // namespace
 
 TEST(AdjacencyListGraph, AddsAndRemovesEdgesOfAnyGraph) {
     AdjacencyListGraph graph(3);

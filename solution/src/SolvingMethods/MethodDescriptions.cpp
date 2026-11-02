@@ -1,5 +1,5 @@
 // Implements include/SolvingMethods/MethodDescriptions.h.
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D3, see the report.
 
 #include "SolvingMethods/MethodDescriptions.h"
 
@@ -27,6 +27,13 @@ const KnownMethod knownMethods[] = {
     {"trivial", "the cities in index order: a valid tour, nothing optimised", "O(n)", "O(n)"},
     {"held-karp", "exact: dynamic programming over the subsets of cities (Held and Karp, 1962)",
      "O(n^2 2^n)", "O(n 2^n)"},
+    {"random", "a tour drawn at random from city 0: what no method at all scores (Durstenfeld, 1964)",
+     "O(n)", "O(n)"},
+    {"nearest-neighbour",
+     "from city 0, always the closest city left (Rosenkrantz, Stearns and Lewis, 1977)", "O(n^2)",
+     "O(n)"},
+    {"greedy-edge", "the shortest edges first, kept while they form paths (Bentley, 1992)",
+     "O(n^2 log n)", "O(n^2)"},
 };
 
 // Whether `method` is written: run on three cities, it does not throw "not
@@ -108,6 +115,23 @@ std::vector<MethodDescription> describeMethods(int cityCount) {
             description.bytes = static_cast<double>(heldKarpTableBytes(cityCount));
             description.fitsUpTo = heldKarpMaxCities();
             description.fits = cityCount <= heldKarpMaxCities();
+        }
+        if (name == "random") {
+            description.steps = n;
+            description.bytes = n * sizeof(int);
+        }
+        if (name == "nearest-neighbour") {
+            // n-1 steps, each reading the weights to the cities left.
+            description.steps = n * (n - 1) / 2;
+            description.bytes = n * (sizeof(int) + sizeof(bool));
+        }
+        if (name == "greedy-edge") {
+            // The sort of the n(n-1)/2 edges, each held as three ints.
+            const double edgeCount = n * (n - 1) / 2;
+            if (edgeCount >= 2) {
+                description.steps = edgeCount * std::log2(edgeCount);
+            }
+            description.bytes = edgeCount * 3 * sizeof(int);
         }
         description.seconds = description.steps * secondsPerStep();
         description.written = isWritten(solvingMethodNamed(name));

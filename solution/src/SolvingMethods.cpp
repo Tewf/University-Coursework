@@ -1,5 +1,5 @@
 // Implements include/SolvingMethods.h.
-// AI-assisted with Claude Code (Anthropic) on 2026-10-05. DALIA D2, see the report.
+// AI-assisted with Claude Code (Anthropic) on 2026-10-05 and 2026-11-02. DALIA D2, see the report.
 
 #include "SolvingMethods.h"
 
@@ -13,6 +13,9 @@ namespace {
 const std::pair<const char*, SolvingMethod> solvingMethodTable[] = {
     {"trivial", solveTrivial},
     {"held-karp", solveHeldKarp},
+    {"random", solveRandom},
+    {"nearest-neighbour", solveNearestNeighbour},
+    {"greedy-edge", solveGreedyEdge},
 };
 
 } // namespace
