@@ -10,11 +10,12 @@ The reader compiles and handles every instance in the archive: explicit
 weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
 ([issue #1](https://github.com/Tewf/TSP/issues/1)). `TSPsolver` takes the
 command line of the subject, runs the method `-m` names and writes the tour
-file. Four methods are written: `trivial`, and the baselines `random`,
-`nearest-neighbour` and `greedy-edge`. `held-karp` is specified in its header
-and throws until it is written; our heuristic, furthest-pair insertion, is
-specified and not yet in the table. Tests cover the data structures, the
-reader, the writer, the method table and each written method.
+file. The six methods of the table are written: `held-karp`, exact up to
+`heldKarpMaxCities()`; `furthest-pair-insertion`, our heuristic and the
+default; `greedy-edge`, `nearest-neighbour`, `random` and `trivial`. Tests
+cover the data structures, the reader, the writer, the method table, each
+method on the examples of its header, Held-Karp on two published optima, and
+every method against brute force on random small instances.
 
 ## Layout
 
