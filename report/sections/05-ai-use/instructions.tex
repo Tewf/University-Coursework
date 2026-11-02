@@ -1,22 +1,23 @@
 % The instruction files the AI works from: the ergonomic conventions for code
 % and files, and the text style that this report now follows.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see section 5.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D3, see section 5.
 \subsection{The instructions the AI works from}
 \label{sec:ai-instructions}
 
-The AI receives a set of instruction files, in Markdown, kept on Mohamed's
-machine. Two of them shape what it hands back.
+The AI receives a set of instruction files, in Markdown. Two of them shape
+what it hands back.
 
-\textbf{The ergonomic conventions}, for code and files:
+\textbf{The ergonomic conventions}, for code, files and documents, are
+public, in repositories Mohamed maintains on GitHub; the AI applies them, and
+we run their checks on the repository:
 \begin{itemize}
-  \item nothing exists twice: a fact lives in one file, and the others point
-    to it;
-  \item one file, one role, which one sentence can state;
-  \item a file past about 80 logical lines is looked at again, and split if
-    its role needs an ``and'';
-  \item folders grouped by purpose, not by kind of file;
-  \item full names, never abbreviations;
-  \item a value one might tune is a named setting, never a number in the code.
+  \item \texttt{github.com/Tewf/reader-ergonomics}, v1.19.2: the standard,
+    principles for files, folders and text, each graded by its evidence;
+  \item \texttt{github.com/Tewf/reader-ergonomics-software-design}, v1.0.0:
+    the shapes our headers and \texttt{decisions/} follow, the algorithm
+    specification and the decision record;
+  \item \texttt{github.com/Tewf/reader-ergonomics-academic}, v1.0.0: the
+    shapes of reports and papers.
 \end{itemize}
 
 \textbf{The text style}, our way of writing put in words for the AI:
