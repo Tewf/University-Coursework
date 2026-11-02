@@ -1,6 +1,6 @@
 # The final submission, 15 November 2026
 
-> Planned. PROVISIONAL until the methods exist and the evaluation is run.
+> The methods exist and the evaluation is run (2026-11-02); the packing is still to do.
 
 ## What the submission wants
 
@@ -24,8 +24,8 @@ sources that are handed in: the script refuses otherwise.
 | `report/main.pdf` | the report, as the handout asks; the PDF only, not the LaTeX |
 | `solution/README.md` and the `README.md` of each folder handed in | they document the code, so the report points to them instead of repeating them |
 | `features/`, with the `README.md` of each of its folders | the extras beyond the subject, apart from `solution/`: the visualization page; nothing in it is compiled |
-| the methods written by then: Held-Karp's body and our own heuristic, with their tests | they are the features |
-| the instances we generate for the evaluation, if the report quotes them | so every figure can be reproduced from the archive |
+| the six methods, Held-Karp and our heuristic among them, with their tests, and `TSPevaluate` | they are the features |
+| `evaluation/`, with its instances and results, and `reference-machines.md` | section 4 of the report is computed from them, so every figure can be reproduced from the archive |
 
 Still out: the presets (the build does not read them),
 `handout/` and `provided-files/` (the teacher's own), the provided instances
@@ -47,4 +47,4 @@ points for the final state.
 Before packing, remove `scrub.pattern` from the clone's git config: the
 heuristic is handed in at this stage, and the pattern would refuse it.
 
-Generated with Claude Code (Anthropic) on 2026-10-18 and 2026-10-24. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-18, 2026-10-24 and 2026-11-02. DALIA D3, see the report.

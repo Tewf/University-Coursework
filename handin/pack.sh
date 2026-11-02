@@ -13,7 +13,7 @@
 # or an uncommitted edit. Before it is written, the archive is unpacked into a
 # temporary folder, built there and its tests run: one that fails is refused.
 #
-# AI-assisted with Claude Code (Anthropic) on 2026-10-14, 2026-10-18 and 2026-10-24. Tooling
+# AI-assisted with Claude Code (Anthropic) on 2026-10-14, 2026-10-18, 2026-10-24 and 2026-11-02. Tooling
 # for the hand-in, not part of the solver.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,12 +23,14 @@ DEADLINE="${1:-}"; REF="${2:-HEAD}"
 # are left out: the build does not read them. The mid-term archive held the
 # code alone; from the final on the READMEs go in too, since they document the
 # code and the report points to them instead of repeating them, and so does
-# features/, the extras beyond the subject, apart from solution/.
+# features/, the extras beyond the subject, apart from solution/; and
+# evaluation/ with reference-machines.md, from which section 4 of the report is
+# computed, so its every figure can be remade from the archive.
 NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
   midterm) LEFT_OUT='\.(md|json)$' ;;
-  final)   NEEDED+=(solution/README.md features report/main.pdf); LEFT_OUT='\.json$' ;;
+  final)   NEEDED+=(solution/README.md features evaluation reference-machines.md report/main.pdf); LEFT_OUT='\.json$' ;;
   *) echo "usage: bash handin/pack.sh <midterm|final> [ref]" >&2; exit 2 ;;
 esac
 OUTPUT="TSPsolver-$DEADLINE.zip"
