@@ -105,8 +105,8 @@ body {
 
 /* ---------- type ---------- */
 
-h1, h2, h3 { line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
-h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin: 0 0 .5rem; letter-spacing: -0.02em; max-width: 30ch; }
+h1, h2, h3 { line-height: 1.5; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin: 0 0 .5rem; letter-spacing: -0.02em; max-width: 45ch; }
 h2 { font-size: 1.6rem; margin: 2.8rem 0 .8rem; }
 h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
 h2 + p, h3 + p { margin-top: 0; }
@@ -115,12 +115,12 @@ h2 + p, h3 + p { margin-top: 0; }
    (the university, the semester, the languages). Sentence case, no tracking.
    .eyebrow is the old name and keeps working until every page is renamed. */
 .context, .eyebrow {
-  font-size: .95rem;
+  font-size: 1rem;
   color: var(--muted);
   margin: 0 0 .6rem;
 }
 
-.lede { font-size: 1.2rem; line-height: 1.45; color: var(--muted); max-width: 60ch; margin: 0 0 1rem; }
+.lede { font-size: 1.2rem; line-height: 1.5; color: var(--muted); max-width: 60ch; margin: 0 0 1rem; }
 p, li { max-width: var(--measure); }
 
 a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -143,13 +143,13 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 .site-head a { text-decoration: none; display: inline-block; min-height: 24px; }
 .site-head a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .brand { font-weight: 600; color: var(--ink); white-space: nowrap; }
-.crumbs { font-size: .95rem; color: var(--muted); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.crumbs { font-size: 1rem; color: var(--muted); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
 .crumbs a { color: var(--muted); display: inline-block; min-height: 24px; }
 .crumbs a:hover { color: var(--accent-text); }
 .crumbs [aria-current] { color: var(--ink); }
 .crumbs .sep { opacity: .45; padding: 0 .4rem; }
 .site-head .spacer { flex: 1; }
-.site-head .repo { font-size: .95rem; white-space: nowrap; }
+.site-head .repo { font-size: 1rem; white-space: nowrap; }
 @media (max-width: 640px) {
   .site-head .wrap { gap: .4rem 1rem; padding-top: .35rem; padding-bottom: .35rem; }
   .crumbs { order: 3; flex-basis: 100%; }
@@ -157,7 +157,7 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 
 .site-foot {
   margin-top: 4rem; border-top: 1px solid var(--line);
-  padding: 1.4rem 0 3rem; color: var(--muted); font-size: .9rem;
+  padding: 1.4rem 0 3rem; color: var(--muted); font-size: 1rem;
 }
 .site-foot a { display: inline-block; min-height: 24px; }
 
@@ -179,8 +179,8 @@ code, .num { font-family: var(--mono); font-size: .92em; }
    with the same tree as a nested list (.map-list), where SVG labels would be
    cut and nodes too small to tap; with JavaScript off the element stays empty
    and the page's own links still carry it. */
-.site-map { margin: 1.4rem 0 .5rem; min-width: 0; font-size: 12.5px; }
-.site-map .map-label { font-size: .95rem; color: var(--muted); margin: 0 0 .3rem; }
+.site-map { margin: 1.4rem 0 .5rem; min-width: 0; font-size: 1rem; }
+.site-map .map-label { font-size: 1rem; color: var(--muted); margin: 0 0 .3rem; }
 .site-map .map-scroll { overflow-x: auto; }
 .site-map svg { display: block; width: auto; max-width: none; height: auto; overflow: visible; }
 .site-map .edge { fill: none; stroke: var(--line); stroke-width: 1; }
@@ -195,7 +195,7 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 .site-map a.node:hover text { fill: var(--accent-text); text-decoration: underline; }
 .site-map a.node:focus-visible { outline: none; }
 .site-map a.node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
-.site-map .map-list, .site-map .map-list ul { list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+.site-map .map-list, .site-map .map-list ul { list-style: none; margin: 0; padding: 0; font-size: 1rem; }
 .site-map .map-list ul { margin: 0 0 0 .3rem; padding-left: .9rem; border-left: 1px solid var(--line); }
 .site-map .map-list li { max-width: none; }
 .site-map .map-list a, .site-map .map-list span { display: inline-block; min-height: 24px; padding: .25rem 0; color: var(--muted); text-decoration: none; }
@@ -217,9 +217,9 @@ code, .num { font-family: var(--mono); font-size: .92em; }
   .stat + .stat { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
 }
 .stat .v { font-family: var(--mono); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em;
-           font-variant-numeric: tabular-nums; display: block; line-height: 1.2; }
-.stat .k { font-size: .95rem; color: var(--ink); display: block; margin-top: .2rem; }
-.stat .src { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .55rem; display: block;
+           font-variant-numeric: tabular-nums; display: block; line-height: 1.5; }
+.stat .k { font-size: 1rem; color: var(--ink); display: block; margin-top: .2rem; }
+.stat .src { font-family: var(--mono); font-size: 1rem; color: var(--muted); margin-top: .55rem; display: block;
              overflow-wrap: anywhere; }
 
 /* ---------- cards / index ---------- */
@@ -232,23 +232,23 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 }
 a.card:hover { border-color: var(--accent); }
 a.card:hover .t { color: var(--accent-text); }
-.card .t { font-weight: 600; display: block; margin-bottom: .2rem; line-height: 1.3; }
-.card .d { color: var(--muted); font-size: .92rem; line-height: 1.45; }
-.card .tag { font-size: .82rem; color: var(--muted); display: block; margin-bottom: .35rem; }
+.card .t { font-weight: 600; display: block; margin-bottom: .2rem; line-height: 1.5; }
+.card .d { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.card .tag { font-size: 1rem; color: var(--muted); display: block; margin-bottom: .35rem; }
 .card .state { display: block; margin-top: .5rem; } /* the chip on its own line, under the description */
 
 /* A chip is one word of state. Plain is the ordinary case, .off the absent
    one (no book, handout only), .on the one the accent marks: a book written
    to the standard. A row of them (.books) is the private line under a list
    of practicals, one chip per explained book. */
-.chip { display: inline-block; font-size: .8rem; line-height: 1.35; min-height: 24px; padding: .15rem .55rem; border-radius: var(--r-chip);
+.chip { display: inline-block; font-size: 1rem; line-height: 1.5; min-height: 24px; padding: .15rem .55rem; border-radius: var(--r-chip);
         border: 1px solid var(--line); color: var(--muted); background: var(--surface); text-decoration: none; white-space: nowrap; }
 .state { display: inline-block; min-height: 24px; }
 .chip.off { border-style: dashed; }
 .chip.on { border-color: var(--accent); color: var(--accent-text); background: var(--accent-lo); }
 a.chip:hover { border-color: var(--accent); color: var(--accent-text); text-decoration: none; }
 .books { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: -.2rem 0 1.6rem;
-         font-size: .92rem; color: var(--muted); max-width: none; }
+         font-size: 1rem; color: var(--muted); max-width: none; }
 .books .k { margin-right: .3rem; }
 .cards + .books { margin-top: -.2rem; }
 
@@ -257,8 +257,8 @@ a.chip:hover { border-color: var(--accent); color: var(--accent-text); text-deco
 
 /* a caveat is content, but it is the aside, not the claim */
 .caveat { border-left: 3px solid var(--gold); padding: .4rem 0 .4rem 1rem;
-          margin: 1.6rem 0; font-size: .93rem; color: var(--muted); max-width: var(--measure); }
-.caveat h3 { margin: 0 0 .3rem; font-size: .95rem; color: var(--ink); }
+          margin: 1.6rem 0; font-size: 1rem; color: var(--muted); max-width: var(--measure); }
+.caveat h3 { margin: 0 0 .3rem; font-size: 1rem; color: var(--ink); }
 .caveat ul { margin: .3rem 0 0; padding-left: 1.1rem; }
 .caveat li { margin: .25rem 0; }
 
@@ -274,7 +274,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent-text); text-deco
 .tw { overflow-x: auto; margin: 1rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .88rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+th { font-size: 1rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
 td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 tbody tr:hover { background: var(--sunken); }
 
@@ -283,7 +283,7 @@ tbody tr:hover { background: var(--sunken); }
 .board { display: grid; gap: 2px; aspect-ratio: 1; width: 100%; }
 .cell {
   border-radius: 2px; background: var(--ramp-0); position: relative;
-  display: grid; place-items: center; font-family: var(--mono); font-size: .62rem;
+  display: grid; place-items: center; font-family: var(--mono); font-size: 1rem;
   transition: background .18s;
 }
 .cell.miss { background: var(--miss); }
@@ -292,20 +292,20 @@ tbody tr:hover { background: var(--sunken); }
 .cell.next { outline: 2px solid var(--gold); outline-offset: 1px; z-index: 2; }
 .cell .s { position: absolute; inset: 0; border: 1.5px solid var(--ship); border-radius: 2px; pointer-events: none; }
 
-.legend { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .9rem; font-size: 1rem; color: var(--muted); margin-top: .8rem; }
 .legend i { width: .8rem; height: .8rem; border-radius: 2px; display: inline-block; vertical-align: -1px; margin-right: .32rem; }
 
 .controls { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; flex-wrap: wrap; }
 button {
-  font: inherit; font-size: .92rem; padding: .35rem .9rem; border-radius: var(--r-chip);
+  font: inherit; font-size: 1rem; padding: .35rem .9rem; border-radius: var(--r-chip);
   border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
 }
 button:hover { border-color: var(--accent); color: var(--accent-text); }
 /* paper, not white: the accent is dark in light mode and bright in dark mode,
    so a fixed white label loses contrast in one of them */
-button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+button[aria-pressed="true"] { background: var(--accent-text); border-color: var(--accent-text); color: var(--surface); }
 input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent); }
-select { font: inherit; font-size: .92rem; padding: .3rem .5rem; border-radius: var(--r-chip);
+select { font: inherit; font-size: 1rem; padding: .3rem .5rem; border-radius: var(--r-chip);
          border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 
 .race { display: grid; gap: 1.6rem; grid-template-columns: 1fr 1fr; }
@@ -325,19 +325,19 @@ select { font: inherit; font-size: .92rem; padding: .3rem .5rem; border-radius: 
 .steps > li::before {
   content: counter(step); position: absolute; left: 0; top: 1.1rem;
   width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center;
-  font-family: var(--mono); font-size: .8rem; color: var(--muted); border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 1rem; color: var(--muted); border: 1px solid var(--line);
 }
 .steps h3 { margin: 0 0 .45rem; font-size: 1.05rem; }
 .steps .asked { margin: 0; color: var(--muted); max-width: var(--measure); }
 .steps dl { margin: .75rem 0 0; display: grid; grid-template-columns: max-content 1fr;
-            gap: .4rem .9rem; font-size: .95rem; }
-.steps dt { color: var(--muted); font-size: .88rem; font-weight: 600; padding-top: .1rem; }
+            gap: .4rem .9rem; font-size: 1rem; }
+.steps dt { color: var(--muted); font-size: 1rem; font-weight: 600; padding-top: .1rem; }
 .steps dd { margin: 0; max-width: var(--measure); }
 .steps .pending { color: var(--muted); font-style: italic; }
 /* A single step's own page carries the same trail, standalone. */
 .trail { display: grid; grid-template-columns: max-content 1fr; gap: .55rem .9rem;
-         margin: 1rem 0 0; max-width: 78ch; }
-.trail dt { color: var(--muted); font-size: .88rem; font-weight: 600; padding-top: .1rem; }
+         margin: 1rem 0 0; max-width: 75ch; }
+.trail dt { color: var(--muted); font-size: 1rem; font-weight: 600; padding-top: .1rem; }
 .trail dd { margin: 0; }
 p.pending { color: var(--muted); font-style: italic; }
 
@@ -352,7 +352,7 @@ p.pending { color: var(--muted); font-style: italic; }
    command, not a "$" that would have to be deleted before pasting. */
 .console { background: var(--sunken); border: 1px solid var(--line);
            border-radius: var(--r); padding: .9rem 1.1rem; margin: 1.1rem 0;
-           overflow-x: auto; font-family: var(--mono); font-size: .82rem;
+           overflow-x: auto; font-family: var(--mono); font-size: 1rem;
            line-height: 1.6; color: var(--muted); white-space: pre; }
 .console .cmd { color: var(--ink); font-weight: 600; }
 .console .cmd::before { content: "$ "; color: var(--accent-text); font-weight: 400; }
@@ -385,21 +385,21 @@ p.pending { color: var(--muted); font-style: italic; }
 .course[open] > summary::before { transform: rotate(45deg); }
 .course h3 { margin: 0; font-size: 1.1rem; flex: 1; min-width: 0; }
 .course > summary:hover h3 { color: var(--accent-text); }
-.course .num { color: var(--muted); font-size: .9rem; flex: none; min-width: 3.4em; text-align: right; }
+.course .num { color: var(--muted); font-size: 1rem; flex: none; min-width: 3.4em; text-align: right; }
 .progress { flex: none; width: 120px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); }
 .course[open] { padding-bottom: 1rem; }
-.course h4 { margin: .9rem 0 .1rem; font-size: .95rem; color: var(--muted); }
+.course h4 { margin: .9rem 0 .1rem; font-size: 1rem; color: var(--muted); }
 .practicals { list-style: none; padding: 0; margin: 0; }
 .practicals > li { padding: .55rem 0; border-top: 1px solid var(--line); max-width: none; }
 .practicals > li:first-child { border-top: 0; }
 .practicals .row { display: flex; flex-wrap: wrap; gap: .25rem .7rem; align-items: baseline; }
-.practicals .p { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.practicals .p { font-family: var(--mono); font-size: 1rem; color: var(--muted); }
 .practicals .book { font-weight: 600; }
 .practicals .none .book { font-weight: 400; }
-.practicals .why { font-size: .88rem; color: var(--muted); }
-.practicals .extras { font-size: .88rem; color: var(--muted); margin-top: .1rem; }
-.practicals details { margin-top: .15rem; font-size: .92rem; }
+.practicals .why { font-size: 1rem; color: var(--muted); }
+.practicals .extras { font-size: 1rem; color: var(--muted); margin-top: .1rem; }
+.practicals details { margin-top: .15rem; font-size: 1rem; }
 .practicals summary { cursor: pointer; color: var(--muted); width: max-content; min-height: 24px; }
 .practicals summary:hover { color: var(--accent-text); }
 .practicals ol { margin: .3rem 0 .2rem 1.2rem; }
@@ -416,7 +416,7 @@ figure { margin: 1.4rem 0; }
 figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; max-width: var(--measure); }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg.matrix { max-width: 540px; }
-svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+svg text { font-family: var(--mono); font-size: 1rem; fill: var(--muted); }
 svg text.val { fill: var(--ink); }
 svg .bar { fill: var(--accent); }
 svg .bar.alt { fill: var(--gold); }
