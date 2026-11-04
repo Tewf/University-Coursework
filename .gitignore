@@ -95,3 +95,6 @@ Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
 # and the TensorBoard traces its training writes into runs/ beside wherever it runs.
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab6-fine-tuning/**/data
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab6-fine-tuning/**/runs
+
+# The checks write their verdicts here; the next run rewrites them
+checks/out/
