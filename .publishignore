@@ -8,6 +8,10 @@
 # code and datasets, credited in NOTICE. Sources are cited in each README.
 
 # --- The pedagogical layer ---------------------------------------------------
+# The families' working layer: the start file and the checks exist for the
+# agents and the editor extension, not for a reader of the public copy.
+START.md
+checks/
 PRIVATE.md
 *.local.md
 .vscode/
