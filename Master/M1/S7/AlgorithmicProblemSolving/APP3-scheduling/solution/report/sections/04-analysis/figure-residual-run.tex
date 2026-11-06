@@ -1,0 +1,76 @@
+% Edmonds-Karp on Instance 2, frame by frame: the residual graph before each
+% breadth-first search, the augmenting path it finds, and the reachable set
+% at the end. Played by the animate package; a viewer without JavaScript shows
+% the poster, the last frame.
+
+% One frame. #1: the flow state (0: f=0, 1: after pushing 10, 2: after pushing
+% 3 more). #2: what is highlighted (0: nothing, 1 or 2: that augmenting path,
+% 3: the nodes reachable from s). #3: the frame's title.
+\newcommand{\residualframe}[3]{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \useasboundingbox (-3.6,-5.6) rectangle (7.6,1.1);
+  \node[font=\small, anchor=west] at (-3.5,0.75) {#3};
+  \foreach \k/\y in {1/0, 2/-1.5, 3/-3, 4/-4.5} {
+    \node[outcopy] (o\k) at (0,\y) {$\outc{\k}$};
+    \node[incopy] (i\k) at (3.6,\y) {$\inc{\k}$};
+  }
+  \node[terminal] (s) at (-3,-2.25) {$s$};
+  \node[terminal] (t) at (6.6,-2.25) {$t$};
+  % Forward arcs with capacity left, labelled c - f.
+  \ifnum#1<1 \draw[res edge] (s) -- node[arclabel, text=timeink, pos=0.6] {$10$} (o1); \fi
+  \ifnum#1<2 \draw[res edge] (s) -- node[arclabel, text=timeink, pos=0.6] {$3$} (o2); \fi
+  \draw[res edge] (s) -- node[arclabel, text=timeink, pos=0.6] {$15$} (o3);
+  \draw[res edge] (s) -- node[arclabel, text=timeink, pos=0.6] {$7$} (o4);
+  \draw[res edge] (o1) -- node[arclabel, text=timeink, pos=0.18] {$\infty$} (i3);
+  \draw[res edge] (o2) -- node[arclabel, text=timeink, pos=0.18] {$\infty$} (i3);
+  \draw[res edge] (i1) -- node[arclabel, text=timeink, pos=0.4] {$10$} (t);
+  \draw[res edge] (i2) -- node[arclabel, text=timeink, pos=0.4] {$3$} (t);
+  \draw[res edge] (i3) -- node[arclabel, text=timeink, pos=0.4]
+    {$\ifcase#1 15\or 5\or 2\fi$} (t);
+  \draw[res edge] (i4) -- node[arclabel, text=timeink, pos=0.22] {$7$} (t);
+  % Reverse arcs, labelled f: the flow a later path could cancel.
+  \ifnum#1>0
+    \draw[back edge] (o1) to[bend right=25] node[arclabel, text=flowgreen!70!black] {$10$} (s);
+    \draw[back edge] (i3) to[bend left=28] node[arclabel, text=flowgreen!70!black, pos=0.35] {$10$} (o1);
+    \draw[back edge] (t) to[bend left=50] node[arclabel, text=flowgreen!70!black]
+      {$\ifnum#1>1 13\else 10\fi$} (i3);
+  \fi
+  \ifnum#1>1
+    \draw[back edge] (o2) to[bend right=25] node[arclabel, text=flowgreen!70!black] {$3$} (s);
+    \draw[back edge] (i3) to[bend left=28] node[arclabel, text=flowgreen!70!black, pos=0.35] {$3$} (o2);
+  \fi
+  % The augmenting path found by the search, or the reachable set.
+  \ifnum#2=1
+    \draw[path edge] (s) -- (o1); \draw[path edge] (o1) -- (i3); \draw[path edge] (i3) -- (t);
+  \fi
+  \ifnum#2=2
+    \draw[path edge] (s) -- (o2); \draw[path edge] (o2) -- (i3); \draw[path edge] (i3) -- (t);
+  \fi
+  \ifnum#2=3
+    \foreach \n in {s, o3, o4} \draw[cutred, very thick] (\n) circle (4.6mm);
+  \fi
+\end{tikzpicture}%
+}
+
+\begin{figure}[ht]
+\centering
+\begin{animateinline}[controls, poster=last]{0.5}
+  \residualframe{0}{0}{$|f|=0$: the residual graph is the network.}
+  \newframe
+  \residualframe{0}{1}{Search 1: $s\to\outc{1}\to\inc{3}\to t$, smallest capacity $\min(10,\infty,15)=10$.}
+  \newframe
+  \residualframe{1}{0}{Push $10$: $|f|=10$; $s\to\outc{1}$ is full, reverse arcs appear.}
+  \newframe
+  \residualframe{1}{2}{Search 2: $s\to\outc{2}\to\inc{3}\to t$, smallest capacity $\min(3,\infty,5)=3$.}
+  \newframe
+  \residualframe{2}{0}{Push $3$: $|f|=13$.}
+  \newframe
+  \residualframe{2}{3}{Search 3 reaches only $s$, $\outc{3}$, $\outc{4}$: no path, stop.}
+\end{animateinline}
+\caption{Edmonds--Karp on Instance 2, in the residual graph: grey arcs keep
+the capacity left, green dashed arcs go back with the flow they could cancel,
+the augmenting path is in purple. In a PDF viewer with JavaScript (Adobe
+Reader, Okular), the buttons play the six steps; otherwise the last one is
+shown, where the circled nodes are those reachable from $s$.}
+\label{fig:residual-run}
+\end{figure}

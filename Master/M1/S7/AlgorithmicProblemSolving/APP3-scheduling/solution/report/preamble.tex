@@ -21,6 +21,7 @@
 \usepackage{xcolor}
 \usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \usepackage{tikz}
+\usepackage{animate}            % the stepped run of Edmonds--Karp
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
 \usepackage{import}
 \usepackage{pgfplots}
@@ -39,6 +40,7 @@
 \definecolor{cutred}{HTML}{C62828}       % an arc of the minimum cut, a wasted room
 \definecolor{idlegrey}{HTML}{B0BEC5}     % an arc left unused
 \definecolor{timeink}{HTML}{263238}      % the time axis
+\definecolor{pathink}{HTML}{7B1FA2}      % the augmenting path a search finds
 
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
 
@@ -56,6 +58,9 @@
   idle edge/.style  = {-{Stealth[length=2mm]}, thick, idlegrey},
   cut edge/.style   = {-{Stealth[length=2mm]}, very thick, cutred},
   trap edge/.style  = {-{Stealth[length=2mm]}, thick, cutred, dashed},
+  res edge/.style   = {-{Stealth[length=2mm]}, thick, timeink!45},
+  back edge/.style  = {-{Stealth[length=2mm]}, thick, flowgreen, dashed},
+  path edge/.style  = {-{Stealth[length=2.5mm]}, line width=2pt, pathink, opacity=0.8},
   arclabel/.style   = {font=\scriptsize, fill=white, inner sep=1pt},
   interval/.style   = {line width=3pt, courseink},
   axis line/.style  = {-{Stealth[length=2mm]}, timeink},

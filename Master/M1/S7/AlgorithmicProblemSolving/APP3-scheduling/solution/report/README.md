@@ -17,7 +17,7 @@ make clean
 ```
 
 `latexmk` and `pdflatex` come from the TinyTeX install; the packages beyond a
-base TeX Live are `algorithm2e`, `import`, `pgfplots` and `tcolorbox`.
+base TeX Live are `algorithm2e`, `animate` (with `media9`, `ocgx2`, `zref`, `oberdiek`), `import`, `pgfplots` and `tcolorbox`.
 
 ## Layout
 
@@ -31,7 +31,7 @@ main.tex  preamble.tex  Makefile
 sections/01-team/          the five members, and where the code is
          02-problem/       inputs and output, the compatibility rule, the DAG, the room-slots
          03-solutions/     the model as a flow, Edmonds-Karp (Algorithm 1); first fit, Algorithm 2
-         04-analysis/      Algorithm 1 run on Instance 2, costs, first fit against the exact answer
+         04-analysis/      Edmonds-Karp stepped in the residual graph of Instance 2 (animate), costs, the bad day for first fit
          05-discussion/    what was tried and dropped, what the results say, limits
          06-conclusion/    the answer again, standing alone
 ```

@@ -19,9 +19,8 @@ We compute the fewest classrooms for a day of courses, where a room needs a
 preparation time between two courses. We make it a maximum flow problem by
 maximizing the number of reused rooms: the answer is the number of room-slots
 minus a maximum flow on a network of $2N+2$ nodes, computed by Edmonds--Karp.
-As the handout asks for an approximation algorithm, we also compare the greedy
-rule first fit with it: exact without preparation times, it can open $N/2+1$
-rooms where $2$ suffice.
+As the handout asks for an approximation algorithm, we also give the greedy
+rule first fit, and a day where it opens $N/2+1$ rooms where $2$ suffice.
 \end{abstract}
 
 \subimport{sections/01-team/}{section.tex}

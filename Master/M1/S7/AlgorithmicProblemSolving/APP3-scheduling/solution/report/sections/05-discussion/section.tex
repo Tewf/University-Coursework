@@ -4,9 +4,8 @@
 
 What we tried first, and why we dropped it:
 \begin{itemize}[nosep]
-  \item \keyterm{Count the peak.} The most slots running at one instant is
-    enough without preparation times, but Instance~3 needs $2$ rooms with a
-    peak of $1$.
+  \item \keyterm{Count the peak.} The most slots running at one instant
+    looks like the answer, but Instance~3 needs $2$ rooms with a peak of $1$.
   \item \keyterm{Students as the flow.} Our first network sent students from
     course to course; but what moves from one course to the next is a room,
     so the flow counts reused rooms.
@@ -17,5 +16,4 @@ What we tried first, and why we dropped it:
 \end{itemize}
 
 The exact algorithm is fast enough at the handout's bounds, so first fit is not
-needed to solve the problem. On random days it stays close to the optimum, and
-only a built day shows how far it can be.
+needed to solve the problem; it shows what a greedy rule can lose.
