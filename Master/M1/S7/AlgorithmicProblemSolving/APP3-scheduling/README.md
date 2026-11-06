@@ -6,7 +6,7 @@ rooms that can run them all.
 
 ## State
 
-Written: [report/](solution/report), six pages under the course's five headings, one LaTeX folder per section —
+Written: [report/](solution/report), five pages under the course's five headings, one LaTeX folder per section —
 the compatibility rule and why it draws a directed acyclic graph, the reduction
 to a minimum path cover and then to a maximum flow with its two-way proof, why
 capacities replace one node per room-slot, the first-fit heuristic as an

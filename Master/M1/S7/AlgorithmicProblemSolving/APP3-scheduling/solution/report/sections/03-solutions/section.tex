@@ -7,25 +7,18 @@
 
 We make it a maximum flow problem by maximizing the number of reused rooms.
 Each time a room passes from a slot of $i$ to a slot of $j$, one room fewer is
-opened, so the fewest rooms is $\slotsum$ minus the largest number of such
-reuses, and that number is a maximum flow.
-
-Replace every course $i$ of $\cdag$ by $\slotsof{i}$ copies that keep its arcs;
-a room's day is then a path of this graph, and a schedule is a
-\keyterm{disjoint-path cover}: paths such that every vertex lies on exactly
-one. Erickson \cite[§11.5]{erickson} computes the smallest such cover of a
-directed acyclic graph as a maximum bipartite matching, itself a maximum flow;
-his example, classes assigned to the fewest professors with walking times
-between rooms, is our problem with a symmetric $P$. Building the copies is out
-of reach ($10^6$ vertices), but the copies of a course are interchangeable, so
-we put the multiplicities on capacities instead \cite[§11.2]{erickson}.
+opened, so the fewest rooms is $\slotsum$ minus the largest number of reuses.
+This is Erickson's disjoint-path cover \cite[§11.5]{erickson}, with the
+$\slotsof{i}$ slots of a course put on capacities instead of copies
+\cite[§11.2]{erickson}.
 
 \begin{definition}[The network]
 \label{def:network}
-$\mathcal N$ has the nodes $s$, $t$, and for each course a copy $\outc{i}$ (as
-a predecessor) and a copy $\inc{i}$ (as a successor), with the arcs
-$s\to\outc{i}$ and $\inc{i}\to t$ of capacity $\slotsof{i}$, and
-$\outc{i}\to\inc{j}$ of capacity $\infty$ for every $i\compat j$.
+$\mathcal N$ has a source $s$, a target $t$, and two nodes per course:
+$\outc{i}$ (course $i$ handing a room on) and $\inc{i}$ (course $i$ receiving
+one). Its arcs are $s\to\outc{i}$ and $\inc{i}\to t$ of capacity
+$\slotsof{i}$, and $\outc{i}\to\inc{j}$ of capacity $\infty$ for every
+$i\compat j$.
 \end{definition}
 
 \begin{algorithm}[H]
@@ -33,26 +26,21 @@ $\outc{i}\to\inc{j}$ of capacity $\infty$ for every $i\compat j$.
 \caption{Fewest rooms.}
 \label{alg:exact}
 \KwIn{$N$, $M$, the triples $(A_i,B_i,S_i)$, the matrix $P$}
-\KwOut{the fewest rooms, and a minimum cut that certifies it}
+\KwOut{the fewest rooms}
 $\slotsof{i}\leftarrow\lceil S_i/M\rceil$ for every $i$;\quad $\slotsum\leftarrow\sum_i\slotsof{i}$\;
-build $\mathcal N$, testing $B_i+1+P_{ij}\le A_j$ for every ordered pair\;
-$f\leftarrow$ a maximum flow of $\mathcal N$ by Edmonds--Karp \tcp*{shortest augmenting path first}
-$C\leftarrow$ the nodes reachable from $s$ in the residual graph of $f$\;
-\Return $\slotsum-|f|$, and $C$\;
+build $\mathcal N$, testing $B_i+1+P_{ij}\le A_j$ for every pair\;
+$f\leftarrow$ a maximum flow of $\mathcal N$ by Edmonds--Karp\;
+\Return $\slotsum-|f|$\;
 \end{algorithm}
 
-Every unit of flow on $\outc{i}\to\inc{j}$ is one reused room: it stays on from
-a slot of $i$ to a slot of $j$ instead of a new room being opened. The rooms
-themselves are read off an integer maximum flow in $O(N^2)$: in order of start
-time, each slot of $j$ takes a room handed over by a unit entering $\inc{j}$,
-if one is left, and opens a new room otherwise; exactly $\slotsum-|f|$ rooms
-are opened.
+One unit of flow on $\outc{i}\to\inc{j}$ is one room reused from course $i$ to
+course $j$.
 
-\subsection{Heuristic: first fit}
+\subsection{Approximation: first fit}
 
-The rule a scheduler would try by hand: take the courses by start time and put
-each slot in a free room, opening one only when none is free; among free rooms,
-take the one idle for longest. Its number of rooms is $\greedy$.
+The handout asks for an approximation algorithm. We take the rule a scheduler
+would use by hand: go through the courses by start time, put each slot in a
+free room (the one idle longest), and open a room only when none is free.
 
 \begin{algorithm}[H]
 \small
@@ -72,6 +60,3 @@ $\mathit{tails}\leftarrow$ empty multiset \tcp*{one entry per room: its last cou
 }
 \Return $|\mathit{tails}|$\;
 \end{algorithm}
-
-Grouping the tails by course keeps $\slotsum$ out of the cost: a course of ten
-thousand slots is one pass over at most $N$ distinct tails.

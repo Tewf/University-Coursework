@@ -1,33 +1,18 @@
-% Section 5: what was tried and failed, and why; the limits of what we did.
+% Section 5: what was tried and failed, and why.
 \section{Discussion}
 \label{sec:discussion}
 
-\keyterm{What we tried first and dropped.}
+What we tried first, and why we dropped it:
 \begin{itemize}[nosep]
-  \item \emph{Count the peak.} With no preparation the answer is the classical
-    interval colouring, and $\peak$ is exact (Proposition~\ref{prop:no-prep}).
-    Instance~3 already breaks it: $\peak=1$, two rooms needed.
-  \item \emph{Dilworth's theorem.} The fewest chains covering a partial order
-    is its largest antichain. Compatibility is not transitive, so it is no
-    partial order and the theorem does not apply; the antichain we could
-    compute cheaply, the courses running at one instant, is only the lower
-    bound $\peak$.
-  \item \emph{One node per room-slot.} The literal reduction is correct but
-    has $2\times10^6$ nodes at the bounds; capacities on $2N+2$ nodes give the
-    same flow (Proposition~\ref{prop:capacities}).
-  \item \emph{A better tie-break for first fit.} Taking the room idle for the
-    shortest time is defeated by the mirror family, with the trap moved to the
-    pair $(2m,2m+1)$. We found no tie-break with a constant ratio, and did
-    not prove that none exists.
+  \item \keyterm{Count the peak.} Exact without preparation
+    (Proposition~\ref{prop:no-prep}), but Instance~3 needs $2$ rooms with a
+    peak of $1$.
+  \item \keyterm{Dilworth's theorem.} It needs a transitive relation, and
+    compatibility is not: $P_{il}$ is unrelated to $P_{ij}$ and $P_{jl}$.
+  \item \keyterm{One node per room-slot.} Correct, but $2\times10^6$ nodes at
+    the bounds; capacities give the same flow on $2N+2$ nodes.
 \end{itemize}
 
-\keyterm{What the results say.} The exact answer is polynomial and fast at the
-statement's bounds, so the heuristic is not needed to solve the problem; its
-value is to show the lower bound and what a local rule loses. Random days are
-kind to first fit, and only a constructed family shows its worst case.
-
-\keyterm{Limits.} The comparison of Table~\ref{tab:greedy} rests on one
-generator of random days; other distributions of intervals and preparation
-times may favour first fit less. Faster flows (Dinic, Hopcroft--Karp) are unneeded at
-$N\le100$ and were not written, and the reading of the flow and its cut as a
-linear program and its dual was not pursued.
+The exact algorithm is fast enough at the handout's bounds, so first fit is not
+needed to solve the problem. Its interest is the analysis: on random days it
+is close to the optimum, and only a constructed day shows how far it can be.

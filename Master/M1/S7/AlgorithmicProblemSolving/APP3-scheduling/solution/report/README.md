@@ -1,6 +1,6 @@
 # APP3 deliverable — LaTeX source
 
-The fewest rooms for a day of courses with preparation times, in six pages
+The fewest rooms for a day of courses with preparation times, in five pages
 under the five headings the course asks for: team members, problem
 description, proposed solutions, algorithm analysis, discussion; then a
 conclusion that stands alone and the references. Written to be read on its own.

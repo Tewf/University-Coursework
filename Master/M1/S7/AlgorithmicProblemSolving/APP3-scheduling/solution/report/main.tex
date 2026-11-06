@@ -4,8 +4,8 @@
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{The Fewest Classrooms Is a Maximum Flow;\\
-       First Fit Can Need $\Theta(N)$ Times More}
+\title{APP3: School Scheduling\\
+       The Fewest Classrooms by Maximum Flow}
 \author{Alexandre CHOLAT \qquad Mohamed Ali Tewfik HAMLIL \qquad Helena DARDHA\\
         SHIBATA Isamu \qquad MATSUDA Yu\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
@@ -16,18 +16,13 @@
 \maketitle
 
 \begin{abstract}
-A school runs $N$ daily courses, each with a time interval and a headcount, in
-rooms of capacity $M$, and a room needs an order-dependent preparation time
-between two courses. We ask for the fewest rooms. The compatibility of two
-courses draws a directed acyclic graph; the fewest rooms is the minimum path
-cover of that graph, counted with multiplicities. We make it a maximum flow
-problem by maximizing the number of reused rooms: the answer is the number of
-room-slots minus a maximum flow on a network of $2N+2$ nodes. We prove the
-reduction in both directions, and a minimum cut certifies each answer. The
-first-fit heuristic is exact without preparation times, but a family of
-instances makes its ratio to the optimum grow linearly with $N$. Tests against
-an exhaustive search and measurements up to the statement's bounds support
-every claim.
+We compute the fewest classrooms for a day of courses, where a room needs a
+preparation time between two courses. We make it a maximum flow problem by
+maximizing the number of reused rooms: the answer is the number of room-slots
+minus a maximum flow on a network of $2N+2$ nodes, and a minimum cut proves it
+optimal. As the handout asks for an approximation algorithm, we also analyse
+the greedy rule first fit: it is exact without preparation times, but it can
+open $N/4$ times as many rooms as needed.
 \end{abstract}
 
 \subimport{sections/01-team/}{section.tex}
@@ -38,11 +33,8 @@ every claim.
 \subimport{sections/06-conclusion/}{section.tex}
 
 \begin{thebibliography}{9}
-\bibitem{erickson} J.~Erickson, \emph{Algorithms}, 2019, chapters 10 (maximum
-  flows and minimum cuts) and 11 (applications).
+\bibitem{erickson} J.~Erickson, \emph{Algorithms}, 2019, chapters 10 and 11.
   \url{https://jeffe.cs.illinois.edu/teaching/algorithms/}
-\bibitem{vazirani} V.~V.~Vazirani, \emph{Approximation Algorithms}, Springer,
-  2001, chapter 1. \url{https://doi.org/10.1007/978-3-662-04565-7}
 \end{thebibliography}
 
 \end{document}
