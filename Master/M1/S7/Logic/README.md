@@ -15,6 +15,7 @@ to run; this folder starts at session 3, the first one that ships code.
 |---|---|---|---|
 | [Lab3-sat-and-dpll/](Lab3-sat-and-dpll/) | Write a DPLL solver, check it against Z3, find the 3-SAT phase transition, encode graph colouring in CNF, instrument forward chaining | Python, Z3, matplotlib | subject notebook, `requirements.txt`, the two setup scripts |
 | [Lab6-prolog-and-datalog/](Lab6-prolog-and-datalog/) | Query a family tree by SLD-resolution and read its tracer, write list predicates, make reachability terminate on a cyclic graph, use negation as failure, turn a left-recursive rule into Datalog with tabling | SWI-Prolog | the lab PDF |
+| [Lab7-answer-set-programming/](Lab7-answer-set-programming/) | Not started. Answer set programs in clingo: stable models, generate and test, optimisation, the cost of grounding | clingo | the lab PDF |
 
 Later sessions are added as they are taught.
 
@@ -48,6 +49,9 @@ Logic/
 |-- Lab6-prolog-and-datalog/
 |   |-- handout/               <- the lab PDF and its text
 |   |-- solution/              <- one Prolog file per exercise
+|   |-- README.md
+|-- Lab7-answer-set-programming/
+|   |-- handout/               <- the lab PDF and its text
 |   |-- README.md
 ```
 
