@@ -8,8 +8,9 @@
 We make it a maximum flow problem by maximizing the number of reused rooms.
 Each time a room passes from a slot of $i$ to a slot of $j$, one room fewer is
 opened, so the fewest rooms is $\slotsum$ minus the largest number of reuses.
-This is Erickson's disjoint-path cover \cite[§11.5]{erickson}, with the
-$\slotsof{i}$ slots of a course put on capacities instead of copies
+A schedule is then a set of paths in $\cdag$ that use every slot once, a
+\keyterm{disjoint-path cover} \cite[§11.5]{erickson}. We put the
+$\slotsof{i}$ slots of a course on capacities instead of copies
 \cite[§11.2]{erickson}.
 
 \begin{definition}[The network]
@@ -52,7 +53,7 @@ $\mathit{tails}\leftarrow$ empty multiset \tcp*{one entry per room: its last cou
 \ForEach{course $j$ in order of start time}{
   \For{each of the $\slotsof{j}$ slots of $j$}{
     \eIf{some $i\in\mathit{tails}$ has $i\compat j$}{
-      replace the such $i$ with the smallest $B_i$ by $j$\;
+      among such $i$, replace the one with the smallest $B_i$ by $j$\;
     }{
       add $j$ to $\mathit{tails}$ \tcp*{open a room}
     }
