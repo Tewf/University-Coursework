@@ -1,4 +1,4 @@
-% Instance 2 as intervals on a time axis and as the DAG of Definition 1.
+% Instance 2 as intervals on a time axis and as its compatibility graph.
 \begin{figure}[ht]
 \centering
 \begin{subfigure}[b]{0.56\textwidth}
@@ -26,7 +26,7 @@
   \draw[dag edge] (c1) -- node[arclabel] {$104\le150$} (c3);
   \draw[dag edge] (c2) -- node[arclabel, right] {$138\le150$} (c3);
 \end{tikzpicture}
-\caption{The compatibility DAG: $1\compat3$ and $2\compat3$ only; $4\compat3$ fails since $170+1+15>150$.}
+\caption{The compatibility graph: $1\compat3$ and $2\compat3$ only; $4\compat3$ fails since $170+1+15>150$.}
 \end{subfigure}
 \caption{Instance 2. Its $35$ room-slots need $22$ rooms: $13$ rooms stay on from course 1 or 2 to course 3, and no other reuse exists.}
 \label{fig:dag-sample}

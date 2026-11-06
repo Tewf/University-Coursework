@@ -1,5 +1,5 @@
 % Section 2: the statement in our words, the rule deciding when a room can be
-% reused, why that rule draws a DAG, and how headcounts become room-slots.
+% reused, the graph that rule draws, and how headcounts become room-slots.
 \section{Problem description}
 \label{sec:problem}
 
@@ -9,31 +9,21 @@ a preparation time $P_{ij}$ before course $j$. \keyterm{Output:} the fewest
 rooms for the whole day. The handout's three instances need $3$, $22$ and $2$
 rooms.
 
-\begin{definition}[Compatibility]
-\label{def:compat}
-Course $j$ \keyterm{can follow} course $i$ in the same room, written
-$i\compat j$, when $B_i + 1 + P_{ij} \le A_j$.
-\end{definition}
+A room can go from course $i$ to course $j$ when
+\[
+  B_i + 1 + P_{ij} \le A_j ,
+\]
+and we write $i\compat j$. The $+1$ is because the end time is included: the
+room is empty from $B_i+1$. Instance~3 tests it: the first course ends at
+$10$, the room is ready at $11+2=13$, and the second starts at $12$, so two
+rooms are needed.
 
-The $+1$ is because the end time is included: the room is empty from $B_i+1$.
-Instance~3 tests it: the first course ends at $10$, the room is ready at
-$11+2=13$, and the second starts at $12$, so two rooms are needed.
-
-\begin{proposition}[The compatibility graph is acyclic]
-\label{prop:dag}
-The graph $\cdag$ with an arc $i\to j$ for every $i\compat j$ has no cycle,
-and no arc joins two overlapping courses.
-\end{proposition}
-
-\begin{proof}
-$i\compat j$ gives $A_i\le B_i<A_j$: start times strictly increase along an
-arc, and the two intervals are disjoint.
-\end{proof}
+The \keyterm{compatibility graph} $\cdag$ has one vertex per course and an arc
+$i\to j$ whenever course $j$ can follow course $i$. Start times grow along an arc, so $\cdag$ has
+no cycle. Figure~\ref{fig:dag-sample} draws it for Instance~2.
 
 \input{figure-compatibility-dag.tex}
 
-Figure~\ref{fig:dag-sample} draws Instance~2. Course $i$ needs
-$\slotsof{i}=\lceil S_i/M\rceil$ rooms at once; we call each one a
-\keyterm{room-slot}, and $\slotsum=\sum_i\slotsof{i}$ is their total. A room's
-day is a chain of slots $i_1\compat i_2\compat\dots$, and we want the fewest
-chains that use every slot once.
+Course $i$ needs $\slotsof{i}=\lceil S_i/M\rceil$ rooms at once; we call each
+one a \keyterm{room-slot}, and $\slotsum=\sum_i\slotsof{i}$ is their total.
+Without any reuse the day needs $\slotsum$ rooms.

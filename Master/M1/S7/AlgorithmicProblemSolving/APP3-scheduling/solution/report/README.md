@@ -3,7 +3,7 @@
 The fewest rooms for a day of courses with preparation times, in five pages
 under the five headings the course asks for: team members, problem
 description, proposed solutions, algorithm analysis, discussion; then a
-conclusion that stands alone and the references. Written to be read on its own.
+conclusion that stands alone. Written to be read on its own.
 
 The APP is a group deliverable, signed by its five members: Alexandre CHOLAT,
 Mohamed Ali Tewfik HAMLIL, Helena DARDHA, SHIBATA Isamu and MATSUDA Yu. The
@@ -30,8 +30,8 @@ packages, colours, TikZ styles, emphasis macros — lives once in `preamble.tex`
 main.tex  preamble.tex  Makefile
 sections/01-team/          the five members, and where the code is
          02-problem/       inputs and output, the compatibility rule, the DAG, the room-slots
-         03-solutions/     the flow network and Algorithm 1 (exact); first fit, Algorithm 2
-         04-analysis/      the two-way proofs, first fit's bounds and the bad family, costs, measurements
+         03-solutions/     the model as a flow, Edmonds-Karp (Algorithm 1); first fit, Algorithm 2
+         04-analysis/      Algorithm 1 run on Instance 2, costs, first fit against the exact answer
          05-discussion/    what was tried and dropped, what the results say, limits
          06-conclusion/    the answer again, standing alone
 ```
