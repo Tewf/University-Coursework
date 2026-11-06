@@ -5,6 +5,11 @@
 
 \subsection{Exact: room-slots minus a maximum flow}
 
+We make it a maximum flow problem by maximizing the number of reused rooms.
+Each time a room passes from a slot of $i$ to a slot of $j$, one room fewer is
+opened, so the fewest rooms is $\slotsum$ minus the largest number of such
+reuses, and that number is a maximum flow.
+
 Replace every course $i$ of $\cdag$ by $\slotsof{i}$ copies that keep its arcs;
 a room's day is then a path of this graph, and a schedule is a
 \keyterm{disjoint-path cover}: paths such that every vertex lies on exactly
@@ -36,8 +41,8 @@ $C\leftarrow$ the nodes reachable from $s$ in the residual graph of $f$\;
 \Return $\slotsum-|f|$, and $C$\;
 \end{algorithm}
 
-Every unit of flow on $\outc{i}\to\inc{j}$ is a room that stays on from a slot
-of $i$ to a slot of $j$ instead of a new room being opened.
+Every unit of flow on $\outc{i}\to\inc{j}$ is one reused room: it stays on from
+a slot of $i$ to a slot of $j$ instead of a new room being opened.
 
 \subsection{Heuristic: first fit}
 

@@ -20,7 +20,8 @@ A school runs $N$ daily courses, each with a time interval and a headcount, in
 rooms of capacity $M$, and a room needs an order-dependent preparation time
 between two courses. We ask for the fewest rooms. The compatibility of two
 courses draws a directed acyclic graph; the fewest rooms is the minimum path
-cover of that graph, counted with multiplicities, which is the number of
+cover of that graph, counted with multiplicities. We make it a maximum flow
+problem by maximizing the number of reused rooms: the answer is the number of
 room-slots minus a maximum flow on a network of $2N+2$ nodes. We prove the
 reduction in both directions, and a minimum cut certifies each answer. The
 first-fit heuristic is exact without preparation times, but a family of
