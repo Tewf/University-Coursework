@@ -8,14 +8,33 @@ measure what grounding costs.
 
 ## State
 
-Not started. The handout is filed; `solution/` does not exist yet.
+Done: all six exercises, as clingo programs under `solution/`, with the written
+answers in `solution/answers.md`. `solution/check_answers.py` reruns every number
+and recomputes the countable ones by brute force without clingo: 60 checks, all
+passing, on clingo 5.8.2. The rooms program has 6 answer sets, the graph 12
+colourings, the schedule 18 timetables, with an optimum of cost 1 reached by 6 of
+them; the sixth talk is impossible because of the capacity constraint alone.
+N-Queens gives 2, 10, 4, 40 and 92 for n = 4 to 8; from n = 8 to 20 the pairwise
+ground program grows from 521 lines to 8781, the cardinality one from 93 to 237.
+
+## Layout
+
+- `solution/assign*.lp`: exercise 1.
+- `solution/negation_*.lp`, `tweety*.lp`, `safety_*.lp`: exercise 2.
+- `solution/colouring*.lp`: exercise 3.
+- `solution/scheduling*.lp`: exercise 4; `-c drop=1`, `2` or `3` switches one
+  constraint off.
+- `solution/reachability*.lp`: exercise 5.
+- `solution/queens*.lp`: exercise 6, the two encodings.
+- `solution/answers.md`: the written answers.
+- `solution/check_answers.py`: reruns and checks them.
 
 ## What the handout provides
 
 A seven-page PDF and its text extraction: installing clingo or using the online
 environment, a table of commands, a syntax reminder, then six exercises with
 their programs and `TODO` lines. The programs are printed in the PDF; no starter
-`.lp` files are linked from the course site.
+`.lp` files are linked from the course site, so they were typed from it.
 
 | Exercise | Asks |
 |---|---|
@@ -33,7 +52,10 @@ install.
 
 ```bash
 conda activate m1ai
-clingo prog.lp 0     # enumerate every answer set
+cd solution
+clingo assign.lp 0
+clingo scheduling.lp scheduling_preferences.lp 0 --opt-mode=optN
+python check_answers.py
 ```
 
 ## Where the explanation lives
