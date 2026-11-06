@@ -1,4 +1,4 @@
-"""Print the report's tables: the cost of the exact solver and of the greedy, and how far the greedy falls.
+"""Print three tables: the cost of the exact solver and of the greedy, and how far the greedy falls.
 
 Run: python benchmark.py  (a few seconds; timings depend on the machine, counts do not)
 """
