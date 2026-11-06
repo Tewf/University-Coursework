@@ -1,0 +1,49 @@
+% Section 2: the statement in our words, the rule deciding when a room can be
+% reused, why that rule draws a DAG, and how headcounts become room-slots.
+\section{Problem description}
+\label{sec:problem}
+
+\keyterm{Input:} $N\le100$ courses; course $i$ runs over the closed interval
+$[A_i,B_i]$ with $S_i$ students; every room seats $M$; a room that has just held
+course $i$ needs a preparation time $P_{ij}$ before course $j$, with
+$P_{ii}=0$. \keyterm{Output:} the fewest rooms that run the whole day. The
+statement's three instances are our first checks: Instance~1, one course of
+$12$ students in rooms of $5$, needs $3$ rooms; Instance~2, four overlapping
+courses of $10$, $3$, $15$ and $7$ students in rooms of one seat, needs $22$;
+Instance~3, two one-student courses with a preparation time of $2$, needs $2$.
+
+\begin{definition}[Compatibility]
+\label{def:compat}
+Course $j$ \keyterm{can follow} course $i$ in the same room, written
+$i\compat j$, when $B_i + 1 + P_{ij} \le A_j$: the room is empty from $B_i+1$,
+since the end time is inclusive, and ready $P_{ij}$ units later.
+\end{definition}
+
+Instance~3 tests the $+1$: the first course ends at $10$, the room is free at
+$11$ and ready at $13$, and the second course starts at $12$. Dropping the
+$+1$ gives $12\le12$ and the wrong answer $1$. The relation is neither
+symmetric nor transitive, since $P_{il}$ is unrelated to $P_{ij}$ and $P_{jl}$.
+
+\begin{proposition}[The compatibility graph is acyclic]
+\label{prop:dag}
+The directed graph $\cdag$ with an arc $i\to j$ for every $i\compat j$ has no
+directed cycle, and no arc joins two overlapping courses.
+\end{proposition}
+
+\begin{proof}
+$i\compat j$ gives $A_i\le B_i<B_i+1+P_{ij}\le A_j$: start times strictly
+increase along an arc, so a cycle would force $A_i<A_i$, and $B_i<A_j$ makes
+the two intervals disjoint.
+\end{proof}
+
+Figure~\ref{fig:dag-sample} draws Instance~2: of its $12$ ordered pairs, two
+pass the test.
+
+\input{figure-compatibility-dag.tex}
+
+Course $i$ needs $\slotsof{i}=\lceil S_i/M\rceil$ rooms at once; we call each
+one a \keyterm{room-slot} and write $\slotsum=\sum_i\slotsof{i}$, up to $10^6$
+at the statement's bounds. A \keyterm{room's day} is a sequence of slots
+$i_1\compat i_2\compat\dots\compat i_r$, and two slots of one course never
+share a room. The question becomes: the fewest such sequences that use every
+slot exactly once.

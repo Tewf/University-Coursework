@@ -1,15 +1,13 @@
 # APP3 deliverable — LaTeX source
 
-The fewest rooms for a day of courses with preparation times, in the order
-the work was done: the compatibility relation and why it is a directed acyclic
-graph, the reduction to a minimum path cover and then to a maximum flow with
-its two-way proof, why capacities replace one node per room-slot, the
-first-fit heuristic as an approximation algorithm with its lower bound and the
-family that defeats it, a measured comparison, and the complexities. Written
-to be read on its own.
+The fewest rooms for a day of courses with preparation times, in six pages
+under the five headings the course asks for: team members, problem
+description, proposed solutions, algorithm analysis, discussion; then a
+conclusion that stands alone and the references. Written to be read on its own.
 
-The APP is a group deliverable; this copy is signed by one author because the
-group's other members are not recorded here.
+The APP is a group deliverable, signed by its five members: Alexandre CHOLAT,
+Mohamed Ali Tewfik HAMLIL, Helena DARDHA, SHIBATA Isamu and MATSUDA Yu. The
+eight-page single-author version it replaces is in the git history.
 
 ## Building it
 
@@ -30,13 +28,12 @@ packages, colours, TikZ styles, emphasis macros — lives once in `preamble.tex`
 
 ```
 main.tex  preamble.tex  Makefile
-sections/01-problem/       the statement, the compatibility rule, the DAG, the room-slots
-         02-reduction/     path cover, bipartite matching, maximum flow, the two-way proof
-         03-capacities/    why slots of one course are interchangeable, the small network
-         04-greedy/        first fit, the peak lower bound, exactness without preparation, the bad family
-         05-comparison/    exact against greedy and bound, measured
-         06-complexity/    the costs of every method
-         07-conclusion/    what stands, what was not done
+sections/01-team/          the five members, and where the code is
+         02-problem/       inputs and output, the compatibility rule, the DAG, the room-slots
+         03-solutions/     the flow network and Algorithm 1 (exact); first fit, Algorithm 2
+         04-analysis/      the two-way proofs, first fit's bounds and the bad family, costs, measurements
+         05-discussion/    what was tried and dropped, what the results say, limits
+         06-conclusion/    the answer again, standing alone
 ```
 
 ## Where the numbers come from

@@ -1,0 +1,68 @@
+% Section 3: the two solutions, stated as algorithms; why they are right and
+% what they cost is Section 4.
+\section{Proposed solutions}
+\label{sec:solutions}
+
+\subsection{Exact: room-slots minus a maximum flow}
+
+Replace every course $i$ of $\cdag$ by $\slotsof{i}$ copies that keep its arcs;
+a room's day is then a path of this graph, and a schedule is a
+\keyterm{disjoint-path cover}: paths such that every vertex lies on exactly
+one. Erickson \cite[§11.5]{erickson} computes the smallest such cover of a
+directed acyclic graph as a maximum bipartite matching, itself a maximum flow;
+his example, classes assigned to the fewest professors with walking times
+between rooms, is our problem with a symmetric $P$. Building the copies is out
+of reach ($10^6$ vertices), but the copies of a course are interchangeable, so
+we put the multiplicities on capacities instead \cite[§11.2]{erickson}.
+
+\begin{definition}[The network]
+\label{def:network}
+$\mathcal N$ has the nodes $s$, $t$, and for each course a copy $\outc{i}$ (as
+a predecessor) and a copy $\inc{i}$ (as a successor), with the arcs
+$s\to\outc{i}$ and $\inc{i}\to t$ of capacity $\slotsof{i}$, and
+$\outc{i}\to\inc{j}$ of capacity $\infty$ for every $i\compat j$.
+\end{definition}
+
+\begin{algorithm}[H]
+\small
+\caption{Fewest rooms.}
+\label{alg:exact}
+\KwIn{$N$, $M$, the triples $(A_i,B_i,S_i)$, the matrix $P$}
+\KwOut{the fewest rooms, and a minimum cut that certifies it}
+$\slotsof{i}\leftarrow\lceil S_i/M\rceil$ for every $i$;\quad $\slotsum\leftarrow\sum_i\slotsof{i}$\;
+build $\mathcal N$, testing $B_i+1+P_{ij}\le A_j$ for every ordered pair\;
+$f\leftarrow$ a maximum flow of $\mathcal N$ by Edmonds--Karp \tcp*{shortest augmenting path first}
+$C\leftarrow$ the nodes reachable from $s$ in the residual graph of $f$\;
+\Return $\slotsum-|f|$, and $C$\;
+\end{algorithm}
+
+Every unit of flow on $\outc{i}\to\inc{j}$ is a room that stays on from a slot
+of $i$ to a slot of $j$ instead of a new room being opened.
+
+\subsection{Heuristic: first fit}
+
+The rule a scheduler would try by hand: take the courses by start time and put
+each slot in a free room, opening one only when none is free; among free rooms,
+take the one idle for longest. Its number of rooms is $\greedy$.
+
+\begin{algorithm}[H]
+\small
+\caption{First fit.}
+\label{alg:first-fit}
+\KwIn{the courses sorted by $A_j$; the slots $\slotsof{j}$; the relation $\compat$}
+\KwOut{a number of rooms $\greedy\ge\OPT$}
+$\mathit{tails}\leftarrow$ empty multiset \tcp*{one entry per room: its last course}
+\ForEach{course $j$ in order of start time}{
+  \For{each of the $\slotsof{j}$ slots of $j$}{
+    \eIf{some $i\in\mathit{tails}$ has $i\compat j$}{
+      replace the such $i$ with the smallest $B_i$ by $j$\;
+    }{
+      add $j$ to $\mathit{tails}$ \tcp*{open a room}
+    }
+  }
+}
+\Return $|\mathit{tails}|$\;
+\end{algorithm}
+
+Grouping the tails by course keeps $\slotsum$ out of the cost: a course of ten
+thousand slots is one pass over at most $N$ distinct tails.

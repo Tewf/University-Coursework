@@ -1,0 +1,182 @@
+% Section 4: why Algorithm 1 is exact, how far first fit can be from it, what
+% each method costs, and what the benchmark measured.
+\section{Algorithm analysis}
+\label{sec:analysis}
+
+\subsection{Algorithm 1 is exact}
+
+\begin{definition}[Split graph]
+\label{def:split}
+For a directed graph $G$, the split graph $G'$ is bipartite, with a left copy
+$\outc{v}$ and a right copy $\inc{v}$ of every vertex, and an edge
+$\outc{u}\inc{v}$ for every arc $u\to v$.
+\end{definition}
+
+\begin{theorem}[Erickson {\cite[§11.5]{erickson}}]
+\label{thm:cover}
+A directed acyclic graph with $n$ vertices has a disjoint-path cover by $r$
+paths if and only if its split graph has a matching of $n-r$ edges.
+\end{theorem}
+
+\begin{proof}
+\emph{Cover to matching.} In a cover by $r$ paths every vertex has at most one
+arc in and one arc out, and each path has one vertex with no arc in, its first;
+so the cover holds $n-r$ arcs, and their copies $\outc{u}\inc{v}$ touch each
+copy at most once: a matching. \emph{Matching to cover.} Keep the arcs whose
+copies are matched. Every vertex keeps at most one arc in and one out, and
+acyclicity (Proposition~\ref{prop:dag}) forbids a cycle, so the kept arcs form
+vertex-disjoint paths, one per vertex with no arc in: $n-(n-r)=r$ of them.
+\end{proof}
+
+\begin{proposition}[Capacities are enough]
+\label{prop:capacities}
+The maximum flow of $\mathcal N$ equals the maximum matching of the split graph
+of $\cdag$ with $\slotsof{i}$ copies of each course; so the fewest rooms is
+$\slotsum-|f|$.
+\end{proposition}
+
+\begin{proof}
+A matching gives a flow: put on $\outc{i}\to\inc{j}$ the number of matched
+edges between copies of $i$ and of $j$; at most $\slotsof{i}$ of them leave
+copies of $i$, so the capacities hold. Conversely the capacities are integers,
+so an integer maximum flow exists \cite[§10.4]{erickson}; hand the units
+leaving $\outc{i}$, at most $\slotsof{i}$, to distinct copies of $i$, the same
+on the right, and each unit becomes a matched edge. Theorem~\ref{thm:cover}
+concludes. By the max-flow min-cut theorem \cite[§10.3]{erickson} the set $C$
+of Algorithm~\ref{alg:exact} is a cut of capacity $|f|$, so no larger flow and
+no smaller schedule exist.
+\end{proof}
+
+Figure~\ref{fig:network-sample} runs Algorithm~\ref{alg:exact} on Instance~2:
+a flow of $13$, a cut of $13$, and $35-13=22$ rooms.
+
+\input{figure-network-sample.tex}
+
+\subsection{First fit: exact without preparation, unbounded with it}
+
+\begin{proposition}[Peak bound]
+\label{prop:peak}
+Let $\peak$ be the largest number of slots in use at one instant. Then
+$\peak\le\OPT$.
+\end{proposition}
+
+\begin{proof}
+Slots in use at one instant overlap, so by Proposition~\ref{prop:dag} each
+occupies a distinct room.
+\end{proof}
+
+The bound is exact on Instances 1 and 2 ($3$ and $22$, reached at $t=150$) and
+not on Instance~3 ($\peak=1<2$): preparation keeps the rooms apart although the
+courses never overlap. It is what a ratio is measured against when $\OPT$ is
+unknown \cite[§1.1]{vazirani}.
+
+\begin{proposition}[Exact without preparation]
+\label{prop:no-prep}
+If $P_{ij}=0$ for all pairs, then $\greedy=\peak=\OPT$.
+\end{proposition}
+
+\begin{proof}
+When first fit opens a room for a slot of $j$, every tail $i$ failed the test,
+so $B_i\ge A_j$, and $A_i\le A_j$: every tail is running at $A_j$, as is the
+new slot. The rooms after the opening are at most the slots in use at $A_j$,
+so $\greedy\le\peak\le\OPT\le\greedy$.
+\end{proof}
+
+First fit builds a matching of the split graph greedily, and that matching is
+\keyterm{maximal}: when a room is opened, no free left copy can precede the
+slot. A maximal matching holds at least half a maximum one, since each of its
+edges blocks at most two of the maximum's.
+
+\begin{proposition}[Upper bound]
+\label{prop:half}
+$\greedy\le(\slotsum+\OPT)/2$.
+\end{proposition}
+
+\begin{proof}
+$\greedy=\slotsum-|M|\le\slotsum-|M^\ast|/2$, and $|M^\ast|=\slotsum-\OPT$ by
+Theorem~\ref{thm:cover}.
+\end{proof}
+
+\begin{proposition}[No constant ratio]
+\label{prop:family}
+For every $k\ge1$ there is a day of $N=2k+2$ one-slot courses with $\OPT=2$
+and $\greedy=k+2$; the ratio $(k+2)/2$ is $\Theta(N)$.
+\end{proposition}
+
+\begin{proof}
+Course $c$ runs over $[c,c]$; set $P_{cc'}=0$ for the pairs $(2m-1,2m+1)$,
+$(2m-1,2m+2)$ and $(2m,2m+1)$, $1\le m\le k$, and $P_{cc'}=N$ otherwise
+(Figure~\ref{fig:family}). The chains $1\to4\to5\to8\to\cdots$ and
+$2\to3\to6\to7\to\cdots$ cover every course, so $\OPT=2$. First fit opens
+rooms for $1$ and $2$; by induction, course $2m+1$ finds the tails $2m-1$ and
+$2m$, both compatible, and takes $2m-1$, idle longer; course $2m+2$ then finds
+$2m+1$ and $2m$, neither compatible, and opens a room: $k+2$ in all.
+\end{proof}
+
+\input{figure-first-fit-family.tex}
+
+The family reaches the bound of Proposition~\ref{prop:half} exactly
+($\slotsum=2k+2$, $\OPT=2$). Measured up to the statement's limit, $k=1$, $5$,
+$20$ and $49$ give $3$, $7$, $22$ and $51$ rooms against $2$: a ratio of
+$25.5$ at $N=100$.
+
+\subsection{Cost of each method}
+
+With $E\le N(N-1)/2$ compatible pairs and $V=2N+2$ nodes, Edmonds--Karp needs
+$O(VE)$ augmentations whatever the capacities, each a breadth-first search in
+$O(E)$ \cite[§10.6]{erickson}. Plain Ford--Fulkerson would cost
+$O(E\cdot|f|)=O(N^2\slotsum)$, about $10^{10}$ steps at the bounds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Method & Time & Memory & Answer \\
+  \midrule
+  exhaustive search over partitions & Bell number of $\slotsum$ & $O(\slotsum)$ & exact, $\slotsum\le10$ only \\
+  flow on one node per slot & $O(\slotsum^3)$, on $O(\slotsum^2)$ arcs & $O(\slotsum^2)$ & exact, not built \\
+  Algorithm~\ref{alg:exact}, Edmonds--Karp & $\Theta(N^2)+O(VE^2)=O(N^5)$ & $\Theta(N^2)$ & exact, with a cut \\
+  Algorithm~\ref{alg:first-fit}, first fit & $O(N^2\log N)$ & $O(N)$ & ratio $\Theta(N)$ \\
+  peak bound $\peak$ & $O(N^2)$ & $O(N)$ & lower bound \\
+  \bottomrule
+\end{tabular}
+\caption{The methods compared; only the first two depend on the number of slots $\slotsum$.}
+\label{tab:complexity}
+\end{table}
+
+\subsection{Measurements}
+
+Random days: $N$ courses in a horizon of $1000$ units, intervals of length up
+to $100$, headcounts up to $30$ in rooms of $10$, preparation times up to $p$;
+$100$ days per row, fixed seed.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+  \toprule
+  $N$ & $p$ & first fit wrong & worst $\greedy/\OPT$ & mean $\greedy/\OPT$ & $\peak=\OPT$ \\
+  \midrule
+  10  & 0   & 0\%  & 1.000 & 1.000 & 100\% \\
+  10  & 200 & 12\% & 1.286 & 1.022 & 16\% \\
+  50  & 0   & 0\%  & 1.000 & 1.000 & 100\% \\
+  50  & 50  & 23\% & 1.167 & 1.021 & 14\% \\
+  50  & 200 & 70\% & 1.333 & 1.084 & 0\% \\
+  100 & 0   & 0\%  & 1.000 & 1.000 & 100\% \\
+  100 & 50  & 40\% & 1.200 & 1.029 & 3\% \\
+  100 & 200 & 91\% & 1.375 & 1.098 & 0\% \\
+  \bottomrule
+\end{tabular}
+\caption{First fit and the peak bound against the exact answer on random days.}
+\label{tab:greedy}
+\end{table}
+
+Without preparation both are exact on every day, as
+Proposition~\ref{prop:no-prep} says; with long preparation times first fit
+misses on most days, by a few percent on average and a third at worst. The
+exact solver takes $0.3$\,ms at $N=10$ and $106$\,ms at $N=100$, and $78$\,ms
+on a day at the extremes with $491\,648$ slots, since the network keeps its
+$202$ nodes. The tests hold Algorithm~\ref{alg:exact} to the three instances,
+to the exhaustive search on $400$ random tiny days and to its own cut, and
+first fit to $k+2$ on the family: $1518$ checks pass.

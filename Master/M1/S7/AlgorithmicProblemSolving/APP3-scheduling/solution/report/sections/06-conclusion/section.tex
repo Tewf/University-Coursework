@@ -1,0 +1,11 @@
+% Section 6: the answer again, standing alone.
+\section{Conclusion}
+\label{sec:conclusion}
+
+Once $B_i+1+P_{ij}\le A_j$ decides which course can follow which, a room's day
+is a path of an acyclic graph, and the fewest rooms is the number of room-slots
+minus a maximum flow on a network of $2N+2$ nodes whose capacities carry the
+headcounts. It gives $3$, $22$ and $2$ on the statement's instances, a minimum
+cut certifies every answer, and an exhaustive search agrees on $400$ tiny days.
+First fit is exact when preparation times vanish, but its ratio to the optimum
+grows linearly with $N$, so it is no constant-factor approximation.

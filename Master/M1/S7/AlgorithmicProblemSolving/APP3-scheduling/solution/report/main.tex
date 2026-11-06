@@ -1,11 +1,13 @@
 % APP3 deliverable -- Algorithmic Problem Solving, M1 AI, UGA.
-% Skeleton only: each section lives in its own folder under sections/.
+% Skeleton only: each section lives in its own folder under sections/, in the
+% order of the five headings the course asks a report to have.
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{Minimum Number of Classrooms with Preparation Times:\\
-       A Path Cover, a Maximum Flow and a First-Fit Heuristic}
-\author{Mohamed Ali Tewfik Hamlil\\[6pt]
+\title{The Fewest Classrooms Is a Maximum Flow;\\
+       First Fit Can Need $\Theta(N)$ Times More}
+\author{Alexandre CHOLAT \qquad Mohamed Ali Tewfik HAMLIL \qquad Helena DARDHA\\
+        SHIBATA Isamu \qquad MATSUDA Yu\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
   \small Algorithmic Problem Solving --- APP3}
 \date{\today}
@@ -14,30 +16,32 @@
 \maketitle
 
 \begin{abstract}
-A school runs $N$ daily courses, each on a closed time interval with a known
-headcount, in rooms of capacity $M$; a room that has just held course $i$
-needs an order-dependent preparation time $P_{ij}$ before it can hold course
-$j$. We ask for the fewest rooms. A course $i$ occupies $k_i=\lceil S_i/M\rceil$
-rooms at once, and a room's day is a chain of courses each able to follow the
-previous one. We show this relation is a directed acyclic graph, reduce the
-question to a minimum path cover of that graph with vertex multiplicities,
-and from there to a maximum flow on a network of $2N+2$ nodes whose capacities
-are the multiplicities, proving the reduction in both directions; the answer
-is the total number of room-slots minus the maximum flow, and a minimum cut
-certifies it. We then study the natural first-fit heuristic as an
-approximation algorithm: it meets the lower bound given by the peak number of
-simultaneous room-slots whenever preparation times vanish, but a family of
-instances shows its ratio to the optimum grows linearly with $N$, so it is no
-constant-factor approximation. Every claim is supported by tests against an
-exhaustive search and by measurements up to the handout's largest sizes.
+A school runs $N$ daily courses, each with a time interval and a headcount, in
+rooms of capacity $M$, and a room needs an order-dependent preparation time
+between two courses. We ask for the fewest rooms. The compatibility of two
+courses draws a directed acyclic graph; the fewest rooms is the minimum path
+cover of that graph, counted with multiplicities, which is the number of
+room-slots minus a maximum flow on a network of $2N+2$ nodes. We prove the
+reduction in both directions, and a minimum cut certifies each answer. The
+first-fit heuristic is exact without preparation times, but a family of
+instances makes its ratio to the optimum grow linearly with $N$. Tests against
+an exhaustive search and measurements up to the statement's bounds support
+every claim.
 \end{abstract}
 
-\subimport{sections/01-problem/}{section.tex}
-\subimport{sections/02-reduction/}{section.tex}
-\subimport{sections/03-capacities/}{section.tex}
-\subimport{sections/04-greedy/}{section.tex}
-\subimport{sections/05-comparison/}{section.tex}
-\subimport{sections/06-complexity/}{section.tex}
-\subimport{sections/07-conclusion/}{section.tex}
+\subimport{sections/01-team/}{section.tex}
+\subimport{sections/02-problem/}{section.tex}
+\subimport{sections/03-solutions/}{section.tex}
+\subimport{sections/04-analysis/}{section.tex}
+\subimport{sections/05-discussion/}{section.tex}
+\subimport{sections/06-conclusion/}{section.tex}
+
+\begin{thebibliography}{9}
+\bibitem{erickson} J.~Erickson, \emph{Algorithms}, 2019, chapters 10 (maximum
+  flows and minimum cuts) and 11 (applications).
+  \url{https://jeffe.cs.illinois.edu/teaching/algorithms/}
+\bibitem{vazirani} V.~V.~Vazirani, \emph{Approximation Algorithms}, Springer,
+  2001, chapter 1. \url{https://doi.org/10.1007/978-3-662-04565-7}
+\end{thebibliography}
 
 \end{document}

@@ -6,7 +6,7 @@ rooms that can run them all.
 
 ## State
 
-Written: [report/](solution/report), eight pages, one LaTeX folder per section —
+Written: [report/](solution/report), six pages under the course's five headings, one LaTeX folder per section —
 the compatibility rule and why it draws a directed acyclic graph, the reduction
 to a minimum path cover and then to a maximum flow with its two-way proof, why
 capacities replace one node per room-slot, the first-fit heuristic as an
@@ -15,7 +15,7 @@ preparation times, its $(T+\mathrm{OPT})/2$ bound and the family on which its
 ratio grows with $N$, a measured comparison, and the complexities. Every number
 in it comes from [implementation/](solution/implementation), which holds the
 exact answer to the three samples against an exhaustive search on tiny days.
-The group's co-authors are not recorded; the report is signed by one author.
+The report is signed by the group's five members.
 
 ## Layout
 
