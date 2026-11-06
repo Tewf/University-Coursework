@@ -1,9 +1,20 @@
-% Section 4: Algorithm 1 run by hand on Instance 2, what each method costs,
-% and a day where first fit is far from the optimum.
-\section{Algorithm analysis}
+% Section 4: why the answer is optimal, a minimum cut of the same value as
+% the flow, shown on Instance 2.
+\section{Algorithm analysis: the minimum cut proves the answer}
 \label{sec:analysis}
 
-\subsection{Algorithm 1 on Instance 2}
+A \keyterm{cut} is a set $S$ of nodes holding $s$ and not $t$; its capacity
+is the sum of the capacities of the arcs leaving $S$. Every unit of flow
+crosses from $S$ to the rest at least once, so no flow is larger than any
+cut.
+
+When Edmonds--Karp stops, let $S$ be the nodes still reachable from $s$ in
+the residual graph. An arc leaving $S$ is full, or its head would be
+reachable; an arc entering $S$ is empty, or its reverse arc would make its
+tail reachable. So $|f|$ equals the capacity of $S$: no flow can be larger,
+$|f|$ is the most reuses, and $\slotsum-|f|$ is the fewest rooms.
+
+\subsection{Instance 2}
 
 \input{figure-residual-run.tex}
 
@@ -11,52 +22,15 @@ Here $\slotsum=35$. Figure~\ref{fig:residual-run} follows Edmonds--Karp in the
 residual graph. The first search finds $s\to\outc{1}\to\inc{3}\to t$ and
 pushes $10$; the arc $s\to\outc{1}$ is then full and leaves the residual
 graph, and reverse arcs appear. The second finds
-$s\to\outc{2}\to\inc{3}\to t$ and pushes $3$, the room left on
-$\inc{3}\to t$ being $5$. No reverse arc is used here. The third search
-reaches only $s$, $\outc{3}$ and $\outc{4}$, which lead nowhere, so the
-algorithm stops with $|f|=13$.
+$s\to\outc{2}\to\inc{3}\to t$ and pushes $3$. The third search reaches only
+$s$, $\outc{3}$ and $\outc{4}$, so the algorithm stops with $|f|=13$.
 
 \input{figure-network-sample.tex}
 
-The reachable nodes form the source side of a cut (Figure~\ref{fig:network-sample});
-the arcs leaving it, $s\to\outc{1}$ and $s\to\outc{2}$, have capacity
-$10+3=13$, equal to the flow, so no flow is larger and the day needs
-$35-13=22$ rooms. On Instances~1 and~3 no course can follow another, so the
-network has no middle arc, the flow is $0$, and the answers are $\slotsum=3$
-and $\slotsum=2$.
+These three nodes are the cut of Figure~\ref{fig:network-sample}. The arcs
+leaving it, $s\to\outc{1}$ and $s\to\outc{2}$, have capacity $10+3=13$, equal
+to the flow, so no flow is larger and the day needs $35-13=22$ rooms.
 
-\subsection{Cost of each method}
-
-With $V=2N+2$ nodes and $E=O(N^2)$ arcs, Edmonds--Karp needs $O(VE)$
-augmentations of cost $O(E)$, whatever the capacities; that is why we use it,
-since the flow value can reach $10^6$. First fit keeps its tails as one count
-per course, so it handles all the slots of a course at once and its cost does
-not depend on $\slotsum$.
-
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{@{}llll@{}}
-  \toprule
-  Method & Time & Memory & Answer \\
-  \midrule
-  flow with one node per slot & $O(\slotsum^3)$ & $O(\slotsum^2)$ & exact, too large \\
-  Algorithm~\ref{alg:exact} & $O(N^2)+O(VE^2)=O(N^5)$ & $O(N^2)$ & exact \\
-  Algorithm~\ref{alg:first-fit} & $O(N^2\log N)$ & $O(N)$ & approximate \\
-  \bottomrule
-\end{tabular}
-\caption{The methods compared.}
-\label{tab:complexity}
-\end{table}
-
-\subsection{First fit can be far from the optimum}
-
-Figure~\ref{fig:family} shows a day built against first fit. Course $c$ runs
-at time $c$, and only $(2m-1,2m+1)$, $(2m-1,2m+2)$ and $(2m,2m+1)$ are
-compatible. Two rooms suffice: $1\to4\to5\to8\to\cdots$ and
-$2\to3\to6\to7\to\cdots$. But when course $2m+1$ arrives, first fit gives it
-the room idle longest, that of $2m-1$, which was the only room $2m+2$ could
-use; so $2m+2$ opens a new room. With $N$ courses, $N$ even, first fit opens $N/2+1$
-rooms, $51$ where $2$ suffice at $N=100$.
-
-\input{figure-first-fit-family.tex}
+On Instances~1 and~3 no course can follow another, so the network has no
+middle arc and the cut $\{s\}\cup\{\outc{i}\}$ has capacity $0$: the flow is
+$0$, and the answers are $\slotsum=3$ and $\slotsum=2$.

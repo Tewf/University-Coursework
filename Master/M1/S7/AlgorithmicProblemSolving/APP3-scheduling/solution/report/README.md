@@ -1,9 +1,10 @@
 # APP3 deliverable — LaTeX source
 
-The fewest rooms for a day of courses with preparation times, in five pages
-under the five headings the course asks for: team members, problem
-description, proposed solutions, algorithm analysis, discussion; then a
-conclusion that stands alone. Written to be read on its own.
+The fewest rooms for a day of courses with preparation times, in four pages:
+team members, problem description, the proposed solution (the problem modelled
+as a maximum flow, solved by Edmonds-Karp), the analysis (a minimum cut of the
+same value proves the answer, shown on Instance 2), and a conclusion. Written
+to be read on its own.
 
 The APP is a group deliverable, signed by its five members: Alexandre CHOLAT,
 Mohamed Ali Tewfik HAMLIL, Helena DARDHA, SHIBATA Isamu and MATSUDA Yu. The
@@ -30,17 +31,15 @@ packages, colours, TikZ styles, emphasis macros — lives once in `preamble.tex`
 main.tex  preamble.tex  Makefile
 sections/01-team/          the five members, and where the code is
          02-problem/       inputs and output, the compatibility rule, the DAG, the room-slots
-         03-solutions/     the model as a flow, Edmonds-Karp (Algorithm 1); first fit, Algorithm 2
-         04-analysis/      Edmonds-Karp stepped in the residual graph of Instance 2 (animate), costs, the bad day for first fit
-         05-discussion/    what was tried and dropped, what the results say, limits
-         06-conclusion/    the answer again, standing alone
+         03-solutions/     the model as a flow, Edmonds-Karp (Algorithm 1) and its cost
+         04-analysis/      the minimum cut as the proof; Edmonds-Karp stepped in the residual graph of Instance 2 (animate)
+         05-conclusion/    the answer again, standing alone
 ```
 
 ## Where the numbers come from
 
-Every measurement is produced by the Python in [../implementation/](../implementation/) —
-`python benchmark.py` — and every claim it makes about correctness by
-`python tests.py`.
+The answers on the three instances are checked by `python tests.py` in
+[../implementation/](../implementation/).
 
 ## Source material
 

@@ -1,6 +1,6 @@
-% Section 3: the problem modelled as a maximum flow, the algorithm that
-% computes it, and the greedy rule the handout's approximation part asks for.
-\section{Proposed solutions}
+% Section 3: the problem modelled as a maximum flow, and the algorithm that
+% computes it.
+\section{Proposed solution}
 \label{sec:solutions}
 
 \subsection{The model: reused rooms as a flow}
@@ -48,27 +48,6 @@ $f\leftarrow0$\;
 \Return $\slotsum-|f|$\;
 \end{algorithm}
 
-\subsection{Approximation: first fit}
-
-The handout asks for an approximation algorithm. We take the rule a scheduler
-would use by hand: go through the courses by start time, put each slot in a
-free room (the one idle longest), and open a room only when none is free.
-
-\begin{algorithm}[H]
-\small
-\caption{First fit.}
-\label{alg:first-fit}
-\KwIn{the courses sorted by $A_j$; the slots $\slotsof{j}$; the relation $\compat$}
-\KwOut{a number of rooms $\greedy$}
-$\mathit{tails}\leftarrow$ empty multiset \tcp*{one entry per room: its last course}
-\ForEach{course $j$ in order of start time}{
-  \For{each of the $\slotsof{j}$ slots of $j$}{
-    \eIf{some $i\in\mathit{tails}$ has $i\compat j$}{
-      among such $i$, replace the one with the smallest $B_i$ by $j$\;
-    }{
-      add $j$ to $\mathit{tails}$ \tcp*{open a room}
-    }
-  }
-}
-\Return $|\mathit{tails}|$\;
-\end{algorithm}
+With $V=2N+2$ nodes and $E=O(N^2)$ arcs, Edmonds--Karp needs $O(VE)$
+augmentations of cost $O(E)$, so $O(N^5)$ whatever the capacities; this
+matters since the flow can reach $10^6$.
