@@ -59,7 +59,7 @@ def main() -> None:
         family = first_fit_family(gadgets)
         assert minimum_rooms(family) == 2 and greedy_rooms(family) == gadgets + 2, gadgets
         checks += 1
-    # Without preparation times the greedy meets the lower bound (report, Proposition 4).
+    # Without preparation times the greedy meets the lower bound (the report measures the same, Table 2).
     for _ in range(LARGER_INSTANCES):
         instance = random_instance(generator, generator.randint(*LARGER_COURSES), max_preparation=0)
         assert greedy_rooms(instance) == simultaneous_slots(instance) == minimum_rooms(instance), instance

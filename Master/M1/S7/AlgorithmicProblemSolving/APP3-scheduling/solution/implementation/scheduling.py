@@ -126,7 +126,7 @@ def greedy_rooms(instance: Instance) -> int:
 
     Rooms are counted by their last course, so a course with ten thousand
     slots costs one pass over the tails, not ten thousand. Exact when every
-    preparation time is 0 (the report's Proposition 4); in general only an
+    preparation time is 0; in general only an
     upper bound, and the report's section 4 gives a family where it opens
     about half as many rooms as there are slots while two suffice.
     """
@@ -201,7 +201,7 @@ def random_instance(generator: random.Random, courses: int, capacity: int = 10,
 
 
 def first_fit_family(gadgets: int) -> Instance:
-    """The report's family: 2k + 2 unit courses, one a day apart, where two rooms suffice and first fit opens k + 2.
+    """The bad day of the report, section 4.3: 2k + 2 unit courses, one a day apart, where two rooms suffice and first fit opens k + 2.
 
     Course c runs at time c. Course j can follow course i when the pair is
     (2m-1, 2m+1), (2m-1, 2m+2) or (2m, 2m+1), counted from 1: the first is
