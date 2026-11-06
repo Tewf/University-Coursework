@@ -26,8 +26,8 @@ statement's bounds, so the heuristic is not needed to solve the problem; its
 value is to show the lower bound and what a local rule loses. Random days are
 kind to first fit, and only a constructed family shows its worst case.
 
-\keyterm{Limits.} The program returns the number of rooms, not the schedule,
-although the flow determines it. The times come from one laptop and a single
-generator of random days. Faster flows (Dinic, Hopcroft--Karp) are unneeded at
+\keyterm{Limits.} The comparison of Table~\ref{tab:greedy} rests on one
+generator of random days; other distributions of intervals and preparation
+times may favour first fit less. Faster flows (Dinic, Hopcroft--Karp) are unneeded at
 $N\le100$ and were not written, and the reading of the flow and its cut as a
 linear program and its dual was not pursued.

@@ -1,5 +1,5 @@
 % Section 4: why Algorithm 1 is exact, how far first fit can be from it, what
-% each method costs, and what the benchmark measured.
+% each method costs, and what was measured on random days.
 \section{Algorithm analysis}
 \label{sec:analysis}
 
@@ -47,8 +47,12 @@ of Algorithm~\ref{alg:exact} is a cut of capacity $|f|$, so no larger flow and
 no smaller schedule exist.
 \end{proof}
 
-Figure~\ref{fig:network-sample} runs Algorithm~\ref{alg:exact} on Instance~2:
-a flow of $13$, a cut of $13$, and $35-13=22$ rooms.
+Figure~\ref{fig:network-sample} runs Algorithm~\ref{alg:exact} on Instance~2
+by hand. Edmonds--Karp finds two augmenting paths of three arcs,
+$s\to\outc{1}\to\inc{3}\to t$ carrying $10$ and $s\to\outc{2}\to\inc{3}\to t$
+carrying $3$. In the residual graph $s$ then reaches only $\outc{3}$ and
+$\outc{4}$, which lead nowhere, since courses 3 and 4 precede no course: that
+set is the cut, of capacity $10+3=13$, and the day needs $35-13=22$ rooms.
 
 \input{figure-network-sample.tex}
 
@@ -175,8 +179,9 @@ $100$ days per row, fixed seed.
 Without preparation both are exact on every day, as
 Proposition~\ref{prop:no-prep} says; with long preparation times first fit
 misses on most days, by a few percent on average and a third at worst. The
-exact solver takes $0.3$\,ms at $N=10$ and $106$\,ms at $N=100$, and $78$\,ms
-on a day at the extremes with $491\,648$ slots, since the network keeps its
-$202$ nodes. The tests hold Algorithm~\ref{alg:exact} to the three instances,
-to the exhaustive search on $400$ random tiny days and to its own cut, and
-first fit to $k+2$ on the family: $1518$ checks pass.
+cost of Algorithm~\ref{alg:exact} does not grow with the headcounts: a day at
+the statement's extremes, with $491\,648$ slots, is solved as fast as a random
+day of the same $N$, since the network keeps its $202$ nodes. We checked
+Algorithm~\ref{alg:exact} on the three instances, against the exhaustive
+search on $400$ random tiny days and against its own cut, and first fit
+against the value $k+2$ on the family.

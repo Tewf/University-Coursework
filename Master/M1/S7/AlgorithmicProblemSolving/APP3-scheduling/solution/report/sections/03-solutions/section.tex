@@ -42,7 +42,11 @@ $C\leftarrow$ the nodes reachable from $s$ in the residual graph of $f$\;
 \end{algorithm}
 
 Every unit of flow on $\outc{i}\to\inc{j}$ is one reused room: it stays on from
-a slot of $i$ to a slot of $j$ instead of a new room being opened.
+a slot of $i$ to a slot of $j$ instead of a new room being opened. The rooms
+themselves are read off an integer maximum flow in $O(N^2)$: in order of start
+time, each slot of $j$ takes a room handed over by a unit entering $\inc{j}$,
+if one is left, and opens a new room otherwise; exactly $\slotsum-|f|$ rooms
+are opened.
 
 \subsection{Heuristic: first fit}
 
