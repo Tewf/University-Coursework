@@ -47,7 +47,13 @@
     \draw[path edge] (s) -- (o2); \draw[path edge] (o2) -- (i3); \draw[path edge] (i3) -- (t);
   \fi
   \ifnum#2=3
-    \foreach \n in {s, o3, o4} \draw[cutred, very thick] (\n) circle (4.6mm);
+    \begin{scope}[on background layer]
+      \draw[cutred, dashed, thick, fill=cutred!7] plot[smooth cycle, tension=0.6]
+        coordinates {(-3.6,-2.25) (-3,-1.7) (-1.2,-2.35) (0.5,-2.6) (0.55,-4.6)
+                     (0,-5.05) (-0.7,-4.7) (-3,-2.85)};
+    \end{scope}
+    \node[cutred, font=\scriptsize, align=left, anchor=west] at (-3.5,-4.4)
+      {$S$:\\no residual arc\\leaves it};
   \fi
 \end{tikzpicture}%
 }
@@ -71,6 +77,6 @@
 the capacity left, green dashed arcs go back with the flow they could cancel,
 the augmenting path is in purple. In a PDF viewer with JavaScript (Adobe
 Reader, Okular), the buttons play the six steps; otherwise the last one is
-shown, where the circled nodes are those reachable from $s$.}
+shown: the red region is the set $S$ reachable from $s$, and no arc leaves it.}
 \label{fig:residual-run}
 \end{figure}

@@ -24,9 +24,17 @@
   \draw[flow edge] (i3) -- node[arclabel] {$13/15$} (t);
   \draw[idle edge] (i4) -- node[arclabel] {$0/7$} (t);
   \begin{scope}[on background layer]
-    \node[draw=cutred, dashed, rounded corners, fit=(s) (o3) (o4), inner sep=3pt, label={[cutred, font=\scriptsize]below:source side $S$}] {};
+    \draw[cutred, dashed, thick, fill=cutred!7] plot[smooth cycle, tension=0.6]
+      coordinates {(s.west) ([yshift=4mm]s.north) ($(o2)!0.5!(o3)+(-1.2,-0.1)$)
+                   ([xshift=4mm]o3.east) ([xshift=4mm]o4.east) ([yshift=-4mm]o4.south)
+                   ([yshift=-4mm]s.south)};
   \end{scope}
+  \node[cutred, font=\scriptsize, anchor=north] at ([yshift=-5mm]o4.south)
+    {$S=\{s,\outc{3},\outc{4}\}$};
+  \node[cutred, font=\small, draw=cutred, rounded corners, fill=white, align=center]
+    at ($(s)+(-1.7,1.5)$)
+    {capacity of the cut\\$10+3=13=|f|$};
 \end{tikzpicture}
-\caption{The network of Instance 2, each arc labelled flow/capacity: a flow of $13$ in green, the two saturated arcs leaving the source side in red, unused arcs in grey. The cut's capacity is $13$, so $35-13=22$ rooms is optimal.}
+\caption{The minimum cut on Instance 2, each arc labelled flow/capacity. The red region is $S$; the only arcs leaving it, in red, are full ($10/10$ and $3/3$), and no arc enters it. Its capacity, $13$, equals the flow in green, so no flow is larger and $35-13=22$ rooms is optimal.}
 \label{fig:network-sample}
 \end{figure}

@@ -1,0 +1,32 @@
+% The minimum cut argument as a picture: S, the nodes reachable from s when
+% the search stops; an arc leaving S is full, an arc entering it is empty, so
+% the flow equals the capacity of the cut.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \draw[cutred, dashed, thick, fill=cutred!6, rounded corners=12pt]
+    (-0.4,-1.9) rectangle (3.6,1.9);
+  \draw[timeink!60, thick, fill=timeink!4, rounded corners=12pt]
+    (6.4,-1.9) rectangle (10.4,1.9);
+  \node[cutred, font=\small\bfseries, anchor=north west] at (-0.3,1.85) {$S$: reachable from $s$};
+  \node[timeink, font=\small\bfseries, anchor=north east] at (10.3,1.85) {the rest};
+  \node[terminal] (s) at (0.4,0) {$s$};
+  \node[terminal] (t) at (9.6,0) {$t$};
+  \node[course] (u) at (2.8,0.75) {$u$};
+  \node[course] (x) at (2.8,-0.95) {$x$};
+  \node[incopy] (v) at (7.2,0.75) {$v$};
+  \node[incopy] (y) at (7.2,-0.95) {$y$};
+  \draw[cut edge] (u) -- node[above, font=\scriptsize, cutred] {full: $f=c$}
+    node[below, font=\scriptsize, text width=3cm, align=center, timeink]
+    {else $v$ would be reachable} (v);
+  \draw[idle edge, dashed] (y) -- node[above, font=\scriptsize, timeink!70]
+    {empty: $f=0$}
+    node[below, font=\scriptsize, text width=3.3cm, align=center, timeink]
+    {else the reverse arc $x\to y$ would make $y$ reachable} (x);
+\end{tikzpicture}
+\caption{Why the last search proves the answer. Every arc leaving $S$ is
+full and every arc entering $S$ is empty, so the flow out of $S$, which is
+$|f|$, equals the capacity of the cut. No flow is larger than a cut, so $|f|$
+is maximum.}
+\label{fig:cut-argument}
+\end{figure}

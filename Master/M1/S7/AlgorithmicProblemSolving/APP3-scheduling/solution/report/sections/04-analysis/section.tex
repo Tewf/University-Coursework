@@ -11,8 +11,11 @@ cut.
 When Edmonds--Karp stops, let $S$ be the nodes still reachable from $s$ in
 the residual graph. An arc leaving $S$ is full, or its head would be
 reachable; an arc entering $S$ is empty, or its reverse arc would make its
-tail reachable. So $|f|$ equals the capacity of $S$: no flow can be larger,
-$|f|$ is the most reuses, and $\slotsum-|f|$ is the fewest rooms.
+tail reachable (Figure~\ref{fig:cut-argument}). So $|f|$ equals the capacity
+of $S$: no flow can be larger, $|f|$ is the most reuses, and $\slotsum-|f|$
+is the fewest rooms.
+
+\input{figure-cut-argument.tex}
 
 \subsection{Instance 2}
 
@@ -27,7 +30,7 @@ $s$, $\outc{3}$ and $\outc{4}$, so the algorithm stops with $|f|=13$.
 
 \input{figure-network-sample.tex}
 
-These three nodes are the cut of Figure~\ref{fig:network-sample}. The arcs
+These three nodes are the set $S$ of Figure~\ref{fig:network-sample}. The arcs
 leaving it, $s\to\outc{1}$ and $s\to\outc{2}$, have capacity $10+3=13$, equal
 to the flow, so no flow is larger and the day needs $35-13=22$ rooms.
 
