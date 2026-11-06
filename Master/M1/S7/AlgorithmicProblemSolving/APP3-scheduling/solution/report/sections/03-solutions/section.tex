@@ -22,6 +22,11 @@ $\slotsof{i}$, and $\outc{i}\to\inc{j}$ of capacity $\infty$ for every
 $i\compat j$.
 \end{definition}
 
+The flow is computed by Edmonds--Karp \cite[§10.6]{erickson}, which works on
+the \keyterm{residual graph} $\mathcal N_f$ of the current flow $f$: an arc
+$u\to v$ with room left, of capacity $c(u,v)-f(u,v)$, and a reverse arc
+$v\to u$ of capacity $f(u,v)$, through which a later path can cancel flow.
+
 \begin{algorithm}[H]
 \small
 \caption{Fewest rooms.}
@@ -30,7 +35,11 @@ $i\compat j$.
 \KwOut{the fewest rooms}
 $\slotsof{i}\leftarrow\lceil S_i/M\rceil$ for every $i$;\quad $\slotsum\leftarrow\sum_i\slotsof{i}$\;
 build $\mathcal N$, testing $B_i+1+P_{ij}\le A_j$ for every pair\;
-$f\leftarrow$ a maximum flow of $\mathcal N$ by Edmonds--Karp\;
+$f\leftarrow0$\;
+\While{$\mathcal N_f$ has a path from $s$ to $t$}{
+  $\pi\leftarrow$ such a path with the fewest arcs \tcp*{breadth-first search}
+  push along $\pi$ the smallest residual capacity of its arcs\;
+}
 \Return $\slotsum-|f|$\;
 \end{algorithm}
 

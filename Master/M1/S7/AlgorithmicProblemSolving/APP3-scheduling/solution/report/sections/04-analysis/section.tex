@@ -46,10 +46,11 @@ Theorem~\ref{thm:cover} concludes.
 
 Figure~\ref{fig:network-sample} runs Algorithm~\ref{alg:exact} on Instance~2.
 Edmonds--Karp finds two augmenting paths, $s\to\outc{1}\to\inc{3}\to t$
-carrying $10$ and $s\to\outc{2}\to\inc{3}\to t$ carrying $3$; then $s$ reaches
-only $\outc{3}$ and $\outc{4}$, which lead nowhere. That set is a cut of
-capacity $13$, so by the max-flow min-cut theorem \cite[§10.3]{erickson} no
-flow is larger, and the day needs $35-13=22$ rooms.
+carrying $10$ and $s\to\outc{2}\to\inc{3}\to t$ carrying $3$; no reverse arc
+is needed here. In the final residual graph $s$ reaches only $\outc{3}$ and
+$\outc{4}$, which lead nowhere. Once no path to $t$ is left, the nodes
+reachable from $s$ form a cut of capacity $|f|$ \cite[§10.3]{erickson}; here
+it is $13$, so no flow is larger, and the day needs $35-13=22$ rooms.
 
 \subsection{First fit: exact without preparation, no constant ratio with it}
 
