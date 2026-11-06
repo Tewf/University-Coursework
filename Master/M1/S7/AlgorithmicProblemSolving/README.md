@@ -69,8 +69,8 @@ AlgorithmicProblemSolving/
 |   |   |-- implementation/    <- every solver, its tests and benchmark, in Python
 |   |   |-- animation/         <- the Manim film of the earlier five-method version
 |   |   |-- animation-iterative/  <- two films stepping through the iterative DP
-|-- APP3-scheduling/           <- not started: handout/ and README.md only, no solution/
-|-- APP4-hole-drilling/        <- not started: handout/ and README.md only, no solution/
+|-- APP3-scheduling/           <- solved: solution/report/ and solution/implementation/ (Python)
+|-- APP4-hole-drilling/        <- solved: solution/report/ and solution/implementation/ (Python)
 ```
 
 ## Where the explanations live
