@@ -9,9 +9,9 @@ We make it a maximum flow problem by maximizing the number of reused rooms.
 Each time a room passes from a slot of $i$ to a slot of $j$, one room fewer is
 opened, so the fewest rooms is $\slotsum$ minus the largest number of reuses.
 A schedule is then a set of paths in $\cdag$ that use every slot once, a
-\keyterm{disjoint-path cover} \cite[§11.5]{erickson}. We put the
-$\slotsof{i}$ slots of a course on capacities instead of copies
-\cite[§11.2]{erickson}.
+\keyterm{disjoint-path cover}. Instead of one node per room-slot, the network
+keeps one pair of nodes per course and puts its number of slots
+$\slotsof{i}$ on the capacities.
 
 \begin{definition}[The network]
 \label{def:network}
@@ -22,7 +22,7 @@ $\slotsof{i}$, and $\outc{i}\to\inc{j}$ of capacity $\infty$ for every
 $i\compat j$.
 \end{definition}
 
-The flow is computed by Edmonds--Karp \cite[§10.6]{erickson}, which works on
+The flow is computed by Edmonds--Karp, which works on
 the \keyterm{residual graph} $\mathcal N_f$ of the current flow $f$: an arc
 $u\to v$ with room left, of capacity $c(u,v)-f(u,v)$, and a reverse arc
 $v\to u$ of capacity $f(u,v)$, through which a later path can cancel flow.

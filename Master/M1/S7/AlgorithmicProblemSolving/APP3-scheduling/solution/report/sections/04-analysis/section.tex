@@ -12,7 +12,9 @@ $\outc{v}$ and a right copy $\inc{v}$ of every vertex, and an edge
 $\outc{u}\inc{v}$ for every arc $u\to v$.
 \end{definition}
 
-\begin{theorem}[Erickson {\cite[§11.5]{erickson}}]
+We use a classical link between paths and matchings, and prove it.
+
+\begin{theorem}[Paths and matchings]
 \label{thm:cover}
 An acyclic graph with $n$ vertices can be covered by $r$ vertex-disjoint paths
 if and only if its split graph has a matching of $n-r$ edges.
@@ -36,8 +38,8 @@ $\slotsum-|f|$.
 \begin{proof}
 A matching gives a flow: put on $\outc{i}\to\inc{j}$ the number of matched
 edges between copies of $i$ and $j$; at most $\slotsof{i}$ leave copies of
-$i$. Conversely, integer capacities give an integer maximum flow
-\cite[§10.4]{erickson}; hand the units leaving $\outc{i}$ to distinct copies of
+$i$. Conversely, with integer capacities Edmonds--Karp only pushes integer
+amounts, so $f$ is integer; hand the units leaving $\outc{i}$ to distinct copies of
 $i$, the same on the right, and each unit is a matched edge.
 Theorem~\ref{thm:cover} concludes.
 \end{proof}
@@ -49,7 +51,7 @@ Edmonds--Karp finds two augmenting paths, $s\to\outc{1}\to\inc{3}\to t$
 carrying $10$ and $s\to\outc{2}\to\inc{3}\to t$ carrying $3$; no reverse arc
 is needed here. In the final residual graph $s$ reaches only $\outc{3}$ and
 $\outc{4}$, which lead nowhere. Once no path to $t$ is left, the nodes
-reachable from $s$ form a cut of capacity $|f|$ \cite[§10.3]{erickson}; here
+reachable from $s$ form a cut of capacity $|f|$; here
 it is $13$, so no flow is larger, and the day needs $35-13=22$ rooms.
 
 \subsection{First fit: exact without preparation, no constant ratio with it}
@@ -75,8 +77,11 @@ last course is still running at $A_j$: the rooms then open are at most the
 slots in use at $A_j$. Hence $\greedy\le\peak\le\OPT\le\greedy$.
 \end{proof}
 
-First fit builds a matching of the split graph that cannot be extended, and
-such a matching has at least half the edges of a maximum one.
+Putting a slot of $j$ after a slot of $i$ in the same room is choosing the edge
+$\outc{i}\inc{j}$ of the split graph, so first fit builds a matching $M$. It
+only opens a room when no compatible room is free, so no edge can be added to
+$M$. Each edge of $M$ touches at most two edges of a maximum matching $M^\ast$,
+and every edge of $M^\ast$ touches one of $M$, so $|M|\ge|M^\ast|/2$.
 
 \begin{proposition}[Upper bound]
 \label{prop:half}
@@ -98,9 +103,11 @@ and $\greedy=k+2$, so the ratio is $(N+2)/4$.
 Course $c$ runs at time $c$. Only the pairs $(2m-1,2m+1)$, $(2m-1,2m+2)$ and
 $(2m,2m+1)$, $1\le m\le k$, are compatible (Figure~\ref{fig:family}). The
 chains $1\to4\to5\to8\to\cdots$ and $2\to3\to6\to7\to\cdots$ cover every
-course, and courses $1$ and $2$ cannot share a room, so $\OPT=2$. First fit gives course $2m+1$ the room of $2m-1$, idle
-longest; but $2m-1$ was the only course that could precede $2m+2$, which then
-opens a room. One room per pair: $k+2$ in all.
+course, and courses $1$ and $2$ cannot share a room, so $\OPT=2$. When
+course $2m+1$ arrives, the rooms ending with $2m-1$ and with $2m$ are both
+free and compatible; first fit takes the one idle longest, that of $2m-1$. But
+$2m-1$ was the only course that could precede $2m+2$, so $2m+2$ opens a new
+room. One extra room per pair: $k+2$ in all.
 \end{proof}
 
 \input{figure-first-fit-family.tex}
@@ -110,7 +117,7 @@ At $N=100$ first fit opens $51$ rooms where $2$ suffice.
 \subsection{Cost of each method}
 
 With $V=2N+2$ nodes and $E=O(N^2)$ arcs, Edmonds--Karp needs $O(VE)$
-augmentations of cost $O(E)$, whatever the capacities \cite[§10.6]{erickson};
+augmentations of cost $O(E)$, whatever the capacities;
 that is why we use it, since the flow value can reach $10^6$. First fit keeps
 its tails as one count per course, so it handles all the slots of a course at
 once and its cost does not depend on $\slotsum$.
@@ -122,7 +129,7 @@ once and its cost does not depend on $\slotsum$.
   \toprule
   Method & Time & Memory & Answer \\
   \midrule
-  exhaustive search & Bell number of $\slotsum$ & $O(\slotsum)$ & exact, tiny days only \\
+  exhaustive search & exponential in $\slotsum$ & $O(\slotsum)$ & exact, tiny days only \\
   flow with one node per slot & $O(\slotsum^3)$ & $O(\slotsum^2)$ & exact, too large \\
   Algorithm~\ref{alg:exact} & $O(N^2)+O(VE^2)=O(N^5)$ & $O(N^2)$ & exact \\
   Algorithm~\ref{alg:first-fit} & $O(N^2\log N)$ & $O(N)$ & worst ratio $\ge(N+2)/4$ \\
@@ -157,5 +164,7 @@ with the exact answer.
 
 Without preparation both are exact, as Proposition~\ref{prop:no-prep} says;
 with preparation times first fit is wrong on $40\%$ to $91\%$ of the days, by
-$3$ to $10\%$ on average. Algorithm~\ref{alg:exact} was checked on the three instances,
-against the exhaustive search on $400$ tiny days, and against its own cut.
+$3$ to $10\%$ on average. We also checked Algorithm~\ref{alg:exact}: it gives
+$3$, $22$ and $2$ on the three instances, the same answer as an exhaustive
+search on $400$ random days of at most $5$ courses, and on every day its flow
+equals the capacity of the cut it ends with.
