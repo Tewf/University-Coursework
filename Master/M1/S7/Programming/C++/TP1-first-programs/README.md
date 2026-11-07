@@ -46,8 +46,4 @@ This folder holds code. The concept note for it is in the Notes vault, under
 ## Source material
 
 The handout is by E. Foussard (UGA) and is **not redistributed here**: see
-[NOTICE](../../../../../../NOTICE). It sits in `handout/`, the PDF beside the `.txt`
-extraction that makes it greppable, and `.publishignore` keeps that whole directory
-out of this copy, with `provided-files/` and the files `solution/` uses unchanged.
-What it provides is listed above; the files the exercise completes are here as
-derived work, credited in NOTICE.
+[NOTICE](../../../../../../NOTICE). It stays with the work on the private side, as the [course README](../../README.md#source-material) says.
