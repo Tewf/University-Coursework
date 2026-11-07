@@ -19,8 +19,8 @@ hand in nothing, so they live in the notes vault with the rest of the course.
 |---|---|---|---|
 | [APP1-maze/](APP1-maze/) | Generate a random maze by recursive division, then find the unique path to its exit | Divide and conquer, binary trees, traversals | skeleton provided; C, C++ and Python |
 | [APP2-candy-crush/](APP2-candy-crush/) | Candy Crush | Where greedy fails, then dynamic programming | Python |
-| [APP3-scheduling/](APP3-scheduling/) | School scheduling | Maximum flow, minimum cut, reduction | — |
-| [APP4-hole-drilling/](APP4-hole-drilling/) | Hole drilling | Minimum spanning tree, 2-approximation of the tour | — |
+| [APP3-scheduling/](APP3-scheduling/) | School scheduling | Maximum flow, minimum cut, reduction | Python |
+| [APP4-hole-drilling/](APP4-hole-drilling/) | Hole drilling | Minimum spanning tree, 2-approximation of the tour | Python |
 
 ## APP1 — Be Amazed
 

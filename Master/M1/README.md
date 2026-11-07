@@ -12,7 +12,7 @@ order the semesters are taught.
 | Course | Topic | Languages | Folder |
 |--------|-------|-----------|--------|
 | Programming | Python tooling and data, C++ and CMake, pybind11 interop, a TSP solver | Python, C++ | [S7/Programming/](S7/Programming/README.md) |
-| Algorithmic Problem Solving | Divide and conquer, dynamic programming, flows and cuts, spanning trees, approximation; four APP projects solved on paper, one with a C skeleton | C | [S7/AlgorithmicProblemSolving/](S7/AlgorithmicProblemSolving/README.md) |
+| Algorithmic Problem Solving | Divide and conquer, dynamic programming, flows and cuts, spanning trees, approximation; four APP projects solved, APP1 on a C skeleton and APP2 to APP4 in Python | C, Python | [S7/AlgorithmicProblemSolving/](S7/AlgorithmicProblemSolving/README.md) |
 | Introduction to AI | Seven machine-learning notebooks from model evaluation to recurrent networks; Datalog and constraint programming | Python | [S7/IntroductionToAI/](S7/IntroductionToAI/README.md) |
 | Applied Probability and Statistics | Simulation, estimators, Gaussian vectors and kriging, in Jupyter notebooks | Python | [S7/AppliedProbabilityAndStatistics/](S7/AppliedProbabilityAndStatistics/README.md) |
 | Operations Research | Linear and integer programming, duality, branch and bound, constraint programming; 37 Caseine exercises in OPL and pychoco | OPL, Python | [S7/OperationsResearch/](S7/OperationsResearch/README.md) |
@@ -39,7 +39,7 @@ locks, identically on the laptop and the Ensimag lab machines. `m1ai` keeps the
 Data Acquisition staff's version pins and answers to their kernel name, `datacq`.
 The C++ side takes Boost and Google Test from `apt`; see
 [S7/Programming/README.md](S7/Programming/README.md). Algorithmic Problem Solving
-needs only `gcc` and `make` beyond that. A hand-in written as a `.qmd` (the 2025
+needs `gcc` and `make` for APP1's skeleton, and Python for APP2 to APP4, beyond that. A hand-in written as a `.qmd` (the 2025
 Lab 3 port is the last one) renders to its notebook with
 [render_handin.py](render_handin.py), which also drops this machine's kernel path
 from it.

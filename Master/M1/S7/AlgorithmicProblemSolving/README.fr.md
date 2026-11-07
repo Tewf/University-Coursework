@@ -19,12 +19,12 @@ rendent rien, donc ils vivent dans le coffre de notes avec le reste du cours.
 |---|---|---|---|
 | [APP1-maze/](APP1-maze/) | Générer un labyrinthe aléatoire par division récursive, puis trouver l'unique chemin vers sa sortie | Diviser pour régner, arbres binaires, parcours | squelette fourni ; C, C++ et Python |
 | [APP2-candy-crush/](APP2-candy-crush/) | Candy Crush | Là où le glouton échoue, puis programmation dynamique | Python |
-| [APP3-scheduling/](APP3-scheduling/) | Emploi du temps scolaire | Flot maximum, coupe minimum, réduction | — |
-| [APP4-hole-drilling/](APP4-hole-drilling/) | Perçage de trous | Arbre couvrant minimum, 2-approximation du tour | — |
+| [APP3-scheduling/](APP3-scheduling/) | Emploi du temps scolaire | Flot maximum, coupe minimum, réduction | Python |
+| [APP4-hole-drilling/](APP4-hole-drilling/) | Perçage de trous | Arbre couvrant minimum, 2-approximation du tour | Python |
 
 ## APP1 — Be Amazed
 
-Le seul sujet accompagné de code. Un labyrinthe construit en divisant une
+Le premier sujet accompagné de code ; APP2 à APP4 sont résolus en Python. Un labyrinthe construit en divisant une
 surface par un mur plein percé d'une seule porte, puis en recommençant sur
 chaque moitié, est un arbre binaire — et c'est tout l'intérêt de l'exercice : sa
 génération est un diviser pour régner, sa résolution un parcours d'arbre, et son
@@ -72,8 +72,8 @@ AlgorithmicProblemSolving/
 |   |   |-- implementation/    <- chaque solveur, ses tests et ses mesures, en Python
 |   |   |-- animation/         <- le film Manim de la première version à cinq méthodes
 |   |   |-- animation-iterative/  <- deux films qui déroulent la DP itérative
-|-- APP3-scheduling/           <- pas commencé : handout/ et README.md seulement, pas de solution/
-|-- APP4-hole-drilling/        <- pas commencé : handout/ et README.md seulement, pas de solution/
+|-- APP3-scheduling/           <- résolu : solution/report/ et solution/implementation/ (Python)
+|-- APP4-hole-drilling/        <- résolu : solution/report/ et solution/implementation/ (Python)
 ```
 
 ## Où sont les explications
