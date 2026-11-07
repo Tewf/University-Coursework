@@ -10,15 +10,14 @@ Done. `main.py` runs both classes: the model has two schedules (A and C in the f
 
 ## What is provided
 
-- `handout/01-toy-meeting.md` — the original Caseine statement, wording untouched
+- `handout/01-toy-meeting.md` — the Caseine statement, as given
 - `toy_meeting.py` — `ToyMeetingChoco`, a worked model and solve for the introductory example
 - `extended_toy_meeting.py` — `ExtToyMeetingChoco`, the same model with full solution enumeration, a checker and solver statistics
 - `main.py` — runs the two classes above
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

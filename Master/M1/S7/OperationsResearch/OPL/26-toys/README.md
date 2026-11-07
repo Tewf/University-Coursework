@@ -12,7 +12,7 @@ CPLEX is not available on this machine, so neither `.mod` was ever run here: the
 
 ## What is provided
 
-- `handout/26-toys.md` — the original Caseine statement, wording untouched
+- `handout/26-toys.md` — the Caseine statement, as given
 - `toysQ1.mod` — OPL template for question 1, completed here below the untouched data-loading lines
 - `toysQ2.mod` — OPL template for question 2, completed here; the placeholder `fake` variable is gone
 - `InstanceA.dat` — the toy prices, workshop capacities, per-toy processing times and the shared demand cap

@@ -10,7 +10,7 @@ Done: both channelings in [car_seq_solver.py](solution/car_seq_solver.py) (`get_
 
 ## What is provided
 
-- `handout/10-car-sequencing.md` — the original Caseine statement, wording untouched
+- `handout/10-car-sequencing.md` — the Caseine statement, as given
 - `car_seq_solver.py` — `CarSeqSolver`, the CP model class, with some methods left to fill in
 - `car_seq_instance.py` — `CarSeqInstance`, reads a `.car` file and checks a candidate solution
 - `executable.py` — runs the solver over the instance files, one instance uncommented by default
@@ -19,8 +19,7 @@ Done: both channelings in [car_seq_solver.py](solution/car_seq_solver.py) (`get_
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

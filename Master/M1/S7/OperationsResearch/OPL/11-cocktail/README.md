@@ -10,7 +10,7 @@ Done: all three questions. The recipe is 2 cl of b1 and 6 cl of b2 for 1.40 €;
 
 ## What is provided
 
-- `handout/11-cocktail.md` — the original Caseine statement, wording untouched
+- `handout/11-cocktail.md` — the Caseine statement, as given
 - `cocktail.mod` — blank OPL template: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `cocktail.mod`
 

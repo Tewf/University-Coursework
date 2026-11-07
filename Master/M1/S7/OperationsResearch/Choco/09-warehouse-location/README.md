@@ -8,13 +8,12 @@ Done: `WarehouseLocation` in [warehouse_location.py](solution/warehouse_location
 
 ## What is provided
 
-- `handout/09-warehouse-location.md` — the original Caseine statement, wording untouched
+- `handout/09-warehouse-location.md` — the Caseine statement, as given
 - `warehouse_location.py` — `WarehouseLocation`, a documented skeleton, body left to fill in
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

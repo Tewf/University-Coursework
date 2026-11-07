@@ -8,7 +8,7 @@ Done: `pommeQ4.mod` completed as production plus transport, the reading the eigh
 
 ## What is provided
 
-- `handout/05-apple-q4.md` — the original Caseine statement, wording untouched
+- `handout/05-apple-q4.md` — the Caseine statement, as given
 - `pommeQ4.mod` — blank OPL template: the cost array is given, the objective and constraints are empty
 - `configExe` — the Caseine grader config, names `pommeQ4.mod`
 

@@ -8,7 +8,7 @@ Done: `laiterieQ1.mod` completed with one variable per cheese and one per kind o
 
 ## What is provided
 
-- `handout/04-dairy-q1.md` — the original Caseine statement, wording untouched
+- `handout/04-dairy-q1.md` — the Caseine statement, as given
 - `laiterieQ1.mod` — blank OPL template: the cost array is given, the objective and constraints are empty
 - `configExe` — the Caseine grader config, names `laiterieQ1.mod`
 

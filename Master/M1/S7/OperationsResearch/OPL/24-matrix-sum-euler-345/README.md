@@ -12,7 +12,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/24-matrix-sum-euler-345.md` — the original Caseine statement, wording untouched
+- `handout/24-matrix-sum-euler-345.md` — the Caseine statement, as given
 - `euler.mod` — OPL template, completed here
 - `data1.dat` — the matrix for the instance
 - `configExe` — the Caseine grader config, names `euler.mod` and `data1.dat`

@@ -8,7 +8,7 @@ Done: `confiture.mod` completed with one variable per jam and one named constrai
 
 ## What is provided
 
-- `handout/07-jam.md` — the original Caseine statement, wording untouched
+- `handout/07-jam.md` — the Caseine statement, as given
 - `confiture.mod` — blank OPL template: objective and constraints empty
 - `configExe` — the Caseine grader config, names `confiture.mod`
 

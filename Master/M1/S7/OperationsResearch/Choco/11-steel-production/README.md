@@ -10,7 +10,7 @@ Done: model M2 in [steel_prod_solver_m2.py](solution/steel_prod_solver_m2.py), w
 
 ## What is provided
 
-- `handout/11-steel-production.md` — the original Caseine statement, wording untouched
+- `handout/11-steel-production.md` — the Caseine statement, as given
 - `steel_prod_solver_m2.py` — `SteelProdSlvM2`, the CP model class referred to as M2, with some methods left to fill in
 - `steel_instance.py` — `SteelInstance`, reads orders, slabs and colours from a `.mill` file
 - `executable.py` — solves a given instance file with a 5-second time limit
@@ -18,8 +18,7 @@ Done: model M2 in [steel_prod_solver_m2.py](solution/steel_prod_solver_m2.py), w
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

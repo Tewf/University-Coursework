@@ -8,13 +8,12 @@ Done. The model finds the single standard-form square of order 3 and enumerates 
 
 ## What is provided
 
-- `handout/02-magic-square.md` — the original Caseine statement, wording untouched
+- `handout/02-magic-square.md` — the Caseine statement, as given
 - `magic_square.py` — `MagicSquarePychoco`, every method a `#TODO` stub
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

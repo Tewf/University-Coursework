@@ -10,7 +10,7 @@ Done. The dual is max 30 y1 + 10 y2 under three rows, one per primal variable, w
 
 ## What is provided
 
-- `handout/17-dual-program.md` — the original Caseine statement, wording untouched
+- `handout/17-dual-program.md` — the Caseine statement, as given
 - `dual.mod` — blank OPL template, the array `c` given (the primal's right-hand sides); objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `dual.mod`
 

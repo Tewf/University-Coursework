@@ -10,7 +10,7 @@ Done. The cheapest diet costs 179 €: 5 kg of food 5 and 2 kg of food 6; the du
 
 ## What is provided
 
-- `handout/15-vitamins.md` — the original Caseine statement, wording untouched
+- `handout/15-vitamins.md` — the Caseine statement, as given
 - `vitamins.mod` — blank OPL template: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `vitamins.mod`
 

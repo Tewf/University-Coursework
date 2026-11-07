@@ -8,13 +8,12 @@ Done. The model counts 3120 standard-form heterosquares of order 3, which confir
 
 ## What is provided
 
-- `handout/06-heterosquare.md` — the original Caseine statement, wording untouched
+- `handout/06-heterosquare.md` — the Caseine statement, as given
 - `heterosquare.py` — `HeteroSquarePychoco`, a skeleton with commented `#TODO` hints, body left to fill in
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

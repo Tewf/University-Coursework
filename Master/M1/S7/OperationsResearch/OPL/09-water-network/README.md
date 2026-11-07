@@ -8,7 +8,7 @@ Done: `flot.mod` completed under the given data-loading lines, which are unchang
 
 ## What is provided
 
-- `handout/09-water-network.md` — the original Caseine statement, wording untouched
+- `handout/09-water-network.md` — the Caseine statement, as given
 - `flot.mod` — OPL template with the data-loading section given; variables, objective and constraints are empty
 - `instanceA.dat` — the sources, destinations, stations, pipe capacities, supply caps, demands and station loss rates for one instance
 - `configExe` — the Caseine grader config, names `flot.mod` and `instanceA.dat`

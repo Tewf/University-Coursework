@@ -8,13 +8,12 @@ Done: `NqueensPychoco` in [n_queens.py](solution/n_queens.py), one column per ro
 
 ## What is provided
 
-- `handout/08-n-queens.md` — the original Caseine statement, wording untouched
+- `handout/08-n-queens.md` — the Caseine statement, as given
 - `n_queens.py` — `NqueensPychoco`, a skeleton with `__init__` done and `create_model` left to fill in
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

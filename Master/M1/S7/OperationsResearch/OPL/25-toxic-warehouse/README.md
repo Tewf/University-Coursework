@@ -10,7 +10,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/25-toxic-warehouse.md` — the original Caseine statement, wording untouched
+- `handout/25-toxic-warehouse.md` — the Caseine statement, as given
 - `entrepot.mod` — OPL template, completed here: variables, objective and constraints added below the untouched data-loading lines
 - `InstanceA.dat` — the product count and the pairwise incompatibility matrix for one instance
 - `configExe` — the Caseine grader config, names `entrepot.mod` and `InstanceA.dat`

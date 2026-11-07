@@ -8,7 +8,7 @@ Done as far as this machine allows: `example.mod` is unchanged, as the exercise 
 
 ## What is provided
 
-- `handout/01-opl-example.md` — the original Caseine statement, wording untouched
+- `handout/01-opl-example.md` — the Caseine statement, as given
 - `example.mod` — the tutorial's own worked example: a complete three-variable model, ready to run
 - `configExe` — the Caseine grader config, names `example.mod`
 

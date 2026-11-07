@@ -12,7 +12,7 @@ Done: all three questions. By hand, buying parts exactly as needed leaves two un
 
 ## What is provided
 
-- `handout/10-bill-of-materials.md` — the original Caseine statement, wording untouched
+- `handout/10-bill-of-materials.md` — the Caseine statement, as given
 - `billmaterial.mod` — blank OPL template: data-loading section given, objective and constraints empty; completed here
 - `data1.dat` — the products, machines, processing times, prices and machine-hour caps for one instance
 - `configExe` — the Caseine grader config, names `billmaterial.mod` and `data1.dat`

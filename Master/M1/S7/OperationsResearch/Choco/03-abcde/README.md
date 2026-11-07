@@ -8,13 +8,12 @@ Done. The model gives 21978 × 4 = 87912, the only solution, as a scan of all fi
 
 ## What is provided
 
-- `handout/03-abcde.md` — the original Caseine statement, wording untouched
+- `handout/03-abcde.md` — the Caseine statement, as given
 - `abcde.py` — `ABCDE`, a documented skeleton with a scalar-constraint hint, body left to fill in
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

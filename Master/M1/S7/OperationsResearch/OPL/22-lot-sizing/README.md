@@ -10,7 +10,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/22-lot-sizing.md` — the original Caseine statement, wording untouched
+- `handout/22-lot-sizing.md` — the Caseine statement, as given
 - `lotsizing.mod` — the tutorial's own worked lot-sizing example, data-driven, ready to run
 - `data1.dat` — the periods, demands and cost data for the example instance
 - `configExe` — the Caseine grader config, names `lotsizing.mod` and `data1.dat`

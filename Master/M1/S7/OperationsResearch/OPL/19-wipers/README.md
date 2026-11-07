@@ -10,7 +10,7 @@ CPLEX is not available on this machine, so neither `.mod` was ever run here: the
 
 ## What is provided
 
-- `handout/19-wipers.md` — the original Caseine statement, wording untouched
+- `handout/19-wipers.md` — the Caseine statement, as given
 - `wipers.mod` — OPL template for question 1, completed here
 - `wipers2.mod` — OPL template for question 2, completed here with the two logical constraints
 - `configExe` — the Caseine grader config, names which model runs

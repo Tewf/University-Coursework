@@ -10,7 +10,7 @@ Done. The harvest peaks at 22 kg with 3 m² of zucchini and 2 m² of turnips; fe
 
 ## What is provided
 
-- `handout/13-garden-sensitivity.md` — the original Caseine statement, wording untouched
+- `handout/13-garden-sensitivity.md` — the Caseine statement, as given
 - `garden.mod` — blank OPL template: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `garden.mod`
 

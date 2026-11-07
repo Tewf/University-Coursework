@@ -8,7 +8,7 @@ Done: `legumes.mod` completed with three variables and three constraints. Its Pu
 
 ## What is provided
 
-- `handout/02-vegetables.md` — the original Caseine statement, wording untouched
+- `handout/02-vegetables.md` — the Caseine statement, as given
 - `legumes.mod` — blank OPL template: the cost array is given, the objective and constraints are empty
 - `configExe` — the Caseine grader config, names `legumes.mod`
 

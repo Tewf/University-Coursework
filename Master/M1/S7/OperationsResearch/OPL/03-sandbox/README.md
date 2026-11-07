@@ -8,7 +8,7 @@ Done: the sandbox holds a model of my choosing, the Pomme transport network with
 
 ## What is provided
 
-- `handout/03-sandbox.md` — the original Caseine statement, wording untouched
+- `handout/03-sandbox.md` — the Caseine statement, as given
 - `mymodel.mod` — an empty scaffold: pre-processing, objective and constraints blocks all blank
 - `configExe` — the Caseine grader config, names `mymodel.mod` and the run options above
 

@@ -10,7 +10,7 @@ Done. Bunches B and C give 41 flowers for 38 €; listing all 16 choices confirm
 
 ## What is provided
 
-- `handout/18-bouquets.md` — the original Caseine statement, wording untouched
+- `handout/18-bouquets.md` — the Caseine statement, as given
 - `bouquets.mod` — blank OPL template: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `bouquets.mod`
 

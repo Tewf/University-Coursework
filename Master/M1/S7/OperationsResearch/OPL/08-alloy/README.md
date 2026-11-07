@@ -8,7 +8,7 @@ Done: `steel.mod` completed in kilograms, following the course's video correctio
 
 ## What is provided
 
-- `handout/08-alloy.md` — the original Caseine statement, wording untouched
+- `handout/08-alloy.md` — the Caseine statement, as given
 - `steel.mod` — blank OPL template: the cost array is given, the objective and constraints are empty
 - `configExe` — the Caseine grader config, names `steel.mod`
 

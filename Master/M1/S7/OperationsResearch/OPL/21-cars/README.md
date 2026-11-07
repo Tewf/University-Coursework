@@ -12,7 +12,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/21-cars.md` — the original Caseine statement, wording untouched
+- `handout/21-cars.md` — the Caseine statement, as given
 - `cars.mod` — OPL template, completed here
 - `configExe` — the Caseine grader config, names `cars.mod`
 

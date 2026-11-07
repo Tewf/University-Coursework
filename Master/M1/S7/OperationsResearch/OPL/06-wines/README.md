@@ -8,7 +8,7 @@ Done: `wines.mod` completed under the given data-loading lines, which are unchan
 
 ## What is provided
 
-- `handout/06-wines.md` — the original Caseine statement, wording untouched
+- `handout/06-wines.md` — the Caseine statement, as given
 - `wines.mod` — OPL template with the data-loading section given; variables, objective and constraints are empty
 - `InstanceA.dat` — the wine count, grape count, costs, stocks, blend proportions and demands for one instance
 - `configExe` — the Caseine grader config, names `wines.mod` and `InstanceA.dat`

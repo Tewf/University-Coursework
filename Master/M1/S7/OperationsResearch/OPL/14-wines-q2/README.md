@@ -10,7 +10,7 @@ Done. The EU's cheapest offer for the whole stock is 50 000 €, the cooperative
 
 ## What is provided
 
-- `handout/14-wines-q2.md` — the original Caseine statement, wording untouched
+- `handout/14-wines-q2.md` — the Caseine statement, as given
 - `wines.mod` — blank OPL template for this question: objective and constraints empty; completed here
 - `configExe` — the Caseine grader config, names `wines.mod`
 

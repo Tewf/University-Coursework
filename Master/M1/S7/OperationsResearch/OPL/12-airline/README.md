@@ -12,7 +12,7 @@ Done: both questions. The cheapest cover costs 30 610 € a day with 48, 31, 39,
 
 ## What is provided
 
-- `handout/12-airline.md` — the original Caseine statement, wording untouched
+- `handout/12-airline.md` — the Caseine statement, as given
 - `airline.mod` — OPL template with the data-loading section given; variables, objective and constraints are empty; completed here
 - `data1.dat` — the shift definitions, per-slot demand and per-shift cost for one instance
 - `configExe` — the Caseine grader config, names `airline.mod` and `data1.dat`

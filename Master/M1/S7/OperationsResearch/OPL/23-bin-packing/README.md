@@ -10,7 +10,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/23-bin-packing.md` — the original Caseine statement, wording untouched
+- `handout/23-bin-packing.md` — the Caseine statement, as given
 - `binpack.mod` — OPL template, completed here
 - `configExe` — the Caseine grader config, names `binpack.mod`
 

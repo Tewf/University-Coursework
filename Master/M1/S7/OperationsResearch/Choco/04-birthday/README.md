@@ -8,13 +8,12 @@ Done. The model returns 1996 first; enumerating it gives 1996 and 2014, the same
 
 ## What is provided
 
-- `handout/04-birthday.md` — the original Caseine statement, wording untouched
+- `handout/04-birthday.md` — the Caseine statement, as given
 - `birthday.py` — `Birthday`, a documented skeleton, body left to fill in
 
 ## Running it
 
-The subject runs in the `operations_research` env, which
-[install-environments.sh](../../../../environment/install-environments.sh) builds once per machine:
+Runs in the `operations_research` env; [install-environments.sh](../../../../environment/install-environments.sh) builds it once:
 
 ```bash
 ../../../../environment/install-environments.sh operations_research   # once per machine

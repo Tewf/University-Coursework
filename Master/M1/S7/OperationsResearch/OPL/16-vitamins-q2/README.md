@@ -10,7 +10,7 @@ Done. Tablet prices of 3 € per unit of A and 8 € per unit of C bring 179 €
 
 ## What is provided
 
-- `handout/16-vitamins-q2.md` — the original Caseine statement, wording untouched
+- `handout/16-vitamins-q2.md` — the Caseine statement, as given
 - `vitamins2.mod` — blank OPL template: objective and constraints empty; completed here
 - No `configExe` was provided with this exercise.
 

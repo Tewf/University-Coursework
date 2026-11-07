@@ -10,7 +10,7 @@ CPLEX is not available on this machine, so the `.mod` itself was never run here:
 
 ## What is provided
 
-- `handout/20-coals.md` — the original Caseine statement, wording untouched
+- `handout/20-coals.md` — the Caseine statement, as given
 - `coals.mod` — OPL template, completed here
 - `configExe` — the Caseine grader config, names `coals.mod`
 
