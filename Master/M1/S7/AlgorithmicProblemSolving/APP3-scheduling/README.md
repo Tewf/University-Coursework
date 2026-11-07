@@ -38,4 +38,4 @@ Not here. The concept note for it is in the Notes vault, under
 
 The subject is by Nguyen Kim Thang, Enikő Kevi and Lorena León (UGA), licensed
 CC BY-SA 3.0, and is **not redistributed here**: see
-[NOTICE](../../../../../NOTICE). It stays with the work on the private side, as the [course README](../README.md#source-material) says.
+[NOTICE](../../../../../NOTICE). Kept on the private side; see the [course README](../README.md#source-material).

@@ -30,4 +30,4 @@ This folder holds code. The concept note for it is in the Notes vault, under
 
 The handout is by the teaching staff of Applied Probability and Statistics
 (M1AM, UGA) and is **not redistributed here**: see
-[NOTICE](../../../../../NOTICE). It stays with the work on the private side, as the [course README](../README.md#source-material) says.
+[NOTICE](../../../../../NOTICE). Kept on the private side; see the [course README](../README.md#source-material).
