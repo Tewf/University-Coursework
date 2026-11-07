@@ -16,12 +16,12 @@ Done. The EU's cheapest offer for the whole stock is 50 000 €, the cooperative
 
 ## Running it
 
-This is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and `configExe` names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+A Caseine VPL exercise, graded on Caseine's CPLEX: how to run it locally is in the [course README](../../README.md#running-an-exercise).
 
 ## Where the explanation lives
 
-Not here: the concept notes for Operations Research live in the Notes vault, under `S7/Operations Research/`.
+Not here: see the [course README](../../README.md#where-the-explanations-live).
 
 ## Source material
 
-The statement is a Caseine VPL exercise (Hadrien Cambazard) and is not redistributed here: see [NOTICE](../../../../../../NOTICE). It stays with the work on the private side, in `handout/`, and `.publishignore` keeps it out of this copy.
+Not redistributed here: see the [course README](../../README.md#source-material) and [NOTICE](../../../../../../NOTICE).

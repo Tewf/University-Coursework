@@ -106,6 +106,13 @@ OperationsResearch/
 names the model (and data file, where there is one) CPLEX or the pychoco
 `executable.py` runs on Moodle. It is not needed to run a model locally.
 
+## Running an exercise
+
+Every OPL exercise is a Caseine VPL exercise: the graded run happens on Caseine's own CPLEX grader, and the
+`configExe` in its folder names the model it runs. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or
+run it from the command line with `oplrun`, if installed. A Choco exercise runs in the `operations_research`
+environment with `cd solution && python main.py`, or the script its README names.
+
 ## Where the explanations live
 
 Not here. The concepts each exercise needs — linear programming and duality,
