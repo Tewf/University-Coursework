@@ -111,8 +111,10 @@ names the model (and data file, where there is one) CPLEX or the pychoco
 Not here. The concepts each exercise needs — linear programming and duality,
 integer programming and branch and bound, constraint programming — are
 written up in a separate Obsidian vault, one note per concept, alongside the
-lecture slides they come from. A comment here that starts teaching theory
-belongs in that note instead.
+lecture slides they come from; what this course shares with Algorithmic Problem
+Solving, linear programs and flows, has a layer of its own there (Shared - Linear
+Programs and Flows). A comment here that starts teaching theory belongs in that
+note instead.
 
 ## Source material
 

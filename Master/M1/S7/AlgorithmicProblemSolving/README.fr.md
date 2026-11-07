@@ -83,8 +83,11 @@ théorème maître, les parcours d'arbres, la programmation dynamique, les flots
 coupes, les arbres couvrants, les rapports d'approximation — sont rédigés dans un
 coffre Obsidian séparé, une note par concept, avec les diapositives de cours dont
 ils viennent et les solutions papier, TD et examen compris. Chaque sujet y
-associe ses questions aux concepts qu'elles demandent. Un commentaire d'ici qui
-se met à enseigner la théorie a sa place dans cette note, pas dans le code.
+associe ses questions aux concepts qu'elles demandent, et ce que ce cours partage
+avec la recherche opérationnelle, programmes linéaires et flots, y a sa propre
+couche (Shared - Linear Programs and Flows : formuler, reconnaître le modèle,
+quand la relaxation est exacte). Un commentaire d'ici qui se met à enseigner la
+théorie a sa place dans cette note, pas dans le code.
 
 ## Matériel source
 

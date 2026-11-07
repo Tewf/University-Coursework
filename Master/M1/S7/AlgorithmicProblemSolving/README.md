@@ -80,8 +80,10 @@ theorem, tree traversals, dynamic programming, flows and cuts, spanning trees,
 approximation ratios — are written up in a separate Obsidian vault, one note per
 concept, alongside the lecture slides they come from and the paper solutions —
 tutorials and exam included. Each subject there maps its questions to the
-concepts they need. A comment here that starts teaching theory belongs in that
-note instead.
+concepts they need, and what this course shares with Operations Research, linear
+programs and flows, has a layer of its own there (Shared - Linear Programs and
+Flows: formulating, recognising the model, when the relaxation is exact). A
+comment here that starts teaching theory belongs in that note instead.
 
 ## Source material
 

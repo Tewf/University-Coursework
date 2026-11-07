@@ -116,8 +116,10 @@ exécuter un modèle en local.
 Pas ici. Les concepts dont chaque exercice a besoin — programmation linéaire
 et dualité, programmation en nombres entiers et branch and bound,
 programmation par contraintes — sont rédigés dans un coffre Obsidian à part,
-une note par concept, à côté des transparents de cours dont ils viennent. Un
-commentaire ici qui se met à enseigner la théorie a sa place dans cette note.
+une note par concept, à côté des transparents de cours dont ils viennent ; ce
+que ce cours partage avec Algorithmic Problem Solving, programmes linéaires et
+flots, y a sa propre couche (Shared - Linear Programs and Flows). Un commentaire
+ici qui se met à enseigner la théorie a sa place dans cette note.
 
 ## Matériel source
 
