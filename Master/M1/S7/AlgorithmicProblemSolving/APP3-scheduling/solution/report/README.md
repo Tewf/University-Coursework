@@ -1,45 +1,62 @@
 # APP3 deliverable — LaTeX source
 
-The fewest rooms for a day of courses with preparation times, in four pages:
-team members, problem description, the proposed solution (the problem modelled
-as a maximum flow, solved by Edmonds-Karp), the analysis (a minimum cut of the
-same value proves the answer, shown on Instance 2), and a conclusion. Written
-to be read on its own.
+One source, two reports, both under the course's headings (team members,
+problem description, proposed solution, algorithm analysis) and a conclusion:
 
-The APP is a group deliverable, signed by its five members: Alexandre CHOLAT,
-Mohamed Ali Tewfik HAMLIL, Helena DARDHA, SHIBATA Isamu and MATSUDA Yu. The
-eight-page single-author version it replaces is in the git history.
+| PDF | Built from | Holds |
+|---|---|---|
+| `main.pdf`, 4 pages | `main.tex` | the problem modelled as a maximum flow, Edmonds-Karp, and the minimum cut that proves the answer |
+| `main-lp.pdf`, 6 pages | `main-lp.tex`, which sets `\withlp` and reads `main.tex` | the same, then the linear program of rooms opened, its substitution into the flow, and its dual as the cut |
+
+The APP is a group deliverable, signed by its five members, named once under
+Team members.
 
 ## Building it
 
 ```bash
-make          # -> main.pdf
+make          # -> main.pdf and main-lp.pdf
 make clean
 ```
 
 `latexmk` and `pdflatex` come from the TinyTeX install; the packages beyond a
-base TeX Live are `algorithm2e`, `animate` (with `media9`, `ocgx2`, `zref`, `oberdiek`), `import`, `pgfplots` and `tcolorbox`.
+base TeX Live are `algorithm2e`, `animate` (with `media9`, `ocgx2`, `zref`,
+`oberdiek`), `import`, `needspace`, `pgfplots`, `placeins` and `tcolorbox`.
 
 ## Layout
 
-`main.tex` is a skeleton and holds no prose: it sets the title and pulls in one
-folder per section with `\subimport`, in reading order. A section folder holds
-its `section.tex` and the figures only that section cites. Shared setup —
-packages, colours, TikZ styles, emphasis macros — lives once in `preamble.tex`.
+`main.tex` holds no prose beyond the title and the abstract: it pulls in one
+folder per section with `\subimport`, and a sentence or a section that only
+the LP report has is wrapped in `\iflp`. A section folder holds its
+`section.tex` and the figures only that section cites. Shared setup lives once
+in `preamble.tex`. `checks/judgments.toml` holds the answers to the
+standard's judgment questions on this folder.
 
 ```
-main.tex  preamble.tex  Makefile
-sections/01-team/          the five members, and where the code is
-         02-problem/       inputs and output, the compatibility rule, the DAG, the room-slots
-         03-solutions/     the model as a flow, Edmonds-Karp (Algorithm 1) and its cost
-         04-analysis/      the minimum cut as the proof; Edmonds-Karp stepped in the residual graph of Instance 2 (animate)
-         05-conclusion/    the answer again, standing alone
+main.tex  main-lp.tex  preamble.tex  Makefile
+sections/
+  01-team/
+    the five members
+  02-problem/
+    inputs and output, the compatibility rule and graph,
+    the room-slots
+  03-solutions/
+    the model as a flow, Edmonds-Karp and its cost
+  04-analysis/
+    the minimum cut as the proof; Edmonds-Karp stepped in
+    the residual graph of Instance 2
+  05-linear-program/
+    main-lp.pdf only: the rooms-opened LP, the flow it
+    becomes, its dual as the cut
+  06-conclusion/
+    the answer again, standing alone
 ```
 
 ## Where the numbers come from
 
 The answers on the three instances are checked by `python tests.py` in
-[../implementation/](../implementation/).
+[../implementation/](../implementation/). The LP and its dual were solved with
+`scipy.optimize.linprog`, and give 3, 22 and 2 both ways. On Instance 2 the
+primal opens x = (10, 3, 2, 7); the dual is p = (1, 1, 1, 1), q = (1, 1, 0, 0).
 
 ## Source material
 

@@ -21,18 +21,16 @@ is the fewest rooms.
 
 \input{figure-residual-run.tex}
 
-Here $\slotsum=35$. Figure~\ref{fig:residual-run} follows Edmonds--Karp in the
-residual graph. The first search finds $s\to\outc{1}\to\inc{3}\to t$ and
-pushes $10$; the arc $s\to\outc{1}$ is then full and leaves the residual
-graph, and reverse arcs appear. The second finds
-$s\to\outc{2}\to\inc{3}\to t$ and pushes $3$. The third search reaches only
-$s$, $\outc{3}$ and $\outc{4}$, so the algorithm stops with $|f|=13$.
+Here $\slotsum=35$. Figure~\ref{fig:residual-run} runs Edmonds--Karp step by
+step: two searches push $10$ and $3$, and the third reaches only $s$,
+$\outc{3}$ and $\outc{4}$, so $|f|=13$.
 
 \input{figure-network-sample.tex}
 
-These three nodes are the set $S$ of Figure~\ref{fig:network-sample}. The arcs
-leaving it, $s\to\outc{1}$ and $s\to\outc{2}$, have capacity $10+3=13$, equal
-to the flow, so no flow is larger and the day needs $35-13=22$ rooms.
+These nodes are the set $S$ of Figure~\ref{fig:network-sample}. The arcs
+leaving it, $s\to\outc{1}$ and $s\to\outc{2}$, are full and none enters it,
+so its capacity, $10+3=13$, equals the flow: no flow is larger, and the day
+needs $35-13=22$ rooms.
 
 On Instances~1 and~3 no course can follow another, so the network has no
 middle arc and the cut $\{s\}\cup\{\outc{i}\}$ has capacity $0$: the flow is

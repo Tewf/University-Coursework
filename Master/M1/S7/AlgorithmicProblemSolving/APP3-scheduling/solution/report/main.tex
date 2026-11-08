@@ -1,11 +1,16 @@
 % APP3 deliverable -- Algorithmic Problem Solving, M1 AI, UGA.
-% Skeleton only: each section lives in its own folder under sections/, in the
-% order of the five headings the course asks a report to have.
+% Skeleton only: each section lives in its own folder under sections/, under
+% the headings the course asks a report to have. One source, two reports:
+% main.pdf is the maximum-flow report; main-lp.tex sets \withlp and adds the
+% linear-program approach as Section 5.
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
+\newif\iflp
+\ifdefined\withlp \lptrue \fi
+
 \title{APP3: School Scheduling\\
-       The Fewest Classrooms by Maximum Flow}
+       The Fewest Classrooms by Maximum Flow\iflp{} and by Linear Programming\fi}
 % The names are given once, under the course's required heading "Team members".
 \author{\small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
   \small Algorithmic Problem Solving --- APP3}
@@ -20,15 +25,17 @@ courses, when a room needs a preparation time between two courses. We model
 it as a maximum flow by maximizing the number of reused rooms: the answer is
 the number of room-slots minus a maximum flow on a network of $2N+2$ nodes,
 computed by Edmonds--Karp. A minimum cut of the same value proves that the
-answer is optimal. On the three given instances the answers are $3$, $22$ and
-$2$.
+answer is optimal.\iflp{} We then write the problem as a linear program that
+counts the rooms opened at each course: substituting one constraint turns it
+into the maximum flow, and its dual is the minimum cut.\fi{} On the three
+given instances the answers are $3$, $22$ and $2$.
 \end{abstract}
 
 \subimport{sections/01-team/}{section.tex}
 \subimport{sections/02-problem/}{section.tex}
 \subimport{sections/03-solutions/}{section.tex}
 \subimport{sections/04-analysis/}{section.tex}
-\subimport{sections/05-conclusion/}{section.tex}
-
+\iflp\subimport{sections/05-linear-program/}{section.tex}\fi
+\subimport{sections/06-conclusion/}{section.tex}
 
 \end{document}

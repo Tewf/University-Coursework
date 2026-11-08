@@ -24,9 +24,7 @@
     node[below, font=\scriptsize, text width=3.3cm, align=center, timeink]
     {else the reverse arc $x\to y$ would make $y$ reachable} (x);
 \end{tikzpicture}
-\caption{Why the last search proves the answer. Every arc leaving $S$ is
-full and every arc entering $S$ is empty, so the flow out of $S$, which is
-$|f|$, equals the capacity of the cut. No flow is larger than a cut, so $|f|$
-is maximum.}
+\caption{The set $S$ reached by the last search, and the two kinds of arc
+that cross its border.}
 \label{fig:cut-argument}
 \end{figure}

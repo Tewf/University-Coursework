@@ -6,15 +6,12 @@ rooms that can run them all.
 
 ## State
 
-Written: [report/](solution/report), four pages, one LaTeX folder per section:
-the compatibility rule, the problem modelled as a maximum flow that counts
-reused rooms, Edmonds-Karp, and the minimum cut that proves the answer, drawn
-and stepped in the residual graph on Instance 2.
-[implementation/](solution/implementation) checks the three answers against an
-exhaustive search on tiny days.
-[report-lp/](solution/report-lp) is the same report with one more section,
-the problem as a linear program, whose dual is the minimum cut.
-The report is signed by the group's five members.
+Written: [report/](solution/report), one LaTeX source for two reports by the
+group's five members: `main.pdf`, the problem as a maximum flow and the
+minimum cut that proves the answer, and `main-lp.pdf`, the same with the
+problem as a linear program whose dual is that cut. Its README says what each
+holds. [implementation/](solution/implementation) checks the three answers
+against an exhaustive search on tiny days.
 
 ## Layout
 
