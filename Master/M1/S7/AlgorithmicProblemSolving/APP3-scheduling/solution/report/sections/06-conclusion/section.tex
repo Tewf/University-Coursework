@@ -1,12 +1,19 @@
-% The conclusion: the answer again, standing alone; the linear-program
-% sentence appears only in main-lp.pdf.
+% The conclusion: the method again, standing alone; the linear-program
+% paragraph appears only in main-lp.pdf.
 \FloatBarrier
 \section{Conclusion}
 \label{sec:conclusion}
 
-The fewest rooms is the number of room-slots minus a maximum flow, which
-counts the most rooms that can be reused; Edmonds--Karp computes it on a
-network of $2N+2$ nodes, and the cut it ends with proves the answer optimal.
-\iflp Written as a linear program that counts the rooms opened at each course,
-the same problem becomes the maximum flow by substitution, and its dual is the
-minimum cut. \fi It gives $3$, $22$ and $2$ on the three instances.
+We modelled the problem as a maximum flow whose units are reused rooms, so
+that the fewest rooms is the number of room-slots minus the flow. Edmonds--Karp
+computes it on a network of $2N+2$ nodes, and the cut it ends with, of the
+same capacity, verifies that the answer is optimal.
+\iflp
+On the other side, we wrote the problem as a linear program over the rooms
+opened at each course. Substituting one constraint turns it into the maximum
+flow, and its dual is the minimum cut. Maximum flow is a special case of
+linear programming, and its theorems are variants of linear programming's:
+the flow below the cut is weak duality, max-flow min-cut is strong duality,
+whole flows come from total unimodularity, and the full and empty arcs of the
+cut are complementary slackness.
+\fi

@@ -46,9 +46,9 @@ sections/
     the residual graph of Instance 2
   05-linear-program/
     main-lp.pdf only: the rooms-opened LP, the flow it
-    becomes, its dual as the cut
+    becomes, its dual as the cut, max flow as a case of LP
   06-conclusion/
-    the answer again, standing alone
+    the method again, standing alone
 ```
 
 ## Where the numbers come from

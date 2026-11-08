@@ -124,6 +124,29 @@ So the dual's value is $\slotsum$ minus the capacity of a cut, and its best
 value is $\slotsum$ minus the minimum cut. On Instance~2, $q=(1,1,0,0)$ and
 $p=(1,1,1,1)$ is the cut $S=\{s,\outc{3},\outc{4}\}$ of
 Figure~\ref{fig:network-sample}: its value $35-13=22$ proves that $22$ rooms
-are needed, and the primal opens $22$. The proof of Section~\ref{sec:analysis}
-is this duality proof; strong duality, that the two optima are always equal,
-is the max-flow min-cut theorem.
+are needed, and the primal opens $22$.
+
+\subsection{Maximum flow is a special case of linear programming}
+
+Each theorem used for the flow is a theorem of linear programming, read on
+this program:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Maximum flow & Linear programming \\
+  \midrule
+  no flow is larger than any cut & weak duality \\
+  the maximum flow equals the minimum cut & strong duality \\
+  integer capacities give a whole maximum flow & total unimodularity \\
+  arcs leaving $S$ are full, arcs entering $S$ empty & complementary slackness \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The last line is the argument of Section~\ref{sec:analysis}: $u_i>0$ forces
+$\sum_j y_{ij}=\slotsof{i}$, so the arc $s\to\outc{i}$ leaving $S$ is full;
+$v_j>0$ forces $\inc{j}\to t$ to be full; and $y_{ij}>0$ forces
+$u_i+v_j=1$, so no flow runs on an arc entering $S$. The proof by the
+minimum cut is the duality proof.
