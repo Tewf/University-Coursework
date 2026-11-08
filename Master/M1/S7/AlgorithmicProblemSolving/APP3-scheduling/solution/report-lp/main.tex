@@ -21,8 +21,9 @@ courses, when a room needs a preparation time between two courses. We model
 it as a maximum flow by maximizing the number of reused rooms: the answer is
 the number of room-slots minus a maximum flow on a network of $2N+2$ nodes,
 computed by Edmonds--Karp. A minimum cut of the same value proves that the
-answer is optimal. We then write the problem as a linear program, show that
-it is the same maximum flow, and that the minimum cut is its dual. On the
+answer is optimal. We then write the problem as a linear program that
+counts the rooms opened at each course: substituting one constraint turns it
+into the maximum flow, and its dual is the minimum cut. On the
 three given instances the answers are $3$, $22$ and $2$.
 \end{abstract}
 

@@ -6,5 +6,6 @@
 The fewest rooms is the number of room-slots minus a maximum flow, which
 counts the most rooms that can be reused; Edmonds--Karp computes it on a
 network of $2N+2$ nodes, and the cut it ends with proves the answer optimal.
-Written as a linear program, the same problem is the maximum flow, and the
-minimum cut is its dual. It gives $3$, $22$ and $2$ on the three instances.
+Written as a linear program that counts the rooms opened at each course, the
+same problem becomes the maximum flow by substitution, and its dual is the
+minimum cut. It gives $3$, $22$ and $2$ on the three instances.
