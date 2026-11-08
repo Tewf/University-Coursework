@@ -1,0 +1,93 @@
+% Section 5: another approach. The problem written as a linear program, why
+% that program is the maximum flow of Section 3, and why the minimum cut of
+% Section 4 is its dual.
+\section{Another approach: the problem as a linear program}
+\label{sec:lp}
+
+\subsection{The linear program}
+
+Let $C$ be the set of pairs $(i,j)$ with $i\compat j$, and $x_{ij}$ the
+number of rooms handed from course $i$ to course $j$. A course hands on at
+most the $\slotsof{i}$ rooms it uses, and receives at most the
+$\slotsof{j}$ rooms it needs:
+\[
+  \max \sum_{(i,j)\in C} x_{ij}
+  \quad\text{s.t.}\quad
+  \sum_{j} x_{ij} \le \slotsof{i}\ \ (u_i),
+  \qquad
+  \sum_{i} x_{ij} \le \slotsof{j}\ \ (v_j),
+  \qquad
+  x \ge 0,
+\]
+and the fewest rooms is $\slotsum$ minus its optimum. The names $u_i$ and
+$v_j$ in brackets are the dual variables of the two kinds of constraint.
+Each $x_{ij}$ has a $1$ in one ``hands on'' row and one ``receives'' row, so
+the constraint matrix is the incidence matrix of a bipartite graph. Such a
+matrix is \keyterm{totally unimodular} (every square submatrix has
+determinant $0$ or $\pm1$), so the vertices of the program are whole: the
+optimum is a number of rooms, not a fraction. Figure~\ref{fig:lp-table} draws
+the program of Instance~2 as a table, whose optimum is $x_{13}=10$,
+$x_{23}=3$, value $13$, so $35-13=22$ rooms.
+
+\input{figure-lp-table.tex}
+
+\subsection{The linear program is the maximum flow}
+
+Each line of the program is one part of the network $\mathcal N$ of
+Section~\ref{sec:solutions}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Linear program & Read as & Network \\
+  \midrule
+  $\sum_j x_{ij}\le\slotsof{i}$ & what leaves $\outc{i}$ & $s\to\outc{i}$, capacity $\slotsof{i}$ \\
+  $\sum_i x_{ij}\le\slotsof{j}$ & what enters $\inc{j}$ & $\inc{j}\to t$, capacity $\slotsof{j}$ \\
+  $x_{ij}$ & a hand-over & the flow on $\outc{i}\to\inc{j}$, capacity $\infty$ \\
+  $\max\sum x_{ij}$ & what reaches $t$ & the value $|f|$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+A course is a row and a column of the table; splitting it into $\outc{i}$
+and $\inc{i}$ is what lets one layer of arcs hold every hand-over. A flow of
+$\mathcal N$ is a solution of the program and conversely, with the same
+value, so the program's optimum is the maximum flow.
+
+\subsection{The minimum cut is the dual}
+
+The dual gives each row a price $u_i$ and each column a price $v_j$, and asks
+that every allowed cell be paid for at least once:
+\[
+  \min \sum_i \slotsof{i}\,u_i + \sum_j \slotsof{j}\,v_j
+  \quad\text{s.t.}\quad
+  u_i + v_j \ge 1 \ \ ((i,j)\in C),
+  \qquad u, v \ge 0 .
+\]
+Weak duality is the inequality of Section~\ref{sec:analysis}, ``no flow is
+larger than any cut'':
+\[
+  \sum_{(i,j)\in C} x_{ij}
+  \le \sum_{(i,j)\in C} x_{ij}\,(u_i+v_j)
+  \le \sum_i \slotsof{i}\,u_i + \sum_j \slotsof{j}\,v_j .
+\]
+The dual matrix is the transpose of the primal one, so it is totally
+unimodular too, and an optimal dual can be taken with values $0$ and $1$.
+Such a dual is a cut $S$:
+\begin{itemize}[nosep]
+  \item $u_i=1$ when $\outc{i}\notin S$: the arc $s\to\outc{i}$ is cut, at
+    cost $\slotsof{i}$;
+  \item $v_j=1$ when $\inc{j}\in S$: the arc $\inc{j}\to t$ is cut, at cost
+    $\slotsof{j}$;
+  \item $u_i+v_j\ge1$ says that if $\outc{i}\in S$ then $\inc{j}\in S$: the
+    arc $\outc{i}\to\inc{j}$ of capacity $\infty$ never leaves $S$.
+\end{itemize}
+The dual's cost is the cut's capacity. On Instance~2 the cut
+$S=\{s,\outc{3},\outc{4}\}$ of Figure~\ref{fig:network-sample} is the dual
+$u_1=u_2=1$, every other variable $0$: the red rows of
+Figure~\ref{fig:lp-table}, of cost $13$. So the proof of
+Section~\ref{sec:analysis} is the duality proof: a flow and a cut of the same
+value are a primal and a dual solution of the same value, and both are
+optimal. Strong duality says that such a pair always exists: it is the
+max-flow min-cut theorem.

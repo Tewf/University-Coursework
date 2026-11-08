@@ -1,0 +1,36 @@
+% APP3 deliverable, second version -- Algorithmic Problem Solving, M1 AI, UGA.
+% The report of ../report/ with one more section, the problem as a linear
+% program. Sections 1 to 4 and the preamble are read from ../report/, so each
+% exists once; only the linear program and the conclusion live here.
+\documentclass[11pt,a4paper]{article}
+\input{../report/preamble.tex}
+
+\title{APP3: School Scheduling\\
+       The Fewest Classrooms by Maximum Flow and by Linear Programming}
+% The names are given once, under the course's required heading "Team members".
+\author{\small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
+  \small Algorithmic Problem Solving --- APP3}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We were asked for the fewest classrooms a school needs for one day of
+courses, when a room needs a preparation time between two courses. We model
+it as a maximum flow by maximizing the number of reused rooms: the answer is
+the number of room-slots minus a maximum flow on a network of $2N+2$ nodes,
+computed by Edmonds--Karp. A minimum cut of the same value proves that the
+answer is optimal. We then write the problem as a linear program, show that
+it is the same maximum flow, and that the minimum cut is its dual. On the
+three given instances the answers are $3$, $22$ and $2$.
+\end{abstract}
+
+\subimport{../report/sections/01-team/}{section.tex}
+\subimport{../report/sections/02-problem/}{section.tex}
+\subimport{../report/sections/03-solutions/}{section.tex}
+\subimport{../report/sections/04-analysis/}{section.tex}
+\subimport{sections/05-linear-program/}{section.tex}
+\subimport{sections/06-conclusion/}{section.tex}
+
+\end{document}

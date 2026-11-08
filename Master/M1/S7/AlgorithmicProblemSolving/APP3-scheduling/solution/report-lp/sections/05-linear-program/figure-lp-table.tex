@@ -1,0 +1,45 @@
+% The LP of Section 5 on Instance 2 as a table: a cell per pair of courses,
+% the hand-over x_ij in the allowed cells, the bounds k on the margins, and
+% the dual u, v beside them; the dual's chosen rows cover every allowed cell.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm, y=0.8cm]
+  % The dual's choice: rows 1 and 2, the lines with u_i = 1.
+  \foreach \i in {1,2}
+    \fill[cutred!12] (0.4,-\i-0.4) rectangle (4.6,-\i+0.4);
+  \foreach \i in {1,...,4} {
+    \foreach \j in {1,...,4}
+      \draw[idlegrey] (\j-0.5,-\i-0.4) rectangle (\j+0.5,-\i+0.4);
+  }
+  % Allowed hand-overs, the pairs i -> j, with the optimal x_ij.
+  \foreach \i/\x in {1/10, 2/3} {
+    \fill[flowgreen!20] (2.5,-\i-0.4) rectangle (3.5,-\i+0.4);
+    \draw[flowgreen, thick] (2.5,-\i-0.4) rectangle (3.5,-\i+0.4);
+    \node[flowgreen!70!black, font=\small\bfseries] at (3,-\i) {$\x$};
+  }
+  % Margins: the bounds k and the dual variables.
+  \foreach \j/\k in {1/10, 2/3, 3/15, 4/7} {
+    \node[font=\small] at (\j,0.3) {$\inc{\j}$};
+    \node[font=\scriptsize, timeink] at (\j,0.95) {$\slotsof{\j}=\k$};
+    \node[font=\small, timeink] at (\j,-4.95) {$0$};
+  }
+  \foreach \i/\k in {1/10, 2/3, 3/15, 4/7} {
+    \node[font=\small] at (-0.05,-\i) {$\outc{\i}$};
+    \node[font=\scriptsize, timeink] at (-0.85,-\i) {$\slotsof{\i}=\k$};
+  }
+  \foreach \i in {1,2} \node[font=\small\bfseries, cutred] at (5.05,-\i) {$1$};
+  \foreach \i in {3,4} \node[font=\small, timeink] at (5.05,-\i) {$0$};
+  \node[font=\small] at (5.05,0.3) {$u_i$};
+  \node[font=\small] at (-0.05,-4.95) {$v_j$};
+  \node[cutred, font=\small, align=left, anchor=west] at (5.5,-1.5)
+    {dual: rows $1$ and $2$\\cover every green cell,\\cost $10+3=13$};
+  \node[flowgreen!70!black, font=\small, align=left, anchor=west] at (5.5,-3.3)
+    {primal: $x_{13}+x_{23}=13$};
+\end{tikzpicture}
+\caption{The linear program of Instance 2 and its dual. A green cell is a pair
+$i\compat j$ and holds the optimal $x_{ij}$; each row and each column is a
+constraint, with its bound $\slotsof{}$ and its dual variable $u_i$ or $v_j$.
+The dual picks the red rows, which cover every green cell at cost $13$, equal
+to the primal's $13$: both are optimal.}
+\label{fig:lp-table}
+\end{figure}

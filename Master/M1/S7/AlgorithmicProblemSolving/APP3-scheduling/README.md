@@ -12,6 +12,8 @@ reused rooms, Edmonds-Karp, and the minimum cut that proves the answer, drawn
 and stepped in the residual graph on Instance 2.
 [implementation/](solution/implementation) checks the three answers against an
 exhaustive search on tiny days.
+[report-lp/](solution/report-lp) is the same report with one more section,
+the problem as a linear program, whose dual is the minimum cut.
 The report is signed by the group's five members.
 
 ## Layout
