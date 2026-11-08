@@ -19,21 +19,33 @@ take two kinds of variables:
 \end{itemize}
 
 \subsection{The linear program}
+\label{sec:lp-program}
 
-The slots of course $j$ sit in rooms opened for it or received from earlier
-courses, and course $i$ hands on at most the $\slotsof{i}$ rooms it uses:
-\[
-  \min \sum_j x_j
-  \quad\text{s.t.}\quad
-  x_j + \sum_{i\compat j} y_{ij} = \slotsof{j}\ \ (p_j),
-  \qquad
-  \sum_{j:\,i\compat j} y_{ij} \le \slotsof{i}\ \ (q_i),
-  \qquad
-  x, y \ge 0 .
-\]
-The constraints say how the rooms of one course affect another: every room
-that $i$ hands to $j$ is one room fewer opened for $j$. The names $p_j$ and
-$q_i$ are the dual variables of the two constraints. The constraint matrix,
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}p{0.42\linewidth}@{}}
+  $\min$ & $\displaystyle\sum_j x_j$ & the rooms opened over the day \\
+  s.t. & $\displaystyle x_j + \sum_{i\compat j} y_{ij} = \slotsof{j}$\ \ for all $j$\ \ $(p_j)$
+       & the $\slotsof{j}$ slots of course $j$ sit in rooms opened for it or
+         received from earlier courses \\
+       & $\displaystyle\sum_{j:\,i\compat j} y_{ij} \le \slotsof{i}$\ \ for all $i$\ \ $(q_i)$
+       & course $i$ hands on at most the $\slotsof{i}$ rooms it uses \\
+       & $x, y \ge 0$ & no negative number of rooms \\
+\end{tabular}
+\end{center}
+
+\noindent\keyterm{Legend of the variables:}
+\begin{itemize}[nosep]
+  \item $x_j$: the rooms opened for course $j$;
+  \item $y_{ij}$, for $i\compat j$: the rooms handed from course $i$ to course $j$;
+  \item $\slotsof{j}=\lceil S_j/M\rceil$: the rooms course $j$ needs at once;
+  \item $p_j$, $q_i$: the dual variables of the two constraints
+    (Section~\ref{sec:lp-dual}).
+\end{itemize}
+
+The first constraint says how the rooms of one course affect another: every
+room that $i$ hands to $j$ is one room fewer opened for $j$. The constraint matrix,
 with the second constraint's sign flipped, has in each column of $y$ one $+1$
 and one $-1$, and in each column of $x$ a single $1$: it is \keyterm{totally
 unimodular} (every square submatrix has determinant $0$ or $\pm1$), so the
@@ -47,11 +59,26 @@ rooms (Figure~\ref{fig:lp-table}).
 
 The equality gives $x_j=\slotsof{j}-\sum_i y_{ij}$. Put in the program,
 $x_j\ge0$ becomes $\sum_i y_{ij}\le\slotsof{j}$ and the objective becomes
-$\slotsum-\sum y_{ij}$:
-\[
-  \text{fewest rooms} = \slotsum - \max\Bigl\{\sum_{(i,j)} y_{ij}
-  \;:\; \sum_j y_{ij}\le\slotsof{i},\ \ \sum_i y_{ij}\le\slotsof{j},\ \ y\ge0\Bigr\}.
-\]
+$\slotsum-\sum y_{ij}$, so the fewest rooms is $\slotsum$ minus the optimum
+of
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}p{0.42\linewidth}@{}}
+  $\max$ & $\displaystyle\sum_{(i,j)} y_{ij}$ & the rooms reused \\
+  s.t. & $\displaystyle\sum_j y_{ij}\le\slotsof{i}$\ \ for all $i$
+       & course $i$ hands on at most its $\slotsof{i}$ rooms \\
+       & $\displaystyle\sum_i y_{ij}\le\slotsof{j}$\ \ for all $j$
+       & course $j$ receives at most its $\slotsof{j}$ rooms (this was
+         $x_j\ge0$) \\
+       & $y\ge0$ & \\
+\end{tabular}
+\end{center}
+
+\noindent\keyterm{Legend of the variables:} $y_{ij}$ and $\slotsof{j}$ as
+above; $x_j$ is gone, replaced by $\slotsof{j}-\sum_i y_{ij}$.
+
+
 This is the maximum flow of the network $\mathcal N$ of
 Section~\ref{sec:solutions}, line by line:
 
@@ -74,16 +101,33 @@ A course appears twice, as the one handing rooms on and as the one receiving
 them: that is why the network splits it into $\outc{i}$ and $\inc{i}$.
 
 \subsection{From the dual to the minimum cut}
+\label{sec:lp-dual}
 
-The dual of the program is
-\[
-  \max \sum_j \slotsof{j}\,p_j - \sum_i \slotsof{i}\,q_i
-  \quad\text{s.t.}\quad
-  p_j \le 1 \ \ (x_j),
-  \qquad
-  p_j \le q_i \ \ (y_{ij},\ i\compat j),
-  \qquad q\ge0 .
-\]
+\needspace{14\baselineskip}
+The dual of the program of Section~\ref{sec:lp-program} is
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}p{0.42\linewidth}@{}}
+  $\max$ & $\displaystyle\sum_j \slotsof{j}\,p_j - \sum_i \slotsof{i}\,q_i$
+       & every slot is charged $p_j$, every room handed on gives back $q_i$ \\
+  s.t. & $p_j \le 1$\ \ for all $j$\ \ $(x_j)$
+       & a slot is charged at most the one room that opening it costs \\
+       & $p_j \le q_i$\ \ for all $i\compat j$\ \ $(y_{ij})$
+       & a slot that a room from $i$ can serve is charged at most what that
+         room gives back \\
+       & $q\ge0$, $p$ free & \\
+\end{tabular}
+\end{center}
+
+\noindent\keyterm{Legend of the variables:}
+\begin{itemize}[nosep]
+  \item $p_j$: the charge for one slot of course $j$, dual to its equality;
+  \item $q_i$: what one room handed on by course $i$ gives back, dual to its
+    limit;
+  \item $(x_j)$, $(y_{ij})$: the primal variable each constraint comes from.
+\end{itemize}
+
 Any dual solution is a lower bound on the rooms. With $x_j\ge0$ and
 $p_j\le1$, then $y\ge0$ and $p_j\le q_i$, then the second constraint and
 $q\ge0$:
