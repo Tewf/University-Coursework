@@ -1,12 +1,13 @@
 # APP3 deliverable — LaTeX source
 
 One source, two reports, both under the course's headings (team members,
-problem description, proposed solution, algorithm analysis) and a conclusion:
+problem description, proposed solution, algorithm analysis, discussion) and a
+conclusion:
 
 | PDF | Built from | Holds |
 |---|---|---|
 | `main.pdf`, 4 pages | `main.tex` | the problem modelled as a maximum flow, Edmonds-Karp, and the minimum cut that proves the answer |
-| `main-lp.pdf`, 6 pages | `main-lp.tex`, which sets `\withlp` and reads `main.tex` | the same, then the linear program of rooms opened, its substitution into the flow, and its dual as the cut |
+| `main-lp.pdf`, 7 pages | `main-lp.tex`, which sets `\withlp` and reads `main.tex` | the same, then the linear program of rooms opened, its substitution into the flow, and its dual as the cut |
 
 The APP is a group deliverable, signed by its five members, named once under
 Team members.
@@ -44,10 +45,12 @@ sections/
   04-analysis/
     the minimum cut as the proof; Edmonds-Karp stepped in
     the residual graph of Instance 2
-  05-linear-program/
+  05-discussion/
+    how we reached the model, and the ideas we dropped
+  06-linear-program/
     main-lp.pdf only: the rooms-opened LP, the flow it
     becomes, its dual as the cut, max flow as a case of LP
-  06-conclusion/
+  07-conclusion/
     the method again, standing alone
 ```
 

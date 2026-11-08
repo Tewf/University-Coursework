@@ -1,0 +1,29 @@
+% Section 5: how the group reached the model, and the ideas it dropped on
+% the way, with why. Shared by both reports.
+\FloatBarrier
+\section{Discussion}
+\label{sec:discussion}
+
+Initially, we focused on solving a simplified version of the problem where
+there was no transition time between classes and no maximum class capacity,
+meaning all students for a particular class needed only one classroom. After
+learning the theory for maximum flow and minimum cut during our lecture, we
+were able to sketch a flow graph representation of this simplified problem.
+In this initial graph, we created an edge of weight $1$ for every possible
+sequence from a course $i$ to a next course $j$. Knowing that a worst-case
+class schedule, where all classes occur at the same time, has $N$ different
+courses, our graph allowed us to find how many courses could share the same
+room. This foundational idea ultimately led us to the formula of our final
+solution: the number of room-slots minus a maximum flow, which is $N$ minus a
+maximum flow when every course needs one room.
+
+Something we thought about as a solution but ended up dropping was counting
+the peak, which is exact without preparation times, but we dropped this
+because Instance~3 needs two rooms even with a peak of one. We also
+considered Dilworth's theorem, but abandoned it because it requires a
+transitive relation, whereas our course compatibility is not transitive since
+the preparation time between courses $i$ and $l$ ($P_{il}$) is unrelated to
+the preparation times $P_{ij}$ and $P_{jl}$. We also considered using a graph
+with one node per room-slot, but we dropped it because it would result in two
+million nodes at the upper bounds, whereas using capacities achieves the
+exact same flow on just $2N+2$ nodes.

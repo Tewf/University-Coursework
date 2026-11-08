@@ -2,7 +2,7 @@
 % Skeleton only: each section lives in its own folder under sections/, under
 % the headings the course asks a report to have. One source, two reports:
 % main.pdf is the maximum-flow report; main-lp.tex sets \withlp and adds the
-% linear-program approach as Section 5.
+% linear-program approach as Section 6.
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
 
@@ -35,7 +35,8 @@ given instances the answers are $3$, $22$ and $2$.
 \subimport{sections/02-problem/}{section.tex}
 \subimport{sections/03-solutions/}{section.tex}
 \subimport{sections/04-analysis/}{section.tex}
-\iflp\subimport{sections/05-linear-program/}{section.tex}\fi
-\subimport{sections/06-conclusion/}{section.tex}
+\subimport{sections/05-discussion/}{section.tex}
+\iflp\subimport{sections/06-linear-program/}{section.tex}\fi
+\subimport{sections/07-conclusion/}{section.tex}
 
 \end{document}
