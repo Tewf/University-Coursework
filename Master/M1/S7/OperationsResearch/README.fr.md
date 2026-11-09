@@ -80,7 +80,7 @@ les fichiers que le correcteur attend à côté, y compris l'arborescence `lib/`
 de Caseine).
 `.publishignore` retient `handout/`, la configuration du correcteur `configExe`,
 les fichiers `.dat` requis et les fichiers d'instances CSPLib, donc rien de ce
-que Caseine distribue n'apparaît sur GitHub ; le fichier de départ, si, puisque
+que Caseine distribue n'apparaît sur GitHub . Le fichier de départ, si, puisque
 le correcteur le modifie sur place plutôt que de produire un fichier de sortie à
 part — un README dit ce qui est demandé, avec mes mots. Les supports du cours
 (tutoriels OPL, aide-mémoire pychoco, activité de modélisation) sont dans un

@@ -1,6 +1,6 @@
 # Lab2: DuckDB and SQL on NYC taxi data
 
-The 200 000 yellow-cab rides of Lab 1 plus the lookup of the city's 265 taxi zones, queried in SQL with DuckDB straight from the files. Two views name the files; a grouped query keeps the busy hours; the gaps of three columns are counted and traced to one payment code; a left join gives every ride its pickup zone, after a check that the join cannot duplicate rides; anti-joins list the zones nobody is picked up in. Window functions give a running total, the top zones per borough and each fare against its zone's mean; seeded and stratified samples are drawn and compared; and one count per borough is done in SQL and in pandas until both agree.
+The 200 000 yellow-cab rides of Lab 1 plus the lookup of the city's 265 taxi zones, queried in SQL with DuckDB straight from the files. Two views name the files; a grouped query keeps the busy hours; the gaps of three columns are counted and traced to one payment code. A left join gives every ride its pickup zone, after a check that the join cannot duplicate rides; anti-joins list the zones nobody is picked up in. Window functions give a running total, the top zones per borough and each fare against its zone's mean; seeded and stratified samples are drawn and compared; and one count per borough is done in SQL and in pandas until both agree.
 
 ## State
 

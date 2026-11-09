@@ -2,7 +2,7 @@
 
 The first mining step. Lloyd's algorithm is written by hand in NumPy, checked
 on the lecture's six points and against scikit-learn, then run on 50 000 taxi
-trips described by five standardised columns; the four clusters are named from
+trips described by five standardised columns. The four clusters are named from
 their profile table, and one of them turns out to be a data error. Two optional
 exercises cluster the pickup zones by the shape of their day and swap k-means
 for DBSCAN.

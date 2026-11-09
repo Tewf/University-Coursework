@@ -122,7 +122,7 @@ the twin cannot exercise remains a risk, to be confirmed by Caseine's grader.
 Not here. The concepts each exercise needs — linear programming and duality,
 integer programming and branch and bound, constraint programming — are
 written up in a separate Obsidian vault, one note per concept, alongside the
-lecture slides they come from; what this course shares with Algorithmic Problem
+lecture slides they come from. What this course shares with Algorithmic Problem
 Solving, linear programs and flows, has a layer of its own there (Shared - Linear
 Programs and Flows). A comment here that starts teaching theory belongs in that
 note instead.

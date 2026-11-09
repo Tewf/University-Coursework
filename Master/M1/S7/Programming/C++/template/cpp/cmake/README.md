@@ -33,7 +33,7 @@ One file per concern, included by the root `CMakeLists.txt`:
 - **`file(GLOB ... CONFIGURE_DEPENDS)`.** The skeleton's plain `file(GLOB)` never sees a
   file added after configure (observed 2026-09-09, vault note *Makefile*, À revoir), which
   CMake's `file(GLOB)` documentation warns about and answers with a hand-written list.
-  `CONFIGURE_DEPENDS` keeps the drop-a-file workflow the practicals rely on; it re-globs at
+  `CONFIGURE_DEPENDS` keeps the drop-a-file workflow the practicals rely on. It re-globs at
   every build with the Makefile and Ninja generators, the only two used here.
 - **`apps/` for executables.** The skeleton removes `main.cpp` from the library by name and
   TP1 asks for a second executable, so each one means editing that list. A folder where every

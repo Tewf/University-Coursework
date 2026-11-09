@@ -102,7 +102,7 @@ Every practical has the subject in `handout/`, the work in `solution/`. What the
 TP README says where it went: C++ TP1, TP2 and TP8 keep the unpacked staff code
 in `provided-files/`, and their `solution/from-provided-files.md` says where each
 file went; Python TP1 and TP2 keep theirs in `provided-files/` beside the README,
-and `solution/` links to what it reads unchanged; the other practicals came with
+and `solution/` links to what it reads unchanged. The other practicals came with
 the subject alone. A C++ `solution/`
 is a CMake project on the template; a Python `solution/` is plain modules and
 their tests.

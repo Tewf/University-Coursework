@@ -7,8 +7,8 @@ Five constraint-programming exercises with CP-SAT, the solver of Google's OR-Too
 Done: all eleven questions, one script per exercise in `solution/`, each run to completion from that folder in `m1ai` (OR-Tools 9.15, CP-SAT; `dokusan` 0.1.0).
 
 - The guide's toy model has 18 solutions (27 assignments minus the 9 with x = y). The binary N-queens model needs 3 × N(N−1)/2 constraints (84 for N = 8), the global one 3 for any N; 3 queens come back INFEASIBLE. On one worker the global model is two to four times faster up to N = 64, and at 128 and 256 the binary model is still searching at the 60 s cap while the global one solves in about 1 s and 18 s (one render; times vary, the ordering does not).
-- The Sudoku solver handles any k²×k² grid; on three seeded `dokusan` grids (28 to 31 givens) each solution keeps its givens, obeys every rule and is unique. SEND + MORE = MONEY has exactly one solution, 9567 + 1085 = 10652; A + B = C has 32, ONE + ONE + ONE = THREE none.
-- 1 986 characters numbered, 148 child–mother and 159 child–father pairs once repeated lines are dropped; the parent table enumerates all 307 pairs and gives Catelyn and Eddard Stark for Arya. One chain model per generation finds 2, 4, 4, 2, 2, 2 ancestors over six generations; 66 solutions collapse to the same 12 sibling-and-cousin pairs as the Datalog lab.
+- The Sudoku solver handles any k²×k² grid. On three seeded `dokusan` grids (28 to 31 givens) each solution keeps its givens, obeys every rule and is unique. SEND + MORE = MONEY has exactly one solution, 9567 + 1085 = 10652; A + B = C has 32, ONE + ONE + ONE = THREE none.
+- 1 986 characters numbered, 148 child–mother and 159 child–father pairs once repeated lines are dropped. The parent table enumerates all 307 pairs and gives Catelyn and Eddard Stark for Arya. One chain model per generation finds 2, 4, 4, 2, 2, 2 ancestors over six generations; 66 solutions collapse to the same 12 sibling-and-cousin pairs as the Datalog lab.
 
 Nothing is left undone.
 

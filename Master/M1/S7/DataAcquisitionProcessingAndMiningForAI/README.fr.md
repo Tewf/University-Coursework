@@ -5,7 +5,7 @@
 **Cours :** Data Acquisition, Processing and Mining for AI, M1 Intelligence Artificielle, semestre 7, Université Grenoble Alpes
 
 Une chaîne de traitement, construite deux fois. Les TP hebdomadaires enseignent
-chaque étape sur un jeu de données fourni par l'équipe pédagogique ; le projet
+chaque étape sur un jeu de données fourni par l'équipe pédagogique . Le projet
 en binôme reprend ensuite les mêmes étapes de bout en bout sur une API vivante
 que l'on choisit soi-même — récupérer les données, les nettoyer, et terminer sur
 un résultat de fouille lisible par quelqu'un d'autre.
@@ -44,8 +44,8 @@ rapport quelles données personnelles ont été collectées et lesquelles ont é
 
 **Aucune donnée collectée n'est publiée.** Le Parquet brut du projet et les
 réponses d'API mises en cache sont dans `Project/solution/data/`, pour relire la
-collecte sans clé, et `.publishignore` retient ce dossier de la copie publique ;
-ce qui est publié, c'est le code qui les a produits et ce qui en est écrit.
+collecte sans clé, et `.publishignore` retient ce dossier de la copie publique .
+Ce qui est publié, c'est le code qui les a produits et ce qui en est écrit.
 
 ## Mise en place
 

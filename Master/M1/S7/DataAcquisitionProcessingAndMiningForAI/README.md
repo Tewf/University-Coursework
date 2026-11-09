@@ -5,7 +5,7 @@
 **Course:** Data Acquisition, Processing and Mining for AI, M1 Artificial Intelligence, Semester 7, Université Grenoble Alpes
 
 One pipeline, built twice. The weekly labs teach each stage on a dataset the
-staff supply; the paired project then runs the same stages end to end on a live
+staff supply. The paired project then runs the same stages end to end on a live
 API of our own choosing — pull the data, clean it, and finish on a mining result
 somebody can read.
 
@@ -41,7 +41,7 @@ in the report what personal data was collected and what was dropped.
 
 **No collected data is published.** The project's raw Parquet and cached API
 responses sit in `Project/solution/data/`, so the pull can be reread without a
-key, and `.publishignore` keeps that folder out of the public copy; what is
+key, and `.publishignore` keeps that folder out of the public copy. What is
 published is the code that produced it and the writing about it.
 
 ## Setting up

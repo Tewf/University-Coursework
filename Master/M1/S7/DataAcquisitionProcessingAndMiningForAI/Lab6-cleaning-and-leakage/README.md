@@ -1,7 +1,7 @@
 # Lab6: Cleaning and leakage
 
 Two halves. Lab 5's findings on the taxi sample become a logged cleaning
-pipeline that never touches the raw frame; then a synthetic churn file on which
+pipeline that never touches the raw frame. Then a synthetic churn file on which
 a random forest looks almost perfect is taken apart until its real score shows,
 by finding and removing the three leaks planted in it.
 

@@ -101,7 +101,7 @@ C'est l'exercice, pas une installation cassée.
 Chaque TP a le sujet dans `handout/`, le travail dans `solution/`. Ce qui accompagnait le sujet varie, et le
 README de chaque TP dit où c'est allé : les TP1, TP2 et TP8 de C++ gardent le
 code fourni, déballé et intact, dans `provided-files/`, et leur
-`solution/from-provided-files.md` dit où est allé chaque fichier ; les TP1 et
+`solution/from-provided-files.md` dit où est allé chaque fichier . Les TP1 et
 TP2 de Python gardent le leur dans `provided-files/`, à côté du README, et
 `solution/` a des liens vers ce qu'il lit sans le modifier ; les autres TP n'avaient que le sujet.
 Un `solution/` C++ est un projet CMake sur le modèle ; un `solution/` Python, des
