@@ -6,7 +6,7 @@ Model, as a linear program building on the vitamins diet problem, the selling pr
 
 Done. Tablet prices of 3 € per unit of A and 8 € per unit of C bring 179 €, the cost of the best diet in `15-vitamins`; the duals of the food rows give that diet back.
 
-`vitamins2.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_vitamins2.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`vitamins2.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_vitamins2.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 
@@ -16,7 +16,7 @@ Done. Tablet prices of 3 € per unit of A and 8 € per unit of C bring 179 €
 
 ## Running it
 
-This is a Caseine VPL exercise; no `configExe` was distributed with it. To check a model locally, open it in IBM's free OPL/CPLEX IDE, or run it from the command line with `oplrun`, if installed.
+This is a Caseine VPL exercise; no `configExe` was distributed with it. How to check a model locally is in the [course README](../../README.md#running-an-exercise).
 
 ## Where the explanation lives
 

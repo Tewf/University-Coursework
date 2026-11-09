@@ -8,7 +8,7 @@ The statement itself is just a link to projecteuler.net/problem=345 and an image
 
 Answered in `euler.mod` as an assignment problem. Optimum 13 938 on `data1.dat`, matched by a dynamic programme over sets of used columns.
 
-CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_euler.py`, the same model in PuLP solved with HiGHS, which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
+The `.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_euler.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

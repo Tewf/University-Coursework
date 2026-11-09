@@ -6,7 +6,7 @@ Model, as a linear program building on the wine model, the lowest price per grap
 
 Done. The EU's cheapest offer for the whole stock is 50 000 €, the cooperative's own best profit; the prices per grape are not unique (HiGHS returns 4.29, 28.57 and 0 €/l, the production program's duals give 0, 50 and 0). The proportions and profits come from TD1's wine table, the same as `06-wines/InstanceA.dat`.
 
-`wines.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_wines.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`wines.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_wines.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

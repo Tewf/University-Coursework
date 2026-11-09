@@ -8,7 +8,7 @@ Two questions. 1. Model, as an integer program with data loaded from `InstanceA.
 
 Both questions answered in `toysQ1.mod` and `toysQ2.mod`. On instance A: 62 215 € for question 1; 59 108 € for question 2, making only types 2, 3 and 4. The shared-component row is read as an upper bound; an equality gives the same optimum here. `configExe` still names `toysQ1.mod`.
 
-CPLEX is not available on this machine, so neither `.mod` was ever run here: their optima were confirmed by `check_toys.py`, the same model in PuLP solved with HiGHS, which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
+Neither `.mod` was run on CPLEX: their optima come from the PuLP twin, `check_toys.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

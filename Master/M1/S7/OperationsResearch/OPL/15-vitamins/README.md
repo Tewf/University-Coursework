@@ -6,7 +6,7 @@ Model, as a linear program, how much of six foods a family should buy to meet it
 
 Done. The cheapest diet costs 179 €: 5 kg of food 5 and 2 kg of food 6; the duals of the two vitamin rows are 3 and 8 € per unit.
 
-`vitamins.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_vitamins.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`vitamins.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_vitamins.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

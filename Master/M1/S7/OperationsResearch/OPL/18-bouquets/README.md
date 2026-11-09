@@ -6,7 +6,7 @@ Model, as an integer program, which of four one-off flower bunches to buy to rea
 
 Done. Bunches B and C give 41 flowers for 38 €; listing all 16 choices confirms no cheaper one reaches 40.
 
-`bouquets.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_bouquets.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`bouquets.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_bouquets.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

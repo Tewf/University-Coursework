@@ -8,7 +8,7 @@ Two questions. 1. Model, as an integer linear program with its data loaded from 
 
 Done: both questions. The cheapest cover costs 30 610 € a day with 48, 31, 39, 43 and 15 agents on shifts 1 to 5; slots 3 and 6 are implied by slots 2 and 7. Integer and continuous variables give the same plan, so the relaxation is already integral here.
 
-`airline.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_airline.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`airline.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_airline.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

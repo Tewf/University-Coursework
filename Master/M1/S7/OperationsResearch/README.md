@@ -113,6 +113,10 @@ Every OPL exercise is a Caseine VPL exercise: the graded run happens on Caseine'
 run it from the command line with `oplrun`, if installed. A Choco exercise runs in the `operations_research`
 environment with `cd solution && python main.py`, or the script its README names.
 
+No `.mod` in this folder was run on CPLEX. Each one's optimum was confirmed by a twin of the model written in PuLP
+and solved with HiGHS, which also recomputes the objective and every constraint from the values. OPL syntax that
+the twin cannot exercise remains a risk, to be confirmed by Caseine's grader.
+
 ## Where the explanations live
 
 Not here. The concepts each exercise needs — linear programming and duality,

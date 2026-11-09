@@ -6,7 +6,7 @@ Model, as a mathematical program with the incompatibility data loaded from `Inst
 
 Answered in `entrepot.mod` as graph colouring. Instance A needs 4 warehouses, and products 1–4, pairwise incompatible, show no plan can use fewer.
 
-CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_entrepot.py`, the same model in PuLP solved with HiGHS, which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
+The `.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_entrepot.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

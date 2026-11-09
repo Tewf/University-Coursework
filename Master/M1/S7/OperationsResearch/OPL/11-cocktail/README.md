@@ -6,7 +6,7 @@ Three questions. 1. Model, as a linear program, the mix of two drinks that maxim
 
 Done: all three questions. The recipe is 2 cl of b1 and 6 cl of b2 for 1.40 €; b2's profit can be anything from 1/15 € up, and the alcohol cap can rise from 1.8 to 2.55 units with the same constraints binding. The ranges come from HiGHS's ranging, read through PuLP, and agree with the graphical work; CPLEX's own sensitivity table was not seen.
 
-`cocktail.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_cocktail.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`cocktail.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_cocktail.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

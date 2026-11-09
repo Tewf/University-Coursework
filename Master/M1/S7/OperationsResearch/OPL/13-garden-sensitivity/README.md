@@ -6,7 +6,7 @@ Model, as a linear program, how many square metres of zucchini and turnips to pl
 
 Done. The harvest peaks at 22 kg with 3 m² of zucchini and 2 m² of turnips; fertilizers A and B have duals 1 and 2 kg per litre, the anti-parasite 0. The duals and ranges come from HiGHS (PuLP's `.pi` and HiGHS's ranging), not from CPLEX's table.
 
-`garden.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_garden.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`garden.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_garden.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

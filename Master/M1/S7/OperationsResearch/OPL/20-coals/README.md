@@ -6,7 +6,7 @@ Model, as a mixed-integer linear program, exactly which four of eight coal types
 
 Answered in `coals.mod`. Optimum 11.05 € per kilogram: 0.8 kg of C8, 0.1 kg of C5, 0.05 kg each of C4 and C6, right on the silicon cap; an enumeration of every allowed four-coal set agrees.
 
-CPLEX is not available on this machine, so the `.mod` itself was never run here: its optimum was confirmed by `check_coals.py`, the same model in PuLP solved with HiGHS, which also re-checks the solution without the solver. OPL syntax that PuLP cannot exercise is a remaining risk, to be confirmed by Caseine's grader.
+The `.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_coals.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 

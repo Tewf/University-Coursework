@@ -8,7 +8,7 @@ The statement points at a diagram (`assets/exoPDP.png`) that was not included in
 
 Done: all three questions. By hand, buying parts exactly as needed leaves two unknowns; machines B and C bind at P = 800/7, Q = 160/7 for 6514.29 € a week, and with P at 20 minutes on C the optimum falls to 6133.33 € (P = 800/9, Q = 320/9). `billmaterial.mod` holds the general program, with the bill of materials as a small table in the model.
 
-`billmaterial.mod` itself was not run here: CPLEX is not installed on this machine, so its optimum was confirmed by its PuLP twin, `check_billmaterial.py`, solved with HiGHS. Any OPL syntax that twin cannot exercise is a risk to check on Caseine.
+`billmaterial.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_billmaterial.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
 ## What is provided
 
