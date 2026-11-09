@@ -8,7 +8,7 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | `instance-drawing.js` | the 3D drawing, the same for every graph, made with 3d-force-graph: the cities, the connections, every tour in its colour; its first view |
 | `force-layout.js` | the springs from the weights that keep the distances while a city is dragged, run by the 3D build's engine: the drag, the release, the reset |
 | `drawing-labels.js` | the labels over the scene, facing the viewer: each city's number, each connection's weight, each tour's start ring |
-| `blender-navigation.js` | the camera moved as in Blender's viewport: the mouse orbits, pans and zooms, the numpad's views, framing, a city selected |
+| `blender-navigation.js` | the camera moved as in Blender's viewport: the mouse orbits, pans and zooms, the numpad's views, framing, a city selected; framing first puts the cities' objects in place and gives the camera the drawing's shape, so a panel opened out of view is framed right |
 | `axis-gizmo.js` | Blender's axis gizmo in a corner, turning with the camera; a click on an end looks from that side |
 | `tour-styling.js` | how a tour reads over its graph: thick, on top, outlined, its direction in arrowheads, curved apart where tours share an edge, one standing out at a time |
 | `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
@@ -92,4 +92,4 @@ Every number is a `springs` or `space` setting in `viewer-settings.js`, PROVISIO
 
 The 3D build draws each panel in a WebGL context of its own, paused while the panel is out of view; Chrome keeps about sixteen at once, so past that many open panels the oldest is lost.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.

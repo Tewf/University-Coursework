@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
 // Moves the camera of a 3D drawing as Blender's viewport does: the mouse orbits, pans and zooms, the numpad gives
 // the views, Home frames every city and numpad "." the selected one. The drawing's "?" says it all.
 // Needs viewer-settings.js loaded first; works on a drawing made by instance-drawing.js.
@@ -52,8 +52,25 @@ function lookFrom(drawing, side, milliseconds) {
 }
 
 // Frames every city of `drawing`, looking the way the camera looks now (Blender's Home).
+// The library frames the cities' 3D objects by their world matrices, and only its animated frames move the objects to
+// their cities and update those matrices: a panel framed before its first frame, as one opened out of view is, would
+// find every object at the middle and fill the view with one sphere. So each is put at its city first, its own matrix
+// updated, since the scene does not reach them before they are first drawn. The camera's shape is the window's until
+// that first frame too, and a camera wider than its drawing is framed too close: it is given the drawing's shape.
 function frameAll(drawing, milliseconds) {
+    var scene = drawing.element.querySelector(".drawing-scene");
+    var camera = drawing.forceGraph.camera();
+    if (scene.clientHeight > 0) {
+        camera.aspect = scene.clientWidth / scene.clientHeight;
+        camera.updateProjectionMatrix();
+    }
     drawing.forceGraph.scene().updateMatrixWorld(true);
+    drawing.nodes.forEach(function (node) {
+        if (node.__threeObj) {
+            node.__threeObj.position.set(node.x, node.y, node.z);
+            node.__threeObj.updateMatrixWorld(true);
+        }
+    });
     drawing.forceGraph.zoomToFit(milliseconds, viewerSettings.space.framePadding);
 }
 

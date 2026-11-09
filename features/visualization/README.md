@@ -70,7 +70,8 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
 3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed in 3D from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s. A second column gives the plane's correlation, for comparison.
 4. Run the springs' check: `node features/visualization/check-force-layout.js`. It opens the page in a headless Chrome, and on gr17, berlin52 and dantzig42 drags the first city half the drawing away with the mouse, holds it, then lets go. The edges' 3D lengths must correlate with the weights at 0.9 or more, held and settled, and the page must throw nothing.
 5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate, list of the solver's methods, solve and refuse, then, through the page's own code, that a page newer than its server is told so and a request the server does not know is said in words, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays. A second server, its time limit a millisecond, checks that a solve past it is stopped.
-6. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
+6. Run the first view's check: `node features/visualization/check-first-view.js`. It opens berlin52, gr17 and pr299 at once in a headless Chrome, at 1920x1080, 1440x900 and 1280x720, twice each. It brings each panel into view and requires every city on its canvas, the drawing filling at least half of it. A panel framed before its first frame used to open as an empty drawing, in up to a third of the runs.
+7. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 
 `out/` and the graphs are ignored by git. The scripts need Node only, no package, and the springs' check a Chrome or Chromium on the PATH, to run the page in; without `build/TSPgraph`, `build/TSPsolver` or the browser they say so and stop.
 
@@ -95,6 +96,7 @@ visualization/
 ├── check-page-server.js       the test: what the server serves, translates and refuses
 ├── check-city-placement.js    the test: placed cities' distances against the weights, on every instance
 ├── check-force-layout.js      the test, in a browser: one city dragged far and let go, the 3D lengths against the weights
+├── check-first-view.js        the test, in a browser: several instances opened at once, every city in each first view
 ├── viewer-settings.js         the tunables: the university's palette, the tours' colours, the drawing's limits and sizes
 ├── reading/                   the solver's files, turned into data
 │   ├── README.md              the folder's role, one row per file
@@ -161,4 +163,4 @@ Each Node file sits where its imports reach only down, or up to a folder that ho
 - No address outside this machine is ever reached: the only ones the page's own code writes are the server's, 127.0.0.1 and localhost. The vendored files in `third-party/` name their project's site in a first-line comment, as published. No `.cpp`: nothing here may join the solver's build.
 - Tunables live in `viewer-settings.js` only.
 
-Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D4, an extra beyond the subject, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-24, 2026-11-02 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
