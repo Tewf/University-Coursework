@@ -1,0 +1,18 @@
+# What running the project leaves behind. The provided data, kb.py and handout/
+# stay tracked: this repository is the private one, where the work lives whole.
+
+# kb.py writes its extract into the folder it is run from; the statement's
+# commands run it from solution/alpes-advisor/. Regenerated in a second.
+extract_*.txt
+
+__pycache__/
+*.py[cod]
+
+# check.sh copies the hand-in tree here to run it without touching it.
+/.check/
+
+# The archive handed in is rebuilt from solution/alpes-advisor/ each time.
+/alpes-advisor*.zip
+
+.DS_Store
+.vscode/*.local.json
