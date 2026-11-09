@@ -175,6 +175,12 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/fixtures/
 # cette seule ligne suffit ; elle nomme le cours pour qu'il ne dépende pas de
 # la règle générale.
 Master/M1/S7/Logic/**/handout/
+# Le projet se rend dans l'arborescence du kit de départ, donc la copie de
+# travail sous solution/ garde ce que l'équipe a fourni tel quel : les données,
+# kb.py et le README du kit restent retenus, les fichiers que je complète non.
+Master/M1/S7/Logic/Project/solution/alpes-advisor/data/
+Master/M1/S7/Logic/Project/solution/alpes-advisor/resolution/kb.py
+Master/M1/S7/Logic/Project/solution/alpes-advisor/README.md
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier

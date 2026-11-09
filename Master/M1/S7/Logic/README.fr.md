@@ -20,6 +20,13 @@ livre du code.
 
 Les séances suivantes s'ajoutent au fur et à mesure.
 
+## Le projet
+
+[Project/](Project/README.md), Alpes Advisor : une base de connaissances sur les
+Alpes françaises traitée en logique du premier ordre, en résolution
+propositionnelle, en Prolog et en ASP, en binôme, à rendre le 22 novembre 2026.
+L'équipe fournit une page d'énoncé et un zip de départ avec les données.
+
 ## Mise en place
 
 Le cours tourne dans `m1ai`, l'environnement du M1, dont le noyau Jupyter du même
@@ -54,6 +61,10 @@ Logic/
 |-- Lab7-answer-set-programming/
 |   |-- handout/               <- le PDF du TP et son texte
 |   |-- solution/              <- un programme clingo par question, les réponses écrites, leur vérification
+|   |-- README.md
+|-- Project/
+|   |-- handout/               <- l'énoncé en PDF, son texte, le zip de départ
+|   |-- solution/              <- le kit de départ décompressé puis complété, le rendu
 |   |-- README.md
 ```
 

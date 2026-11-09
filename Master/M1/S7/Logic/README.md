@@ -19,6 +19,13 @@ to run; this folder starts at session 3, the first one that ships code.
 
 Later sessions are added as they are taught.
 
+## The project
+
+[Project/](Project/README.md), Alpes Advisor: one knowledge base about the French
+Alps run through first-order logic, propositional resolution, Prolog and ASP,
+done in pairs and due 22 November 2026. The staff ship a statement page and a
+starter zip with the data.
+
 ## Setting up
 
 The course runs in `m1ai`, the M1 environment, whose Jupyter kernel of the same
@@ -53,6 +60,10 @@ Logic/
 |-- Lab7-answer-set-programming/
 |   |-- handout/               <- the lab PDF and its text
 |   |-- solution/              <- one clingo program per question, the written answers, their check
+|   |-- README.md
+|-- Project/
+|   |-- handout/               <- the statement as a PDF, its text, the starter zip
+|   |-- solution/              <- the starter unpacked and completed, the hand-in
 |   |-- README.md
 ```
 
