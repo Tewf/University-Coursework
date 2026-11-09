@@ -184,6 +184,8 @@ Master/M1/S7/Logic/Project/solution/alpes-advisor/README.md
 # Le projet vit aussi dans un dépôt privé en binôme (voir PRIVATE.md) : la page
 # qui en donne l'adresse et le chemin du subtree reste de ce côté.
 Master/M1/S7/Logic/Project/CONTRIBUTING.md
+# Les étapes qui montent la machine de l'université pour ce projet.
+Master/M1/S7/Logic/uni-machine-setup.txt
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier
