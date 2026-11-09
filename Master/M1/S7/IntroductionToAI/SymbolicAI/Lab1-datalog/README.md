@@ -1,6 +1,6 @@
 # Lab1: Datalog rule bases, family trees and journeys
 
-Facts and rules in pyDatalog on three separate problems: a bank's loan policy written as 45 rules that decide for two applicants and then explain each verdict by the rules behind it; a Game of Thrones family table queried for parents, siblings, cousins and ancestors; and a table of direct French trains queried for connections, routes, the fastest route, and whether a trip is short enough to rule out flying.
+Facts and rules in pyDatalog on three separate problems: a bank's loan policy written as 45 rules that decide for two applicants and then explain each verdict by the rules behind it. A Game of Thrones family table queried for parents, siblings, cousins and ancestors; and a table of direct French trains queried for connections, routes, the fastest route, and whether a trip is short enough to rule out flying.
 
 ## State
 
