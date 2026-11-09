@@ -204,6 +204,13 @@ Master/M1/S7/Programming/Project-TSPSolver/**
 !Master/M1/S7/Programming/Project-TSPSolver/environment.yml
 !Master/M1/S7/Programming/Project-TSPSolver/pyproject.toml
 !Master/M1/S7/Programming/Project-TSPSolver/*.py
+# What the published sources need to build: the one-command script, the CMake
+# files the top-level list includes, the vendored Google Test and the presets.
+!Master/M1/S7/Programming/Project-TSPSolver/build-TSPsolver.sh
+!Master/M1/S7/Programming/Project-TSPSolver/solution/cmake/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/third_party/**
+!Master/M1/S7/Programming/Project-TSPSolver/solution/CMakePresets.json
+!Master/M1/S7/Programming/Project-TSPSolver/solution/README.md
 Master/M1/S7/Programming/Project-TSPSolver/**/handout/
 Master/M1/S7/Programming/Project-TSPSolver/**/data/
 Master/M1/S7/Programming/Project-TSPSolver/**/*.dat
