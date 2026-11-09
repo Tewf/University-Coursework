@@ -1,4 +1,4 @@
-<!-- Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. -->
+<!-- Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report. -->
 <!-- The page's structure: a bar to add instances, then one panel per instance, built from the template below. -->
 <!doctype html>
 <html lang="en">
@@ -117,8 +117,11 @@
         <p class="drawing-note"></p>
       </div>
       <figure class="matrix-area">
-        <canvas class="matrix" aria-label="The weights as a heat map: row and column are cities"></canvas>
+        <h3 class="matrix-title">Distance matrix</h3>
+        <canvas class="matrix" aria-label="The distance matrix as a heat map: row i, column j is the distance from city i to city j"></canvas>
         <figcaption>
+          <span class="matrix-explained">Row <i>i</i>, column <i>j</i>: the distance from city <i>i</i> to city <i>j</i>,
+            the weight the graph file gives. Symmetric; the diagonal, a city to itself, is 0.</span>
           <span class="matrix-scale"></span>
           <span class="matrix-readout" role="status"></span>
         </figcaption>

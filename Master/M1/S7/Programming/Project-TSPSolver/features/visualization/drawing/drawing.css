@@ -1,4 +1,4 @@
-/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. */
+/* Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report. */
 /* The right of a panel: the drawing, filling the height, with its graph, tours and cities, and the weight matrix beside it. */
 
 /* Two columns: the drawing takes what is left, the matrix its own square when it is shown. */
@@ -181,7 +181,7 @@
     display: none;
 }
 
-/* The weight matrix: a square as tall as the panel allows, its scale and readout under it. */
+/* The distance matrix: its title, a square as tall as the panel allows, what a cell is, its scale and readout under it. */
 .matrix-area {
     display: flex;
     flex-direction: column;
@@ -196,6 +196,11 @@
     image-rendering: pixelated;
     border: 1px solid var(--colour-frame);
     cursor: crosshair;
+}
+
+.matrix-title {
+    margin: 0;
+    font-size: 1rem;
 }
 
 .matrix-area figcaption span {

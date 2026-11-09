@@ -1,5 +1,5 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Paints a graph's weights as a heat map on a canvas, one pixel per pair of cities, and reads out the pair under the pointer.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
+// Paints a graph's weights, its distance matrix, as a heat map on a canvas, one pixel per pair of cities, and reads out the pair under the pointer.
 // Needs viewer-settings.js and graph-weights.js loaded first.
 
 // The colour `fraction` of the way from `lowColour` to `highColour`, both "#rrggbb", as [red, green, blue].
@@ -42,15 +42,15 @@ function drawWeightMatrix(canvas, scale, readout, graph) {
         }
     }
     context.putImageData(image, 0, 0);
-    scale.textContent = "Lightest: 0. Darkest: " + largest + ", the largest weight." + (graph.complete === false ? " Grey: no edge." : "");
-    var idle = "Point at the matrix to read a weight; rows and columns are cities, from 1.";
+    scale.textContent = "Lightest: 0. Darkest: " + largest + ", the largest distance." + (graph.complete === false ? " Grey: no edge." : "");
+    var idle = "Point at a cell to read its distance; rows and columns are cities, from 1.";
     readout.textContent = idle;
     canvas.addEventListener("mousemove", function (event) {
         var box = canvas.getBoundingClientRect();
         var column = Math.min(count - 1, Math.floor((event.clientX - box.left) / box.width * count));
         var row = Math.min(count - 1, Math.floor((event.clientY - box.top) / box.height * count));
         var weight = weightBetween(graph, row, column);
-        readout.textContent = "Row " + (row + 1) + ", column " + (column + 1) + ": " + (weight === null ? "no edge." : "weight " + weight + ".");
+        readout.textContent = "Row " + (row + 1) + ", column " + (column + 1) + ": " + (weight === null ? "no edge." : "distance " + weight + ".");
     });
     canvas.addEventListener("mouseleave", function () {
         readout.textContent = idle;
