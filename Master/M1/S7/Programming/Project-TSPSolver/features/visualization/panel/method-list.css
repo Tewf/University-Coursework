@@ -1,4 +1,4 @@
-/* Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report. */
+/* Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report. */
 /* The methods' list in a panel: a row per method with page.css's .entry look, a row that cannot run greyed; a row's
    solve, and the notices of the solves. */
 
@@ -79,8 +79,10 @@
     gap: 6px;
 }
 
+/* "tour written to" above its field, the field the column's width, so the recommended path shows whole. */
 .solve-form label {
     display: flex;
+    flex-wrap: wrap;
     flex: 1;
     align-items: center;
     gap: 6px;
@@ -88,7 +90,7 @@
 }
 
 .solve-output {
-    flex: 1;
+    flex: 1 1 100%;
     min-width: 8rem;
     font-family: ui-monospace, monospace;
 }

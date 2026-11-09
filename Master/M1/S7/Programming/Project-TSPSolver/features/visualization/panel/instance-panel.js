@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
 // One instance's panel: built from the page's template, its own tour inputs wired, its tours, facts, message and drawing kept current.
 // Needs every reader, drawing/'s scripts, tour-legend.js and choosing/file-picking.js loaded first,
 // and makeTranslationIcon from opening-files.js by the time a panel is built.
@@ -109,6 +109,8 @@ function createInstancePanel(graph) {
     drawWeightMatrix(matrixArea.querySelector(".matrix"), matrixArea.querySelector(".matrix-scale"),
         matrixArea.querySelector(".matrix-readout"), graph);
     wireTourInputs(panel);
+    // Where its tours go and how they are named; the server gives the folder with the methods, below.
+    showTourNaming(panel, null);
     // The solver's methods for this instance, every one at once.
     buildMethodList(panel);
     // The drawing in 3D: a city dragged pulls the others by the springs; "reset layout" undoes it, the view too.
