@@ -21,7 +21,7 @@ declares it as a component of its own. The teacher was asked and agreed.
 | Option | Consequences | Outcome |
 |---|---|---|
 | hand it in as a D4 extra | the demonstration shows tours; the declaration must be exact | chosen, agreed by the teacher |
-| keep it off the hand-in, on the branch `tewfik` | nothing to declare; no figure of a tour from the page | rejected once the teacher agreed |
+| keep it off the hand-in, in the working repository only | nothing to declare; no figure of a tour from the page | rejected once the teacher agreed |
 | rewrite it ourselves to reach D3 | weeks of work on what the course does not grade | rejected: cost |
 
 ## Consequences
@@ -32,6 +32,6 @@ declares it as a component of its own. The teacher was asked and agreed.
 
 ## See also
 
-[decisions/](README.md); [features/](../features/README.md); the branch `visualization`, its history.
+[decisions/](README.md); [features/](../features/README.md).
 
 Generated with Claude Code (Anthropic) on 2026-11-02. DALIA D3, see the report.

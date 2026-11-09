@@ -6,7 +6,7 @@ It opens from the file, offline, in Chrome or Firefox; or from its own small ser
 **An extra, handed in.** The final archive holds this folder in `features/`, apart from `solution/`; nothing here is compiled, and the build does not read it.
 
 
-In the hand-in archive, the provided instances are not under `solution/TSP-instances/`; the checks below need them back, as the archive's root README, `handin/archive-README.md` in the repository, says.
+In the hand-in archive, the provided instances are not under `solution/TSP-instances/`; the checks below need them back, as the archive's root `README.md` (`handin/archive-README.md` in the repository), says.
 
 ## How to open
 
