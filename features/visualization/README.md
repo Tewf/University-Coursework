@@ -63,12 +63,12 @@ It gets an entry in the open files; anything but a `.tsp` or a `.tour` is "not s
 
 1. Build, from the project root: `bash build-TSPsolver.sh`.
 2. Run the check: `node features/visualization/check-against-solver.js`.
-   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own and has `TSPsolver` write the trivial tour into another, under the instance's subfolder, which the solver names `<instance>-trivial.tour`; both are removed when it ends, so it leaves nothing in `graphs/` or `out/`.
+   - For every `.tsp` under `solution/TSP-instances/`, at any depth, it translates the graph into a temporary folder of its own and has `TSPsolver` write the trivial tour into another, under the instance's subfolder, which the solver names `<instance>-trivial.tour`. Both are removed when it ends, so it leaves nothing in `graphs/` or `out/`.
    - It compares the length the solver prints with the one the page's code computes from those two files, and checks that the drawing gets one position per city and the graph says what it was translated from.
    - It also checks the paste box on one tour, counted from 1 and from 0.
    - One line per instance, then a summary; the exit code is 0 only when everything matches.
 3. Run the placement check: `node features/visualization/check-city-placement.js`. Each instance is placed in 3D from its weights; the placed distances must correlate with the weights at 0.9 or more, each placement within 2 s. A second column gives the plane's correlation, for comparison.
-4. Run the springs' check: `node features/visualization/check-force-layout.js`. It opens the page in a headless Chrome, and on gr17, berlin52 and dantzig42 drags the first city half the drawing away with the mouse, holds it, then lets go; the edges' 3D lengths must correlate with the weights at 0.9 or more, held and settled, and the page must throw nothing.
+4. Run the springs' check: `node features/visualization/check-force-layout.js`. It opens the page in a headless Chrome, and on gr17, berlin52 and dantzig42 drags the first city half the drawing away with the mouse, holds it, then lets go. The edges' 3D lengths must correlate with the weights at 0.9 or more, held and settled, and the page must throw nothing.
 5. Run the server's check: `node features/visualization/check-page-server.js`. It starts the server on a free port, tries what it must serve, translate, list of the solver's methods, solve and refuse, then, through the page's own code, that a page newer than its server is told so and a request the server does not know is said in words, then stops it by SIGTERM, Ctrl+C and a kill, and checks that its graph files go and a file put there by hand stays. A second server, its time limit a millisecond, checks that a solve past it is stopped.
 6. Open the page from the server: + suggests the graphs and the tours, or pick `.tsp` files and tours locally; or paste a tour.
 

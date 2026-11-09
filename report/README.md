@@ -28,7 +28,7 @@ Live, the packages used are `algorithm2e`, `changepage`, `float`, `import`,
 
 ## Layout
 
-`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion; no contributions part, since we do not split the work between us. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
+`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion. No contributions part, since we do not split the work between us. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
 
 ```
 main.tex  references.bib  Makefile
