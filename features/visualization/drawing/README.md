@@ -11,7 +11,7 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | `blender-navigation.js` | the camera moved as in Blender's viewport: the mouse orbits, pans and zooms, the numpad's views, framing, a city selected; framing first puts the cities' objects in place and gives the camera the drawing's shape, so a panel opened out of view is framed right |
 | `axis-gizmo.js` | Blender's axis gizmo in a corner, turning with the camera; a click on an end looks from that side |
 | `tour-styling.js` | how a tour reads over its graph: thick, on top, outlined, its direction in arrowheads, curved apart where tours share an edge, one standing out at a time |
-| `weight-matrix.js` | the weights as a heat map on a canvas, and the readout of the pair under the pointer |
+| `weight-matrix.js` | the distance matrix: the weights as a heat map on a canvas, and the readout of the pair under the pointer |
 | `drawing.css` | the right column's layout, the scene and its labels, the matrix |
 
 ## What it shows
@@ -23,7 +23,7 @@ The right of a panel: the instance drawn in 3D with its tours, and its weights, 
 | each edge's weight at its middle, over everything | up to 15 cities |
 | each city's number from 1, facing the viewer; beyond, under the pointer | up to 100 cities |
 | each tour, as below, and a ring in its colour around its start city | every instance |
-| the matrix beside the drawing: white at 0 to cyan at the largest, grey for no edge; the pointer reads row, column and weight, or "no edge" | every instance |
+| the distance matrix beside the drawing, under its title: white at 0 to cyan at the largest, grey for no edge; its caption says what a cell is, and the pointer reads row, column and distance, or "no edge" | every instance |
 
 The three limits are `connectionsMaxVertexCount`, `weightLabelsMaxVertexCount` and `numbersMaxVertexCount` in `viewer-settings.js`.
 
