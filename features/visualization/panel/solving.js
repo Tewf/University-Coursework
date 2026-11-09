@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
 // Solves a panel's instance from the page: a method's row asks where the tour goes, the server runs the solver, a
 // notice says so, then the tour joins the panel once written, or the notice says why not, in plain words.
 // Needs reading/, panel/instance-panel.js loaded first; method-list.js wires each row that can run through wireSolveRow.
@@ -33,9 +33,23 @@ function solvePanel(panel, method, output) {
     });
 }
 
+// The recommended file of the tour of the panel's instance by `method`, in `folder`: the name TSPsolver gives,
+// <instance>-<method>.tour, the one by which a tour finds its instance again (reading/tour-instance-names.js).
+function recommendedTourPath(panel, folder, method) {
+    return folder + panel.graph.name + "-" + method + ".tour";
+}
+
+// Says under the panel's "Tours" where its tours go and how they are named, the default: `folder`, the server's
+// out/tours/<folder>/ for this instance, or null when it is not known (the page opened from the file).
+function showTourNaming(panel, folder) {
+    panel.element.querySelector(".tours-naming").textContent = "Recommended, and the default of a solve: "
+        + recommendedTourPath(panel, folder || "out/tours/<folder>/", "<method>")
+        + ", as TSPsolver names it; a tour named so finds this instance by its name.";
+}
+
 // Wires the row `row` of the method `method` to solve with it: its "solve" opens a small field under it for where the
-// tour goes, prefilled with `folder`, so that TSPsolver names the file itself, <instance>-<method>.tour; a file path
-// typed there is kept as typed. "run", or Enter in the field, starts it.
+// tour goes, prefilled with the recommended file in `folder`; another file or a folder typed there is kept as typed,
+// and in a folder TSPsolver names the file itself, the same way. "run", or Enter in the field, starts it.
 function wireSolveRow(panel, row, method, folder) {
     var open = row.querySelector(".solve-open");
     var field = row.querySelector(".solve-output");
@@ -43,7 +57,7 @@ function wireSolveRow(panel, row, method, folder) {
     open.hidden = false;
     open.setAttribute("aria-label", "solve with " + method);
     row.querySelector(".solve-start").setAttribute("aria-label", "run " + method);
-    field.value = folder;
+    field.value = recommendedTourPath(panel, folder, method);
     open.addEventListener("click", function () {
         row.querySelector(".solve-form").hidden = false;
         field.focus();

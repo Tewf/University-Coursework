@@ -8,7 +8,7 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 | `tour-legend.js` | the legend: one entry per tour, its colour, short name and length, and an x that removes it |
 | `method-list.js` | the list of the solver's methods under the facts, every one at once: one row per method the server lists, in its order |
 | `method-list.css` | the list's look: its rows as entries, a row that cannot run greyed; a row's solve, and the notices |
-| `solving.js` | a solve from the page: a row's "solve" asks where the tour goes, the server runs the solver, a notice says so, and the tour joins the panel once written |
+| `solving.js` | a solve from the page: a row's "solve" asks where the tour goes, prefilled with the recommended file, `out/tours/<folder>/<instance>-<method>.tour`; the server runs the solver, a notice says so, and the tour joins the panel once written. Also the line under "Tours" that names that place and name |
 | `open-files.js` | the list of open files at the top: one entry per instance, never two, and the order the panels follow |
 | `reordering.js` | moves an entry and its panel together: an entry or a panel's grab handle dragged, or Alt and an arrow key |
 | `open-files.css` | the list's look: a row of entries under the bar, and the line of the latest news |
@@ -20,7 +20,7 @@ Every instance gets the same panel, whatever class held it in the solver: the gr
 
 - the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, and that it is placed from the weights, the others following a city dragged;
 - the solver's methods, a list (below);
-- the tours: one row, "Tours" and its +; under it one entry per tour, or "No tour yet"; under them "paste a tour", folded until opened;
+- the tours: one row, "Tours" and its +, then the recommended place and name of its tours, the default of a solve. Under them one entry per tour, or "No tour yet", then "paste a tour", folded until opened;
 - every tour added, drawn in its own colour, a ring around its start city.
 
 Each tour's entry looks like an instance's in the open files, one look for one thing: a rounded frame at least 28 px tall, the highlight under the pointer, the cyan focus ring, its x after it. Inside:
@@ -83,4 +83,4 @@ A tour that does not belong to its panel's instance is named in red and not adde
 - The line after the entries says the latest news in full: what was translated, and where its graph file is.
 - The list and the panels share one order. Drag an entry along the list, or a panel by the grab handle before its name onto the list or another panel; with the keyboard, Alt and an arrow key move a focused entry or handle one place.
 
-Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.

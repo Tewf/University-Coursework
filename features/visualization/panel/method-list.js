@@ -1,4 +1,4 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
 // A panel's list of the solver's methods, every one at once: its name, its costs as formulas and for this instance, its
 // state; a row that can run has its own "solve", a row that cannot is greyed, with why. Its idea is the row's tooltip.
 // Needs reading/server-requests.js and panel/solving.js loaded first; the methods come from the server, the solver's
@@ -108,7 +108,9 @@ function buildMethodList(panel) {
             }
             list.appendChild(row);
         });
-        if (described.outputFolder === null) {
+        if (described.outputFolder !== null) {
+            showTourNaming(panel, described.outputFolder);
+        } else {
             showMethodsNote(panel, "The server finds no .tsp for this instance, so it cannot solve it.");
         }
     }).catch(function (error) {
