@@ -1,0 +1,102 @@
+/* Generated with Claude Code (Anthropic) on 2026-11-09. DALIA D4, an extra beyond the subject, see the report. */
+/* The guide: its button in the bar, the empty page's link to it, and the dialog, a readable column over the page. */
+
+/* The bar's "Guide", at its right end: an entry's frame, so it reads as a button and not as a title. */
+.guide-button {
+    margin-left: auto;
+    min-height: 28px;
+    padding: 2px 12px;
+    border: 1px solid var(--colour-frame);
+    border-radius: 14px;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-button:hover {
+    background: var(--colour-highlight);
+}
+
+/* The empty page's link to the guide: a button that reads as a link in its sentence. */
+.link-button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--colour-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* The dialog: a column of about 70 characters, as tall as the screen allows, its body scrolling under its head. */
+.user-guide {
+    width: min(46rem, calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    padding: 0;
+    border: 1px solid var(--colour-frame);
+    border-radius: 8px;
+    color: var(--colour-text);
+    background: var(--colour-background);
+    line-height: 1.5;
+}
+
+.user-guide[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-guide::backdrop {
+    background: rgb(0 0 0 / 0.35);
+}
+
+.guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--colour-secondAccent);
+}
+
+.guide-body {
+    overflow-y: auto;
+    padding: 4px 20px 20px;
+}
+
+.guide-summary {
+    font-weight: 600;
+}
+
+.user-guide h3 {
+    margin: 20px 0 6px;
+    font-size: 1.05rem;
+}
+
+.user-guide ol,
+.user-guide ul {
+    margin: 0;
+    padding-left: 1.4rem;
+}
+
+.user-guide li + li {
+    margin-top: 4px;
+}
+
+/* A control or a way of doing a thing, then what it does: two columns, the left one bold. */
+.guide-table {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 14px;
+    margin: 6px 0;
+}
+
+.guide-table dt {
+    font-weight: 600;
+}
+
+.guide-table dd {
+    margin: 0;
+}

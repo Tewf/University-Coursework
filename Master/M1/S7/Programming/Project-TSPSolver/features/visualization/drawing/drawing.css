@@ -69,61 +69,27 @@
     pointer-events: none;
 }
 
-/* The navigation's help: a "?" in the top left corner, its list unfolded under it. */
-.navigation-help {
+/* The "?" in the top left corner, which opens the guide where it tells the mouse and the keys (user-guide.js). */
+.view-help {
     position: absolute;
     top: 6px;
     left: 6px;
-    max-width: min(28rem, calc(100% - 12px));
-}
-
-.navigation-help summary {
     display: grid;
     place-items: center;
     width: 24px;
     height: 24px;
+    padding: 0;
     border: 1px solid var(--colour-frame);
     border-radius: 50%;
     background: var(--colour-background);
     color: var(--colour-text);
+    font: inherit;
     font-weight: 700;
-    list-style: none;
     cursor: pointer;
 }
 
-.navigation-help summary::-webkit-details-marker {
-    display: none;
-}
-
-.navigation-help[open] > :not(summary) {
-    background: var(--colour-background);
-}
-
-.navigation-help dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 2px 10px;
-    margin: 6px 0 0;
-    padding: 8px 10px 0;
-    border: 1px solid var(--colour-frame);
-    border-bottom: none;
-    font-size: 0.85rem;
-}
-
-.navigation-help dt {
-    font-weight: 600;
-}
-
-.navigation-help dd {
-    margin: 0;
-}
-
-.navigation-help p {
-    margin: 0;
-    padding: 6px 10px 8px;
-    border: 1px solid var(--colour-frame);
-    border-top: none;
-    font-size: 0.85rem;
+.view-help:hover {
+    background: var(--colour-highlight);
 }
 
 /* Under a drawing placed from the weights, the plain line that says so. */

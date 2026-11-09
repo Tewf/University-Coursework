@@ -44,6 +44,7 @@ Each part says how it works in its own folder's README:
 | the panel, its tours, the paste box, the open files and their order | `panel/README.md` |
 | the drawing in 3D, the matrix, moving cities, moving the view as in Blender | `drawing/README.md` |
 | the + buttons and their suggestions | `choosing/README.md` |
+| the guide, for whoever opens the page: the bar's "Guide", the empty page's link and each drawing's "?" open it, each at its own part | `user-guide.js`; its text is in `index.html`, written once |
 
 One look means one thing everywhere: + adds, x removes, each at least 24 px square (WCAG 2.5.8).
 
@@ -88,7 +89,9 @@ visualization/
 ├── README.md                  this page: what the viewer does, how to open it, how to test it
 ├── index.html                 the page's structure: the bar, the panels' place, the templates
 ├── page.css                   the page's frame: type, the bar, the snapping from panel to panel
-├── viewer.js                  the page's wiring: the colours, and the bar's + whose files open in the list
+├── viewer.js                  the page's wiring: the colours, the guide, and the bar's + whose files open in the list
+├── user-guide.js              the guide, written once in index.html, opened at the part its button names
+├── user-guide.css             the guide's look: its button in the bar, the dialog, a readable column
 ├── opening-files.js           each instance file chosen opened in its entry: a graph, or a .tsp translated first
 ├── page-scripts.js            loads the page's scripts into Node, for the checks and the server
 ├── headless-chrome.js         runs the page in a headless Chrome over its DevTools protocol, for the springs' check
