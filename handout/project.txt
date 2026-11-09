@@ -1,0 +1,503 @@
+       Logic - Master 1 AI
+
+
+Project — Alpes Advisor
+Logic for Artificial Intelligence (M1 AI)
+
+
+Overview
+A mountain-holiday agency wants an assistant that can answer questions about the French Alps
+(summits, massifs, communes, ski resorts) and propose coherent stays. You will model this knowledge
+and the associated reasoning with different formalisms of the course: first-order logic, propositional
+resolution, Prolog and Answer Set Programming.
+
+You have been provided with the data, but it is incomplete and contains anomalies (a missing altitude,
+two altitudes for the same summit, a commune without a department, …). Do not fix them: it is your
+models that must detect or cope with them.
+
+Organisation and assessment
+You will work on this project in pairs and submit your project as a pair by 22 November 2026 at 11.59 pm.
+
+The indicative scale is as follows:
+
+
+ Assessment                Format                                                                Weight
+
+ Individual quiz           30 min, 10 multiple-choice questions, your notebook and code          60 %
+                           allowed
+
+ Extension                 20 min, in pairs: a small addition to your own code                   30 %
+
+ Submission                The project runs and follows the required structure                   10 %
+
+
+   Note. The written work itself is not graded: it is there to make you understand the formalisms in
+   depth. The quiz is about the results of your project and about what you have written; the
+   extension is done on your code. Code that you do not understand will not help you. The predicate
+   names required below must be respected exactly.
+
+
+
+Setup
+You need Python 3.10 or later, SWI-Prolog 9 or later and clingo 5.5 or later.
+pip install clingo          # clingo, any platform
+brew install swi-prolog     # macOS
+sudo apt install swi-prolog # Debian / Ubuntu
+
+
+
+ Note. The online environments (Potassco playground, SWISH) are fine to test small fragments, but
+ the project needs local files: use a local installation.
+
+
+ Note. If the clingo command is not found after pip install clingo , replace it with python
+ -m clingo in all the commands below.
+
+
+
+Useful commands
+
+Command                                                                    Purpose
+
+swipl data/small/facts.pl prolog/rules.pl                                  Start Prolog with the
+                                                                           facts and your rules
+
+swipl -q -g                                                                Load without an
+"consult('data/small/facts.pl'),consult('prolog/rules.pl')"                interactive session
+-t halt
+
+clingo data/small/facts.lp asp/params.lp asp/stay.lp                       Compute one answer
+                                                                           set
+
+clingo … 0                                                                 Enumerate all answer
+                                                                           sets
+
+clingo … 0 --opt-mode=optN                                                 Enumerate all optimal
+                                                                           answer sets
+
+clingo … 0 --enum-mode=brave                                               Brave consequences
+                                                                           (true in some answer
+                                                                           set)
+
+clingo … 0 --enum-mode=cautious                                            Cautious consequences
+                                                                           (true in all answer sets)
+
+clingo … -c k=2                                                            Override the constant k
+                                                                           defined by #const k =
+                                                                           …
+
+clingo … --stats                                                           Atoms, rules, choices,
+                                                                           time
+ Command                                                                         Purpose
+
+ python resolution/kb.py data/small/facts.pl 10                                  Write extract_10.txt
+                                                                                 (propositional extract,
+                                                                                 10 entities)
+
+
+
+Directory layout
+Download the template zip file with the structure and the data of the project.
+
+Keep one file per part and respect this structure: the extension will be added to one of these files.
+
+alpes-advisor/
+  data/small/   data/medium/                                      (provided)
+  fol/axioms.md                                                   (Part 1)
+  resolution/kb.py                                                (provided)
+   resolution/resolution.py                                       (Part 2: skeleton provided)
+   prolog/rules.pl                                                (Part 3)
+   asp/params.lp stay.lp default.lp quality.lp                    (Part 4)
+   notebook/notebook.md                                           (notebook: export it to
+notebook.pdf)
+
+
+
+The data
+
+You receive two instances: small (about thirty entities, for the hand proofs and for resolution) and
+medium (about 500 entities, for Prolog and ASP). Each directory contains facts.pl (prolog),
+facts.lp (ASP) and equivalent CSV files.
+
+
+ Predicate                                       Meaning
+
+ commune/1 , department/1 , region/1 ,           Type of an entity
+ summit/1 , resort/1 , massif/1
+
+ label/2                                         Readable name, e.g. label(megeve, 'Megève')
+
+ located_in/2                                    Hierarchy: summit or resort → commune →
+                                                 department → region
+
+ in_massif/2                                     Summit → massif
+
+ neighbour/2                                     Neighbouring communes, as recorded in the data
+
+ altitude/2                                      Altitude in metres; there may be several facts for one
+                                                 entity
+
+
+   Reading the data. An entity with no altitude fact has an unknown altitude: this is not the same
+   as an altitude of zero. A summit may lie in several communes. neighbour/2 is not necessarily
+  symmetric in the data.
+
+
+  Encoding. facts.pl starts with :- encoding(utf8). . Keep this directive at the top of your
+  Prolog files too, otherwise accented characters fail on some systems.
+
+
+
+The project
+Part 1 — First-order logic
+
+Signature :
+
+    Constants: the entities.
+    Predicates: Commune, Department, Region, Summit, Resort, M assif (unary);
+                   ,             ,
+    LocatedI n I nM assif N eighbour              (binary); and H igh(s): “s is higher than 2 400 m”.
+
+Write your answers in fol/axioms.md .
+
+  1. Axiomatise:
+
+       a. LocatedI n is transitive;
+      b. N eighbour is symmetric;
+       c. a commune lies in at most one department;
+      d. every summit lies in at least one commune.
+
+  2. Formalise the following four statements in first-order logic:
+
+         (E1) Every commune lies in a department.
+         (E2) Every massif contains at least one summit higher than 2 400 m.
+         (E3) There is a commune without a resort that is a neighbour of a commune with a resort.
+         (E4) No resort lies in a commune without a department.
+
+  3. Add (I) ∀x¬LocatedI n(x, x) and (S) ∀x∃yLocatedI n(x, y). Show that every model of
+    {transitivity, I, S} is infinite, and give an infinite model. Does the data of the instance, read as an
+    interpretation, satisfy (S)? Why?
+
+Questions for the notebook.
+
+    Q1.1 Among (a)–(d) and (E1)–(E4), which are satisfied by the interpretation given by the small
+    instance? (Complete this after Part 3, by querying Prolog.)
+    Q1.2 Give one axiom or statement that is false on the instance, together with the precise fact that
+    refutes it.
+
+
+Part 2 — Resolution
+
+By hand
+  1. Put into clausal form (Skolemisation, then conjunctive normal form): the formula of (E2) and axiom
+     (c) of Part 1.
+  2. Unify, or show that it is impossible:
+
+   i. Neighbour(x, g(a)) and Neighbour(h(z), g(z)) ;
+  ii. LocatedIn(f(x), y) and LocatedIn(f(a), g(y)) .
+
+  3. Prove by refutation, by hand, that a summit of the small instance (of your choice) lies in the
+     region. Write only the useful clauses and indicate, at each step, which clauses are resolved.
+
+
+Implementation
+Generating the knowledge base.
+
+The module kb.py generates a propositional knowledge base from a set of entities extracted from the
+input data.
+
+For each entity, it instantiates the following logical axioms:
+
+     facts extracted from the dataset;
+     transitivity of the relations;
+     uniqueness of the department: a commune cannot belong to two different departments.
+
+The resulting knowledge base is written as a set of clauses in a file.
+
+Run the following command to generate the clauses for an extract containing 10 entities:
+
+ python resolution/kb.py data/small/facts.pl 10
+
+
+Implementing the resolution algorithm.
+
+Starting from the provided skeleton, complete the file resolution/resolution.py .
+
+You must implement two functions:
+
+     resolve(c1, c2) : compute the resolvent of two clauses. Clauses are represented as sets (and
+     precisely frozenset ) of integers. A positive integer represents a literal and a negative one its
+     negation.
+
+     The function must:
+
+          Identify complementary literals (a literal and its negation) in the two clauses.
+          Generate the corresponding resolvents.
+          Discard tautological resolvents (clauses containing both a literal and its negation).
+          Return the list of valid resolvents, represented as frozenset objects. There are three cases: (1)
+          the list is empty, this means that there is no resolvent between the two clauses; (2) the list
+          contains a not empty set; (3) the list contains the empty set meaning that the two clauses
+          contradict each other.
+     prove(kb, goal, strategy) : implements a resolution-based theorem prover using refutation.
+    It takes the knowledge base as a list of clause, the goal (already negated) and a strategy. It returns a
+    pair (found, n) : found is True if the empty clause has been derived, and n is the number of
+    resolvents generated. The search also stops after cap resolvents.
+
+    Implement and compare the following three resolution strategies:
+
+         Naive: consider all possible pairs of clauses when generating resolvents. To ensure termination
+         in propositional resolution, discard clauses that have already been generated. The clause
+         selection strategy can then significantly affect performance, particularly the time needed to
+         derive the empty clause (optionnal).
+         Set of Support (SOS): initially place the clauses representing the negated goal in a separate set,
+         called the set of support. Each new resolvent is added to this set. Only resolve clauses when at
+         least one of them belongs to the set of support.
+         Unit resolution: only resolve two clauses if at least one of them is a unit clause (a clause
+         containing exactly one literal).
+
+The proof search stops when the empty clause is derived, when no new clauses can be generated, or
+when the specified generation limit is reached.
+
+Testing the theorem prover.
+
+Test your implementation on three kinds of goals: a provable goal, a false statement to refute (using the
+uniqueness of the department), and a goal that is not provable (about an entity without a department).
+For small extracts, there may be no entity without a known department. In that case, increase the size of
+the extract and use n ≥ 10.
+
+Questions for the notebook.
+
+    Q2.1 The two clausal forms of question 1 (by hand).
+    Q2.2 The results of the two unifications.
+    Q2.3 A table of your measurements (number of resolvents generated) for each strategy, each kind
+    of goal and at least n = 10, 12 and 14.
+    Q2.4 Which strategy seems the most efficient, on which kind of goal, and why? What happens for
+    the goal that is not provable?
+    Q2.5 The number of initial clauses as a function of n. Extrapolate to the whole small instance and
+    then to medium. What do you conclude about the propositional approach for this problem?
+
+
+Part 3 — Prolog
+Write prolog/rules.pl . The facts are loaded with consult .
+
+Required predicates (exact names).
+
+
+ Predicate                                                  Role
+
+ inside/2                                                   Transitive closure of located_in/2
+ Predicate                                                    Role
+
+ adjacent/2                                                   Symmetric version of neighbour/2
+
+ resort_massif/2                                              Massif of a resort, derived from the summits
+                                                              of its commune
+
+ summits_in_department(D, L)                                  Sorted list, without duplicates, of the
+                                                              summits lying (via inside ) in department
+                                                              D . Use built-in predicate setof/3
+
+ high_resorts(Threshold, L)                                   Resorts having a known altitude greater
+                                                              than or equal to Threshold
+
+ commune_with_resort/1 ,                                      A commune with no resort that is adjacent
+ commune_without_resort_near_resort/1                         to a commune with one.
+
+ highest_summit(C, S, A)                                      Highest summit S (altitude A ) of commune
+                                                              C
+
+ reaches(A, B, N) , communes_within(A, N, L)                  Set of communes at most N steps away
+                                                              from A (bounded recursion). reaches(A,
+                                                              B, N) : B is at most N steps away from A .
+
+ reachable_naive/2                                            Closure of adjacent/2 , naive version
+
+ reachable/2                                                  Same relation, with tabling
+
+ threshold/1 , snowy/1 , not_snowy/1                          With threshold(1500) : a resort is snowy if
+                                                              a known altitude reaches the threshold;
+                                                              not_snowy is defined by negation as failure
+
+ resort_without_altitude/1 ,                                  Missing information
+ summit_without_massif/1
+
+ two_altitudes/1 , asymmetric_neighbour/2 ,                   Detection of inconsistencies
+ commune_without_department/1
+
+To define the predicates summits_in_department/2 , high_resorts/2 , highest_summit/3 and
+communes_within/3 , you may need the following predicates, which have not been seen during the
+practical sessions.
+
+
+   Collecting solutions in Prolog: findall/3 , bagof/3 , and setof/3 .
+
+   These three predicates collect solutions of a goal into a list, but differ in how they handle free
+   variables and duplicate solutions:
+
+        findall(T, Goal, L) collects all instances of T for which Goal succeeds into a single
+        list. It does not group solutions by free variables, preserves duplicates, and returns an empty
+    list if Goal has no solutions.
+     bagof(T, Goal, L) also collects solutions into a list, but groups them by the values of
+    variables appearing in Goal but not in T (free variables). Each group produces a separate
+    answer (use ; to request the next one). Duplicates are preserved.
+     setof(T, Goal, L) behaves like bagof/3 , but sorts the solutions and removes
+    duplicates.
+
+Writing A^Goal means that A is existentially quantified: it is no longer a grouping variable.
+
+Example:
+
+ parent(alice, bob).
+ parent(alice, carol).
+ parent(alice, bob).
+ parent(david, eve).
+
+
+ ?- findall(Child, parent(Parent, Child), L).
+ L = [bob, carol, bob, eve].
+
+ ?- bagof(Child, parent(Parent, Child), L).
+ Parent = alice, L = [bob, carol, bob] ;
+ Parent = david, L = [eve].
+
+ ?- setof(Child, parent(Parent, Child), L).
+ Parent = alice, L = [bob, carol] ;
+ Parent = david, L = [eve].
+
+ ?- setof(Child, Parent^parent(Parent, Child), L).
+ L = [bob, carol, eve].
+
+
+If bagof/3 or setof/3 returns several answers, check which variables in Goal do not occur in
+the template T . Use ^ to prevent these variables from causing grouping.
+
+
+Aggregates in Prolog: aggregate_all/3 .
+
+Unlike findall/3 , bagof/3 , and setof/3 , which collect solutions into a list,
+aggregate_all/3 computes an aggregate over all solutions of a goal.
+
+For example, aggregate_all(max(V), Goal, M) computes the maximum value of V over all
+solutions of Goal .
+
+Example:
+
+ x(5).
+ x(9).
+ x(2).
+
+ ?- aggregate_all(max(V), x(V), M).
+ M = 9.
+     To also get the solution that reaches the maximum, use a witness: max(V, W) .
+
+       height(a, 5). height(b, 9). height(c, 2).
+
+       ?- aggregate_all(max(V, N), height(N, V), max(M, Who)).
+       M = 9, Who = b.
+
+
+     Note. aggregate_all(max(...), ...) fails if the goal has no solution, whereas
+     aggregate_all(count, ...) returns 0.
+
+
+
+Questions for the notebook (numerical answers for the small instance).
+
+    Q3.1 The results of summits_in_department and of high_resorts (for 1 500 and then 2 000).
+    Q3.2 For commune_without_resort_near_resort , how many answers do findall , setof and
+     aggregate_all(count, …) give? Explain the differences. What does setof do when there is no
+    solution? Then give the result of highest_summit for a commune of your choice: which aggregate
+    do you use, and what happens when the commune has no summit with a known altitude?
+    Q3.3 The number of communes at most 1, 2 and 3 steps away from a commune of your choice
+    ( communes_within ). Does reachable_naive/2 terminate? Why? What changes with the tabled
+     reachable/2 and with the bounded reaches/3 ?
+    Q3.4 How many resorts does not_snowy/1 return, and how many resorts have no altitude at all?
+    What happens if you add an altitude fact for a resort with unknown altitude? What does this show
+    about negation as failure?
+    Q3.5 The inconsistencies found by your three predicates, and the result of
+     summit_without_massif/1 . Why is the Prolog answer to “this summit belongs to no massif”
+    debatable?
+    Q3.6 Go back to Q1.1 and complete it.
+
+
+Part 4 — ASP
+Write four files in asp/ . The parameters go in params.lp , for instance threshold(1500). and
+#const k = 3. , so that they can be changed without touching the rules.
+
+1. Stay ( stay.lp ). Choose exactly k resorts such that:
+
+    the massif of a step is derived from resort_massif/2 (one massif chosen per step, atom step(S,
+    M) );
+    two steps have distinct massifs and distinct communes;
+    an optimisation statement #maximize maximises the sum, over the steps, of the altitude of the
+    highest summit of the commune of the step;
+    the atom stay(S) is projected with #project and is the only atom displayed with #show .
+
+
+  Aggregates.
+
+  In Clingo you can use aggregate function such as #max{...} :
+       x(5). x(9). x(2).
+
+       % Retrieve the maximum value of predicate x/1, i.e. highest(9).
+       highest(M) :- M = #max { V : x(V) }.
+
+
+   Note. The #max aggregate should not be confused with the #maximize optimization directive:
+   the former computes a maximum value, while the latter optimizes answer sets.
+
+
+2. Default rule ( default.lp ). A resort is snowy if its known altitude meets or exceeds the threshold,
+unless a known exception applies to that resort ( exception/1 ). If the altitude is unknown, snow is
+possible (using a choice rule, {...} in the head), but it can never be considered certain.
+
+3. Data quality ( quality.lp ). Atoms inconsistency(two_altitudes, S) ( S can be either a
+summit or resort), inconsistency(commune_without_department, C) ,
+inconsistency(asymmetric_neighbour, A, B) and inconsistency(summit_without_massif,
+S) .
+
+
+   Safety. Remember that every variable of a rule must occur in a positive body atom: use domain
+   predicates such as resort/1 or commune/1 in the bodies of your rules.
+
+
+Questions for the notebook.
+
+       Q4.1 For k = 2 and then k = 3 on small: the optimal value and the number of distinct optimal
+       stays. Why does one sometimes obtain more optimal answer sets than distinct stays when
+       #project is absent?
+       Q4.2 Which value does clingo print for the optimum, and why this sign?
+       Q4.3 Remove the constraint “distinct communes”: what happens to the number of optimal stays on
+       medium?
+       Q4.4 Run the stay with k = 3 on medium. How long does it take? How many distinct optimal stays
+       are there? Compare with the computational effort of propositional resolution (Part 2).
+       Q4.5 Brave and cautious consequences of snowy/1 on small. Add exception(S) for a snowy
+       resort whose altitude is known: what happens to the brave and cautious consequences? What does
+       this experiment show about negation in ASP?
+       Q4.6 The inconsistencies found. Compare with Prolog (Part 3) on the same data.
+
+
+Wrap-up: the notebook
+The notebook ( notebook.pdf ) is one page and is your support during the quiz. It contains:
+
+       all the numerical answers requested above, for the instance provided;
+       a short comparison table: propositional resolution, Prolog and ASP, with respect to expressiveness,
+       handling of missing information, termination and explainability;
+       a diagram or a list of your first-order axioms.
+
+
+
+Deliverables
+ The directory layout above, with code that runs without modification. Do not forget fol/axioms.md
+ of Part 1, the hand proofs of Part 2 (scan or PDF, in resolution/ ), and the notebook:
+ notebook/notebook.pdf .
+
+
+
+
+© 2026 Jérôme David
+
+
+
+                                          Université Grenoble Alpes
+
