@@ -7,8 +7,8 @@ under `-Wall -Wextra -Wpedantic -Werror`. [cmake/](cmake/) holds the build, one 
 ## State
 
 The reader compiles and handles every instance in the archive: explicit
-weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95
-([issue #1](https://github.com/Tewf/TSP/issues/1)). `TSPsolver` takes the
+weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95.
+The choice was made with the teacher ([decision 0001](../decisions/0001-each-file-declares-its-distance.md)). `TSPsolver` takes the
 command line of the subject, runs the method `-m` names and writes the tour
 file. The six methods of the table are written: `held-karp`, exact up to
 `heldKarpMaxCities()`; `furthest-pair-insertion`, our heuristic and the
@@ -32,7 +32,7 @@ every method against brute force on random small instances.
 | `TSP-instances/` | the provided instances, `coord/` and `lower_diag/` |
 | `build/<preset>/` | generated, never committed |
 
-Each folder's README lists what it holds, one line per file. The hand-in archive leaves out the presets, `TSP-instances/` and the build folders; how to put the instances back is in the archive's root README, `handin/archive-README.md` in the repository. A file added to
+Each folder's README lists what it holds, one line per file. The hand-in archive leaves out the presets, `TSP-instances/` and the build folders; how to put the instances back is in the archive's root `README.md` (`handin/archive-README.md` in the repository). A file added to
 `src/`, `apps/` or `tests/` needs no CMake edit: the next build finds it.
 
 ## Layout choices
@@ -72,6 +72,6 @@ follow, is in [`include/`](include/). No instance-specific constant inside
 `src/`. A test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
-[`../report/`](../report/) is for.
+[the report](../report/main.pdf) is for.
 
 Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see the report.
