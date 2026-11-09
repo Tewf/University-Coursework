@@ -8,9 +8,8 @@
 \documentclass[12pt,a4paper]{article}
 \input{preamble.tex}
 
-\title{Exact up to 27 cities, within 13\% beyond:\\
-       Held-Karp and farthest insertion for the TSP\\
-       \large Project report, for the final submission}
+\title{Solving the Travelling Salesman Problem\\
+       \large Programming project report}
 \author{Mohamed Ali Tewfik Hamlil \quad Yousra Amachat\\[6pt]
   \small M1 Artificial Intelligence, Universit\'e Grenoble Alpes\\
   \small Programming course, project}
@@ -20,23 +19,16 @@
 \maketitle
 
 \begin{abstract}
-\mbox{}\vspace{-\baselineskip}% the abstract is a quotation list: start below its indented first line
-\begin{itemize}
-  \item \textbf{Question}: how close to the optimal tour can a method come,
-    and at what cost, from the exact method to the cheapest?
-  \item \textbf{Method}: a C++ solver with six methods behind one command
-    line, measured on the 15 provided instances and on 48 generated ones.
-  \item \textbf{Result}:
-  \begin{itemize}
-    \item Held-Karp is exact up to 27 cities on a laptop of 32~GB;
-    \item our heuristic, farthest insertion from the two furthest cities,
-      stays within 12.8\% of the published optimum on all 15 instances,
-      median 7.6\%;
-    \item greedy edge and nearest neighbour have medians of 19.2\% and
-      23.0\%.
-  \end{itemize}
-  \item \textbf{Limit}: one machine, three generated instances per size.
-\end{itemize}
+This report presents our project for the Programming course: a C++ program
+that solves the metric Travelling Salesman Problem on TSPLIB instances, with
+a trivial method, the exact Held-Karp algorithm and a heuristic of our own.
+It follows the project in time, then describes the features, the design of
+the code, and the performance on the 15 provided instances.
+The interesting part is the trade-off between exact and fast: Held-Karp
+finds the optimum but stops at 27 cities, while our heuristic, farthest
+insertion, answers for 2000 cities in 0.12~s and stays within 12.8\% of the
+optimum, where two classic heuristics reach medians of 19.2\% and 23.0\%.
+All times come from one laptop.
 \end{abstract}
 
 \tableofcontents
