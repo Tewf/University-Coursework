@@ -1,4 +1,4 @@
-# The solver
+# The solver, in `solution/`
 
 The C++ project: a static library in `src/` with its headers in `include/`,
 one program per file in `apps/`, Google Test in `tests/`. C++20, compiled

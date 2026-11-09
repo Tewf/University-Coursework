@@ -52,7 +52,7 @@ under `solution/build/<preset>/`, with sanitizers and tests on demand.
 
 ## Beyond the subject
 
-`solution/` is what the subject asks for; [`features/`](features/README.md)
+`solution/` is what the subject asks for. [`features/`](features/README.md)
 holds the extras, handed in beside it: the visualization page, which draws an
 instance and its tours in a browser. `solution/apps/TSPgraph.cpp`, which writes
 the graph files the page reads, is the one extra inside `solution/`, since the

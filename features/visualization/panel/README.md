@@ -18,10 +18,10 @@ One instance's panel, from its template to its tours, its legend, its entry in t
 
 Every instance gets the same panel, whatever class held it in the solver: the graph file follows the `Graph` class, so the page does too.
 
-- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete"), its number of cities, and that it is placed from the weights, the others following a city dragged;
+- the instance's name; its storage and completeness ("CompleteMatrixGraph, complete") and its number of cities; how the cities are placed and dragged is [drawing/](../drawing/README.md);
 - the solver's methods, a list (below);
 - the tours: one row, "Tours" and its +, then the recommended place and name of its tours, the default of a solve. Under them one entry per tour, or "No tour yet", then "paste a tour", folded until opened;
-- every tour added, drawn in its own colour, a ring around its start city.
+- every tour added, drawn in its own colour; the drawing's own rules are in [drawing/](../drawing/README.md).
 
 Each tour's entry looks like an instance's in the open files, one look for one thing: a rounded frame at least 28 px tall, the highlight under the pointer, the cyan focus ring, its x after it. Inside:
 
@@ -31,13 +31,13 @@ Each tour's entry looks like an instance's in the open files, one look for one t
 | its short name, in bold | the file's name without its folders and without `.tour`, "berlin52-trivial", whose method tells two methods' tours apart; "pasted 1", "pasted 2" for a pasted one; two of the same name get their folder in brackets, "berlin52-trivial (coord)", or their rank where the folder does not tell them apart |
 | its length | as `TSPsolver` prints it, right-aligned in figures of one width |
 
-The full name, a path when the server suggested the file, is in the entry's tooltip and in what a screen reader says, with the length. Hovered or focused, an entry has its tour stand out in the drawing, the others fading.
+The full name, a path when the server suggested the file, is in the entry's tooltip and in what a screen reader says, with the length. Hovering or focusing an entry singles out its tour in the drawing ([drawing/](../drawing/README.md), the legend row).
 
 The colours come in turn from a palette in `viewer-settings.js`.
 
 ## The methods
 
-Under the facts, the list of the solver's methods, every one at once, in the order of the solver's own table, `build/TSPmethods <cities>` run by the server: the page keeps none of its own. Each row has the look of an entry in the tours and the open files.
+Under the facts sits the list of the solver's methods, every one at once, as the solver's own table orders them: the server runs `build/TSPmethods <cities>` and the page keeps no list of its own. Each row looks like an entry in the tours and the open files.
 
 | In a row | What it says |
 |---|---|

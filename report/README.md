@@ -5,7 +5,7 @@ The report the handout asks for (section 3.2): an introduction, then its four pa
 ## Dated entries that read without the repository
 
 Each entry of the chronology is dated and tells the idea behind a step, the
-challenge it met and where the result is in the code, plus what a change
+challenge it met and where the result is in the code. It adds what a change
 alone cannot say: the measurements behind a choice and the questions still
 open when it was made. No hash and no branch name appears: `main` is handed
 to the teacher as it is, and the teacher reads the report without the
@@ -28,36 +28,40 @@ Live, the packages used are `algorithm2e`, `changepage`, `float`, `import`,
 
 ## Layout
 
-`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`, in the order of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion. No contributions part, since we do not split the work between us. The use of AI tools is the last part of the chronology, where the handout lists it. One file has one role, and no file passes about eighty statements.
+`main.tex` holds no prose but the title and the abstract: it pulls in `preamble.tex`, then one folder per section with `\subimport`. The order is that of the academic-report shape of [reader-ergonomics-academic](https://github.com/Tewf/reader-ergonomics-academic/blob/master/shapes/academic-report.md), kind PR: the introduction, the handout's four parts in its own order (section 3.2), then the conclusion.
 
-```
-main.tex  references.bib  Makefile
-preamble.tex                  the packages, the page, the palette, the emphasis devices, the entry skeleton, the list of decisions
-sections/00-introduction/     the problem defined, the objectives with their tests, the plan
-         01-chronology/
-           section.tex        the opening, how to read an entry, how we work as a team, then one \input per row, the look-back, the AI use and the assessment
-           timeline-styles.tex  the TikZ styles of the figure, and each row's title, written once
-           timeline.tex       the figure: three rows, one bubble per subsection
-           row1-reader.tex    14 to 28 September: the plan, the skeleton, the distance question
-           row2-chain.tex     4 to 18 October: from instance file to tour file, the mid-term
-           row3-final.tex     18 October to 23 November: the feedback, the methods, the evaluation
-           looking-back.tex   after row 2: challenges, reflections, tools and libraries
-           ai-use/            the declaration of AI use, per component, on the DALIA scale
-             section.tex        the handout's three demands, the levels, then one \input per part
-             who-writes-what.tex        each part of the code, who writes it, what the AI does to it
-             outside-reader-pass.tex    the pass, where it is used, what it changes in the design
-             figure-outside-reader-pass.tex  its four steps, ours and the AI's
-             final-call.tex     the three checks before anything the AI touched lands
-             instructions.tex   the instruction files and the public conventions the AI works from
-             this-report.tex    how the report itself is written, and its level
-           assessment.tex     last: the project against the assessment criteria
-         02-features/         the subject's features, the six methods with a worked example, the extras
-         03-design/           what is handed in (production) and the repository behind it (development)
-           figure-graph-storages.tex  the Graph hierarchy, and the two storages the reader returns
-           figure-header-first.tex    the three steps from the goal down to the lines
-         04-evaluation/       the evaluation: gaps, times, tours, then the discussion; its data from ../evaluation/results/
-         05-conclusion/       the conclusion, standing alone
-```
+- No contributions part, since we do not split the work between us.
+- The use of AI tools is the last part of the chronology, where the handout lists it.
+- One file has one role, and no file passes about eighty statements.
+
+| File | Role |
+|---|---|
+| `main.tex`, `references.bib`, `Makefile` | the entry file, the bibliography and the build, described above |
+| `preamble.tex` | the packages, the page, the palette, the emphasis devices, the entry skeleton, the list of decisions |
+| `sections/00-introduction/` | the problem defined, the objectives with their tests, the plan |
+| `sections/01-chronology/section.tex` | the opening, how to read an entry, how we work as a team, then one \input per row, the look-back, the AI use and the assessment |
+| `sections/01-chronology/timeline-styles.tex` | the TikZ styles of the figure, and each row's title, written once |
+| `sections/01-chronology/timeline.tex` | the figure: three rows, one bubble per subsection |
+| `sections/01-chronology/row1-reader.tex` | 14 to 28 September: the plan, the skeleton, the distance question |
+| `sections/01-chronology/row2-chain.tex` | 4 to 18 October: from instance file to tour file, the mid-term |
+| `sections/01-chronology/row3-final.tex` | 18 October to 23 November: the feedback, the methods, the evaluation |
+| `sections/01-chronology/looking-back.tex` | after row 2: challenges, reflections, tools and libraries |
+| `sections/01-chronology/ai-use/` | the declaration of AI use, per component, on the DALIA scale |
+| `sections/01-chronology/ai-use/section.tex` | the handout's three demands, the levels, then one \input per part |
+| `sections/01-chronology/ai-use/who-writes-what.tex` | each part of the code, who writes it, what the AI does to it |
+| `sections/01-chronology/ai-use/outside-reader-pass.tex` | the pass, where it is used, what it changes in the design |
+| `sections/01-chronology/ai-use/figure-outside-reader-pass.tex` | its four steps, ours and the AI's |
+| `sections/01-chronology/ai-use/final-call.tex` | the three checks before anything the AI touched lands |
+| `sections/01-chronology/ai-use/instructions.tex` | the instruction files and the public conventions the AI works from |
+| `sections/01-chronology/ai-use/this-report.tex` | how the report itself is written, and its level |
+| `sections/01-chronology/assessment.tex` | last: the project against the assessment criteria |
+| `sections/02-features/` | the subject's features, the six methods with a worked example, the extras |
+| `sections/03-design/` | what is handed in (production) and the repository behind it (development) |
+| `sections/03-design/figure-graph-storages.tex` | the Graph hierarchy, and the two storages the reader returns |
+| `sections/03-design/figure-header-first.tex` | the three steps from the goal down to the lines |
+| `sections/04-evaluation/` | the evaluation: gaps, times, tours, then the discussion; its data from ../evaluation/results/ |
+| `sections/05-conclusion/` | the conclusion, standing alone |
+
 
 A row of the figure is a file and a subsection of the chronology, each bubble
 an entry under it, so a reader of the figure knows which file to open. The
@@ -71,14 +75,14 @@ Every entry of the chronology has the four parts the section's opening lists:
 when the order matters, or a tree when it is a layout; never a sentence of
 commas. No block of prose runs past three lines.
 
-A `decision` box also enters the list of decisions that section 3 prints, as
-a table of contents does: write a decision's title once, in its box.
-
 Emphasis is bold, never italic. One callout is used, and a colour has one
 meaning:
 
 - **decision** (green): a choice made and acted on, that a later paragraph can point back to;
 - **deadline** (purple, in the timeline only): a deadline of the handout.
+
+A `decision` box also enters the list of decisions that section 3 prints, as
+a table of contents does: write a decision's title once, in its box.
 
 A line of prose holds about 72 characters, left-aligned, at one and a half
 lines; figures, tables and code take the wide column (`\widebox`, `wide`).
