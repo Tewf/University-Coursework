@@ -3,8 +3,8 @@
 About four minutes in seven chapters, following the report's order: the stick
 and the prefix walk that turns "does this piece sell" into one comparison, then
 each of the five exact methods run on the same stick, then all five side by
-side. A clock in the corner gives film time; the chapters are marks a player
-can jump to.
+side. A corner clock gives film time, and a player can jump to each chapter's
+mark.
 
 | Start | Chapter | What it shows |
 |---|---|---|

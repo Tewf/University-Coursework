@@ -43,8 +43,8 @@ conda activate m1ai
 ## Folder structure
 
 Each lab keeps its own `handout/`: whatever the staff shipped for that piece of
-work sits beside the work itself. `.publishignore` withholds all of them, so what
-a folder shows is my work — a README saying what it asks in my own words, the
+work sits beside the work itself. `.publishignore` withholds all of them, so a
+folder shows only my work — a README saying what it asks in my own words, the
 completed notebook in `solution/`.
 
 ```

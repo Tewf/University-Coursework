@@ -44,7 +44,7 @@ cd Lab1-descriptive-statistics-and-simulation/solution && jupyter nbconvert --to
 Each lab keeps what the staff handed out in `handout/` (the PDF subject and the notebook, a
 `.txt` extraction so it greps, the command reference, the unpacked data). The
 datasets sit in `solution/`, where the code reads them. `.publishignore`
-withholds all of it, so what a folder shows on GitHub is my work and nothing
+withholds all of it, so a folder on GitHub shows my work and nothing
 else: a README saying what it asks, in my words, the hand-in.
 
 ```
