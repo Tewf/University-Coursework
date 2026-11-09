@@ -25,7 +25,7 @@ conda activate m1ai        # built by ../../../../environment/install-environmen
 (cd solution && jupyter lab Lab7-recurrent-networks.ipynb)   # about 10 min on a CPU
 ```
 
-Re-executing the notebook is slow, so it is run in Jupyter rather than with `nbconvert` in place; the seeds make a rerun print the same numbers (the timings aside).
+The notebook is slow to re-execute: it is run in Jupyter, not with `nbconvert` in place; the seeds make a rerun print the same numbers (the timings aside).
 
 ## Where the explanation lives
 

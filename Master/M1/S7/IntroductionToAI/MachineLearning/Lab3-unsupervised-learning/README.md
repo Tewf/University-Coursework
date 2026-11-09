@@ -6,11 +6,11 @@ k-means groups scikit-learn's 1797 handwritten digits (8 × 8 pixels, 64 dimensi
 
 Done: the eight questions of the subject, the proof included, in the staff's notebook completed as the hand-in and executed. Over k = 2 to 20 the indices disagree: AMI peaks at k = 11 (0.773), the silhouette at 9, Calinski-Harabasz at 3. At k = 10 the purity is 0.794, with 3 and 9 sharing a cluster. 21 of the 64 components keep 90 % of the variance; t-SNE separates the ten digits from perplexity 10. With noise of standard deviation 13, k-means falls from AMI 0.7670 to 0.1454; PCA first raises it to 0.1949 at 4 components, an interior optimum that the computation of $\mathbb E\|X_i - \mu_j\|^2 = \Delta^2 + n\sigma^2$ explains.
 
-The subject's last cell fails on the installed scikit-learn (`inverse_transform` on a 1-D centroid); the hand-in passes the block of centroids at once. The subject's opening calls the data MNIST; it is scikit-learn's `load_digits`. Every random draw takes the seed shared by the Machine Learning labs.
+The subject's last cell fails on the installed scikit-learn (`inverse_transform` on a 1-D centroid); the hand-in passes the block of centroids at once. The subject's opening calls the data MNIST; it is scikit-learn's `load_digits`.
 
 ## Layout
 
-- `solution/` holds the hand-in `Lab3-unsupervised-learning.ipynb` (the staff's notebook, every blank filled and every question answered, executed) and `seed.py`, a link to the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution/` holds the hand-in `Lab3-unsupervised-learning.ipynb` (the staff's notebook, completed and executed) and `seed.py` (the labs' shared seed, linked).
 
 ## What the handout provides
 

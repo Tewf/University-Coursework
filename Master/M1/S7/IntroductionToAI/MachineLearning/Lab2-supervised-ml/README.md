@@ -4,13 +4,13 @@ A toy two-class problem with three planted outliers shows what the penalty `C` o
 
 ## State
 
-Done: the fourteen questions of the subject, in the staff's notebook completed as the hand-in and executed. `C = 0.005` reproduces the reference figure; the hard-margin limit is reached between `C = 1` and `C = 10`. The SVM goes from 0.7688 with the subject's `gamma=0.001` to 0.8889 at `gamma=1`, `C=10` (picked on the test half, so optimistic); the default `gamma="scale"` already gives 0.8472. The three-leaf tree splits first on an afternoon temperature of 276.15 K (3.0 °C): cold afternoons on a snowpack are 86 % avalanches, warm afternoons 19 %. A single tree stalls at 0.8603 from 40 leaves while a forest climbs to 0.8922 and holds; the afternoon temperature leads the importances (0.299).
+Done: the fourteen questions, in the hand-in notebook. `C = 0.005` reproduces the reference figure; the hard-margin limit is reached between `C = 1` and `C = 10`. The SVM goes from 0.7688 with the subject's `gamma=0.001` to 0.8889 at `gamma=1`, `C=10` (picked on the test half, so optimistic); the default `gamma="scale"` already gives 0.8472. The three-leaf tree splits first on an afternoon temperature of 276.15 K (3.0 °C): cold afternoons on a snowpack are 86 % avalanches, warm afternoons 19 %. A single tree stalls at 0.8603 from 40 leaves while a forest climbs to 0.8922 and holds; the afternoon temperature leads the importances (0.299).
 
-The subject notebook does not run as downloaded on the course environment (`plt.cm.get_cmap`, removed in matplotlib 3.9); the hand-in repairs it. Every random draw takes the seed shared by the Machine Learning labs.
+The subject notebook does not run as downloaded on the course environment (`plt.cm.get_cmap`, removed in matplotlib 3.9); the hand-in repairs it.
 
 ## Layout
 
-- `solution/` holds the hand-in `Lab2-supervised-ml.ipynb` (the staff's notebook, every blank filled and every question answered, executed), the files it reads, linked unchanged from `handout/` (`avalanche_data.csv`, `svm.png`, `svm0.png`), and `seed.py`, a link to the Machine Learning labs' shared seed, so the notebook runs from this folder alone.
+- `solution/` holds the hand-in `Lab2-supervised-ml.ipynb` (the staff's notebook, completed and executed), the files it reads, linked unchanged from `handout/` (`avalanche_data.csv`, `svm.png`, `svm0.png`), and `seed.py` (the labs' shared seed, linked).
 
 ## What the handout provides
 

@@ -10,7 +10,7 @@ Not measured: GitHub's limit with a token (no `GITHUB_TOKEN` was set; anonymousl
 
 ## Layout
 
-- `solution/` holds the hand-in `lab3.ipynb` (the staff's notebook, every `...` filled and every question answered, executed) and the staff's recorded answers in `fixtures/`. Running it writes `cache/`, `data/works.parquet`, `data/subjects.parquet` and `acquisition_log.json` in `solution/`; they are outputs, regenerated at each run.
+- `solution/` holds the hand-in `lab3.ipynb` (the staff's notebook, completed and executed) and the staff's recorded answers in `fixtures/`. Running it writes `cache/`, `data/works.parquet`, `data/subjects.parquet` and `acquisition_log.json` in `solution/`; they are outputs, regenerated at each run.
 
 ## What the handout provides
 

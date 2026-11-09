@@ -10,7 +10,7 @@ Nothing is left to do.
 
 ## Layout
 
-- `solution/` holds the hand-in `lab1.ipynb` (the staff's notebook, every `...` filled and every question answered, executed) and the dataset it reads, `data/raw/taxi_2025_01_sample.parquet`.
+- `solution/` holds the hand-in `lab1.ipynb` (the staff's notebook, completed and executed) and the dataset it reads, `data/raw/taxi_2025_01_sample.parquet`.
 
 ## What the handout provides
 

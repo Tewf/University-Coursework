@@ -10,8 +10,8 @@ for DBSCAN.
 ## State
 
 Done: all eight exercises, the optional questions and the two optional
-exercises included, in the hand-in `solution/lab7.ipynb`, executed top to
-bottom in the `datacq` kernel, and an explained Quarto book of eight chapters.
+exercises included, in the hand-in `solution/lab7.ipynb`, run top to
+bottom in the `datacq` kernel; its explained book has eight chapters.
 The function reproduces the slides' trace on the six points (inertia 372, then
 49.69, then 24) and scikit-learn's inertia on the 300 blobs from the same start
 (825.71). On the blobs the elbow and the silhouette both pick $k = 3$. On the

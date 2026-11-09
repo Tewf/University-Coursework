@@ -8,8 +8,8 @@ by finding and removing the three leaks planted in it.
 ## State
 
 Done: all eight exercises, the optional questions and the optional eighth
-exercise included, in the hand-in `solution/lab6.ipynb`, executed top to bottom
-in the `datacq` kernel, and an explained Quarto book of eight chapters. The
+exercise included, in the hand-in `solution/lab6.ipynb`, run top to bottom
+in the `datacq` kernel; its explained book has eight chapters. The
 pipeline drops 8 412 impossible trips, then flags 5 700 ambiguous ones and
 imputes the passenger count of 26 171 Flex Fare trips (fewer than Lab 5's raw
 6 603 and 31 054, because the drop runs first). On the churn file the AUC goes

@@ -10,7 +10,7 @@ Nothing is left to do.
 
 ## Layout
 
-- `solution/` holds the hand-in `lab2.ipynb` (the staff's notebook, every `...` filled and every question answered, executed) and the two files it reads, `data/raw/taxi_2025_01_sample.parquet` and `data/raw/taxi_zone_lookup.csv`.
+- `solution/` holds the hand-in `lab2.ipynb` (the staff's notebook, completed and executed) and the two files it reads, `data/raw/taxi_2025_01_sample.parquet` and `data/raw/taxi_zone_lookup.csv`.
 
 ## What the handout provides
 
