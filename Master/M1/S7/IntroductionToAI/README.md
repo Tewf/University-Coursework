@@ -71,26 +71,22 @@ A lab not yet taken up keeps only its subject in `handout/`.
 What a folder shows on GitHub is then my work and nothing else: a README saying
 what it asks in my words, the completed `solution/` notebook.
 
-```
-IntroductionToAI/
-|-- MachineLearning/
-|   |-- seed.py                  <- master copy; each solution/ holds its own
-|   |-- Lab1-performance-evaluation/
-|   |   |-- handout/             <- subject, official correction
-|   |   |-- solution/            <- my notebook, executed; seed.py + staff data
-|   |   |-- README.md            <- the ask in my words
-|   |-- Lab2-supervised-ml/
-|   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
-|   |   |                           everything given, unpacked
-|   |   |-- solution/
-|   |-- ... Lab7-recurrent-networks/
-|-- SymbolicAI/
-|   |-- Lab1-datalog/
-|   |   |-- handout/             <- subject, Datalog-Rules.pdf, both as .txt too,
-|   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
-|   |   |-- solution/            <- one script per group of questions + staff files
-|   |-- Lab2-constraint-programming/
-```
+| Path | Role |
+|---|---|
+| `MachineLearning/` |  |
+| `MachineLearning/seed.py` | master copy; each solution/ holds its own |
+| `MachineLearning/Lab1-performance-evaluation/` |  |
+| `MachineLearning/Lab1-performance-evaluation/handout/` | subject, official correction |
+| `MachineLearning/Lab1-performance-evaluation/solution/` | my notebook, executed; seed.py + staff data |
+| `MachineLearning/Lab1-performance-evaluation/README.md` | the ask in my words |
+| `MachineLearning/Lab2-supervised-ml/` |  |
+| `MachineLearning/Lab2-supervised-ml/handout/` | + avalanche_data.csv, svm.png, svm0.png, |
+| `MachineLearning/Lab2-supervised-ml/solution/` |  |
+| `SymbolicAI/` |  |
+| `SymbolicAI/Lab1-datalog/` |  |
+| `SymbolicAI/Lab1-datalog/handout/` | subject, Datalog-Rules.pdf, both as .txt too, |
+| `SymbolicAI/Lab1-datalog/solution/` | one script per group of questions + staff files |
+| `SymbolicAI/Lab2-constraint-programming/` |  |
 
 ## Where the explanations live
 

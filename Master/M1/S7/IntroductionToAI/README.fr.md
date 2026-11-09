@@ -75,26 +75,22 @@ Ce qu'un dossier montre alors sur GitHub est mon travail et rien d'autre : un
 README qui dit, avec mes mots, ce qui est demandé, le notebook complété de
 `solution/`.
 
-```
-IntroductionToAI/
-|-- MachineLearning/
-|   |-- seed.py                  <- copie maîtresse ; chaque solution/ en a une
-|   |-- Lab1-performance-evaluation/
-|   |   |-- handout/             <- sujet, correction officielle
-|   |   |-- solution/            <- mon notebook, exécuté ; seed.py + données de l'équipe
-|   |   |-- README.md            <- la demande avec mes mots
-|   |-- Lab2-supervised-ml/
-|   |   |-- handout/             <- + avalanche_data.csv, svm.png, svm0.png,
-|   |   |                           tout ce qui est fourni, déballé
-|   |   |-- solution/
-|   |-- ... Lab7-recurrent-networks/
-|-- SymbolicAI/
-|   |-- Lab1-datalog/
-|   |   |-- handout/             <- sujet, Datalog-Rules.pdf, les deux en .txt aussi,
-|   |   |                           familyTree.py test-pyDatalog.py got.csv trains.csv
-|   |   |-- solution/            <- un script par groupe de questions + fichiers de l'équipe
-|   |-- Lab2-constraint-programming/
-```
+| Path | Role |
+|---|---|
+| `MachineLearning/` |  |
+| `MachineLearning/seed.py` | copie maîtresse ; chaque solution/ en a une |
+| `MachineLearning/Lab1-performance-evaluation/` |  |
+| `MachineLearning/Lab1-performance-evaluation/handout/` | sujet, correction officielle |
+| `MachineLearning/Lab1-performance-evaluation/solution/` | mon notebook, exécuté ; seed.py + données de l'équipe |
+| `MachineLearning/Lab1-performance-evaluation/README.md` | la demande avec mes mots |
+| `MachineLearning/Lab2-supervised-ml/` |  |
+| `MachineLearning/Lab2-supervised-ml/handout/` | + avalanche_data.csv, svm.png, svm0.png, |
+| `MachineLearning/Lab2-supervised-ml/solution/` |  |
+| `SymbolicAI/` |  |
+| `SymbolicAI/Lab1-datalog/` |  |
+| `SymbolicAI/Lab1-datalog/handout/` | sujet, Datalog-Rules.pdf, les deux en .txt aussi, |
+| `SymbolicAI/Lab1-datalog/solution/` | un script par groupe de questions + fichiers de l'équipe |
+| `SymbolicAI/Lab2-constraint-programming/` |  |
 
 ## Où sont les explications
 

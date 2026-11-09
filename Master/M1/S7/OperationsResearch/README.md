@@ -82,25 +82,22 @@ separate output file — a README says what it asks, in my words. The course's o
 handouts (the OPL tutorials, the pychoco cheat sheet, the modelling
 activity) sit in a `handout/` at this level, withheld the same way.
 
-```
-OperationsResearch/
-|-- handout/                      <- the course handouts: OPL tutorials, pychoco cheat sheet
-|-- OPL/
-|   |-- 01-opl-example/
-|   |   |-- README.md              <- the ask in my words
-|   |   |-- handout/               <- the Caseine statement
-|   |   |-- solution/              <- the hand-in: example.mod, configExe
-|   |-- 02-vegetables/ ... 26-toys/
-|-- Choco/
-|   |-- 01-toy-meeting/
-|   |   |-- handout/
-|   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
-|   |-- 02-magic-square/ ... 09-warehouse-location/
-|   |-- 10-car-sequencing/
-|   |   |-- solution/              <- the scripts, configExe, lib/car_sequencing/*.car
-|   |-- 11-steel-production/
-|   |   |-- solution/              <- the scripts, lib/steel_production/*.mill
-```
+| Path | Role |
+|---|---|
+| `handout/` | the course handouts: OPL tutorials, pychoco cheat sheet |
+| `OPL/` |  |
+| `OPL/01-opl-example/` |  |
+| `OPL/01-opl-example/README.md` | the ask in my words |
+| `OPL/01-opl-example/handout/` | the Caseine statement |
+| `OPL/01-opl-example/solution/` | the hand-in: example.mod, configExe |
+| `Choco/` |  |
+| `Choco/01-toy-meeting/` |  |
+| `Choco/01-toy-meeting/handout/` |  |
+| `Choco/01-toy-meeting/solution/` | toy_meeting.py extended_toy_meeting.py main.py |
+| `Choco/10-car-sequencing/` |  |
+| `Choco/10-car-sequencing/solution/` | the scripts, configExe, lib/car_sequencing/*.car |
+| `Choco/11-steel-production/` |  |
+| `Choco/11-steel-production/solution/` | the scripts, lib/steel_production/*.mill |
 
 `configExe` is the Caseine grader configuration for that VPL exercise: it
 names the model (and data file, where there is one) CPLEX or the pychoco

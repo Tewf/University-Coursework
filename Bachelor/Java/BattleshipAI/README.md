@@ -48,21 +48,20 @@ java --module-path bin -m ComplementIA/statistique.Performance 100
 
 ## Project Structure
 
-```
-BattleshipAI/
-|-- src/
-|   |-- bataillenavale/       <- Entry points & UI
-|   |-- logique/              <- Core logic (grid, ships, coordinates)
-|   |-- joueurs/              <- Players (human, bots)
-|   |-- heuristic/            <- AI strategies (Uniform, Markov, MonteCarlo)
-|   |-- interfacegraphique/   <- Swing GUI components
-|   |-- statistique/          <- Tournament & performance tools
-|-- bin/                      <- Compiled classes
-|-- docs/
-|   |-- api/                  <- Generated JavaDoc
-|   |-- rapport/              <- LaTeX report sources
-|-- Results/                  <- Experiment outputs (CSV, PNG)
-```
+| Path | Role |
+|---|---|
+| `src/` |  |
+| `src/bataillenavale/` | Entry points & UI |
+| `src/logique/` | Core logic (grid, ships, coordinates) |
+| `src/joueurs/` | Players (human, bots) |
+| `src/heuristic/` | AI strategies (Uniform, Markov, MonteCarlo) |
+| `src/interfacegraphique/` | Swing GUI components |
+| `src/statistique/` | Tournament & performance tools |
+| `bin/` | Compiled classes |
+| `docs/` |  |
+| `docs/api/` | Generated JavaDoc |
+| `docs/rapport/` | LaTeX report sources |
+| `Results/` | Experiment outputs (CSV, PNG) |
 
 ## Outputs
 

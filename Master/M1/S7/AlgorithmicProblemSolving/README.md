@@ -52,26 +52,23 @@ makes it greppable next to the work. `.publishignore` withholds every one of the
 so what a folder shows on GitHub is my work and nothing else: a README saying
 what it asks, in my words, and the code once there is some.
 
-```
-AlgorithmicProblemSolving/
-|-- APP1-maze/
-|   |-- handout/               <- the subject PDF beside its .txt extraction, and
-|   |                             code/, the provided C skeleton, unpacked
-|   |-- README.md              <- the ask in my words
-|   |-- solution/
-|   |   |-- report/            <- the deliverable, one LaTeX folder per section
-|   |   |-- implementation/    <- generation, both solvers, tests, benchmark: c/, cpp/, python/
-|   |   |-- animation/         <- the Manim film, five chapters in the report's order
-|-- APP2-candy-crush/
-|   |-- handout/  README.md
-|   |-- solution/
-|   |   |-- report/            <- the deliverable, one LaTeX folder per section
-|   |   |-- implementation/    <- every solver, its tests and benchmark, in Python
-|   |   |-- animation/         <- the Manim film of the earlier five-method version
-|   |   |-- animation-iterative/  <- two films stepping through the iterative DP
-|-- APP3-scheduling/           <- solved: solution/report/ and solution/implementation/ (Python)
-|-- APP4-hole-drilling/        <- solved: solution/report/ and solution/implementation/ (Python)
-```
+| Path | Role |
+|---|---|
+| `APP1-maze/` |  |
+| `APP1-maze/handout/` | the subject PDF beside its .txt extraction, and |
+| `APP1-maze/README.md` | the ask in my words |
+| `APP1-maze/solution/` |  |
+| `APP1-maze/solution/report/` | the deliverable, one LaTeX folder per section |
+| `APP1-maze/solution/implementation/` | generation, both solvers, tests, benchmark: c/, cpp/, python/ |
+| `APP1-maze/solution/animation/` | the Manim film, five chapters in the report's order |
+| `APP2-candy-crush/` |  |
+| `APP2-candy-crush/solution/` |  |
+| `APP2-candy-crush/solution/report/` | the deliverable, one LaTeX folder per section |
+| `APP2-candy-crush/solution/implementation/` | every solver, its tests and benchmark, in Python |
+| `APP2-candy-crush/solution/animation/` | the Manim film of the earlier five-method version |
+| `APP2-candy-crush/solution/animation-iterative/` | two films stepping through the iterative DP |
+| `APP3-scheduling/` | solved: solution/report/ and solution/implementation/ (Python) |
+| `APP4-hole-drilling/` | solved: solution/report/ and solution/implementation/ (Python) |
 
 ## Where the explanations live
 

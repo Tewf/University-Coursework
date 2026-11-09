@@ -74,23 +74,21 @@ template it needs copied in. `.publishignore` withholds every `handout/`
 and the staff's data and fixtures, so what a folder shows is my work: a README
 saying what it asks in my own words, the completed notebook.
 
-```
-DataAcquisitionProcessingAndMiningForAI/
-|-- Setup/
-|   |-- handout/               <- setup guide, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/     (Lab2 to Lab7 alike; what their solution/ adds is below)
-|   |-- handout/               <- the subject notebook lab1.ipynb, the bundle as downloaded
-|   |-- solution/              <- lab1.ipynb completed and executed, data/raw/ it reads
-|   |-- README.md
-|-- Lab3-web-api-open-library/
-|   |-- solution/              <- lab3.ipynb, fixtures/ (recorded responses for offline runs)
-|-- Lab5-eda-taxi-data/
-|   |-- solution/              <- lab5.ipynb, findings_template.md, data/raw/, findings.md it writes
-|-- Project/
-|   |-- handout/               <- the project handout, the data card template
-|   |-- solution/              <- acquire_movies.py, its log and shapes, data_card.md, data/
-|   |-- README.md
-```
+| Path | Role |
+|---|---|
+| `Setup/` |  |
+| `Setup/handout/` | setup guide, environment.yml, verify_setup.py |
+| `Setup/handout/` | the subject notebook lab1.ipynb, the bundle as downloaded |
+| `Setup/solution/` | lab1.ipynb completed and executed, data/raw/ it reads |
+| `Setup/README.md` | the folder's page |
+| `Lab3-web-api-open-library/` |  |
+| `Lab3-web-api-open-library/solution/` | lab3.ipynb, fixtures/ (recorded responses for offline runs) |
+| `Lab5-eda-taxi-data/` |  |
+| `Lab5-eda-taxi-data/solution/` | lab5.ipynb, findings_template.md, data/raw/, findings.md it writes |
+| `Project/` |  |
+| `Project/handout/` | the project handout, the data card template |
+| `Project/solution/` | acquire_movies.py, its log and shapes, data_card.md, data/ |
+| `Project/README.md` | the folder's page |
 
 ## Where the explanations live
 

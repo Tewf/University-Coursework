@@ -107,26 +107,23 @@ TP2 de Python gardent le leur dans `provided-files/`, à côté du README, et
 Un `solution/` C++ est un projet CMake sur le modèle ; un `solution/` Python, des
 modules et leurs tests.
 
-```
-Programming/
-|-- Python/
-|   |-- TP1-environments/
-|   |   |-- handout/         <- le sujet en PDF, à côté de son extraction .txt
-|   |   |-- README.md        <- ce qu'il demande, ce qu'il fournit, comment le lancer
-|   |   |-- provided-files/      <- le meteo.py du sujet, intact
-|   |   |-- solution/        <- le travail : venv-and-pip/ (meteo.py complété), WeatherMapApp/
-|   |-- TP2-image-processing/ ... TP4-logger/
-|-- C++/
-|   |-- cmake-template/      <- le squelette CMake du cours tel que fourni, déballé
-|   |-- template/            <- les deux modèles dont part chaque solution C++
-|   |-- reference/           <- la note du cours sur les pointeurs et références
-|   |-- TP1-first-programs/
-|   |   |-- handout/         <- le sujet
-|   |   |-- provided-files/  <- le code fourni, intact, déballé
-|   |   |-- solution/        <- le travail, sur le modèle
-|   |-- TP2-without-objects/ ... TP8-interoperability/
-|-- Project-TSPSolver/       <- le projet, et les instances TSPLIB
-```
+| Path | Role |
+|---|---|
+| `Python/` |  |
+| `Python/TP1-environments/` |  |
+| `Python/TP1-environments/handout/` | le sujet en PDF, à côté de son extraction .txt |
+| `Python/TP1-environments/README.md` | ce qu'il demande, ce qu'il fournit, comment le lancer |
+| `Python/TP1-environments/provided-files/` | le meteo.py du sujet, intact |
+| `Python/TP1-environments/solution/` | le travail : venv-and-pip/ (meteo.py complété), WeatherMapApp/ |
+| `C++/` |  |
+| `C++/cmake-template/` | le squelette CMake du cours tel que fourni, déballé |
+| `C++/template/` | les deux modèles dont part chaque solution C++ |
+| `C++/reference/` | la note du cours sur les pointeurs et références |
+| `C++/TP1-first-programs/` |  |
+| `C++/TP1-first-programs/handout/` | le sujet |
+| `C++/TP1-first-programs/provided-files/` | le code fourni, intact, déballé |
+| `C++/TP1-first-programs/solution/` | le travail, sur le modèle |
+| `Project-TSPSolver/` | le projet, et les instances TSPLIB |
 
 `handout/` est retenu partout par `.publishignore` : les sujets ne sont pas à moi pour être republiés.
 

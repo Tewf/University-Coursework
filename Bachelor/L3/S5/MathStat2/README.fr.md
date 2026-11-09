@@ -49,14 +49,13 @@ quarto preview TPs/code/TP_Statistiques.qmd
 
 ## Structure du dossier
 
-```
-MathStat2/
-|-- TPs/
-|   |-- code/          <- Notebooks Quarto (.qmd)
-|   |-- pdf/           <- mes TP rendus (PDF)
-|-- data/              <- Jeux de donnees avec documentation
-|-- scripts/           <- Fonctions R auxiliaires (ex: sigma2.test.R)
-```
+| Path | Role |
+|---|---|
+| `TPs/` |  |
+| `TPs/code/` | Notebooks Quarto (.qmd) |
+| `TPs/pdf/` | mes TP rendus (PDF) |
+| `data/` | Jeux de donnees avec documentation |
+| `scripts/` | Fonctions R auxiliaires (ex: sigma2.test.R) |
 
 ## Outils & Bibliotheques
 

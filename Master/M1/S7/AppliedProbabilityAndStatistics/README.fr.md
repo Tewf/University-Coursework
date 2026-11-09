@@ -48,18 +48,17 @@ données sont dans `solution/`, là où le code les lit. `.publishignore` retien
 tout cela : ce qu'un dossier montre sur GitHub est mon travail et rien d'autre,
 un README qui dit ce qui est demandé, avec mes mots, le rendu.
 
-```
-AppliedProbabilityAndStatistics/
-|-- past-year-in-r/              <- l'édition 2025, en R Markdown : gardée en référence, plus maintenue
-|-- Lab0-first-steps-in-python/
-|   |-- handout/                 <- le sujet PDF et les deux CSV
-|   |-- README.md                <- la demande, avec mes mots
-|   |-- solution/                <- le rendu : TP0.ipynb complété, le paquet lab0/ qu'il appelle, les deux CSV
-|-- Lab1-descriptive-statistics-and-simulation/
-|-- Lab2-estimators-exponential-model/
-|-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- un rendu par sortie, TP3-*.ipynb, le paquet lab3/, ses tests, out_py.csv
-```
+| Path | Role |
+|---|---|
+| `past-year-in-r/` | l'édition 2025, en R Markdown : gardée en référence, plus maintenue |
+| `Lab0-first-steps-in-python/` |  |
+| `Lab0-first-steps-in-python/handout/` | le sujet PDF et les deux CSV |
+| `Lab0-first-steps-in-python/README.md` | la demande, avec mes mots |
+| `Lab0-first-steps-in-python/solution/` | le rendu : TP0.ipynb complété, le paquet lab0/ qu'il appelle, les deux CSV |
+| `Lab1-descriptive-statistics-and-simulation/` |  |
+| `Lab2-estimators-exponential-model/` |  |
+| `Lab3-kriging-surrogate-model/` |  |
+| `Lab3-kriging-surrogate-model/solution/` | un rendu par sortie, TP3-*.ipynb, le paquet lab3/, ses tests, out_py.csv |
 
 `solution/` est ce que reçoit l'enseignant : le notebook de l'équipe, chaque trou
 rempli et chaque question répondue, exécuté, et à côté le code dans un petit

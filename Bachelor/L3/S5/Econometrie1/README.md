@@ -25,20 +25,19 @@ An applied econometrics project analysing real-estate sales data from Grenoble u
 
 ## Folder Structure
 
-```
-Econometrie1/
-|-- ProjetEconometrie/
-|   |-- DataPreprocessing/
-|   |   |-- DataDocumentation/     <- Variable descriptions (PDF)
-|   |   |-- PreprocessedData/      <- Cleaned datasets
-|   |   |-- *.ipynb                <- Preprocessing notebooks
-|   |-- ModelTraining/
-|   |   |-- LinearRegression.ipynb <- Main regression model
-|   |   |-- Extension/
-|   |       |-- RandomForest.ipynb <- ML extension
-|   |-- RevueDeLitterature/        <- Academic references
-|   |-- README.md                  <- Detailed project README
-```
+| Path | Role |
+|---|---|
+| `ProjetEconometrie/` |  |
+| `ProjetEconometrie/DataPreprocessing/` |  |
+| `ProjetEconometrie/DataPreprocessing/DataDocumentation/` | Variable descriptions (PDF) |
+| `ProjetEconometrie/DataPreprocessing/PreprocessedData/` | Cleaned datasets |
+| `ProjetEconometrie/DataPreprocessing/*.ipynb` | Preprocessing notebooks |
+| `ProjetEconometrie/ModelTraining/` |  |
+| `ProjetEconometrie/ModelTraining/LinearRegression.ipynb` | Main regression model |
+| `ProjetEconometrie/ModelTraining/Extension/` |  |
+| `ProjetEconometrie/ModelTraining/Extension/RandomForest.ipynb` | ML extension |
+| `ProjetEconometrie/RevueDeLitterature/` | Academic references |
+| `ProjetEconometrie/README.md` | Detailed project README |
 
 ## Prerequisites
 

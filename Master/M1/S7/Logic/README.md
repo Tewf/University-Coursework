@@ -47,25 +47,24 @@ work sits beside the work itself. `.publishignore` withholds all of them, so a
 folder shows only my work — a README saying what it asks in my own words, the
 completed notebook in `solution/`.
 
-```
-Logic/
-|-- Lab3-sat-and-dpll/
-|   |-- handout/               <- subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1
-|   |-- solution/              <- the subject notebook completed and executed, the hand-in
-|   |-- README.md
-|-- Lab6-prolog-and-datalog/
-|   |-- handout/               <- the lab PDF and its text
-|   |-- solution/              <- one Prolog file per exercise
-|   |-- README.md
-|-- Lab7-answer-set-programming/
-|   |-- handout/               <- the lab PDF and its text
-|   |-- solution/              <- one clingo program per question, the written answers, their check
-|   |-- README.md
-|-- Project/
-|   |-- handout/               <- the statement as a PDF, its text, the starter zip
-|   |-- solution/              <- the starter unpacked and completed, the hand-in
-|   |-- README.md
-```
+| Path | Role |
+|---|---|
+| `Lab3-sat-and-dpll/` |  |
+| `Lab3-sat-and-dpll/handout/` | subject notebook, setup PDF, requirements.txt, setup.sh, setup.ps1 |
+| `Lab3-sat-and-dpll/solution/` | the subject notebook completed and executed, the hand-in |
+| `Lab3-sat-and-dpll/README.md` | the folder's page |
+| `Lab6-prolog-and-datalog/` |  |
+| `Lab6-prolog-and-datalog/handout/` | the lab PDF and its text |
+| `Lab6-prolog-and-datalog/solution/` | one Prolog file per exercise |
+| `Lab6-prolog-and-datalog/README.md` | the folder's page |
+| `Lab7-answer-set-programming/` |  |
+| `Lab7-answer-set-programming/handout/` | the lab PDF and its text |
+| `Lab7-answer-set-programming/solution/` | one clingo program per question, the written answers, their check |
+| `Lab7-answer-set-programming/README.md` | the folder's page |
+| `Project/` |  |
+| `Project/handout/` | the statement as a PDF, its text, the starter zip |
+| `Project/solution/` | the starter unpacked and completed, the hand-in |
+| `Project/README.md` | the folder's page |
 
 ## Where the explanations live
 

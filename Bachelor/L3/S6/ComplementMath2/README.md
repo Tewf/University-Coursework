@@ -35,18 +35,17 @@ A complete ML pipeline predicting user satisfaction from a dataset of ~24,000 pe
 
 ### Project Structure
 
-```
-Projet/
-├── _quarto.yml             # Quarto book configuration (HTML + PDF)
-├── index.qmd               # Introduction / abstract
-├── notebooks/              # 7-step sequential analysis pipeline
-├── utils.R                 # Shared helpers (10 olfactory families, CV control)
-├── data/fra_cleaned.csv    # Perfume dataset (~24k rows, gitignored)
-├── output/*.rds            # Filesystem cache for trained models (gitignored)
-├── rapport/                # Rendered HTML book + PDF (served via GitHub Pages)
-├── references.bib          # Bibliography
-└── README.md
-```
+| Path | Role |
+|---|---|
+| `_quarto.yml` | Quarto book configuration (HTML + PDF) |
+| `index.qmd` | Introduction / abstract |
+| `notebooks/` | 7-step sequential analysis pipeline |
+| `utils.R` | Shared helpers (10 olfactory families, CV control) |
+| `data/fra_cleaned.csv` | Perfume dataset (~24k rows, gitignored) |
+| `output/*.rds` | Filesystem cache for trained models (gitignored) |
+| `rapport/` | Rendered HTML book + PDF (served via GitHub Pages) |
+| `references.bib` | Bibliography |
+| `README.md` | the folder's page |
 
 ## Practical Sessions (TPs)
 

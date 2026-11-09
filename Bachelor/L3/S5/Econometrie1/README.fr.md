@@ -25,20 +25,19 @@ Un projet d'econometrie appliquee analysant les donnees de ventes immobilieres a
 
 ## Structure du dossier
 
-```
-Econometrie1/
-|-- ProjetEconometrie/
-|   |-- DataPreprocessing/
-|   |   |-- DataDocumentation/     <- Descriptions des variables (PDF)
-|   |   |-- PreprocessedData/      <- Jeux de donnees nettoyes
-|   |   |-- *.ipynb                <- Notebooks de preprocessing
-|   |-- ModelTraining/
-|   |   |-- LinearRegression.ipynb <- Modele de regression principal
-|   |   |-- Extension/
-|   |       |-- RandomForest.ipynb <- Extension ML
-|   |-- RevueDeLitterature/        <- References academiques
-|   |-- README.md                  <- README detaille du projet
-```
+| Path | Role |
+|---|---|
+| `ProjetEconometrie/` |  |
+| `ProjetEconometrie/DataPreprocessing/` |  |
+| `ProjetEconometrie/DataPreprocessing/DataDocumentation/` | Descriptions des variables (PDF) |
+| `ProjetEconometrie/DataPreprocessing/PreprocessedData/` | Jeux de donnees nettoyes |
+| `ProjetEconometrie/DataPreprocessing/*.ipynb` | Notebooks de preprocessing |
+| `ProjetEconometrie/ModelTraining/` |  |
+| `ProjetEconometrie/ModelTraining/LinearRegression.ipynb` | Modele de regression principal |
+| `ProjetEconometrie/ModelTraining/Extension/` |  |
+| `ProjetEconometrie/ModelTraining/Extension/RandomForest.ipynb` | Extension ML |
+| `ProjetEconometrie/RevueDeLitterature/` | References academiques |
+| `ProjetEconometrie/README.md` | README detaille du projet |
 
 ## Prerequis
 

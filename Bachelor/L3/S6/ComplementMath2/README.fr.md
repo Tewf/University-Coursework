@@ -35,18 +35,17 @@ Un pipeline ML complet predisant la satisfaction des utilisateurs a partir d'un 
 
 ### Structure du projet
 
-```
-Projet/
-├── _quarto.yml             # Configuration du livre Quarto (HTML + PDF)
-├── index.qmd               # Introduction / abstract
-├── notebooks/              # Pipeline d'analyse sequentielle (7 etapes)
-├── utils.R                 # Helpers partages (10 familles olfactives, CV control)
-├── data/fra_cleaned.csv    # Jeu de donnees parfums (~24k lignes, gitignored)
-├── output/*.rds            # Cache filesystem des modeles entraines (gitignored)
-├── rapport/                # Livre HTML + PDF (servis via GitHub Pages)
-├── references.bib          # Bibliographie
-└── README.md
-```
+| Path | Role |
+|---|---|
+| `_quarto.yml` | Configuration du livre Quarto (HTML + PDF) |
+| `index.qmd` | Introduction / abstract |
+| `notebooks/` | Pipeline d'analyse sequentielle (7 etapes) |
+| `utils.R` | Helpers partages (10 familles olfactives, CV control) |
+| `data/fra_cleaned.csv` | Jeu de donnees parfums (~24k lignes, gitignored) |
+| `output/*.rds` | Cache filesystem des modeles entraines (gitignored) |
+| `rapport/` | Livre HTML + PDF (servis via GitHub Pages) |
+| `references.bib` | Bibliographie |
+| `README.md` | the folder's page |
 
 ## Travaux Pratiques (TPs)
 

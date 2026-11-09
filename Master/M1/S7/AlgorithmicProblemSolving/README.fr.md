@@ -55,26 +55,23 @@ qu'un dossier montre sur GitHub est mon travail et rien d'autre : un README qui
 dit, avec mes mots, ce qui est demandé, et le
 code dès qu'il y en a.
 
-```
-AlgorithmicProblemSolving/
-|-- APP1-maze/
-|   |-- handout/               <- le PDF du sujet à côté de son extraction .txt, et
-|   |                             code/, le squelette C fourni, décompressé
-|   |-- README.md              <- la demande avec mes mots
-|   |-- solution/
-|   |   |-- report/            <- le livrable, un dossier LaTeX par section
-|   |   |-- implementation/    <- génération, les deux solveurs, tests, mesures : c/, cpp/, python/
-|   |   |-- animation/         <- le film Manim, cinq chapitres dans l'ordre du rapport
-|-- APP2-candy-crush/
-|   |-- handout/  README.md
-|   |-- solution/
-|   |   |-- report/            <- le livrable, un dossier LaTeX par section
-|   |   |-- implementation/    <- chaque solveur, ses tests et ses mesures, en Python
-|   |   |-- animation/         <- le film Manim de la première version à cinq méthodes
-|   |   |-- animation-iterative/  <- deux films qui déroulent la DP itérative
-|-- APP3-scheduling/           <- résolu : solution/report/ et solution/implementation/ (Python)
-|-- APP4-hole-drilling/        <- résolu : solution/report/ et solution/implementation/ (Python)
-```
+| Path | Role |
+|---|---|
+| `APP1-maze/` |  |
+| `APP1-maze/handout/` | le PDF du sujet à côté de son extraction .txt, et |
+| `APP1-maze/README.md` | la demande avec mes mots |
+| `APP1-maze/solution/` |  |
+| `APP1-maze/solution/report/` | le livrable, un dossier LaTeX par section |
+| `APP1-maze/solution/implementation/` | génération, les deux solveurs, tests, mesures : c/, cpp/, python/ |
+| `APP1-maze/solution/animation/` | le film Manim, cinq chapitres dans l'ordre du rapport |
+| `APP2-candy-crush/` |  |
+| `APP2-candy-crush/solution/` |  |
+| `APP2-candy-crush/solution/report/` | le livrable, un dossier LaTeX par section |
+| `APP2-candy-crush/solution/implementation/` | chaque solveur, ses tests et ses mesures, en Python |
+| `APP2-candy-crush/solution/animation/` | le film Manim de la première version à cinq méthodes |
+| `APP2-candy-crush/solution/animation-iterative/` | deux films qui déroulent la DP itérative |
+| `APP3-scheduling/` | résolu : solution/report/ et solution/implementation/ (Python) |
+| `APP4-hole-drilling/` | résolu : solution/report/ et solution/implementation/ (Python) |
 
 ## Où sont les explications
 

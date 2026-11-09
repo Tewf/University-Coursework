@@ -86,25 +86,22 @@ part — un README dit ce qui est demandé, avec mes mots. Les supports du cours
 (tutoriels OPL, aide-mémoire pychoco, activité de modélisation) sont dans un
 `handout/` à ce niveau, retenu de la même façon.
 
-```
-OperationsResearch/
-|-- handout/                      <- les supports du cours : tutoriels OPL, aide-mémoire pychoco
-|-- OPL/
-|   |-- 01-opl-example/
-|   |   |-- README.md              <- la demande avec mes mots
-|   |   |-- handout/               <- l'énoncé Caseine
-|   |   |-- solution/              <- le rendu : example.mod, configExe
-|   |-- 02-vegetables/ ... 26-toys/
-|-- Choco/
-|   |-- 01-toy-meeting/
-|   |   |-- handout/
-|   |   |-- solution/              <- toy_meeting.py extended_toy_meeting.py main.py
-|   |-- 02-magic-square/ ... 09-warehouse-location/
-|   |-- 10-car-sequencing/
-|   |   |-- solution/              <- les scripts, configExe, lib/car_sequencing/*.car
-|   |-- 11-steel-production/
-|   |   |-- solution/              <- les scripts, lib/steel_production/*.mill
-```
+| Path | Role |
+|---|---|
+| `handout/` | les supports du cours : tutoriels OPL, aide-mémoire pychoco |
+| `OPL/` |  |
+| `OPL/01-opl-example/` |  |
+| `OPL/01-opl-example/README.md` | la demande avec mes mots |
+| `OPL/01-opl-example/handout/` | l'énoncé Caseine |
+| `OPL/01-opl-example/solution/` | le rendu : example.mod, configExe |
+| `Choco/` |  |
+| `Choco/01-toy-meeting/` |  |
+| `Choco/01-toy-meeting/handout/` |  |
+| `Choco/01-toy-meeting/solution/` | toy_meeting.py extended_toy_meeting.py main.py |
+| `Choco/10-car-sequencing/` |  |
+| `Choco/10-car-sequencing/solution/` | les scripts, configExe, lib/car_sequencing/*.car |
+| `Choco/11-steel-production/` |  |
+| `Choco/11-steel-production/solution/` | les scripts, lib/steel_production/*.mill |
 
 `configExe` est la configuration du correcteur Caseine pour cet exercice VPL :
 elle nomme le modèle (et le fichier de données, s'il y en a un) que CPLEX ou

@@ -79,23 +79,21 @@ données, enregistrements ou modèle dont il a besoin copiés dedans.
 enregistrements de l'équipe : ce qu'un dossier montre est donc mon travail — un
 README qui dit ce qui est demandé avec mes mots, le notebook complété.
 
-```
-DataAcquisitionProcessingAndMiningForAI/
-|-- Setup/
-|   |-- handout/               <- guide de mise en place, environment.yml, verify_setup.py
-|-- Lab1-pandas-taxi-data/     (Lab2 à Lab7 de même ; ce que leur solution/ ajoute est plus bas)
-|   |-- handout/               <- le notebook sujet lab1.ipynb et l'échantillon de taxis, déballé
-|   |-- solution/              <- lab1.ipynb complété et exécuté, le data/raw/ qu'il lit
-|   |-- README.md
-|-- Lab3-web-api-open-library/
-|   |-- solution/              <- lab3.ipynb, fixtures/ (réponses enregistrées pour le mode hors ligne)
-|-- Lab5-eda-taxi-data/
-|   |-- solution/              <- lab5.ipynb, findings_template.md, data/raw/, le findings.md qu'il écrit
-|-- Project/
-|   |-- handout/               <- le sujet du projet, le modèle de fiche de données
-|   |-- solution/              <- acquire_movies.py, son journal et ses dimensions, data_card.md, data/
-|   |-- README.md
-```
+| Path | Role |
+|---|---|
+| `Setup/` |  |
+| `Setup/handout/` | guide de mise en place, environment.yml, verify_setup.py |
+| `Setup/handout/` | le notebook sujet lab1.ipynb et l'échantillon de taxis, déballé |
+| `Setup/solution/` | lab1.ipynb complété et exécuté, le data/raw/ qu'il lit |
+| `Setup/README.md` | the folder's page |
+| `Lab3-web-api-open-library/` |  |
+| `Lab3-web-api-open-library/solution/` | lab3.ipynb, fixtures/ (réponses enregistrées pour le mode hors ligne) |
+| `Lab5-eda-taxi-data/` |  |
+| `Lab5-eda-taxi-data/solution/` | lab5.ipynb, findings_template.md, data/raw/, le findings.md qu'il écrit |
+| `Project/` |  |
+| `Project/handout/` | le sujet du projet, le modèle de fiche de données |
+| `Project/solution/` | acquire_movies.py, son journal et ses dimensions, data_card.md, data/ |
+| `Project/README.md` | the folder's page |
 
 ## Où vivent les explications
 

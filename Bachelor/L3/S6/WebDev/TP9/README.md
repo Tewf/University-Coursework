@@ -122,22 +122,21 @@ Puis ouvre `http://localhost:8080`
 
 ## Fichiers du projet
 
-```
-TP9/
-├── server.js               # Serveur Express principal
-├── package.json             # Configuration et dépendances
-├── scripts/
-│   └── init-db.js          # Initialisation de la base de données
-├── lib/
-│   └── hash-password.js    # Fonctions de hashage
-├── routes/
-│   ├── index.js            # Page d'accueil
-│   ├── sign-up.js          # Inscription
-│   ├── login.js            # Connexion
-│   └── logout.js           # Déconnexion
-└── public/
-    ├── shared.css           # Styles CSS
-    ├── sign-up.html         # Page d'inscription
-    ├── login.html           # Page de connexion
-    └── sign-up.js           # JS côté client (inscription)
-```
+| Path | Role |
+|---|---|
+| `server.js` | Serveur Express principal |
+| `package.json` | Configuration et dépendances |
+| `scripts/` |  |
+| `scripts/init-db.js` | Initialisation de la base de données |
+| `lib/` |  |
+| `lib/hash-password.js` | Fonctions de hashage |
+| `routes/` |  |
+| `routes/index.js` | Page d'accueil |
+| `routes/sign-up.js` | Inscription |
+| `routes/login.js` | Connexion |
+| `routes/logout.js` | Déconnexion |
+| `public/` |  |
+| `public/shared.css` | Styles CSS |
+| `public/sign-up.html` | Page d'inscription |
+| `public/login.html` | Page de connexion |
+| `public/sign-up.js` | JS côté client (inscription) |

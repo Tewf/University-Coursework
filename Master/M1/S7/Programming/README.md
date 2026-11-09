@@ -107,26 +107,23 @@ the subject alone. A C++ `solution/`
 is a CMake project on the template; a Python `solution/` is plain modules and
 their tests.
 
-```
-Programming/
-|-- Python/
-|   |-- TP1-environments/
-|   |   |-- handout/         <- the subject PDF beside its .txt extraction
-|   |   |-- README.md        <- what it asks, what it provides, how to run it
-|   |   |-- provided-files/      <- the handout's meteo.py, untouched
-|   |   |-- solution/        <- the work: venv-and-pip/ (meteo.py completed), WeatherMapApp/
-|   |-- TP2-image-processing/ ... TP4-logger/
-|-- C++/
-|   |-- cmake-template/      <- the course's CMake skeleton as handed out, unpacked
-|   |-- template/            <- the two templates every C++ solution starts from
-|   |-- reference/           <- the course note on pointers and references
-|   |-- TP1-first-programs/
-|   |   |-- handout/         <- the subject
-|   |   |-- provided-files/  <- the handout's code, untouched, unpacked
-|   |   |-- solution/        <- the work, on the template
-|   |-- TP2-without-objects/ ... TP8-interoperability/
-|-- Project-TSPSolver/       <- the project, and the TSPLIB instances
-```
+| Path | Role |
+|---|---|
+| `Python/` |  |
+| `Python/TP1-environments/` |  |
+| `Python/TP1-environments/handout/` | the subject PDF beside its .txt extraction |
+| `Python/TP1-environments/README.md` | what it asks, what it provides, how to run it |
+| `Python/TP1-environments/provided-files/` | the handout's meteo.py, untouched |
+| `Python/TP1-environments/solution/` | the work: venv-and-pip/ (meteo.py completed), WeatherMapApp/ |
+| `C++/` |  |
+| `C++/cmake-template/` | the course's CMake skeleton as handed out, unpacked |
+| `C++/template/` | the two templates every C++ solution starts from |
+| `C++/reference/` | the course note on pointers and references |
+| `C++/TP1-first-programs/` |  |
+| `C++/TP1-first-programs/handout/` | the subject |
+| `C++/TP1-first-programs/provided-files/` | the handout's code, untouched, unpacked |
+| `C++/TP1-first-programs/solution/` | the work, on the template |
+| `Project-TSPSolver/` | the project, and the TSPLIB instances |
 
 `handout/` is withheld from the public copy everywhere: the subjects are not mine to republish.
 

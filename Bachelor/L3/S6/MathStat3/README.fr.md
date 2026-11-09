@@ -46,14 +46,13 @@ jupyter notebook TP1/tp1_normalite_chi2.ipynb
 
 ## Structure du dossier
 
-```
-MathStat3/
-|-- TP1/                   <- Tests de normalite & chi-deux
-|-- TP2/                   <- Regression lineaire
-|-- TP3/                   <- ANOVA (un facteur)
-|-- TP4/                   <- ANOVA + tests non-parametriques
-|   |-- TP_Bonus/          <- Analyse notes & genre
-```
+| Path | Role |
+|---|---|
+| `TP1/` | Tests de normalite & chi-deux |
+| `TP2/` | Regression lineaire |
+| `TP3/` | ANOVA (un facteur) |
+| `TP4/` | ANOVA + tests non-parametriques |
+| `TP4/TP_Bonus/` | Analyse notes & genre |
 
 ## Outils & Bibliotheques
 

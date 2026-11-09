@@ -48,21 +48,20 @@ java --module-path bin -m ComplementIA/statistique.Performance 100
 
 ## Structure du projet
 
-```
-BattleshipAI/
-|-- src/
-|   |-- bataillenavale/       <- Points d'entree & UI
-|   |-- logique/              <- Logique centrale (grille, navires, coordonnees)
-|   |-- joueurs/              <- Joueurs (humain, bots)
-|   |-- heuristic/            <- Strategies IA (Uniforme, Markov, MonteCarlo)
-|   |-- interfacegraphique/   <- Composants Swing
-|   |-- statistique/          <- Outils de tournoi & performance
-|-- bin/                      <- Classes compilees
-|-- docs/
-|   |-- api/                  <- JavaDoc generee
-|   |-- rapport/              <- Sources LaTeX du rapport
-|-- Results/                  <- Sorties des experiences (CSV, PNG)
-```
+| Path | Role |
+|---|---|
+| `src/` |  |
+| `src/bataillenavale/` | Points d'entree & UI |
+| `src/logique/` | Logique centrale (grille, navires, coordonnees) |
+| `src/joueurs/` | Joueurs (humain, bots) |
+| `src/heuristic/` | Strategies IA (Uniforme, Markov, MonteCarlo) |
+| `src/interfacegraphique/` | Composants Swing |
+| `src/statistique/` | Outils de tournoi & performance |
+| `bin/` | Classes compilees |
+| `docs/` |  |
+| `docs/api/` | JavaDoc generee |
+| `docs/rapport/` | Sources LaTeX du rapport |
+| `Results/` | Sorties des experiences (CSV, PNG) |
 
 ## Sorties
 

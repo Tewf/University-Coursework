@@ -48,25 +48,24 @@ pour ce travail reste à côté du travail. `.publishignore` les retient tous, d
 ce qu'un dossier montre est mon travail — un README qui dit ce qui est demandé
 avec mes mots, le notebook complété dans `solution/`.
 
-```
-Logic/
-|-- Lab3-sat-and-dpll/
-|   |-- handout/               <- notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1
-|   |-- solution/              <- le notebook sujet complété et exécuté, le rendu
-|   |-- README.md
-|-- Lab6-prolog-and-datalog/
-|   |-- handout/               <- le PDF du TP et son texte
-|   |-- solution/              <- un fichier Prolog par exercice
-|   |-- README.md
-|-- Lab7-answer-set-programming/
-|   |-- handout/               <- le PDF du TP et son texte
-|   |-- solution/              <- un programme clingo par question, les réponses écrites, leur vérification
-|   |-- README.md
-|-- Project/
-|   |-- handout/               <- l'énoncé en PDF, son texte, le zip de départ
-|   |-- solution/              <- le kit de départ décompressé puis complété, le rendu
-|   |-- README.md
-```
+| Path | Role |
+|---|---|
+| `Lab3-sat-and-dpll/` |  |
+| `Lab3-sat-and-dpll/handout/` | notebook sujet, PDF d'installation, requirements.txt, setup.sh, setup.ps1 |
+| `Lab3-sat-and-dpll/solution/` | le notebook sujet complété et exécuté, le rendu |
+| `Lab3-sat-and-dpll/README.md` | the folder's page |
+| `Lab6-prolog-and-datalog/` |  |
+| `Lab6-prolog-and-datalog/handout/` | le PDF du TP et son texte |
+| `Lab6-prolog-and-datalog/solution/` | un fichier Prolog par exercice |
+| `Lab6-prolog-and-datalog/README.md` | the folder's page |
+| `Lab7-answer-set-programming/` |  |
+| `Lab7-answer-set-programming/handout/` | le PDF du TP et son texte |
+| `Lab7-answer-set-programming/solution/` | un programme clingo par question, les réponses écrites, leur vérification |
+| `Lab7-answer-set-programming/README.md` | the folder's page |
+| `Project/` |  |
+| `Project/handout/` | l'énoncé en PDF, son texte, le zip de départ |
+| `Project/solution/` | le kit de départ décompressé puis complété, le rendu |
+| `Project/README.md` | the folder's page |
 
 ## Où vivent les explications
 

@@ -47,18 +47,17 @@ datasets sit in `solution/`, where the code reads them. `.publishignore`
 withholds all of it, so a folder on GitHub shows my work and nothing
 else: a README saying what it asks, in my words, the hand-in.
 
-```
-AppliedProbabilityAndStatistics/
-|-- past-year-in-r/              <- the 2025 edition, in R Markdown: kept as reference, not maintained
-|-- Lab0-first-steps-in-python/
-|   |-- handout/                 <- the PDF subject and the two CSV
-|   |-- README.md                <- the ask in my words
-|   |-- solution/                <- the hand-in: TP0.ipynb completed, the lab0/ package it calls, the two CSV
-|-- Lab1-descriptive-statistics-and-simulation/
-|-- Lab2-estimators-exponential-model/
-|-- Lab3-kriging-surrogate-model/
-|   |-- solution/                <- one hand-in per output, TP3-*.ipynb, the lab3/ package, its tests, out_py.csv
-```
+| Path | Role |
+|---|---|
+| `past-year-in-r/` | the 2025 edition, in R Markdown: kept as reference, not maintained |
+| `Lab0-first-steps-in-python/` |  |
+| `Lab0-first-steps-in-python/handout/` | the PDF subject and the two CSV |
+| `Lab0-first-steps-in-python/README.md` | the ask in my words |
+| `Lab0-first-steps-in-python/solution/` | the hand-in: TP0.ipynb completed, the lab0/ package it calls, the two CSV |
+| `Lab1-descriptive-statistics-and-simulation/` |  |
+| `Lab2-estimators-exponential-model/` |  |
+| `Lab3-kriging-surrogate-model/` |  |
+| `Lab3-kriging-surrogate-model/solution/` | one hand-in per output, TP3-*.ipynb, the lab3/ package, its tests, out_py.csv |
 
 `solution/` is what a teacher receives: the staff's notebook with every blank
 filled and every question answered, executed, and beside it the code in a small
