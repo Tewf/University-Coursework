@@ -1,9 +1,10 @@
 # Project: Alpes Advisor
 
-The course's graded work, done in pairs: one knowledge base about the French
-Alps (summits, massifs, communes, ski resorts) reasoned over with four of the
-course's formalisms in turn. The data is incomplete and holds deliberate
-anomalies, which the models must detect or cope with rather than fix.
+The course's graded work, done in pairs: one knowledge base of Alpine
+geography (peaks, the massifs and communes they sit in, the ski resorts)
+reasoned over with four of the course's formalisms in turn. The data is
+incomplete and holds deliberate anomalies, which the models must detect or
+cope with rather than fix.
 
 Due **22 November 2026, 23:59**. Graded by an individual quiz on the project's
 own results (60 %, notebook and code allowed), a 20-minute extension added to
@@ -17,6 +18,8 @@ Not started: the starter is unpacked as shipped, skeletons untouched.
 ## Layout
 
 ```
+check.sh                     runs every part and lists what is missing
+CONTRIBUTING.md              how the pair shares the repository
 handout/                     the statement as a PDF, its text, and the starter zip
 solution/alpes-advisor/      the starter unpacked: the hand-in, in its required tree
   data/small/ data/medium/   provided facts (.pl, .lp, CSV); never edited
@@ -47,10 +50,15 @@ with its text in `handout/project.txt`. The zip carries the data, `kb.py`, the
 ## Running it
 
 Python 3.10+, SWI-Prolog 9+ and clingo 5.5+. The `m1ai` environment declares
-clingo; SWI-Prolog is the system one.
+clingo; SWI-Prolog is the system one. Elsewhere, `pip install clingo`.
+
+`./check.sh` runs every part with the statement's commands, on a copy of the
+hand-in tree, and lists what is still missing. Run it before merging into
+`main`; how the two of us share the repository is in `CONTRIBUTING.md`.
 
 ```bash
 conda activate m1ai
+./check.sh
 cd solution/alpes-advisor
 swipl data/small/facts.pl prolog/rules.pl
 clingo data/small/facts.lp asp/params.lp asp/stay.lp 0 --opt-mode=optN

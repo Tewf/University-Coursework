@@ -181,6 +181,9 @@ Master/M1/S7/Logic/**/handout/
 Master/M1/S7/Logic/Project/solution/alpes-advisor/data/
 Master/M1/S7/Logic/Project/solution/alpes-advisor/resolution/kb.py
 Master/M1/S7/Logic/Project/solution/alpes-advisor/README.md
+# Le projet vit aussi dans un dépôt privé en binôme (voir PRIVATE.md) : la page
+# qui en donne l'adresse et le chemin du subtree reste de ce côté.
+Master/M1/S7/Logic/Project/CONTRIBUTING.md
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier
