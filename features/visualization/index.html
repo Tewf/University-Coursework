@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="panel/method-list.css">
 <link rel="stylesheet" href="drawing/drawing.css">
 <link rel="stylesheet" href="choosing/suggestion-box.css">
+<link rel="stylesheet" href="user-guide.css">
 </head>
 <body>
 <header class="page-bar">
@@ -21,7 +22,95 @@
     <span>Instances: graph files (.json), from TSPgraph</span>
     <input type="file" id="graph-files" accept=".json" multiple hidden>
   </div>
+  <button type="button" class="guide-open guide-button">Guide: how to use this page</button>
 </header>
+
+<!-- The guide, written once: the bar's "Guide", the empty page's link and each drawing's "?" open it, each at its own
+     section (user-guide.js). A modal dialog: Escape, its x or a click outside it closes it. -->
+<dialog id="user-guide" class="user-guide" aria-labelledby="guide-title">
+  <div class="guide-head">
+    <h2 id="guide-title">How to use the TSP tour viewer</h2>
+    <button type="button" class="icon-button remove-button guide-close" aria-label="close the guide" title="close the guide">&times;</button>
+  </div>
+  <div class="guide-body">
+    <p class="guide-summary">The page draws a TSP instance in 3D, its distance matrix beside it, and the tours of the
+      solver over it. Open one instance or several, add their tours, then turn the drawing and move its cities with
+      the mouse.</p>
+
+    <section id="guide-start">
+      <h3>1. Open instances, several at once</h3>
+      <ol>
+        <li>Press the <b>+</b> of the bar. Served, it suggests the graph files by their path, filtered as you type;
+          its last entry, "browse local files", picks <code>.tsp</code> or graph files from anywhere. Opened from the
+          file, it picks graph files (<code>.json</code>) only.</li>
+        <li>Pick as many as you like: each instance gets its own panel, one screen tall. Scroll to go from one
+          panel to the next.</li>
+        <li>The row under the bar lists the open instances: click one to go to its panel, drag it (or Alt and an arrow
+          key) to change the order, and its <b>&times;</b> to close it. A panel's <b>&#8942;&#8942;</b> drags the
+          panel itself.</li>
+      </ol>
+    </section>
+
+    <section id="guide-tours">
+      <h3>2. Add tours</h3>
+      <p>A panel holds as many tours as you add, each in its own colour. Three ways to add one:</p>
+      <dl class="guide-table">
+        <dt>Solve from the page</dt>
+        <dd>served only: under <b>Methods</b>, a method's "solve" opens the place the tour goes, filled in with the
+          recommended name; "run", or Enter, solves and adds the tour.</dd>
+        <dt>Add a <code>.tour</code> file</dt>
+        <dd>the <b>+</b> beside <b>Tours</b>, several files at once.</dd>
+        <dt>Paste a tour</dt>
+        <dd>"paste a tour": a <code>.tour</code> file's text, or city numbers counted from 1 (or from 0).</dd>
+      </dl>
+      <p><b>Where to put a tour, and its name.</b> The recommended place and name, and the default, are the ones
+        <code>TSPsolver</code> uses: <code>out/tours/&lt;folder&gt;/&lt;instance&gt;-&lt;method&gt;.tour</code>, the
+        folder being the instance's under <code>solution/TSP-instances/</code>. For example,
+        <code>out/tours/coord/berlin52-held-karp.tour</code>. A tour named this way is matched to its instance by its
+        name: given to the bar's <b>+</b>, it joins that instance's panel, and on the served page it even opens the
+        provided instance first when no panel shows it.</p>
+      <p>Each tour's row in the legend gives its colour, its name and its length. Point at a row, or Tab to it: its
+        tour stands out in the drawing. Its <b>&times;</b> removes it.</p>
+    </section>
+
+    <section id="guide-drawing">
+      <h3>3. Read the drawing</h3>
+      <ul>
+        <li>The cities are placed in 3D so that the distances between them follow the distance matrix (classical MDS).
+          The drawing is not a map: only the distances mean something.</li>
+        <li>A tour is a closed loop over the cities, drawn thick and on top; arrowheads give its direction, and a ring
+          marks the city it starts from.</li>
+        <li>Drag a city: the others follow, as if joined by springs as long as their distances. "reset layout" puts every
+          city back, and the view as it began.</li>
+      </ul>
+    </section>
+
+    <section id="guide-mouse">
+      <h3>4. Move with the mouse and the keys</h3>
+      <p>As in Blender. The keys work while the drawing has the focus: click it, or Tab to it.</p>
+      <dl class="guide-table">
+        <dt>Turn the view</dt><dd>middle drag, or left drag on the background; touchpad: Alt + left drag</dd>
+        <dt>Move the view (pan)</dt><dd>Shift + middle drag, or right drag; touchpad: Shift + Alt + left drag</dd>
+        <dt>Zoom</dt><dd>the wheel, or Ctrl + middle drag; touchpad: a two-finger scroll or a pinch</dd>
+        <dt>Move a city</dt><dd>left drag on it, in the plane facing you: the others follow, keeping their distances</dd>
+        <dt>Select a city</dt><dd>click it; click the background to select none</dd>
+        <dt>Front, right, top</dt><dd>numpad 1, 3, 7, or 1, 3, 7 above the letters; with Ctrl, the opposite side; or click an end of the axes, top right</dd>
+        <dt>Perspective, orthographic</dt><dd>numpad 5</dd>
+        <dt>See every city</dt><dd>Home</dd>
+        <dt>See the selected city</dt><dd>numpad . (period)</dd>
+        <dt>Start again</dt><dd>"reset layout": every city back, the view as it began</dd>
+      </dl>
+    </section>
+
+    <section id="guide-matrix">
+      <h3>5. Read the distance matrix</h3>
+      <p>Beside the drawing, the <b>distance matrix</b>: row <i>i</i>, column <i>j</i> is the distance from city
+        <i>i</i> to city <i>j</i>, the weight the graph file gives. Darker is farther; the diagonal, a city to
+        itself, is 0. It is symmetric: from <i>i</i> to <i>j</i> is as far as from <i>j</i> to <i>i</i>. Point at a
+        cell to read its two cities and their distance. Grey marks two cities with no edge between them.</p>
+    </section>
+  </div>
+</dialog>
 
 <!-- The suggestion box of every +, when the page is served: the latest files first, filtered as one types,
      then the local files. A popover: the browser closes it on Escape or a click outside. -->
@@ -40,7 +129,8 @@
 <p id="server-older" class="server-older problem" role="alert" hidden></p>
 
 <main id="panels">
-  <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.</p>
+  <p class="empty-hint">Press + above to pick one or more graph files. Each instance gets its own panel, one screen tall; scroll to go from one to the next. The files are read here; nothing leaves this machine.
+    First time here? <button type="button" class="guide-open link-button">Read the guide</button>: five short parts.</p>
 </main>
 
 <!-- One instance's panel. A form of its own, so each panel's counting choice is its own radio group. -->
@@ -95,26 +185,13 @@
       <div class="drawing-area">
         <button type="button" class="reset-layout" title="put every city back where it was placed, and the view as it began">reset layout</button>
         <!-- The instance in 3D: the scene, drawn by drawing/instance-drawing.js, its labels and axis gizmo over it,
-             and the help of its navigation, as in Blender (drawing/blender-navigation.js). Focused, it takes the keys. -->
-        <div class="drawing" tabindex="0" role="application" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; the view moves as in Blender, see the help">
+             and a "?" opening the guide where it tells the mouse and the keys, as in Blender (drawing/blender-navigation.js).
+             Focused, it takes the keys. -->
+        <div class="drawing" tabindex="0" role="application" aria-label="The cities of the instance in 3D and its tours over them; drag a city and the others follow, keeping their distances; the view moves as in Blender, see the guide">
           <div class="drawing-scene"></div>
           <div class="drawing-labels" aria-hidden="true"></div>
           <div class="drawing-gizmo"></div>
-          <details class="navigation-help">
-            <summary title="how to move the view, as in Blender" aria-label="how to move the view, as in Blender">?</summary>
-            <dl>
-              <dt>Turn the view</dt><dd>middle drag, or left drag on the background; touchpad: Alt + left drag</dd>
-              <dt>Pan</dt><dd>Shift + middle drag; touchpad: Shift + Alt + left drag</dd>
-              <dt>Zoom</dt><dd>the wheel, or Ctrl + middle drag</dd>
-              <dt>Move a city</dt><dd>left drag on it, in the plane facing you: the others follow, keeping their distances</dd>
-              <dt>Select a city</dt><dd>click it; click the background to select none</dd>
-              <dt>Front, right, top</dt><dd>numpad 1, 3, 7, or 1, 3, 7 above the letters; with Ctrl, the opposite side; or click an end of the axes</dd>
-              <dt>Perspective, orthographic</dt><dd>numpad 5</dd>
-              <dt>Frame every city</dt><dd>Home</dd>
-              <dt>Frame the selected city</dt><dd>numpad . (period)</dd>
-            </dl>
-            <p>The keys work while the drawing has the focus: click it, or Tab to it. "reset layout" puts every city back and the view as it began.</p>
-          </details>
+          <button type="button" class="view-help guide-open" data-guide-section="guide-mouse" title="how to move the view and the cities: the guide" aria-label="how to move the view and the cities: open the guide">?</button>
         </div>
         <p class="drawing-note"></p>
       </div>
@@ -225,6 +302,7 @@
 <script src="panel/open-files.js"></script>
 <script src="panel/reordering.js"></script>
 <script src="opening-files.js"></script>
+<script src="user-guide.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>

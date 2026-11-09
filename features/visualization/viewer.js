@@ -1,6 +1,6 @@
-// Generated with Claude Code (Anthropic) on 2026-10-24. DALIA D4, an extra beyond the subject, see the report.
-// Wires the page together: the colours, the bar's + whose files open in the list of open files, and, served, the
-// notice at the top when the server is older than the page.
+// Generated with Claude Code (Anthropic) on 2026-10-24 and 2026-11-09. DALIA D4, an extra beyond the subject, see the report.
+// Wires the page together: the colours, the guide, the bar's + whose files open in the list of open files, and,
+// served, the notice at the top when the server is older than the page.
 // Loaded last, after every other script of the page.
 
 // Hands viewerSettings.colours to page.css as --colour-<kind>, so no colour is written twice.
@@ -31,5 +31,6 @@ function warnOfAnOlderServer() {
 }
 
 applyColours();
+wireGuide();
 wireGraphInput();
 warnOfAnOlderServer();

@@ -52,7 +52,7 @@ The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' in
 
 **Moving a city**, as in Obsidian's graph view: press a city and drag it, in the plane facing you, and the others follow, pulled by springs that keep their distances; the edges, weights, numbers and tours follow every frame, the matrix does not. Let go, and the new shape stays: the springs settle it, nothing pulls it back, so a drag deforms the graph while the distances hold. "reset layout" puts every city back at once and the view as it began. It changes the display only, never a weight.
 
-**Moving the view**, as in Blender's viewport, said again by the "?" in the drawing's corner:
+**Moving the view**, as in Blender's viewport, said again for the user in the page's guide, which the "?" in the drawing's corner opens at that part:
 
 | To | Mouse | Touchpad, Blender's "emulate 3 button mouse" | Keys, the drawing focused |
 |---|---|---|---|
