@@ -1,4 +1,4 @@
-# Lab5: From linear regression to CNNs in PyTorch
+# Lab5, deep learning: from linear regression to CNNs in PyTorch
 
 A first PyTorch lab, built up from familiar ground: baseball salaries predicted by least squares and the lasso, then by a two-layer network trained with a loop written out by hand, then image classification, a given convolutional network on FashionMNIST and one of one's own design on CIFAR-10.
 

@@ -1,4 +1,4 @@
-# APP1 maze — the film
+# APP1 maze — the animation
 
 Two and a half minutes in five chapters, following the report's order: the
 binary tree of divisions built node by node with what each node stores, that

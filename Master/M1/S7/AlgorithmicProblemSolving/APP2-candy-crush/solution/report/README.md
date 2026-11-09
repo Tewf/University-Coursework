@@ -1,4 +1,4 @@
-# APP2 deliverable — LaTeX source
+# APP2 report — LaTeX source
 
 Selling the most of a candy stick, in the order the group worked it out: the
 problem and its prefix balance, the Bellman equation filled as a Θ(N²) table,

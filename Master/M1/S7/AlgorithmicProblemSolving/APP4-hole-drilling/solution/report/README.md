@@ -1,4 +1,4 @@
-# APP4 deliverable — LaTeX source
+# APP4 report — LaTeX source
 
 Ordering the holes of a circuit board, in the order the practical asks for it:
 the drilling order as a closed tour in the plane, the order in use shown to

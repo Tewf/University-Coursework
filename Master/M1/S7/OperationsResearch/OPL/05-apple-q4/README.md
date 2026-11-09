@@ -1,4 +1,4 @@
-# Smartphone production allocation across plants
+# Smartphone production allocation across plants (Pomme, question 4)
 
 Model, as a linear program, how to split a fixed 2,000-unit smartphone order between two plants with different capacities and unit costs, each required to build at least 600 units a day, at the lowest total cost, allowing fractional units.
 

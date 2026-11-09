@@ -1,4 +1,4 @@
-# APP2 candy crush — the film
+# APP2 candy crush — the animation
 
 About four minutes in seven chapters, following the report's order: the stick
 and the prefix walk that turns "does this piece sell" into one comparison, then

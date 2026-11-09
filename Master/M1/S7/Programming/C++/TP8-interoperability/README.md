@@ -1,4 +1,4 @@
-# C++ TP8: Binding C++ to Python
+# C++ TP8, interoperability: binding C++ to Python
 
 pybind11: exposing constants, functions, a class with operator overloads, and an iterator.
 

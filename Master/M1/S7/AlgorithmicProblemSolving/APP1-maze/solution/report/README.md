@@ -1,4 +1,4 @@
-# APP1 deliverable — LaTeX source
+# APP1 report — LaTeX source
 
 Random maze generation by recursive division, the binary tree it leaves behind,
 and the way back to the exit: a lowest-common-ancestor descent on that tree,
