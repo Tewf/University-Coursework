@@ -1,6 +1,6 @@
 # Cocktail blending
 
-Three questions. 1. Model, as a linear program, the mix of two drinks that maximises a barman's profit under a minimum total volume, a taste ratio between the drinks, a cap on one of them, and a cap on total alcohol; solve it graphically by hand before checking the OPL run. 2. From the sensitivity table OPL reports, read off how far drink b2's profit per centilitre can move without changing which recipe is optimal. 3. From the same table, read off how much the alcohol cap could be relaxed before a different recipe becomes optimal.
+Three questions. 1. Model, as a linear program, the mix of two drinks that maximises a barman's profit under a minimum total volume, a taste ratio between the drinks, a cap on one of them, and a cap on total alcohol. Solve it graphically by hand before checking the OPL run. 2. From the sensitivity table OPL reports, read off how far drink b2's profit per centilitre can move without changing which recipe is optimal. 3. From the same table, read off how much the alcohol cap could be relaxed before a different recipe becomes optimal.
 
 ## State
 

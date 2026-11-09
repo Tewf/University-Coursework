@@ -4,7 +4,7 @@ Write, by hand, the dual of the given three-variable minimisation linear program
 
 ## State
 
-Done. The dual is max 30 y1 + 10 y2 under three rows, one per primal variable, with y1 ≥ 0 and y2 ≤ 0; its optimum is 104 at (4.4, −2.8), equal to the primal's at x = (0, 14, 2), and HiGHS's duals of the primal rows are that same point.
+Done. The dual is max 30 y1 + 10 y2 under three rows, one per primal variable, with y1 ≥ 0 and y2 ≤ 0. Its optimum is 104 at (4.4, −2.8), equal to the primal's at x = (0, 14, 2), and HiGHS's duals of the primal rows are that same point.
 
 `dual.mod` was not run on CPLEX: its optimum comes from its PuLP twin, `check_dual.py`, as the [course README](../../README.md#running-an-exercise) explains.
 

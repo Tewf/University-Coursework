@@ -4,7 +4,7 @@ Two questions. 1. Model, as a mixed-integer linear program in `wipers.mod`, whic
 
 ## State
 
-Both questions answered in `wipers.mod` and `wipers2.mod`. Optimum 2613.33 € for both (machines C for 4.5 h and D for 5.33 h); the two extra rules of question 2 do not bind with the given costs, and on a test cost vector where B is cheap they raise the optimum from 1663.33 to 1991.11 €. `configExe` still names `wipers.mod`.
+Both questions answered in `wipers.mod` and `wipers2.mod`. Optimum 2613.33 € for both (machines C for 4.5 h and D for 5.33 h). The two extra rules of question 2 do not bind with the given costs, and on a test cost vector where B is cheap they raise the optimum from 1663.33 to 1991.11 €. `configExe` still names `wipers.mod`.
 
 Neither `.mod` was run on CPLEX: their optima come from the PuLP twin, `check_wipers.py`, as the [course README](../../README.md#running-an-exercise) explains.
 
