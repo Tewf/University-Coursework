@@ -88,7 +88,7 @@ The third axis lowers gr21 and gr24 a little: classical MDS fits the weights' in
 
 Every number is a `springs` or `space` setting in `viewer-settings.js`, PROVISIONAL.
 
-**Frame times**, in headless Chrome, whose WebGL is software (SwiftShader), the page 1440 by 900, a tour shown and a city held, measured by the DevTools protocol's task time and the page's own frames: the main thread spends 5.9 ms a frame on berlin52 and 9.3 ms on pr1002, the springs, labels, gizmo and tour layering included; the software rasteriser then holds frames to 33 ms and 117 ms. A graphics card draws the same scenes well within a frame, not measured here.
+**Frame times**, in headless Chrome, whose WebGL is software (SwiftShader), the page 1440 by 900, a tour shown and a city held, measured by the DevTools protocol's task time and the page's own frames: the main thread spends 5.9 ms a frame on berlin52 and 9.3 ms on pr1002, the springs, labels, gizmo and tour layering included. The software rasteriser then holds frames to 33 ms and 117 ms. A graphics card draws the same scenes well within a frame, not measured here.
 
 The 3D build draws each panel in a WebGL context of its own, paused while the panel is out of view; Chrome keeps about sixteen at once, so past that many open panels the oldest is lost.
 
