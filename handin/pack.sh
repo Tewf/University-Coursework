@@ -13,7 +13,7 @@
 # or an uncommitted edit. Before it is written, the archive is unpacked into a
 # temporary folder, built there and its tests run: one that fails is refused.
 #
-# AI-assisted with Claude Code (Anthropic) on 2026-10-14, 2026-10-18, 2026-10-24 and 2026-11-02. Tooling
+# AI-assisted with Claude Code (Anthropic) on 2026-10-14, 2026-10-18, 2026-10-24, 2026-11-02 and 2026-11-10. Tooling
 # for the hand-in, not part of the solver.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,19 +21,18 @@ cd "$(dirname "$0")/.."
 DEADLINE="${1:-}"; REF="${2:-HEAD}"
 # What build-TSPsolver.sh reads, from the project root. The presets (.json)
 # are left out: the build does not read them. The mid-term archive held the
-# code alone; from the final on the READMEs go in too, since they document the
-# code and the report points to them instead of repeating them, and so does
-# features/, the extras beyond the subject, apart from solution/; and
-# evaluation/ with reference-machines.md, from which section 4 of the report is
-# computed, so its every figure can be remade from the archive; and decisions/,
-# the design choices with the options that lost. The final archive's root
-# README is handin/archive-README.md, renamed: the project's own README names
-# what only the repository holds.
+# code alone. The final one holds what a reader needs to use the code, and
+# nothing else (decision 0006): the code with the READMEs that tell how to
+# build, run and read it, and features/, the extras the teacher agreed to
+# receive. The report is handed in apart, as its own PDF; decisions/,
+# evaluation/ and reference-machines.md stay in the repository. The final
+# archive's root README is handin/archive-README.md, renamed: the project's
+# own README names what only the repository holds.
 NEEDED=(build-TSPsolver.sh solution/CMakeLists.txt solution/cmake solution/third_party
         solution/apps solution/include solution/src solution/tests)
 case "$DEADLINE" in
   midterm) LEFT_OUT='\.(md|json)$' ;;
-  final)   NEEDED+=(solution/README.md features evaluation decisions reference-machines.md report/main.pdf); LEFT_OUT='\.json$' ;;
+  final)   NEEDED+=(solution/README.md features); LEFT_OUT='\.json$' ;;
   *) echo "usage: bash handin/pack.sh <midterm|final> [ref]" >&2; exit 2 ;;
 esac
 OUTPUT="TSPsolver-$DEADLINE.zip"
@@ -51,9 +50,6 @@ fi
 mapfile -t FILES < <(git -C "$TOP" ls-tree -r --name-only "$TREE" -- "${NEEDED[@]}" \
                      | grep -vE "$LEFT_OUT")
 [ "${#FILES[@]}" -gt 0 ] || { echo "pack: nothing to pack at $REF" >&2; exit 1; }
-if [ "$DEADLINE" = final ] && ! printf '%s\n' "${FILES[@]}" | grep -qx report/main.pdf; then
-  echo "pack: report/main.pdf is not committed at $REF; build it and commit it first." >&2; exit 1
-fi
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

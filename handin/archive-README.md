@@ -4,7 +4,7 @@ The Travelling Salesman Problem, solved exactly with Held-Karp and approximately
 insertion from the two furthest cities, and measured against three published baselines. Programming course, M1
 Artificial Intelligence, Université Grenoble Alpes. Mohamed Ali Tewfik Hamlil and Yousra Amachat, 15 November 2026.
 
-The report is [`report/main.pdf`](report/main.pdf).
+The report is handed in beside this archive, as its own PDF.
 
 ## What the archive holds
 
@@ -12,11 +12,7 @@ The report is [`report/main.pdf`](report/main.pdf).
 |---|---|
 | `build-TSPsolver.sh` | builds the solver and its tests into `build/` |
 | [`solution/`](solution/README.md) | the solver: headers in `include/`, the library in `src/`, one program per file in `apps/`, Google Test in `tests/` and vendored in `third_party/` |
-| [`decisions/`](decisions/README.md) | one record per design choice that had alternatives, with the options that lost |
-| [`evaluation/`](evaluation/README.md) | the instances we generated, the scripts and the results section 4 of the report is computed from |
-| `reference-machines.md` | the machine the times were measured on |
 | [`features/`](features/README.md) | the extras beyond the subject: the visualization page |
-| `report/main.pdf` | the report |
 
 Every folder has a `README.md` that lists its files, one line each.
 
@@ -34,13 +30,12 @@ CMake 3.16 or later and a C++20 compiler are all the build needs. `-m` takes `tr
 
 ## Not in the archive
 
-The provided files are the course's, so they are left out. Two folders need them, with these steps first:
+The provided files are the course's, so they are left out. The page's checks need them, with this step first:
 
 | To run | Put back first |
 |---|---|
-| `evaluation/run.sh`, and the checks of `features/visualization/` | the provided `TSP-instances.zip`, unpacked into `solution/TSP-instances/`, so that `coord/` and `lower_diag/` sit there |
-| `evaluation/generate.py` | the provided `instance_generator.py`, in `provided-files/` at the archive's root |
+| the checks of `features/visualization/` | the provided `TSP-instances.zip`, unpacked into `solution/TSP-instances/`, so that `coord/` and `lower_diag/` sit there |
 
-The development presets (`CMakePresets.json`) are left out too: the build script does not read them.
+The development presets (`CMakePresets.json`) are left out too: the build script does not read them. The evaluation's instances and results, the design records and the machine the times were measured on stay in our working repository: using the code needs none of them, and the report gives the figures.
 
-Generated with Claude Code (Anthropic) on 2026-11-02. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) on 2026-11-02 and 2026-11-10. DALIA D3, see the report.

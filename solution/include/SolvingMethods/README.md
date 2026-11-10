@@ -3,7 +3,7 @@
 One header per solving method, grouped by what it guarantees. Each header is
 the method's algorithm specification, in the parts of
 [the shape](https://github.com/Tewf/reader-ergonomics-software-design/blob/master/shapes/algorithm-specification.md)
-(why there: [decision 0004](../../../decisions/0004-algorithm-specifications-live-in-the-headers.md)).
+(why there: our decision 0004).
 
 | Header | Method |
 |---|---|

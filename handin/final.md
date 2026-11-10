@@ -14,21 +14,18 @@ bash handin/pack.sh final tsp/main
 ```
 
 `TSPsolver-final.zip`, built and tested the same way as the mid-term one.
-`report/main.pdf` must be committed at the packed ref, rebuilt from the
-sources that are handed in: the script refuses otherwise.
+The report is handed in apart, as its own PDF: `report/main.pdf`, rebuilt from
+its committed sources.
 
-## What goes in, beyond the mid-term archive
+## What goes in, beyond the mid-term archive: what a reader needs to use the code, nothing else (decision 0006)
 
 | Added | Why |
 |---|---|
-| `report/main.pdf` | the report, as the handout asks; the PDF only, not the LaTeX |
 | `solution/README.md` and the `README.md` of each folder handed in | they document the code, so the report points to them instead of repeating them |
 | `features/`, with the `README.md` of each of its folders | the extras beyond the subject, apart from `solution/`: the visualization page; nothing in it is compiled |
 | the six methods, Held-Karp and our heuristic among them, with their tests, and `TSPevaluate` | they are the features |
-| `decisions/`, the design choices with the options that lost | the design is graded, and its reasons are documented there |
-| `evaluation/`, with its instances and results, and `reference-machines.md` | section 4 of the report is computed from them, so every figure can be reproduced from the archive |
 
-Still out: the presets (the build does not read them),
+Still out: the report (handed in apart), `decisions/`, `evaluation/` and `reference-machines.md` (they explain and measure the code, and using it needs none of them), the presets (the build does not read them),
 `handout/` and `provided-files/` (the teacher's own), the provided instances
 (the teacher has them).
 
@@ -40,4 +37,4 @@ handed in names what the archive leaves out in one line, and points there.
 
 Before packing, `scrub.pattern` (git config) must match nothing in the archive: it holds back the dropped
 
-Generated with Claude Code (Anthropic) on 2026-10-18, 2026-10-24 and 2026-11-02. DALIA D3, see the report.
+Generated with Claude Code (Anthropic) on 2026-10-18, 2026-10-24, 2026-11-02 and 2026-11-10. DALIA D3, see the report.
