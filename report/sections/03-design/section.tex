@@ -2,7 +2,7 @@
 % then the repository it comes from. The READMEs are handed in with the final
 % archive, so what they say (each folder's files, the layout's reasons, the rules
 % of the code) is pointed to here, not repeated.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-02. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \section{Design choices and code structure}
 \label{sec:design}
 
@@ -27,24 +27,25 @@ green box at the step where it was made. They are gathered here:
 \subsection{What is handed in: production}
 \label{sec:production}
 
-The final archive holds:
+The final archive holds what using the code needs, and nothing else:
 \begin{itemize}
-  \item what \texttt{bash build-TSPsolver.sh} needs;
+  \item what \texttt{bash build-TSPsolver.sh} needs, the tests included;
   \item the READMEs that document it;
-  \item \texttt{decisions/} and \texttt{evaluation/};
-  \item this report;
   \item the extras of \texttt{features/};
-  \item a root \texttt{README.md}: how to build, and how to put back the
-    provided files the archive leaves out.
+  \item a root \texttt{README.md}: how to build, run and test, and how to put
+    back the provided files the archive leaves out.
 \end{itemize}
-It leaves out the presets, which the build does not read, and the provided
-instances and files, which the teacher has. The instances we generate for the
-evaluation join it if the report quotes them, so that every figure can be
-reproduced from the archive alone.
+It leaves out three kinds of file:
+\begin{itemize}
+  \item the presets, which the build does not read;
+  \item the provided instances and files, which the teacher has;
+  \item what explains or measures the code rather than runs it: this report,
+    handed in apart, our design records, and the evaluation's scripts,
+    instances and results, which stay in our working repository.
+\end{itemize}
 
 \textbf{It is known to build.} The archive is packed from the committed state
-of the \keyterm{trunk}, the branch that holds only what the teacher receives
-(\S\ref{sec:howwework}). Before it is written, it is checked in three steps:
+of the trunk (\S\ref{sec:howwework}). Before it is written, it is checked in three steps:
 \begin{enumerate}
   \item unpacked in an empty folder;
   \item built there;
@@ -58,8 +59,9 @@ of the \keyterm{trunk}, the branch that holds only what the teacher receives
 
 The archive is cut from a repository that holds more: the subject and the
 provided files as downloaded, the report's sources and the packing script.
-\texttt{decisions/}, handed in, holds one record per choice that had
-alternatives, with the options that lost.
+Its folder \texttt{decisions/} holds one record per choice that had
+alternatives, with the options that lost; the green boxes of the chronology
+tell the same choices.
 
 \textbf{The header is written before the code.} Work goes from the goal down
 to the machine, in the three steps of Figure~\ref{fig:header-first}. Each method's header is its specification, in the parts of a published

@@ -1,7 +1,7 @@
 % Performance evaluation: asked for by the handout (section 3.2). Every number and
 % figure is read from evaluation/results/, written by evaluation/run.sh and
 % evaluation/summarise.py; nothing here is typed by hand from a run.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-13, 2026-10-24 and 2026-11-02. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-13, 2026-10-24, 2026-11-02 and 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \section{Performance evaluation}
 \label{sec:evaluation}
 
@@ -22,8 +22,8 @@
   \item \textbf{the instances}: the 15 provided ones, and 48 we generate with
     the course's generator, seeded: 3 per size, $n = 6$ to $24$ for
     Held-Karp's range and $n = 50$ to $2000$ for the heuristics;
-  \item \textbf{the machine}: the laptop of \texttt{reference-machines.md},
-    an Intel i5-12450H with 32~GB, the \texttt{release} build;
+  \item \textbf{the machine}: our laptop, an Intel i5-12450H with 32~GB,
+    the \texttt{release} build;
   \item \textbf{a time}: one solve, repeated until the runs add up to
     0.2~s, then averaged;
   \item \textbf{the gap} of a tour of length $L$, when the optimum $L^*$ is
@@ -32,9 +32,10 @@
     a generated one.
 \end{itemize}
 
-\textbf{To reproduce it}: \texttt{bash evaluation/\allowbreak run.sh}, then
-\texttt{python3 evaluation/\allowbreak summarise.py}, from the project root; 1 minute 44
-seconds here.
+\textbf{To reproduce it}: \texttt{TSPevaluate}, in the archive, runs every
+method on a list of instances and writes one CSV row per method. Our scripts
+ran it on both sets and drew the figures, in 1 minute 44 seconds here; they
+stay in our working repository, with the generated instances and the results.
 
 \subsection{Ours stays within 12.8\% of the optimum; the baselines reach 45.6\%}
 
@@ -126,7 +127,7 @@ polynomial $n^k$ is a straight line of slope $k$.}
 \textbf{Held-Karp's limit on this machine}: 27 cities, 14~GB of tables
 (\S\ref{sec:limit}). One run at that size took 1~minute 17~seconds and
 13.0~GiB at its peak, eleven times its time at 24 cities, where $n^2 2^n$
-predicts ten (\texttt{reference-machines.md}).
+predicts ten.
 
 \subsection{On berlin52, only our tour has no crossing}
 
