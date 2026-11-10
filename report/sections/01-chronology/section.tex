@@ -1,7 +1,7 @@
 % Section 1: the chronological documentation the handout asks for (3.2), in
 % dated entries, one per step, each with the skeleton set in preamble.tex; it
 % ends with the use of AI tools, which the handout lists in this part.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-10-24. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \section{Chronological documentation}
 \label{sec:chronology}
 \input{timeline-styles.tex}
@@ -31,7 +31,8 @@ entry, dashed in the figure, has no result yet, so it stops at the step.
 
 \textbf{One repository, from the first line.} A private repository on GitHub,
 shared by the two of us and reached from two clones. Three rules, written at
-its root, keep two routes to one trunk from colliding:
+its root, keep two routes to one \keyterm{trunk}, the shared branch
+\texttt{main}, from colliding:
 \begin{itemize}
   \item pull at the start of a session;
   \item push at the end of it;
@@ -44,7 +45,10 @@ the teacher:
   \item each of us has a working branch, where anything goes;
   \item a finished piece is carried to the trunk commit by commit, by a script
     that refuses a commit mixing finished and unfinished work;
-  \item the trunk is then merged back into the working branches.
+  \item the trunk is then merged back into the working branches;
+  \item on 10 November, the project finished, the working branches were
+    closed: the trunk is now the only branch, and their history is kept as
+    tags.
 \end{itemize}
 The Graph redesign (\S\ref{sec:graph}) lived on a working branch until it
 built and passed its tests.

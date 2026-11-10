@@ -2,7 +2,7 @@
 % a deadline of the handout. Each bubble is an entry of the chronology
 % and links to it; each milestone is a deadline. The word on an arrow is what
 % one step handed to the next.
-% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-02. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) from 2026-10-13 to 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \begin{figure}[htbp]
 \centering
 \widebox{\resizebox{\widecolumn}{!}{%
@@ -56,7 +56,9 @@
     {\hyperref[sec:heuristic-written]{\textbf{Heuristic written}}\\[2pt] \bubbledate{2 Nov}\\[2pt] the default of -m};
   \node[bubble, text width=2.05cm] (eval) at (6.3, -13.3)
     {\hyperref[sec:plan-evaluation]{\textbf{Evaluation}}\\[2pt] \bubbledate{2 Nov}\\[2pt] release build; time, gap, scaling};
-  \node[milestone] (final) at (9.45, -13.3)
+  \node[bubble, text width=2.05cm] (last) at (9.45, -13.3)
+    {\hyperref[sec:last-changes]{\textbf{Page and archive}}\\[2pt] \bubbledate{9--10 Nov}\\[2pt] a guide; the archive keeps the code};
+  \node[milestone] (final) at (12.6, -13.3)
     {\textbf{Final, defense}\\[2pt] \bubbledate{15 and 23 Nov}\\[2pt] code, report; demo};
   \draw[flow] (feedback) -- node[carried] {requests} (answered);
   \draw[flow] (answered) -- node[carried] {doubt} (iso);
@@ -65,7 +67,8 @@
   \draw[flow, rounded corners=6pt] (baselines.south) -- (12.6, -11.45) -- node[carried] {the heuristic and its baselines} (0, -11.45) -- (hk.north);
   \draw[flow] (hk) -- node[carried] {optima} (body);
   \draw[flow] (body) -- node[carried] {method} (eval);
-  \draw[plannedflow] (eval) -- node[carried] {numbers} (final);
+  \draw[flow] (eval) -- node[carried] {numbers} (last);
+  \draw[plannedflow] (last) -- node[carried] {archive} (final);
 
   % --- Between the rows ---------------------------------------------------
   \draw[flow, rounded corners=6pt] (distance.south) -- (10.5, -2.45) -- node[carried] {fifteen matrices} (0, -2.45) -- (matrix.north);
