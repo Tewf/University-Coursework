@@ -1,6 +1,6 @@
 % The features no section of the subject asks for, described in more detail,
 % as the handout asks (3.2): the graph export and the visualization page.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-24 and 2026-11-02. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24, 2026-11-02 and 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \subsection{Beyond the specification}
 \label{sec:beyond}
 
@@ -31,22 +31,34 @@ Five tests check the file, the four-city example byte for byte among them.
 wrote. It reads only \texttt{TSPgraph}'s files, so every weight it shows is
 the solver's own.
 \begin{itemize}
-  \item one panel per instance: the class and completeness, the cities placed
-    from the weights (classical MDS) and moved by hand, their numbers, the
-    edges and their weights on small instances, and the weight matrix;
-  \item several tours per instance, from \texttt{.tour} files or pasted, each
-    in its colour with its length;
+  \item one panel per instance, several open at once: the class and
+    completeness, the cities placed from the weights (classical MDS) and
+    moved by hand, their numbers, the edges and their weights on small
+    instances, and the distance matrix, whose caption says what a cell is;
+  \item several tours per instance, from \texttt{.tour} files, pasted, or
+    solved from the page, each in its colour with its length; the place and
+    name a tour gets by default are the solver's own,
+    \texttt{out/tours/<folder>/<instance>-<method>.tour}, the name by which a
+    tour finds its instance;
   \item through its local server, a picked \texttt{.tsp} is translated by
-    \texttt{TSPgraph}, and the graph files last as long as the server.
+    \texttt{TSPgraph}, and the graph files last as long as the server;
+  \item a guide in the page, in five parts: opening instances, adding and
+    naming tours, reading the drawing, the mouse and the keys, and the
+    distance matrix.
 \end{itemize}
 
-\textbf{How it is checked}: three scripts, run from the project root.
+\textbf{How it is checked}: five scripts, run from the project root.
 \begin{itemize}
   \item the page's length equals the solver's, on all 15 instances;
   \item the placed cities' distances follow the weights, with a correlation of
     at least 0.9 on every instance, gr24 the lowest at 0.96;
   \item the server passes its 60 checks, the refusal of requests from other
-    pages among them.
+    pages among them;
+  \item in a browser, a city dragged half the drawing away and let go: the
+    drawn lengths keep a correlation of at least 0.9 with the weights, on
+    three instances;
+  \item in a browser, three instances opened at once, at three window sizes:
+    every city is in its panel's first view.
 \end{itemize}
 The page is declared D4 (\S\ref{sec:ai-who}), with the teacher's agreement: it is an extra, outside what
 the subject asks.
