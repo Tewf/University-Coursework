@@ -78,7 +78,7 @@ compares, and where an algorithm's specification lives.
 
 ## Working on it
 
-Two of us, one repository: the branches and the rules are in
+Two of us, one repository, one branch: how each of us reaches it, and the rules, are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Generated with Claude Code (Anthropic) from 2026-09-03 to 2026-11-02. DALIA D3, see the report.

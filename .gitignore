@@ -37,5 +37,3 @@ __pycache__/
 # clangd's index, written beside the sources by the editor.
 /.cache/
 
-# Branch tooling, tracked on tewfik only (git add -f); never on main.
-/workbench/

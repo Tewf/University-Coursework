@@ -5,79 +5,57 @@ the only place both of us can see each other's work.
 
 ## We reach it from two different directions
 
-That asymmetry is the one thing worth understanding before pushing anything.
-
-**Yousra** clones the repository and works in it normally, on her branch
-`yousra`. The project is the repository: `README.md`, `solution/` and
-`report/` sit at the root.
+**Yousra** clones the repository and works in it normally, on `main`. The
+project is the repository: `README.md`, `solution/` and `report/` sit at
+the root.
 
 ```bash
 git clone git@github.com:Tewf/TSP.git
 cd TSP
-git switch yousra
+git pull                      # at the start of each session
 ```
 
 **Mohamed** has this folder as a *subtree* inside a larger private repository
 of coursework, so the same files live under a long prefix and ordinary
-`git push` would send the wrong thing. His subtree syncs with his branch
-`tewfik`, never with `main`. Two commands do it, both run from the root of
-the coursework repository:
+`git push` would send the wrong thing. His subtree syncs with `main`. Two
+commands do it, both run from the root of the coursework repository:
 
 ```bash
 PREFIX=Master/M1/S7/Programming/Project-TSPSolver
 
-git subtree pull --prefix=$PREFIX tsp tewfik -m "Merge the TSP solver's branch"
-git subtree push --rejoin -m "Merge the split pushed to tewfik" --prefix=$PREFIX tsp tewfik
+git subtree pull --prefix=$PREFIX tsp main -m "Merge the TSP solver's main"
+git subtree push --rejoin -m "Merge the split pushed to main" --prefix=$PREFIX tsp main
 ```
 
-Commits arrive on `tewfik` with their messages and authors intact.
+Commits arrive on `main` with their messages and authors intact.
 `--rejoin` records what was pushed in the coursework history; without it,
 the next pull merges from an older point and every line changed since the
 push conflicts with its own older copy (it happened on 24 October). The
 `-m` gives that record a subject the `commit-msg` hook accepts; git-subtree
 still appends the lines it finds the record by.
 
-## Pull before you push — this is the rule that keeps it painless
+## Pull before you push
 
 A subtree push replays local history onto the remote, so it is refused
-outright if the remote has moved ahead. Recovering means pulling, resolving,
-and pushing again, which is a merge nobody enjoys doing at 2 a.m. before a
-deadline.
-
-So: **pull at the start of a session, push at the end of it, and keep the two
-sides within a few commits of each other.** Long-lived divergence is what
-makes subtree merges ugly; short ones are invisible.
-
-Mohamed's session, in full, from the root of the coursework tree:
-
-| When | Command | Why |
-|---|---|---|
-| start | `git subtree pull --prefix=$PREFIX tsp tewfik` | take what is on `tewfik`, Yousra's merges included |
-| end | `git subtree push --rejoin -m "Merge the split pushed to tewfik" --prefix=$PREFIX tsp tewfik` | send the session, and record what was sent |
-| end, when something is for the teacher | `bash $PREFIX/workbench/sync-to-main.sh` | carry it to `main`, then record `main` as merged into `tewfik` |
-| after a sync | `git subtree pull --prefix=$PREFIX tsp tewfik` | take that record back, so the two sides agree |
-
-Yousra, after each sync: `git switch yousra && git merge origin/main`, then
-work and push as usual.
+outright if the remote has moved ahead. So: **pull at the start of a session,
+push at the end of it.**
 
 Never force-push `main`. The subtree machinery cannot recover from a rewritten
 remote history, and the other side's clone would have to be thrown away.
 
-## Three branches, one job each
+## One branch
 
-- **`main` is the hand-in**: what the teacher receives, as it is, at each
-  deadline. Nothing lands on it that is not meant for the jury: no note to
-  each other, no hash in the report, no half-done method. It always builds,
-  and it only moves by a fast-forward or a merge from a working branch.
-- **`tewfik`** is Mohamed's working branch: `main` plus what is held back
-  from the hand-in (the heuristic's files) plus `workbench/`, his tooling,
-  which `main` ignores. His subtree syncs with it.
-- **`yousra`** is Yousra's working branch; anything goes there.
+Since 10 November, with the project finished, `main` is the only branch:
+what is on it is the project. The hand-in is not a branch but an archive,
+packed from `main` by `handin/pack.sh`, which takes only what using the code
+needs (decision 0006). The working branches of the two months are kept as
+tags, so their history stays readable:
 
-Work reaches `main` through `workbench/sync-to-main.sh`, which cherry-picks
-every commit of `tewfik` that touches no held-back path and pushes `main`;
-keep held-back work in commits of its own. `main` comes back into `tewfik`
-by a merge, or by the subtree pull in the coursework tree.
+| Tag | What it keeps |
+|---|---|
+| `history/tewfik` | Mohamed's working branch: `main` plus the tooling that synced the two |
+| `history/yousra` | Yousra's working branch |
+| `history/visualization` | the visualization page's whole history, the record of how the AI made it (decision 0002) |
 
 ## Commits
 
