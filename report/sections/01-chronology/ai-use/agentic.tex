@@ -1,0 +1,36 @@
+% How the AI works with us: an agent in the repository, framed by two public
+% families of conventions; the handout asks that any use be documented (3.2).
+% Generated with Claude Code (Anthropic) on 2026-11-10. DALIA D3, see section 1, use of AI tools.
+\subsubsection{How the AI works: an agent in the repository}
+\label{sec:ai-agent}
+
+Claude Code is an agent, not a chat window: it works in the repository
+itself, as we would.
+\begin{itemize}
+  \item it reads the files it needs and edits them;
+  \item it runs commands: the build, the tests, the checks of our
+    conventions, and the page's checks in a browser;
+  \item it commits, one subject per commit with its reason in the message;
+  \item it hands precise, mechanical edits to a smaller model, and checks
+    what comes back;
+  \item several sessions may work at once, each on its own part.
+\end{itemize}
+
+\textbf{What frames it}: two families of public repositories Mohamed
+maintains on GitHub, which the agent is told to follow.
+\begin{itemize}
+  \item the reader-ergonomics family,
+    \texttt{github.com/Tewf/reader-ergonomics-family}: how a file, a folder
+    and a document are written for their reader, with a shape per genre
+    (\S\ref{sec:ai-instructions});
+  \item the AI-augmented family, \texttt{github.com/Tewf/ai-augmented}: how a
+    person, a model and a machine share one project. Its members say what a
+    session is handed (a start file, a memory, one brief per task) and which
+    checks the person runs on what an agent returns
+    (\texttt{ai-augmented-project}, \texttt{ai-augmented-agents}).
+\end{itemize}
+
+\textbf{The rule both families share}: a program checks what a program can,
+and the agent proposes without deciding. Nothing it produces is kept on its
+word alone: the build, the tests and the checks judge it first, then one of
+us (\S\ref{sec:ai-final-call}).

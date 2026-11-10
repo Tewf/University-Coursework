@@ -1,12 +1,14 @@
 % How the final call is made on what the AI writes or corrects: the answer to
 % the teacher's third question after the mid-term.
-% AI-assisted with Claude Code (Anthropic) on 2026-10-24. DALIA D3, see section 1, use of AI tools.
+% AI-assisted with Claude Code (Anthropic) on 2026-10-24 and 2026-11-10. DALIA D3, see section 1, use of AI tools.
 \subsubsection{How the final call is made}
 \label{sec:ai-final-call}
 
 Whatever the AI writes or corrects lands only after three checks of ours:
 \begin{enumerate}
-  \item we read every change, before it is committed;
+  \item we read every change: before it is committed when we work beside
+    the agent, and before it reaches the shared repository when the agent
+    commits in a session of its own;
   \item we read its result as in the outside-reader pass, for what it
     misunderstood;
   \item nothing is kept that we could not explain, and defend, in a session.
