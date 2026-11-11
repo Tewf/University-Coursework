@@ -26,4 +26,4 @@ leading genre in the notebook.
 - To keep it true: if the data changes, the names are keyed by leading genre and an assertion fails when they move.
 
 ## See also
-[decisions/](README.md); [the notebook](../pipeline.ipynb), section 9.
+[decisions/](README.md); [the notebook](../notebooks/pipeline.ipynb), section 9.
