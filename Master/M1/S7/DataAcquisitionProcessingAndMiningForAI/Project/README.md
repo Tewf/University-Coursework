@@ -7,72 +7,55 @@ data.
 
 ## State
 
-In progress. Source TMDB, pair fixed (with Yousra Amachat).
+In progress. Source TMDB, pair fixed (with Yousra Amachat). The scope is
+registered and cannot change. Whether M1 and M2 were submitted on Moodle is not
+recorded here.
 
-- **M1, acquisition: pulled.** `/discover/movie`, films released 2018–2023 by
-  popularity, 60 000 rows × 10 columns, every response cached. The log carries
-  the scope sentence. Whether M1 has been submitted on Moodle is not recorded
-  here.
-- **M2: started.** The data card is drafted in `solution/data_card.md`; three
-  points in it are still open (the M0 scope sentence word for word, the TMDB
-  terms of use, the GDPR check after cleaning). The EDA notebook is not started.
-- **M3** (pipeline notebook, report, final data card): not started.
+- **M1, acquisition: done.** `/discover/movie`, each year's 10 000 most popular
+  films of 2018-2023, 60 000 rows × 10 columns, every response cached; plus the
+  genre names and the count of all releases per genre and year.
+- **M2: written.** `solution/eda_m2.ipynb` and
+  `solution/data_card.md`.
+- **M3: pipeline done, report and defence open.** `solution/pipeline.ipynb`
+  runs on a fresh kernel; the report and the defence format are partner issues
+  #13 and #14.
+
+The rework of 2026-11-11 is on the local branch `datamining-rework` and the
+partner branch `tewfik-rework`, tracked by issues #1 to #14 of
+`Tewf/ProjetDatamining`.
 
 ## Layout
 
 ```
-solution/                    what is handed in, and everything it reads or writes
-  acquire_movies.py          the pull: Lab 3's three functions, the Parquet, the log
-  acquisition_log.json       M1: what was asked, when, API version, what came back, the scope
-  shapes.txt                 M1: the shape of each Parquet file
-  data_card.md               M2, updated at M3; drafted from the pull
-  .env.example               which key to set; copy to .env (git-ignored)
-  data/                      never submitted, never published
-    cache/                   one JSON per API response, 3 000
-    raw/                     movies_raw_dataset.parquet, as pulled, never edited
-handout/                     the subject and the data card template
+solution/          the partner repository's tree, joined as a git subtree:
+                   its README says which file is which milestone
+  decisions/       the choices that had alternatives
+handout/           the subject and the data card template
 ```
 
-**What to hand in for M1**: `acquire_movies.py`, `acquisition_log.json` and
-`shapes.txt`. Never `.env`, and never the data. M2 is `data_card.md` and the
-EDA notebook; M3 the pipeline notebook, the report and the data card again.
-The notebooks go in `solution/notebooks/` when they start.
+Never submitted: `.env` and `solution/data/`.
 
 ## Using it
 
 ```bash
-conda activate datacq               # the course env: ../Setup/handout/environment.yml
+conda activate m1ai                 # has pandas, pyarrow, duckdb, scikit-learn, seaborn, jupyter
 cd solution
 cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
-python acquire_movies.py            # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
+python acquire_movies.py            # rereads data/cache: no request, no key needed
+jupyter nbconvert --to notebook --execute --inplace pipeline.ipynb
 ```
 
-The script finds its files from its own location, so it runs from any folder.
-Pages already in `data/cache/` are read from disk, so a rerun sends no request
-and needs no key; the key is asked for only when a page is missing. It is read
-from the `TMDB_API_KEY` environment variable, else from `solution/.env`, else
-typed in once, as in the labs.
+The course's own env, `datacq` in `../Setup/handout/environment.yml`, is not
+installed on this machine.
 
-The script follows Lab 3: `http_get` retries, `cached_get` keeps every
-response on disk, one loop pages through each year, then the Parquet is
-checked by a round trip and the log written. What is asked (years, sort,
-page cap) is in the constants at its top.
+## What the data shows
 
-## What the pull shows (2026-10-03)
-
-| Finding | Count | What it means for cleaning or scope |
-|---|---|---|
-| each year stops at 500 pages | 10 000 of 20 001 reported per year | the **most popular part** of each year, at most half (the identical 20 001 for every year may be a ceiling of TMDB's count), not every film: say so, or split each year by month to stay under the cap |
-| `vote_count` = 0 | 26 908 (45 %) | their `vote_average` of 0 means "no votes", not a bad film: missing, not zero |
-| no genre | 8 032 (13 %) | drop from genre itemsets and clustering, or keep as their own group |
-| empty `overview` | 4 704 (8 %) | only matters if text is used |
-| duplicated `id` | 1 | a film moved pages between two requests: drop at cleaning |
-| `adult` | 0 | `include_adult=true` returned none; the column carries nothing |
-| `genre_ids` | numbers | names come from `/genre/movie/list`, one more cached call |
-| `popularity` | a snapshot | TMDB's score on the pull date, not a property of the film |
-
-No personal data beyond titles and studio-written overviews; the User-Agent
-carries a university address, which is the courtesy TMDB asks for.
+The findings, the cleaning decisions and the licence terms are in
+`solution/data_card.md`; the three choices that had alternatives (which pull,
+the survival control, k = 7) are in `solution/decisions/`. The pull this
+folder held until 2026-11-11 was dropped for Yousra's (decision 0001): the two
+shared 53 699 of 60 000 ids. A year holds 40 000 to 55 000 releases, so each
+year's list is about a fifth of it, not half as this README used to say.
 
 ## The four submissions
 
