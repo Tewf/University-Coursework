@@ -14,28 +14,35 @@ archive from it, and refuses the data, `.env`, an API key, or a notebook not run
 | Milestone | Due | Sent on Moodle | State |
 |---|---|---|---|
 | M0, pass/fail | before the week 3 lab | the registration form: names, source, scope, accounts | done: the scope is registered |
-| M1, pass/fail | before the week 4 lab | `acquire_movies.py`, `acquisition_log.json`, `shapes.txt` | [submissions/M1/](submissions/M1/) holds the files of the M1 archive |
-| M2, pass/fail | before the week 6 lab | `data_card.md`, `notebooks/eda_m2.ipynb`; Labs 5 and 6 add `findings.md` | the two files pass the checks; `findings.md` missing (#16); whether M2 was sent is not recorded |
-| M3, /20 | defence in the week 8 lab, files one week later | `notebooks/pipeline.ipynb`, `report/report.pdf`, `data_card.md`, and `acquire_movies.py` | the notebook and the card pass; report missing (#13); defence format open (#14) |
+| M1, pass/fail | before the week 4 lab | `M1_acquisition/`: `acquire_movies.py`, `acquisition_log.json`, `shapes.txt` | `M1_acquisition/as_handed_in/` holds the files of the M1 archive |
+| M2, pass/fail | before the week 6 lab | `data_card.md`, `M2_exploration/exploration_notebook.ipynb`; Labs 5 and 6 add `findings.md` | the two files pass the checks; `findings.md` missing (#16); whether M2 was sent is not recorded |
+| M3, /20 | defence in the week 8 lab, files one week later | `M3_pipeline/pipeline_notebook.ipynb`, `M3_report/report.pdf`, `data_card.md`, and `M1_acquisition/acquire_movies.py` | the notebook and the card pass; report missing (#13); defence: `M3_defence/` (#14) |
 
 A missing M0, M1 or M2 costs one point of the final mark. Submission is by 20:00 the day before the lab.
 
 ## Layout
 
+Every folder is named by the milestone it serves; what serves several sits at the root.
+
 ```
-acquire_movies.py      M1  the pull: films, genre names, release counts; cached, logged
-acquisition_log.json   M1  what was asked, when, and what came back
-shapes.txt             M1  the shape of each Parquet file
-data_card.md           M2, M3  one page
-notebooks/
-  eda_m2.ipynb         M2  exploratory notebook
-  pipeline.ipynb       M3  raw Parquet to results: cleaning, DuckDB, itemsets, k-means, the survival control
-report/                M3  the 3 to 5 page report (to write, #13)
-defence/               M3  the 5-minute defence (to make, #14)
-results/                   tables and figures written by pipeline.ipynb
-decisions/                 the choices that had alternatives, one record each
-submissions/               manifest.toml, pack.py and its tests; M1/ as handed in
-data/                      cache/, raw/, processed/: never sent, deleted by 2027-04-03 (#15)
+M1_acquisition/
+  acquire_movies.py            the pull: films, genre names, release counts; cached, logged
+  acquisition_log.json         what was asked, when, and what came back
+  shapes.txt                   the shape of each Parquet file
+  as_handed_in/                the M1 archive's files, unchanged
+M2_exploration/
+  exploration_notebook.ipynb   the EDA notebook
+M3_pipeline/
+  pipeline_notebook.ipynb      raw Parquet to results: cleaning, DuckDB, itemsets, k-means, the survival control
+  results/                     tables and figures the notebook writes
+M3_report/                     the 3 to 5 page report (to write, #13)
+M3_defence/
+  defence_slides.ipynb         the 5-minute deck; defence_slides.slides.html is its export
+  defence_questions.md         the likely questions, with their answers and backup slides
+data_card.md                   M2 and M3: one page
+decisions/                     the choices that had alternatives, one record each
+submissions/                   manifest.toml (what each milestone sends), pack.py and its tests
+data/                          cache/, raw/, processed/: never sent, deleted by 2027-04-03 (#15)
 ```
 
 ## Running it
@@ -43,8 +50,8 @@ data/                      cache/, raw/, processed/: never sent, deleted by 2027
 Python 3.12 with pandas, pyarrow, duckdb, scikit-learn, scipy, seaborn, jupyter and pytest.
 
 ```bash
-python acquire_movies.py                                              # rereads data/cache: no request, no key
-jupyter nbconvert --to notebook --execute --inplace notebooks/pipeline.ipynb
+python M1_acquisition/acquire_movies.py                               # rereads data/cache: no request, no key
+jupyter nbconvert --to notebook --execute --inplace M3_pipeline/pipeline_notebook.ipynb
 python submissions/pack.py M3 --check                                 # what M3 still lacks
 pytest submissions/                                                   # the packer's own tests
 ```

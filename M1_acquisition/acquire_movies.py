@@ -7,7 +7,7 @@ and the acquisition log.
 
 Usage, from any folder:
 
-    python acquire_movies.py
+    python M1_acquisition/acquire_movies.py
 
 The key is read from the TMDB_API_KEY environment variable, else from the
 project's .env file (see .env.example), else typed in once. It is needed only
@@ -55,14 +55,15 @@ SCOPE = ("Our dataset collects the 10,000 most popular movies for each year "
          "20 movies per page from TMDB. The search includes adult films, but "
          "none were returned in our results.")
 
-PROJECT = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent          # M1_acquisition/: the script, its log and shapes
+PROJECT = HERE.parent                            # the project root: .env and data/
 ENV_FILE = PROJECT / ".env"
 CACHE = PROJECT / "data" / "cache"
 OUTPUT_FILE = PROJECT / "data" / "raw" / "movies_raw_dataset.parquet"
 GENRES_FILE = PROJECT / "data" / "raw" / "genres.parquet"
 COUNTS_FILE = PROJECT / "data" / "raw" / "genre_year_counts.parquet"
-SHAPES_FILE = PROJECT / "shapes.txt"
-LOG_FILE = PROJECT / "acquisition_log.json"
+SHAPES_FILE = HERE / "shapes.txt"
+LOG_FILE = HERE / "acquisition_log.json"
 
 requests_made = 0
 _api_key = None

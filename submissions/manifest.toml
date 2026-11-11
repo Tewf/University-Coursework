@@ -14,22 +14,22 @@ files = []
 due = "before the week 4 lab (Lab 4 says week 5)"
 marked = "pass/fail"
 sent = "the acquisition log, the script and the shape of each Parquet file; never the data"
-handed_in = "submissions/M1/"   # the files as they were handed in
-files = ["acquire_movies.py", "acquisition_log.json", "shapes.txt"]
+handed_in = "M1_acquisition/as_handed_in/"   # the files as they were handed in
+files = ["M1_acquisition/acquire_movies.py", "M1_acquisition/acquisition_log.json", "M1_acquisition/shapes.txt"]
 
 [M2]
 due = "before the week 6 lab (Labs 5 and 6 say week 7)"
 marked = "pass/fail"
 sent = "the one-page data card and the EDA notebook; the cleaned data stays on our machines"
-files = ["data_card.md", "notebooks/eda_m2.ipynb"]
-lab_adds = ["findings.md"]   # Labs 5 and 6: a findings report from findings_template.md, sections 1 to 4
-pending = { "findings.md" = "issue #16" }
+files = ["data_card.md", "M2_exploration/exploration_notebook.ipynb"]
+lab_adds = ["M2_exploration/findings.md"]   # Labs 5 and 6: a findings report from findings_template.md, sections 1 to 4
+pending = { "M2_exploration/findings.md" = "issue #16" }
 
 [M3]
 due = "defence in the week 8 lab; files one week later"
 marked = "out of 20"
 sent = "the pipeline notebook, a report of 3 to 5 pages, the updated data card"
-files = ["notebooks/pipeline.ipynb", "report/report.pdf", "data_card.md"]
-extra = ["acquire_movies.py"]   # not asked for: the notebook finds the project root by it, and it rebuilds the raw Parquet
-presented = "defence/: 5 minutes in the week 8 lab, not uploaded"
-pending = { "report/report.pdf" = "issue #13" }
+files = ["M3_pipeline/pipeline_notebook.ipynb", "M3_report/report.pdf", "data_card.md"]
+extra = ["M1_acquisition/acquire_movies.py"]   # not asked for: the notebook finds the project root by it, and it rebuilds the raw Parquet
+presented = "M3_defence/defence_slides.slides.html: 5 minutes in the week 8 lab, not uploaded"
+pending = { "M3_report/report.pdf" = "issue #13" }
