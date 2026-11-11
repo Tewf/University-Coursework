@@ -1,3 +1,4 @@
 .env
 __pycache__/
 .ipynb_checkpoints/
+data/processed/movies_cleaned_m2.parquet
