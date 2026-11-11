@@ -1,69 +1,39 @@
-# Data card — film releases on TMDB, 2018–2023
+# Data Card — Film Releases on TMDB (2018–2023)
 
-Pair: Mohamed Ali Tewfik Hamlil, Yousra Amachat · Source: TMDB API ·
-Registered scope : We choose to work on movies and we will work with these features : the id, title of movies, adult status, movie’s genre, original language, release date, overview and popularity indices, and user voting metrics of major movies released between 2018 and 2023 to mine and contrast how specific genre popularities evolved across the pre-pandemic, mid-pandemic, and post-pandemic eras.
+Pair names: Mohamed Ali Tewfik Hamlil, Yousra Amachat  
+Source (from the curated list): TMDB API  
+Registered scope (as declared at M0): Movies released between 2018 and 2023 to mine and contrast how specific genre popularities evolved across the pre-pandemic, mid-pandemic, and post-pandemic eras.
 
 ## Source
-
-TMDB, endpoint `GET /3/discover/movie` (API v3, key authentication). Genre
-names will come from `GET /3/genre/movie/list`.
+We used the main Movie Database (TMDB) platform, specifically the discover endpoint (GET /3/discover/movie) to pull our main lists, and the genre endpoint (GET /3/genre/movie/list) to check what the genre codes mean.
 
 ## Collection method & dates
-
-[`acquire_movies.py`](acquire_movies.py) with
-`requests`: one query per release year, sorted by popularity, paginated
-page by page up to TMDB's limit of 500 pages, every response cached in
-`data/cache/`, retried with backoff on 429 and 5xx. API v3. Pulled on
-2026-10-03, finished by 12:17;
-the counts and what the API reported per year are in
-[`acquisition_log.json`](acquisition_log.json).
+The data was collected using a python script called acquire_movies.py on 2026-10-03, finishing at 12:17. The script used the requests library to go through the API year by year, sorting movies by popularity. It went through the pages one by one until it hit the platform limit of 500 pages per year. We saved everything in a local cache folder so we did not overload the server, and the exact query logs are saved in acquisition_log.json.
 
 ## Scope & size
-
-Films with a primary release year from 2018 to 2023, adult content
-requested. 60 000 records × 10 columns: the 10 000 most popular films of each
-year, which is the page cap, not the number of films, the API reports
-20 001 for each year. 
+The scope is how specific genre popularities evolved of movies released between 2018 and 2023 (the pre-pandemic, mid-pandemic, and post-pandemic eras) The raw file has 60,000 rows and 10 columns, which represents the 10,000 most popular movies for each of the six years. After running our final cleaning and column creation pipeline in the notebook, the matrix changes to a clean shape of 60,000 rows and 13 columns.
 
 ## Schema
-
-| Column | Type | Meaning |
-|---|---|---|
-| `id` | int | TMDB film id (one appears twice) |
-| `title` | text | title in the query's language |
-| `adult` | bool | adult flag; false on every row |
-| `genre_ids` | list of int | TMDB genre ids, empty for 13 % of rows |
-| `original_language` | text | ISO 639-1 code; `en` for half the rows |
-| `release_date` | text | `YYYY-MM-DD` |
-| `overview` | text | synopsis; empty for 8 % of rows |
-| `popularity` | float | TMDB's popularity score on the pull date |
-| `vote_average` | float | mean user rating, 0–10; 0 when there are no votes |
-| `vote_count` | int | number of user ratings; 0 for 45 % of rows |
+- original_language (text): The language code of the movie. It has a big imbalance because English is used for over half the dataset (30,432 rows).
+- release_date (text): The release date written as YYYY-MM-DD. It is a normal date string with no specific timezone offsets or time hours.
+- popularity (float): A number showing how much a movie was being searched for on the day we pulled it.
+- vote_average (float): The average score from 0 to 10. It drops to 0.0 for 26,858 movies that have no user votes.
+- vote_count (int): The total number of user ratings. It stands at exactly 0 for 44.8% of our dataset (26,901 movies).
+- is_unrated / unrated_streaming_flag (bool): True/False flags we created to track the movies that have zero user ratings.
+- is_genre_missing / empty_genre_flag (bool): True/False flags we made to track 7,994 movies (13.3%) that had empty list brackets instead of real genres.
+- is_overview_blank (bool): True/False flags tracking 4,668 movies (7.8%) where the description text was completely blank.
+- popularity_tier (category): A category split that divides our movies into low popularity and high popularity halves.
+- is_language_unknown (bool): A True/False marker tracking 301 specific movies that had an unknown language code written as xx.
 
 ## Known biases & limitations
-
-- **Popularity cut**: each year keeps its 10 000 most popular films out of
-  more than 20 000, so obscure releases are under-represented, and any
-  conclusion is about popular films.
-- **Popularity is a snapshot** from the pull date: recent years are favoured
-  by recency, older ones by accumulated attention.
-- **Ratings are mostly missing**: 45 % of films have no vote, so
-  `vote_average` is undefined for them, not 0.
-- **Language**: English-language films are half the data.
-- **Pagination drift**: the order shifts while it is paged through; one film
-  was returned twice.
+- Popularity Cut: Because we only kept the top 10,000 movies per year out of more than 20,000 available on the site, minor indie movies are under-represented. Any conclusions we draw will only apply to popular films.
+- Snapshot Bias: Popularity changes daily. Recent movies get a boost from recent searches, while older ones only show up if they accumulated long-term attention.
+- Missing Ratings: Almost 45% of the data has no user votes at all. This means their 0.0 average score is an automatic placeholder, not a bad review.
+- Language Bias: English films make up more than half the rows because the active voting community on TMDB is heavily Western.
+- Production Shifts: While we have exactly 10,000 rows for every single year, the types of movies change over time. During the pandemic years of 2020 and 2021, big theater blockbusters were delayed, which forced a massive wave of smaller, unrated streaming releases into our data collection.
 
 ## License / ToS
-
-TMDB API terms of use: *to check against the current terms and quote here
-what they permit for a non-commercial university project, and the
-attribution TMDB asks for.* The data is not redistributed: the course
-receives only shapes and code, and the raw files stay on our machines.
+The data is made available under the standard TMDB API terms, which allow free use for non-commercial university research projects. The terms state that we must include the following text in our documentation: "This product uses the TMDB API but is not endorsed or certified by TMDB." We are not allowed to redistribute the raw data files, so the raw parquets stay safe on our local machines and we only share our code and file shapes.
 
 ## GDPR note
-
-No user data is collected: no accounts, reviews or reviewer names, and vote
-counts and averages are aggregates. Titles and synopses may name public
-figures (directors, actors) in their professional capacity; no field
-identifies a private individual. *Confirm after cleaning that no text field
-is kept beyond what the mining step uses.*
+This dataset does not contain personal data under GDPR rules. We did not collect user accounts, profile names, private reviews, or individual tracking history. All rating scores are numbers mixed together as global aggregates. Movie titles and plot text might mention famous directors or actors in their official professional work, but no field identifies private citizens. To make sure we follow data minimization, our final cleaning block drops the text fields (title, overview, id) and the empty adult column entirely, leaving only anonymous values for the mining step.
