@@ -1,10 +1,12 @@
 """Print the defence script from defence_slides.ipynb: each slide on the left, its speaker's words on the right.
 
-Writes defence_script.html (to read on screen or print, A4 landscape) and defence_script.md (plain text).
+Writes defence_script.html (to read on screen; build_slides.sh prints it to defence_script.pdf) and
+defence_script.md (plain text). A line in [brackets] is a gesture: shown in grey, not counted as spoken.
 The words come from the slides' notes cells, so the script never drifts from the deck. Run after the notebook
 has been executed: bash build_slides.sh does both.
 """
 import html
+import re
 from pathlib import Path
 
 import nbformat
@@ -29,14 +31,16 @@ for cell in nb.cells:
         for out in cell.get("outputs", []):
             png = out.get("data", {}).get("image/png")
             if png:
-                slides[-1]["parts"].append(f'<img src="data:image/png;base64,{png}" alt="figure of this slide">')
+                alt = html.escape(cell.metadata.get("alt", "figure of this slide"))
+                slides[-1]["parts"].append(f'<img src="data:image/png;base64,{png}" alt="{alt}">')
 
 spoken = [s for s in slides if s["notes"]]
-words = sum(len(n.split("\n\n", 1)[-1].split()) for s in spoken for n in s["notes"])
+CUE = re.compile(r"\[[^\]]*\]")
+words = sum(len(CUE.sub("", n.split("\n\n", 1)[-1]).split()) for s in spoken for n in s["notes"])
 
 rows = []
 for number, s in enumerate(spoken, 1):
-    script = "".join(markdown2html(n) for n in s["notes"])
+    script = "".join(markdown2html(CUE.sub(lambda m: f"*{m.group(0)}*", n)) for n in s["notes"])
     rows.append(f'<section><div class="slide"><span class="n">{number}</span>{"".join(s["parts"])}</div>'
                 f'<div class="say">{script}</div></section>')
 
@@ -52,10 +56,11 @@ section {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; border-t
 .slide img {{ max-width: 100%; }}
 .slide table {{ border-collapse: collapse; }} .slide td, .slide th {{ border-bottom: 1px solid #D0D7DE; padding: 2px 6px; }}
 .n {{ position: absolute; top: 6px; right: 10px; color: #55575F; }}
-.say {{ font-size: 16px; }} .say strong {{ color: #2F5DA8; }}
+.say {{ font-size: 16px; }} .say p {{ margin: 0 0 6px; }} .say strong {{ color: #2F5DA8; }} .say em {{ color: #55575F; }}
 .anchor-link {{ display: none; }}
 @media (max-width: 800px) {{ section {{ grid-template-columns: 1fr; }} }}
 @page {{ size: A4 landscape; margin: 12mm; }}
+@media print {{ section {{ grid-template-columns: 1.15fr 1fr; }} body {{ font-size: 13px; }} .say {{ font-size: 14px; }} }}
 </style></head><body>
 <h1>Defence script: {len(spoken)} slides, {words} spoken words, about {words / 140:.1f} minutes at 140 words a minute</h1>
 {"".join(rows)}

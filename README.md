@@ -38,10 +38,11 @@ M3_pipeline/
 M3_report/                     the 3 to 5 page report (to write, #13)
 M3_defence/
   defence_slides.ipynb         the 5-minute deck, one course step per slide; exported to .slides.html and .pdf
-  defence_script.html          each slide beside its speaker's words (and defence_script.md, plain text)
+  defence_script.pdf           each slide beside its speaker's words, to print (also .html and .md)
   defence_questions.md         the likely questions, with their answers and backup slides
   workflow.dot                 the course-pipeline figure, drawn by Graphviz
-  build_slides.sh              rebuilds the deck, the PDF and the script
+  build_slides.sh              rebuilds the deck, its PDF and the script (finish_deck.py, make_script.py)
+  checks/                      the presentations family's deck checks, and our answers to their questions
 data_card.md                   M2 and M3: one page
 decisions/                     the choices that had alternatives, one record each
 submissions/                   manifest.toml (what each milestone sends), pack.py and its tests
