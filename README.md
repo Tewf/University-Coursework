@@ -34,7 +34,8 @@ M2_exploration/
   exploration_notebook.ipynb   the EDA notebook
 M3_pipeline/
   pipeline_notebook.ipynb      raw Parquet to results: cleaning, DuckDB, itemsets, k-means, the survival control
-  results/                     tables and figures the notebook writes
+  results/tables/              the CSV tables the notebook writes
+  results/figures/             the PNG figures it writes
 M3_report/                     the 3 to 5 page report (to write, #13)
 M3_defence/
   defence_slides.ipynb         the 5-minute deck, one course step per slide; exported to .slides.html and .pdf
