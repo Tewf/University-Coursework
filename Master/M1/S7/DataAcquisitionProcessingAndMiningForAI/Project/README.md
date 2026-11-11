@@ -14,11 +14,13 @@ recorded here.
 - **M1, acquisition: done.** `/discover/movie`, each year's 10 000 most popular
   films of 2018-2023, 60 000 rows × 10 columns, every response cached; plus the
   genre names and the count of all releases per genre and year.
-- **M2: written.** `solution/eda_m2.ipynb` and
+- **M2: written.** `solution/M2_exploration/exploration_notebook.ipynb` and
   `solution/data_card.md`.
-- **M3: pipeline done, report and defence open.** `solution/pipeline.ipynb`
-  runs on a fresh kernel; the report and the defence format are partner issues
-  #13 and #14.
+- **M3: defence ready, report open.** The pipeline is
+  `solution/M3_pipeline/pipeline_notebook.ipynb`; the defence of 2026-11-12 is
+  `solution/M3_defence/` (deck, PDF copy, question sheet); the report is
+  partner issue #13. `solution/submissions/manifest.toml` lists what each
+  milestone sends.
 
 The rework of 2026-11-11 is on the local branch `datamining-rework` and the
 partner branch `tewfik-rework`, tracked by issues #1 to #14 of
@@ -41,8 +43,8 @@ Never submitted: `.env` and `solution/data/`.
 conda activate m1ai                 # has pandas, pyarrow, duckdb, scikit-learn, seaborn, jupyter
 cd solution
 cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
-python acquire_movies.py            # rereads data/cache: no request, no key needed
-jupyter nbconvert --to notebook --execute --inplace pipeline.ipynb
+python M1_acquisition/acquire_movies.py   # rereads data/cache: no request, no key needed
+jupyter nbconvert --to notebook --execute --inplace M3_pipeline/pipeline_notebook.ipynb
 ```
 
 The course's own env, `datacq` in `../Setup/handout/environment.yml`, is not
