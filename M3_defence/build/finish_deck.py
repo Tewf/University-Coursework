@@ -1,4 +1,4 @@
-"""Finish the reveal.js export of defence_slides.ipynb, which nbconvert cannot do itself.
+"""Finish the reveal.js export of source/defence_slides.ipynb, which nbconvert cannot do itself.
 
 - declares the 5-minute slot on <html>, so the deck checks apply the short-slot rules;
 - marks the slides that are not content: the first "title", the closing restatement "point", "questions", "backup";
@@ -11,12 +11,12 @@ from pathlib import Path
 
 import nbformat
 
-HERE = Path(__file__).resolve().parent
-DECK = HERE / "defence_slides.slides.html"
+HERE = Path(__file__).resolve().parent.parent          # M3_defence/
+DECK = HERE / "to_present" / "defence_slides.slides.html"
 PLACEHOLDER = 'alt="No description has been provided for this image"'
 
 text = DECK.read_text()
-nb = nbformat.read(HERE / "defence_slides.ipynb", 4)
+nb = nbformat.read(HERE / "source" / "defence_slides.ipynb", 4)
 
 alts = [c.metadata["alt"] for c in nb.cells if c.cell_type == "code" and "alt" in c.metadata]
 assert text.count(PLACEHOLDER) == len(alts), f"{text.count(PLACEHOLDER)} images for {len(alts)} alt texts"

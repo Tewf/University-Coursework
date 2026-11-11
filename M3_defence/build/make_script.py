@@ -1,7 +1,7 @@
-"""Print the defence script from defence_slides.ipynb: each slide on the left, its speaker's words on the right.
+"""Print the defence script from source/defence_slides.ipynb: each slide on the left, its speaker's words on the right.
 
-Writes defence_script.html (to read on screen; build_slides.sh prints it to defence_script.pdf) and
-defence_script.md (plain text). A line in [brackets] is a gesture: shown in grey, not counted as spoken.
+Writes to_rehearse/defence_script.html (to read on screen; build_slides.sh prints it to defence_script.pdf) and
+to_rehearse/defence_script.md (plain text). A line in [brackets] is a gesture: shown in grey, not counted as spoken.
 The words come from the slides' notes cells, so the script never drifts from the deck. Run after the notebook
 has been executed: bash build_slides.sh does both.
 """
@@ -12,8 +12,9 @@ from pathlib import Path
 import nbformat
 from nbconvert.filters.markdown import markdown2html
 
-HERE = Path(__file__).resolve().parent
-nb = nbformat.read(HERE / "defence_slides.ipynb", 4)
+HERE = Path(__file__).resolve().parent.parent          # M3_defence/
+OUT = HERE / "to_rehearse"
+nb = nbformat.read(HERE / "source" / "defence_slides.ipynb", 4)
 
 # Group cells into slides: a "slide" cell opens one; fragments and "-" cells join it; notes are the script.
 slides = []
@@ -65,10 +66,10 @@ section {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; border-t
 <h1>Defence script: {len(spoken)} slides, {words} spoken words, about {words / 140:.1f} minutes at 140 words a minute</h1>
 {"".join(rows)}
 </body></html>"""
-(HERE / "defence_script.html").write_text(page)
+(OUT / "defence_script.html").write_text(page)
 
 text = [f"# Defence script\n\n{len(spoken)} slides, {words} spoken words, about {words / 140:.1f} minutes.\n"]
 for number, s in enumerate(spoken, 1):
     text.append(f"## Slide {number}: {s['title']}\n\n" + "\n\n".join(s["notes"]) + "\n")
-(HERE / "defence_script.md").write_text("\n".join(text))
+(OUT / "defence_script.md").write_text("\n".join(text))
 print(f"written defence_script.html and defence_script.md: {len(spoken)} slides, {words} words")

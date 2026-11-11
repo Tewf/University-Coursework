@@ -1,16 +1,16 @@
 # Defence: who says what, and the likely questions
 
-For both of us, before the week 8 lab. The deck is `defence_slides.slides.html` (rebuild it with
-`bash M3_defence/build_slides.sh`); press **S** in it for the speaker notes, **→** to reveal the next point.
+For both of us, before the week 8 lab. The deck is `to_present/defence_slides.slides.html` (rebuild it with
+`bash M3_defence/build/build_slides.sh`); press **S** in it for the speaker notes, **→** to reveal the next point.
 
 **The point, said first and last:** the pandemic barely moved the genre mix of popular films on TMDB, and part of
 what moved is only which films are still watched in 2026.
 
 ## The five minutes
 
-- **The script:** [defence_script.pdf](defence_script.pdf), five A4 pages, each slide beside its speaker's words and
-  time, with pointing cues in grey brackets; also [defence_script.html](defence_script.html) and
-  [defence_script.md](defence_script.md). All three come from the deck's notes, so they match it.
+- **The script:** [defence_script.pdf](to_rehearse/defence_script.pdf), five A4 pages, each slide beside its speaker's
+  words and time, with pointing cues in grey brackets; also [the HTML](to_rehearse/defence_script.html) and
+  [the text](to_rehearse/defence_script.md). All three come from the deck's notes, so they match it.
 - **Mohamed:** the opening, the workflow, acquisition, the control, the close.
 - **Yousra:** exploration, cleaning, DuckDB with the itemsets, k-means.
 - **Short of time:** shorten the itemsets slide, never the control.
@@ -43,4 +43,4 @@ Repeat the question before answering it. The backup slides follow the Questions 
 - Run the talk once aloud, timed, in front of each other: it fits in 5 minutes with margin.
 - Point at each part of a figure as you name it; say the sentence, the screen keeps only its terms.
 - Open the HTML once on the lab machine or a laptop with internet: reveal.js loads from a CDN. With no internet,
-  present `defence_slides.pdf`: one page per reveal step.
+  present `to_present/defence_slides.pdf`: one page per reveal step.
