@@ -1,0 +1,16 @@
+// The course pipeline applied to TMDB, in the order we ran it. Each box: the course week, the step, what it gives.
+// Blue: the course's steps; orange: the check we added on our own selection.
+digraph workflow {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.35, bgcolor="white", pad=0.2, fontname="Inter"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=19, margin="0.2,0.1", penwidth=2, fontcolor="#1F2328", fillcolor="#E8EEF8", color="#2F5DA8"];
+  edge  [color="#3D434B", penwidth=2, arrowsize=1];
+  A [label=<<font point-size="15" color="#55575F">week 3</font><br/><b>acquire</b><br/><font point-size="15">TMDB API</font>>];
+  S [label=<<font point-size="15" color="#55575F">week 1</font><br/><b>store</b><br/><font point-size="15">Parquet 60 000</font>>];
+  E [label=<<font point-size="15" color="#55575F">week 5</font><br/><b>explore</b><br/><font point-size="15">missingness</font>>];
+  C [label=<<font point-size="15" color="#55575F">week 6</font><br/><b>clean</b><br/><font point-size="15">53 276 films</font>>];
+  D [label=<<font point-size="15" color="#55575F">week 2</font><br/><b>relate</b><br/><font point-size="15">DuckDB</font>>];
+  I [label=<<font point-size="15" color="#55575F">mining</font><br/><b>itemsets</b><br/><font point-size="15">genre pairs</font>>];
+  K [label=<<font point-size="15" color="#55575F">week 7</font><br/><b>k-means</b><br/><font point-size="15">7 clusters</font>>];
+  X [label=<<font point-size="15" color="#55575F">our check</font><br/><b>control</b><br/><font point-size="15">all releases</font>>, fillcolor="#FBEDE4", color="#B4541A"];
+  A -> S -> E -> C -> D; D -> I; D -> K; D -> X [color="#B4541A"];
+}

@@ -8,19 +8,10 @@ what moved is only which films are still watched in 2026.
 
 ## The five minutes
 
-A proposal; swap any slide, since both of us must be able to explain every part.
-
-| Slide | Claim | Time | Who |
-|---|---|---|---|
-| 1 | the point | 0:20 | Mohamed |
-| 2 | one row is one film: each year's 10 000 most popular, 2018 to 2023 | 0:40 | Mohamed |
-| 3 | a rating of 0 means no votes: 45 % are unrated | 0:45 | Yousra |
-| 4 | seven genre clusters, and the era barely changes them | 0:50 | Yousra |
-| 5 | releases shift the same way, but our top lists exaggerate it | 1:00 | Mohamed |
-| 6 | one combination took off: the romantic TV comedy | 0:40 | Yousra |
-| 7 | the point again, with its three numbers | 0:25 | Mohamed |
-
-Total 4:40, leaving 20 seconds of margin. If time runs short, cut slide 6, never slide 5.
+Who says what, slide by slide, is in [defence_script.html](defence_script.html): each slide beside its speaker's
+words and time (plain text: [defence_script.md](defence_script.md)). Both come from the deck's notes, so they match
+it. Mohamed opens, presents acquisition and the control, and closes; Yousra presents exploration, cleaning, DuckDB
+with the itemsets, and k-means. If time runs short, shorten the itemsets slide, never the control.
 
 ## Likely questions
 
@@ -41,6 +32,7 @@ Repeat the question before answering it. The backup slides follow the Questions 
 | Why only 10 000 a year? | TMDB serves 500 pages of 20 per query; a year holds 40 000 to 55 000 releases, so we have its most popular fifth, and say so. | snapshot |
 | Is the pull reproducible? | Every response is cached, so the notebook reruns offline. A second pull of the same query shared 53 699 of 60 000 films, the differences below rank 5 000; we keep one. | two pulls |
 | How are itemsets computed? | Self-joins in DuckDB on the film-genre table, per era; pairs at 2 % support, triples at 1 %, lift against independent genres. | |
+| Why SQL self-joins and not Apriori (mlxtend)? | With 19 genres and itemsets of 2 or 3, the self-joins count exactly what Apriori would, per era, inside the DuckDB stage of week 2; Apriori pays off for larger itemsets. | |
 | Personal data? | None: no accounts, reviews or tracking; titles and overviews are dropped at cleaning. | terms |
 | Does TMDB allow this? | Non-commercial use only; caches kept at most 6 months, so ours go by 2027-04-03. The terms forbid ML or AI based applications; we build none, and we ask you to confirm that reading. | terms |
 
