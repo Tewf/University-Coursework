@@ -8,9 +8,9 @@ what moved is only which films are still watched in 2026.
 
 ## The five minutes
 
-Who says what, slide by slide, is in [defence_script.pdf](defence_script.pdf), five A4 pages to print or read: each
-slide beside its speaker's words and time, with pointing cues in grey brackets (also as
-[defence_script.html](defence_script.html) and plain text, [defence_script.md](defence_script.md)). Both come from the deck's notes, so they match
+Who says what, slide by slide, is in [defence_script.pdf](defence_script.pdf), five A4 pages to print or read.
+Each slide sits beside its speaker's words and time, with pointing cues in grey brackets. The same script is in
+[defence_script.html](defence_script.html) and in plain text, [defence_script.md](defence_script.md). Both come from the deck's notes, so they match
 it. Mohamed opens, presents the workflow, acquisition and the control, and closes; Yousra presents exploration,
 cleaning, DuckDB with the itemsets, and k-means. If time runs short, shorten the itemsets slide, never the control.
 
