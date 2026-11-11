@@ -8,4 +8,4 @@ vote_average -> NaN,unrated films (vote_count = 0): no rating exists,26901,60000
 "genre kept, flagged no_genre","empty genre list: unknown, not 'no genre'",7994,60000
 language 'xx' -> 'unknown',unknown language kept as its own category,301,60000
 flag popularity outliers,"IQR rule, flagged not removed (lecture 6)",5082,60000
-drop films with no genre and no votes,"teacher's rule: genre, vote_count and vote_average all empty",6724,53276
+drop films with no genre and no votes,no genre to mine and no rating: only a popularity score is left,6724,53276
