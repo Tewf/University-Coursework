@@ -48,4 +48,5 @@ Repeat the question before answering it. The backup slides follow the Questions 
 
 - Run the talk once aloud, timed, in front of each other: it fits in 5 minutes with margin.
 - Point at each part of a figure as you name it; say the sentence, the screen keeps only its terms.
-- Open the HTML once on the lab machine or a laptop with internet: reveal.js loads from a CDN.
+- Open the HTML once on the lab machine or a laptop with internet: reveal.js loads from a CDN. With no internet,
+  present `defence_slides.pdf`: one page per reveal step.
