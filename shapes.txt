@@ -1,2 +1,3 @@
 data/raw/movies_raw_dataset.parquet: 60000 rows x 10 columns
 data/raw/genres.parquet: 19 rows x 2 columns
+data/raw/genre_year_counts.parquet: 126 rows x 4 columns

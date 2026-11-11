@@ -15,7 +15,8 @@ for a page missing from data/cache: a rerun on a full cache sends no request
 and asks for no key.
 
 Outputs: data/raw/movies_raw_dataset.parquet, data/raw/genres.parquet,
-shapes.txt, acquisition_log.json.
+data/raw/genre_year_counts.parquet (the control: films released per year and
+genre, whatever their popularity), shapes.txt, acquisition_log.json.
 """
 
 import getpass
@@ -35,6 +36,7 @@ import requests
 BASE_URL = "https://api.themoviedb.org/3/discover/movie"
 GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
 N_GENRES = 19  # TMDB's movie genre list
+COUNT_CAP = 20_000  # TMDB reports at most 20 001 results for one query: count by month above it
 API_VERSION = "3"
 YEARS = range(2018, 2024)
 SORT_BY = "popularity.desc"
@@ -58,6 +60,7 @@ ENV_FILE = PROJECT / ".env"
 CACHE = PROJECT / "data" / "cache"
 OUTPUT_FILE = PROJECT / "data" / "raw" / "movies_raw_dataset.parquet"
 GENRES_FILE = PROJECT / "data" / "raw" / "genres.parquet"
+COUNTS_FILE = PROJECT / "data" / "raw" / "genre_year_counts.parquet"
 SHAPES_FILE = PROJECT / "shapes.txt"
 LOG_FILE = PROJECT / "acquisition_log.json"
 
@@ -203,6 +206,48 @@ def genre_names():
     return genres
 
 
+def count_films(year, with_genres=None):
+    """Return (films released in year, split) as TMDB counts them, any popularity.
+
+    One cached page-1 request reads total_results; with_genres filters on one
+    genre id, or several joined by "|" (any of them). When the year's count
+    reaches COUNT_CAP, the year is counted month by month and split is "month".
+    """
+    def total(params):
+        params = {**params, "include_adult": INCLUDE_ADULT, "page": 1}
+        if with_genres is not None:
+            params["with_genres"] = with_genres
+        return cached_get(BASE_URL, params)["total_results"]
+
+    n = total({"primary_release_year": year})
+    if n < COUNT_CAP:
+        return n, "year"
+    months = pd.date_range(f"{year}-01-01", periods=12, freq="MS")
+    counts = [total({"primary_release_date.gte": m.strftime("%Y-%m-%d"),
+                     "primary_release_date.lte": (m + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d")})
+              for m in months]
+    assert max(counts) < COUNT_CAP, f"a month of {year} reaches the count cap"
+    return sum(counts), "month"
+
+
+def genre_year_counts(genres):
+    """Return the films released per year and genre, whatever their popularity.
+
+    The control for the top-10 000 lists: their genre shares depend on 2026
+    popularity, these counts do not. One row per (year, group), where group
+    is a genre id, "any_genre" (films with at least one genre) or "all".
+    """
+    any_genre = "|".join(str(g) for g in genres["id"])
+    rows = []
+    for year in YEARS:
+        print(f"-> counts {year}")
+        groups = [(str(g), g) for g in genres["id"]] + [("any_genre", any_genre), ("all", None)]
+        for group, with_genres in groups:
+            n, split = count_films(year, with_genres)
+            rows.append({"year": year, "group": group, "films": n, "counted_by": split})
+    return pd.DataFrame(rows)
+
+
 def retrieved_at(new_requests, *keys):
     """Return when one part of the data was fetched, as an ISO timestamp.
 
@@ -230,10 +275,10 @@ def check_round_trip(df):
     assert same_shape and same_lists and same_missing
 
 
-def write_log(df, per_year, genres, requests):
+def write_log(df, per_year, genres, counts, requests):
     """Write acquisition_log.json: what was asked, when, which API version,
     what came back, and the scope it amounts to. requests maps each part
-    (films, genres) to the requests it sent in this run."""
+    (films, genres, counts) to the requests it sent in this run."""
     log = {
         "source": BASE_URL,
         "api_version": API_VERSION,
@@ -250,13 +295,23 @@ def write_log(df, per_year, genres, requests):
                    "file": str(GENRES_FILE.relative_to(PROJECT)),
                    "rows": len(genres),
                    "retrieved_at": retrieved_at(requests["genres"], "genres", "retrieved_at")},
+        "genre_year_counts": {
+            "source": BASE_URL,
+            "asked": "total_results of page 1, per release year and genre id, "
+                     "with_genres=<id>, all ids joined by | (any_genre), or none (all); "
+                     f"by month when a year reaches {COUNT_CAP}",
+            "file": str(COUNTS_FILE.relative_to(PROJECT)),
+            "rows": len(counts),
+            "counted_by_month": sorted({f"{r.year}/{r.group}" for r in counts.itertuples()
+                                        if r.counted_by == "month"}),
+            "retrieved_at": retrieved_at(requests["counts"], "genre_year_counts", "retrieved_at")},
         "scope": SCOPE,
     }
     LOG_FILE.write_text(json.dumps(log, indent=2) + "\n")
 
 
 def main():
-    """Pull (or reread) every page and the genre list, then write the Parquet files, their shapes and the log."""
+    """Pull (or reread) the films, the genre list and the counts; write the Parquet files, their shapes and the log."""
     CACHE.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
@@ -270,10 +325,15 @@ def main():
     requests["genres"] = requests_made - requests["films"]
     genres.to_parquet(GENRES_FILE, index=False)
 
+    before = requests_made
+    counts = genre_year_counts(genres)
+    requests["counts"] = requests_made - before
+    counts.to_parquet(COUNTS_FILE, index=False)
+
     shapes = [f"{path.relative_to(PROJECT)}: {frame.shape[0]} rows x {frame.shape[1]} columns"
-              for path, frame in ((OUTPUT_FILE, df), (GENRES_FILE, genres))]
+              for path, frame in ((OUTPUT_FILE, df), (GENRES_FILE, genres), (COUNTS_FILE, counts))]
     SHAPES_FILE.write_text("\n".join(shapes) + "\n")
-    write_log(df, per_year, genres, requests)
+    write_log(df, per_year, genres, counts, requests)
     print("\n".join(shapes), f"\n({requests_made} requests made)")
 
 
