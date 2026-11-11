@@ -1,39 +1,37 @@
-# Data Card — Film Releases on TMDB (2018–2023)
+# Data card: film releases on TMDB, 2018-2023
 
 Pair names: Mohamed Ali Tewfik Hamlil, Yousra Amachat  
 Source (from the curated list): TMDB API  
 Registered scope (as declared at M0): Movies released between 2018 and 2023 to mine and contrast how specific genre popularities evolved across the pre-pandemic, mid-pandemic, and post-pandemic eras.
 
 ## Source
-We used the main Movie Database (TMDB) platform, specifically the discover endpoint (GET /3/discover/movie) to pull our main lists, and the genre endpoint (GET /3/genre/movie/list) to check what the genre codes mean.
+TMDB API v3: `/discover/movie` (films, release counts), `/genre/movie/list` (19 genre names).
 
 ## Collection method & dates
-The data was collected using a python script called acquire_movies.py on 2026-10-03, finishing at 12:17. The script used the requests library to go through the API year by year, sorting movies by popularity. It went through the pages one by one until it hit the platform limit of 500 pages per year. We saved everything in a local cache folder so we did not overload the server, and the exact query logs are saved in acquisition_log.json.
+`acquire_movies.py` (retries, one cached JSON per response, a log) pages each year by `popularity.desc`, up to TMDB's 500 pages of 20: films pulled by 2026-10-05. Release counts (2026-11-11): `total_results` per year and genre, by month above TMDB's 20 001 ceiling.
 
 ## Scope & size
-The scope is how specific genre popularities evolved of movies released between 2018 and 2023 (the pre-pandemic, mid-pandemic, and post-pandemic eras) The raw file has 60,000 rows and 10 columns, which represents the 10,000 most popular movies for each of the six years. After running our final cleaning and column creation pipeline in the notebook, the matrix changes to a clean shape of 60,000 rows and 13 columns.
+One row is one film: each year's 10 000 most popular on the pull date, 60 000 × 10, cleaned to 53 276 × 15. They are 19 to 24 % of the 84 000 to 104 000 releases TMDB counts per era. Scope as registered: the counts cover the same films and years.
 
 ## Schema
-- original_language (text): The language code of the movie. It has a big imbalance because English is used for over half the dataset (30,432 rows).
-- release_date (text): The release date written as YYYY-MM-DD. It is a normal date string with no specific timezone offsets or time hours.
-- popularity (float): A number showing how much a movie was being searched for on the day we pulled it.
-- vote_average (float): The average score from 0 to 10. It drops to 0.0 for 26,858 movies that have no user votes.
-- vote_count (int): The total number of user ratings. It stands at exactly 0 for 44.8% of our dataset (26,901 movies).
-- is_unrated / unrated_streaming_flag (bool): True/False flags we created to track the movies that have zero user ratings.
-- is_genre_missing / empty_genre_flag (bool): True/False flags we made to track 7,994 movies (13.3%) that had empty list brackets instead of real genres.
-- is_overview_blank (bool): True/False flags tracking 4,668 movies (7.8%) where the description text was completely blank.
-- popularity_tier (category): A category split that divides our movies into low popularity and high popularity halves.
-- is_language_unknown (bool): A True/False marker tracking 301 specific movies that had an unknown language code written as xx.
+Raw: `id`, `title`, `adult`, `genre_ids` (list), `original_language`, `release_date`, `overview`, `popularity` (on the pull date), `vote_average` (0-10), `vote_count`. Cleaned: adds `year`, `era` (pre 2018-19, mid 2020-21, post 2022-23), logs and four flags; drops the text.
+
+| Finding | Decision | Rows |
+|---|---|---|
+| 0 votes (44.8 %): an average of 0 means none | `vote_average` missing, flagged | 26 901 |
+| empty genre list (13.3 %) | flagged; out of itemsets, clusters | 7 994 |
+| no genre and no votes | dropped: nothing to mine | 6 724 |
+| popularity past the IQR fences | flagged, kept | 5 082 |
+| `xx` language; repeated genre id; `adult` constant | `unknown`; deduplicated; dropped | 301; 6 |
+
+Mining: genre one-hots, `log_popularity`, `log_votes`, standardised; k-means, k = 7, seed 42.
 
 ## Known biases & limitations
-- Popularity Cut: Because we only kept the top 10,000 movies per year out of more than 20,000 available on the site, minor indie movies are under-represented. Any conclusions we draw will only apply to popular films.
-- Snapshot Bias: Popularity changes daily. Recent movies get a boost from recent searches, while older ones only show up if they accumulated long-term attention.
-- Missing Ratings: Almost 45% of the data has no user votes at all. This means their 0.0 average score is an automatic placeholder, not a bad review.
-- Language Bias: English films make up more than half the rows because the active voting community on TMDB is heavily Western.
-- Production Shifts: While we have exactly 10,000 rows for every single year, the types of movies change over time. During the pandemic years of 2020 and 2021, big theater blockbusters were delayed, which forced a massive wave of smaller, unrated streaming releases into our data collection.
+- **Survival.** Ranked by 2026 popularity, old years keep the films that lasted. Against all releases, shifts agree in direction for 16 of 19 genres, but the top lists exaggerate the growing ones by 0.7 to 1.1 points. The tail is unstable: a second pull shared 53 699 of 60 000 ids.
+- **Ratings, language.** Unrated films rise steadily, 39.7 % (2018) to 49.8 % (2023), with no 2020-21 bump; 50.7 % are English.
 
 ## License / ToS
-The data is made available under the standard TMDB API terms, which allow free use for non-commercial university research projects. The terms state that we must include the following text in our documentation: "This product uses the TMDB API but is not endorsed or certified by TMDB." We are not allowed to redistribute the raw data files, so the raw parquets stay safe on our local machines and we only share our code and file shapes.
+TMDB API Terms of Use (2023-10-20): non-commercial only (§2.A); no cache past 6 months (§1.C): data deleted by 2027-04-03; no ML or AI based application (§1.C): none is built, to confirm with the staff. "This project uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
 
 ## GDPR note
-This dataset does not contain personal data under GDPR rules. We did not collect user accounts, profile names, private reviews, or individual tracking history. All rating scores are numbers mixed together as global aggregates. Movie titles and plot text might mention famous directors or actors in their official professional work, but no field identifies private citizens. To make sure we follow data minimization, our final cleaning block drops the text fields (title, overview, id) and the empty adult column entirely, leaving only anonymous values for the mining step.
+No personal data: no accounts, reviews or tracking, ratings are aggregates; titles and overviews (public work only) are dropped at cleaning.
