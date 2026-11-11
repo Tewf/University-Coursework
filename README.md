@@ -9,7 +9,7 @@ and mine how the genre mix differs between the pre-, mid- and post-pandemic eras
 
 | File | Role | Milestone |
 |---|---|---|
-| `acquire_movies.py` | the pull: paging, retries, one cached JSON per response, the Parquet and the log | M1 |
+| `acquire_movies.py` | the pull: paging, retries, one cached JSON per response, the Parquet files and the log; also the genre names and the count of all releases per genre and year | M1 |
 | `acquisition_log.json` | what was asked, when, and what came back | M1 |
 | `shapes.txt` | the shape of each Parquet file | M1 |
 | `eda_m2.ipynb` | exploratory notebook | M2 |
@@ -17,6 +17,7 @@ and mine how the genre mix differs between the pre-, mid- and post-pandemic eras
 | `pipeline.ipynb` | raw Parquet to results: cleaning, DuckDB, itemsets, k-means | M3 |
 | `results/` | tables and figures written by `pipeline.ipynb` | M3 |
 | `submissions/M1/` | the files handed in for M1, as handed in | M1 |
+| `decisions/` | the choices that had alternatives, one record each | |
 | `data/cache/`, `data/raw/`, `data/processed/` | API responses, raw Parquet, cleaned Parquet: never submitted | |
 
 ## Running it
