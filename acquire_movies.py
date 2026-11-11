@@ -14,7 +14,8 @@ project's .env file (see .env.example), else typed in once. It is needed only
 for a page missing from data/cache: a rerun on a full cache sends no request
 and asks for no key.
 
-Outputs: data/raw/movies_raw_dataset.parquet, shapes.txt, acquisition_log.json.
+Outputs: data/raw/movies_raw_dataset.parquet, data/raw/genres.parquet,
+shapes.txt, acquisition_log.json.
 """
 
 import getpass
@@ -32,6 +33,8 @@ import requests
 # What is asked. Changing any of these changes the cache names, so the pull
 # would start again from page 1.
 BASE_URL = "https://api.themoviedb.org/3/discover/movie"
+GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
+N_GENRES = 19  # TMDB's movie genre list
 API_VERSION = "3"
 YEARS = range(2018, 2024)
 SORT_BY = "popularity.desc"
@@ -54,6 +57,7 @@ PROJECT = Path(__file__).resolve().parent
 ENV_FILE = PROJECT / ".env"
 CACHE = PROJECT / "data" / "cache"
 OUTPUT_FILE = PROJECT / "data" / "raw" / "movies_raw_dataset.parquet"
+GENRES_FILE = PROJECT / "data" / "raw" / "genres.parquet"
 SHAPES_FILE = PROJECT / "shapes.txt"
 LOG_FILE = PROJECT / "acquisition_log.json"
 
@@ -188,15 +192,29 @@ def movies_extraction():
     return all_movies, per_year
 
 
-def retrieved_at():
-    """Return when the data was fetched, as an ISO timestamp.
+def genre_names():
+    """Return TMDB's movie genres as a DataFrame of (id, name), one cached call.
 
-    Now, if this run sent requests. Otherwise the data is the cache's, so the
-    date already in the log is kept (None if there is no log yet).
+    genre_ids in the films are numbers; this list gives their names.
     """
-    if requests_made > 0 or not LOG_FILE.exists():
+    body = cached_get(GENRE_URL, {"language": "en-US"})
+    genres = pd.DataFrame(body["genres"])[["id", "name"]]
+    assert len(genres) == N_GENRES, f"expected {N_GENRES} genres, got {len(genres)}"
+    return genres
+
+
+def retrieved_at(new_requests, *keys):
+    """Return when one part of the data was fetched, as an ISO timestamp.
+
+    Now, if that part sent new_requests > 0. Otherwise its data is the cache's,
+    so the date already in the log under keys is kept (None if there is none).
+    """
+    if new_requests > 0 or not LOG_FILE.exists():
         return datetime.now(timezone.utc).isoformat(timespec="seconds")
-    return json.loads(LOG_FILE.read_text()).get("retrieved_at")
+    value = json.loads(LOG_FILE.read_text())
+    for key in keys:
+        value = value.get(key, {}) if isinstance(value, dict) else {}
+    return value or None
 
 
 def check_round_trip(df):
@@ -212,40 +230,51 @@ def check_round_trip(df):
     assert same_shape and same_lists and same_missing
 
 
-def write_log(df, per_year):
+def write_log(df, per_year, genres, requests):
     """Write acquisition_log.json: what was asked, when, which API version,
-    what came back, and the scope it amounts to."""
+    what came back, and the scope it amounts to. requests maps each part
+    (films, genres) to the requests it sent in this run."""
     log = {
         "source": BASE_URL,
         "api_version": API_VERSION,
         "asked": {"primary_release_year": f"{YEARS.start}-{YEARS.stop - 1}",
                   "sort_by": SORT_BY, "include_adult": INCLUDE_ADULT,
                   "pages_per_year": f"1-{MAX_PAGES}"},
-        "retrieved_at": retrieved_at(),
+        "retrieved_at": retrieved_at(requests["films"], "retrieved_at"),
         "requests_made_this_run": requests_made,
         "per_year": per_year,
         "collected": {"file": str(OUTPUT_FILE.relative_to(PROJECT)),
                       "rows": df.shape[0], "columns": df.shape[1],
                       "duplicate_ids": int(df["id"].duplicated().sum())},
+        "genres": {"source": GENRE_URL,
+                   "file": str(GENRES_FILE.relative_to(PROJECT)),
+                   "rows": len(genres),
+                   "retrieved_at": retrieved_at(requests["genres"], "genres", "retrieved_at")},
         "scope": SCOPE,
     }
     LOG_FILE.write_text(json.dumps(log, indent=2) + "\n")
 
 
 def main():
-    """Pull (or reread) every page, then write the Parquet, its shape and the log."""
+    """Pull (or reread) every page and the genre list, then write the Parquet files, their shapes and the log."""
     CACHE.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     movies, per_year = movies_extraction()
+    requests = {"films": requests_made}
     df = pd.json_normalize(movies)[COLUMNS]
     df.to_parquet(OUTPUT_FILE, index=False, compression="zstd")
     check_round_trip(df)
 
-    shape = f"{OUTPUT_FILE.relative_to(PROJECT)}: {df.shape[0]} rows x {df.shape[1]} columns"
-    SHAPES_FILE.write_text(shape + "\n")
-    write_log(df, per_year)
-    print(shape, f"({requests_made} requests made)")
+    genres = genre_names()
+    requests["genres"] = requests_made - requests["films"]
+    genres.to_parquet(GENRES_FILE, index=False)
+
+    shapes = [f"{path.relative_to(PROJECT)}: {frame.shape[0]} rows x {frame.shape[1]} columns"
+              for path, frame in ((OUTPUT_FILE, df), (GENRES_FILE, genres))]
+    SHAPES_FILE.write_text("\n".join(shapes) + "\n")
+    write_log(df, per_year, genres, requests)
+    print("\n".join(shapes), f"\n({requests_made} requests made)")
 
 
 if __name__ == "__main__":
