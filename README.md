@@ -39,7 +39,7 @@ M3_pipeline/
 M3_report/                     the 3 to 5 page report (to write, #13)
 M3_defence/                    the 5-minute defence; its README says what to open
   defence_questions.md         who presents what, and the likely questions
-  to_rehearse/                 the script: each slide beside its speaker's words
+  to_rehearse/                 the script beside the slides; project_explained.pdf, the project from scratch
   to_present/                  the deck, HTML and PDF
   source/, build/, checks/     the deck notebook and figure, the build, the family's checks
 data_card.md                   M2 and M3: one page

@@ -4,6 +4,8 @@ For both of us. Friday 13 November, room F109: the last course (frequent itemset
 from 14:45, in the order the professor sent. The deck is `to_present/defence_slides.slides.html` (rebuild it with
 `bash M3_defence/build/build_slides.sh`); press **S** in it for the speaker notes, **→** to reveal the next point.
 
+Every term used here is defined in [the explanation of the project](to_rehearse/project_explained.md).
+
 **What the professor asks:** exactly 5 minutes; the scope and dataset, what was done (cleaning, mining), the lessons
 learned; both of us present; then at most **one question**, answered **within one minute**.
 

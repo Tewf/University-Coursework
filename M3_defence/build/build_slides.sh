@@ -1,7 +1,8 @@
 #!/bin/bash
 # Rebuild the defence from its source: run source/defence_slides.ipynb on a fresh kernel, export it to reveal.js
 # slides (code hidden) in to_present/, finish it and print it to PDF, then print the speakers' script beside the
-# slides in to_rehearse/. Run from anywhere: bash M3_defence/build/build_slides.sh. Needs jupyter and google-chrome.
+# slides in to_rehearse/, with the explanation of the project. Run from anywhere: bash M3_defence/build/build_slides.sh.
+# Needs jupyter, pandoc and google-chrome.
 set -euo pipefail
 cd "$(dirname "$0")/.."   # M3_defence/
 jupyter nbconvert --to notebook --execute --inplace source/defence_slides.ipynb
@@ -15,4 +16,9 @@ google-chrome --headless --disable-gpu --no-pdf-header-footer --virtual-time-bud
 python build/make_script.py
 google-chrome --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=to_rehearse/defence_script.pdf \
   "file://$PWD/to_rehearse/defence_script.html" 2>/dev/null
-echo "written M3_defence/to_present/ (deck, PDF) and M3_defence/to_rehearse/ (script: PDF, HTML, text)"
+# The project explained from scratch, a lesson: Markdown to HTML (pandoc), then PDF with every answer shown.
+(cd to_rehearse && pandoc project_explained.md -s --embed-resources --resource-path=. \
+  --metadata pagetitle="Acquire, clean and mine" -H ../build/explain_head.html -o project_explained.html)
+google-chrome --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=5000 \
+  --print-to-pdf=to_rehearse/project_explained.pdf "file://$PWD/to_rehearse/project_explained.html?print" 2>/dev/null
+echo "written M3_defence/to_present/ (deck, PDF) and M3_defence/to_rehearse/ (script, explanation: PDF, HTML)"
