@@ -1,139 +1,117 @@
 # Defence script
 
-9 slides, 543 spoken words, about 3.9 minutes.
+9 slides, 504 spoken words, about 3.6 minutes.
 
 ## Slide 1: The pandemic barely moved the genre mix of popular films on TMDB
 
-**Mohamed** · 0:20
+**Mohamed** · 0:15
 
-Good afternoon. We are Mohamed and Yousra, and our source is TMDB.
+Good afternoon. We are Mohamed and Yousra.
 
 Our question: did the pandemic change the genres of popular films?
 
-Our answer: barely, and part of the little change we first saw came from how the films were selected.
+Our answer: barely, and part of the change we first saw came from how the films were selected.
 
-## Slide 2: We ran the course pipeline end to end on TMDB
+## Slide 2: Our scope: popular TMDB films, compared across three eras
 
 **Mohamed** · 0:30
 
-We followed the course's pipeline in order.
+Our source is TMDB, and this is the scope we registered.
 
-[point at each box, left to right]
+One row is one film.
 
-Acquire from the API, week 3; store as Parquet, week 1; explore, week 5; clean, week 6; query in DuckDB, week 2.
+[click] For each year from 2018 to 2023, we take the 10 000 most popular films: 60 000 films.
 
-Then mine: genre itemsets, and week 7's k-means.
+The eras are 2018-19 before the pandemic, 2020-21 during it, and 2022-23 after.
 
-One row is one film, and we compare three eras.
+## Slide 3: What we did: the course pipeline, end to end
 
-[point at the orange box] This is a check we added; I come back to it at the end.
+**Mohamed** · 0:30
 
-## Slide 3: Week 3: a cached, retrying client pulled 60 000 films
+We followed the course's pipeline in its order.
 
-**Mohamed** · 0:35
+[point at each box, left to right] Acquire, store, explore, clean, query in DuckDB, then mine.
 
-Acquisition follows lab 3.
+The client pages through the API, retries with backoff, and caches every response, so the pull reruns offline.
 
-We call discover/movie year by year, sorted by popularity.
+The key is read from a .env file, never from the code.
 
-TMDB stops at 500 pages of 20, so each year gives its 10 000 most popular films: 60 000 rows.
+Yousra presents the cleaning and the mining.
 
-[point at retry] The client retries with backoff and honours Retry-After.
+## Slide 4: Cleaning: the missing values hid behind placeholders
 
-[point at cache] Every response is cached as one file, so the pull reruns offline.
+**Yousra** · 0:40
 
-The key comes from a .env file, and the Parquet is checked by a round trip.
-
-The log records what was asked, and when.
-
-## Slide 4: Week 5: the missing values hide behind placeholders
-
-**Yousra** · 0:30
-
-Exploration follows lab 5.
-
-Pandas finds no missing value, because they hide behind placeholders.
+Pandas found no missing value, because they hide behind placeholders.
 
 [point at the orange bar] An average of 0 means nobody voted: 45 percent of the films.
 
 Empty genre lists and the language code xx are placeholders too.
 
-[click] It is not random: it depends on the language and rises with the year.
+It is not random: the unrated share depends on the language and rises with the year.
 
-So it is missing at random, given observed columns.
+[click] Each finding became one logged step: a rating with no vote becomes missing, and films with no genre and no vote are dropped.
 
-## Slide 5: Week 6: each finding became one logged cleaning step
+We keep 53 276 films.
 
-**Yousra** · 0:30
+## Slide 5: Frequent itemsets: the romantic TV comedy took off
 
-Cleaning follows lab 6: each finding becomes one step, with what, why and how many rows.
+**Yousra** · 0:35
 
-The raw file is never edited.
+We mine genre itemsets per era, with a support of 2 percent for pairs and 1 percent for triples.
 
-[point at the first row] A rating with no vote becomes missing, not zero.
-
-[point at the third row] Films with no genre and no vote are dropped: nothing is left to mine.
-
-[click] We end with 53 276 films.
-
-There is no target, so no label leak; but popularity is measured in 2026, not at release.
-
-## Slide 6: Week 2 in DuckDB: one genre combination took off
-
-**Yousra** · 0:30
-
-Then the relational stage of lab 2.
-
-In DuckDB we unnest the genre lists into a film-genre table, checked by anti-joins.
-
-Self-joins count genre pairs and triples per era.
+We count them in DuckDB, and Apriori finds exactly the same itemsets and supports.
 
 [point at the grey line] Horror and thriller go together in every era.
 
 [point at the green line] The new one is the made-for-TV romantic comedy: under 1 percent before, 2 percent after.
 
-[click] Its lift is 16.
+[click] After the pandemic, 80 percent of comedy TV movies are romances: a lift of 8.
 
-## Slide 7: Week 7: seven genre clusters, and the era barely changes them
+## Slide 6: k-means: seven genre clusters, and the era barely changes them
 
-**Yousra** · 0:30
+**Yousra** · 0:35
 
-The mining step is lab 7's k-means.
+Then week 7's k-means, on the 19 genres, log popularity and log votes, standardised.
 
-The features are the 19 genres, log popularity and log votes, standardised.
+k = 2 scored best but only split films by audience, so we kept k = 7, the most stable value above it, and named each cluster.
 
-k = 2 scored best, but it only splits films by audience.
+Era is not a feature: we count each era's films afterwards.
 
-So we kept k = 7, the most stable value above it, and named each cluster.
+[point along the bars] They barely move. [click] Cramer's V is 0.036, negligible.
 
-Era is not a feature: we count each era afterwards.
-
-[point along the bars] They barely move. [click] Cramer's V is 0.036.
-
-## Slide 8: Our check: all releases shift the same way, less than our lists
+## Slide 7: Our check: all releases shift the same way, less than our lists
 
 **Mohamed** · 0:35
-
-Our check.
 
 Popularity is measured in 2026, so a 2018 film is ranked at age 8 and a 2023 film at age 3.
 
 Old years keep only the films that lasted.
 
-So we counted every film released per genre and year, whatever its popularity: same endpoint, same years, same scope.
+So we counted every film released per genre and year, whatever its popularity, inside the same scope.
 
 [point at a pair of bars] Blue is our lists, orange all releases.
 
-Most shifts point the same way, so they are real, but our lists exaggerate them.
+[click] Most shifts point the same way, so they are real, but our lists exaggerate them.
 
-[point at Romance] Romance and animation even flip.
+## Slide 8: Lessons learned: data hides its gaps, and a ranking hides a selection
 
-## Slide 9: The pandemic barely moved the genre mix of popular films on TMDB
+**Yousra** · 0:20
+
+[click] First, missing values can look complete: check what a 0 or an empty list means.
+
+[click] Second, with 52 000 films every test is significant, so we report the strength, not the p-value.
 
 **Mohamed** · 0:20
 
-So, the pandemic barely moved the genre mix of popular films.
+[click] Third, a list ranked today is not a neutral sample of the past: compare it with the whole population.
 
-[click] The real shifts are small, and part of what we first saw came from ranking by today's popularity.
+[click] Fourth, an API's answer changes: two pulls of the same query differed by 6 301 films, so we cache everything.
 
-Thank you; we are happy to take your questions.
+## Slide 9: The pandemic barely moved the genre mix of popular films on TMDB
+
+**Mohamed** · 0:15
+
+So, the pandemic barely moved the genre mix of popular films, and our own selection exaggerated what moved.
+
+Thank you.

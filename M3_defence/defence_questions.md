@@ -1,7 +1,11 @@
 # Defence: who says what, and the likely questions
 
-For both of us, before the week 8 lab. The deck is `to_present/defence_slides.slides.html` (rebuild it with
+For both of us. Friday 13 November, room F109: the last course (frequent itemset mining) at 13:30, the presentations
+from 14:45, in the order the professor sent. The deck is `to_present/defence_slides.slides.html` (rebuild it with
 `bash M3_defence/build/build_slides.sh`); press **S** in it for the speaker notes, **→** to reveal the next point.
+
+**What the professor asks:** exactly 5 minutes; the scope and dataset, what was done (cleaning, mining), the lessons
+learned; both of us present; then at most **one question**, answered **within one minute**.
 
 **The point, said first and last:** the pandemic barely moved the genre mix of popular films on TMDB, and part of
 what moved is only which films are still watched in 2026.
@@ -11,13 +15,14 @@ what moved is only which films are still watched in 2026.
 - **The script:** [defence_script.pdf](to_rehearse/defence_script.pdf), five A4 pages, each slide beside its speaker's
   words and time, with pointing cues in grey brackets; also [the HTML](to_rehearse/defence_script.html) and
   [the text](to_rehearse/defence_script.md). All three come from the deck's notes, so they match it.
-- **Mohamed:** the opening, the workflow, acquisition, the control, the close.
-- **Yousra:** exploration, cleaning, DuckDB with the itemsets, k-means.
-- **Short of time:** shorten the itemsets slide, never the control.
+- **Mohamed:** the opening, the scope and dataset, the pipeline, the control, lessons 3 and 4, the close.
+- **Yousra:** cleaning, frequent itemsets, k-means, lessons 1 and 2.
+- **Short of time:** shorten the itemsets slide, never the control or the lessons.
 
 ## Likely questions
 
-Repeat the question before answering it. The backup slides follow the Questions slide.
+One question at most, one minute to answer: repeat it, give the first sentence below, add the number, stop. Whoever
+presented that part answers. The backup slides follow the Questions slide.
 
 | Question | Answer in one or two sentences | Backup |
 |---|---|---|
@@ -33,8 +38,9 @@ Repeat the question before answering it. The backup slides follow the Questions 
 | Why drop the 6 724 films? | No genre and no votes: nothing is left to mine but a popularity score. Films with only one of the two are kept and flagged. | |
 | Why only 10 000 a year? | TMDB serves 500 pages of 20 per query; a year holds 40 000 to 55 000 releases, so we have its most popular fifth, and say so. | snapshot |
 | Is the pull reproducible? | Every response is cached, so the notebook reruns offline. A second pull of the same query shared 53 699 of 60 000 films, the differences below rank 5 000; we keep one. | two pulls |
-| How are itemsets computed? | Self-joins in DuckDB on the film-genre table, per era; pairs at 2 % support, triples at 1 %, lift against independent genres. | |
-| Why SQL self-joins and not Apriori (mlxtend)? | With 19 genres and itemsets of 2 or 3, the self-joins count exactly what Apriori would, per era, inside the DuckDB stage of week 2; Apriori pays off for larger itemsets. | |
+| How are the itemsets computed? | Self-joins in DuckDB on the film-genre table, per era, with a minimum support of 2 % for pairs and 1 % for triples. | Apriori |
+| Why not Apriori? | We checked: mlxtend's Apriori finds the same 37 itemsets with the same supports, in all three eras. With 19 genres and itemsets of 2 or 3, the self-joins are exact and cheap. | Apriori |
+| What does the 0.80 mean? | Confidence: after the pandemic, 80 % of films tagged Comedy and TV Movie are also Romance; lift 8 means 8 times more than if the genres were independent. | Apriori |
 | Personal data? | None: no accounts, reviews or tracking; titles and overviews are dropped at cleaning. | terms |
 | Does TMDB allow this? | Non-commercial use only; caches kept at most 6 months, so ours go by 2027-04-03. The terms forbid ML or AI based applications; we build none, and we ask you to confirm that reading. | terms |
 
