@@ -1,0 +1,15 @@
+<style>
+body { font: 15px/1.6 system-ui, sans-serif; color: #1F2328; background: #fff; max-width: 46em; margin: 0 auto; padding: 16px; }
+h1 { font-size: 26px; } h2 { font-size: 20px; margin-top: 1.8em; border-bottom: 2px solid #E8EEF8; } h3 { font-size: 16px; }
+blockquote { border-left: 4px solid #2F5DA8; margin: 1em 0; padding: 0.2em 1em; background: #F6F8FB; }
+img { max-width: 100%; } table { border-collapse: collapse; } td, th { border-bottom: 1px solid #D0D7DE; padding: 3px 8px; text-align: left; }
+code { background: #F3F4F6; padding: 0 3px; border-radius: 3px; }
+details { margin: 0.3em 0 0.8em; color: #3D434B; } summary { color: #2F5DA8; cursor: pointer; }
+@page { size: A4; margin: 15mm; }
+@media print { h2 { break-after: avoid; } img, table, blockquote { break-inside: avoid; } }
+</style>
+<script>
+// In the PDF nothing can be clicked, so every answer is shown, still under its "Answer" label.
+if (location.search.includes("print")) addEventListener("DOMContentLoaded", () =>
+  document.querySelectorAll("details").forEach(d => d.open = true));
+</script>

@@ -4,4 +4,5 @@ __pycache__/
 data/processed/movies_cleaned_m2.parquet
 dist/
 checks/out/
-!M3_defence/build/   # the defence build scripts are sources, though a parent .gitignore ignores build/ folders
+# The defence build scripts are sources, though a parent .gitignore ignores build/ folders.
+!M3_defence/build/
