@@ -16,8 +16,9 @@ moved by more than 2.5 points. Part of what moved is only which films are still 
 
 - **The script:** [defence_script.pdf](to_rehearse/defence_script.pdf), each slide beside its speaker's words and
   time, with pointing cues in grey brackets; the text is [defence_script.md](to_rehearse/defence_script.md).
-- **Yousra, slides 1 to 5, about 2 minutes:** the title, the scope, the datasets, the cleaning.
-- **Mohamed, slides 6 to 10, about 2 minutes 35:** frequent itemsets, k-means, our check, the lessons, the conclusion.
+- **Yousra:** the scope, the dataset and the cleaning.
+- **Mohamed:** the rest: the opening, the pipeline, frequent itemsets, k-means, our check, the lessons, the conclusion.
+- **Which slides:** in the reworked deck Yousra has slides 2 and 3; in the original deck, slides 2 to 5.
 - **Short of time:** shorten the k-means slide, never the check or the lessons.
 
 ## Likely questions

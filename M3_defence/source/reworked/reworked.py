@@ -1,7 +1,7 @@
 """The reworked deck: Yousra's part redrawn, Mohamed's slides kept, in one 9-slide deck for Canva.
 
 Slide 1 is Yousra's title slide with the title she asked to change (her feedback of 13 November); the main deck uses
-it too. Slides 2 to 4 rework her part: her scope and datasets slides become one,
+it too. Yousra presents slides 2 and 3 (scope and data, cleaning), Mohamed the rest. Slides 2 to 4 rework her part: her scope and datasets slides become one,
 the pipeline gets its own slide, and her two code screenshots of the cleaning become one figure. Slides 5 to 9 are
 Mohamed's slides 6 to 10. Writes to_present/reworked/: the nine images, a PDF, and a PPTX whose speaker notes come
 from to_rehearse/defence_script_reworked.md (slides 1 to 4) and defence_script.md (slides 5 to 9).
@@ -29,7 +29,7 @@ ERA = "flex:1; border:4px solid #4A3A33; padding:18px; text-align:center; font-s
 CARD = "flex:1; text-align:center; font-size:30px; line-height:1.45;"
 # The professor's mail of 9 November asks for three things, in this order: the scope and dataset, what has been done
 # (cleaning, mining), and the lessons learned. Each slide that answers one says which, in his words.
-PARTS = {2: "1 · Scope and dataset", 3: "2 · What we did: the pipeline", 4: "2 · What we did: cleaning",
+PARTS = {2: "1 · Scope and dataset", 3: "2 · What we did: cleaning", 4: "2 · What we did: the pipeline",
          5: "2 · What we did: mining", 6: "2 · What we did: mining", 7: "2 · What we did: checking our selection",
          8: "3 · Lessons learned"}
 TAG_FONT = ImageFont.truetype("/usr/share/fonts/truetype/lato/Lato-Bold.ttf", 26)
@@ -94,13 +94,13 @@ contrast how genre popularities evolved before, during and after the pandemic. O
     <b class="amber" style="font-size:40px;">126 rows</b>, for our check</div>
 </div>
 """,
-3: f"""
+4: f"""
 <h1>What we did: the course pipeline, end to end</h1>
 <img src="{C}/pipeline.png" style="position:absolute; left:60px; top:260px; width:1800px;">
 <p class="sub" style="position:absolute; left:0; right:0; top:860px; font-size:32px;">
   Every API response is cached, so the pull reruns offline; the key is read from <b>.env</b>, never from the code.</p>
 """,
-4: f"""
+3: f"""
 <h1>Cleaning: the gaps hid behind placeholders</h1>
 <p class="sub" style="font-size:32px;">pandas found no missing value: TMDB writes 0, [ ] or 'xx' where nothing is known</p>
 <table style="position:absolute; left:60px; top:250px; width:1500px; border-collapse:collapse; font-size:29px;">

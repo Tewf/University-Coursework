@@ -1,13 +1,14 @@
 # Defence script
 
-Ten slides, five minutes. Yousra presents slides 1 to 5 in about 2 minutes, in her own words; Mohamed presents slides 6
-to 10, 359 spoken words, about 2 minutes 35 at 140 words a minute. A line in [brackets] is a gesture, not said.
+Ten slides, five minutes. Mohamed opens with slide 1. Yousra presents the scope, the datasets and the cleaning (slides
+2 to 5) in her own words, about 2 minutes. Mohamed presents the rest (slides 6 to 10), about 2 minutes 35 at 140 words a
+minute. A line in [brackets] is a gesture, not said.
 
 ## Slide 1: Genre popularity before, during and after the pandemic
 
-**Yousra** · 0:15
+**Mohamed** · 0:15
 
-Her own words. The slide shows the title, both names and the course; the subtitle carries the claim with its number:
+The opening of slide 1 in [defence_script_reworked.md](defence_script_reworked.md). The slide shows the title, both names and the course; the subtitle carries the claim with its number:
 no genre's share moved by more than 2.5 points.
 
 ## Slide 2: Scope
@@ -42,7 +43,7 @@ no vote dropped, logs of the skewed counts) and the clean shape: 53 276 films, 1
 
 **Mohamed** · 0:40
 
-Thank you, Yousra. With the clean table, we mine.
+With the clean table, we mine.
 
 A frequent itemset is a set of genres that appear together on many films.
 
