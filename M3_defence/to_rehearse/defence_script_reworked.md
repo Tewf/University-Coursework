@@ -4,7 +4,7 @@ Nine slides, about four minutes. Yousra presents slides 1 to 4, a draft of 213 w
 about 1 minute 30; Mohamed presents slides 5 to 9, 359 words, about 2 minutes 35. A line in [brackets] is a gesture, not
 said. The original deck and its script are `to_present/defence_deck.pdf` and `defence_script.md`.
 
-## Slide 1: The pandemic barely moved the genre mix of popular films on TMDB
+## Slide 1: Genre popularity before, during and after the pandemic
 
 **Yousra** · 0:15
 
@@ -12,7 +12,8 @@ Good afternoon. We are Yousra and Mohamed.
 
 Our question: did the pandemic change the genres of popular films on TMDB?
 
-Our answer: barely, and part of what moved came from how the films were selected.
+Our answer: no genre's share moved by more than 2.5 points, and part of what moved came from how the films were
+selected.
 
 ## Slide 2: Scope and data: TMDB's most popular films, in three eras
 

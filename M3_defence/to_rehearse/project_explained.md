@@ -2,8 +2,8 @@
 
 > We asked whether the pandemic changed the genres of popular films. We downloaded 60 000 films from TMDB, found the
 > holes hidden in the data, cleaned it, stored it as tables, looked for genres that come together, sorted the films
-> into seven groups, and checked our own way of choosing films. The answer: the pandemic barely moved the genre mix,
-> and part of what we first saw came from how the films were chosen.
+> into seven groups, and checked our own way of choosing films. The answer: no genre's share moved by more than 2.5
+> points, and part of what we first saw came from how the films were chosen.
 
 **Shape:** [lesson](https://github.com/Tewf/reader-ergonomics-learning/blob/682a538effd7f940e491266c86b000b56e8d4508/shapes/lesson.md).
 
@@ -343,7 +343,8 @@ years keep only the films that lasted. We asked TMDB how many films of each genr
 their popularity: 270 cached requests, same endpoint, same years, same scope. Then we compared each genre's change
 in our lists with its change among all releases.
 
-- The two changes agree in direction for 16 of 19 genres, with a correlation of 0.88: the shifts are real.
+- The two changes agree in direction for 16 of 19 genres, with a correlation of 0.88: the shifts agree in
+  direction, a sign rather than a proof.
 - Our lists exaggerate the growing genres (Thriller, Comedy, Drama, Horror) by 0.7 to 1.1 points.
 - Romance, Crime and Animation flip sign: for them, our first result was the selection.
 - Among all releases, documentaries (32.9 %) and animation (9.1 %) peak during the pandemic.

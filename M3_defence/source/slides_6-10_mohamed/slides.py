@@ -35,11 +35,13 @@ SLIDES = {
 <img class="photo" src="{F}/reels_window.jpg" style="position:absolute; left:1230px; top:790px; width:620px; height:230px;">
 """,
 7: f"""
-<h1>k-means: seven genre clusters, and the era barely moves them</h1>
+<h1>k-means: seven clusters on genres, popularity and votes</h1>
 <p class="sub">19 genres + log popularity + log votes, standardised &middot; k = 7 &middot; the era is counted afterwards, never a feature</p>
 <img src="{C}/kmeans.png" style="position:absolute; left:110px; top:270px; width:1700px;">
-<p style="position:absolute; left:0; right:0; top:880px; text-align:center; font-size:48px;">
-  Cramér's V = <b class="amber">0.036</b>: negligible</p>
+<p style="position:absolute; left:0; right:0; top:840px; text-align:center; font-size:48px;">
+  The era barely changes them: Cramér's V = <b class="amber">0.036</b></p>
+<p class="sub" style="position:absolute; left:0; right:0; top:930px; font-size:30px;">
+  Popularity and votes grow with a film's age, so the cluster names carry part of the age effect.</p>
 """,
 8: f"""
 <h1>Our check: a list ranked today exaggerates the past</h1>
@@ -47,9 +49,10 @@ SLIDES = {
 <p style="position:absolute; left:80px; top:700px; width:620px; font-size:32px; line-height:1.45; text-align:center;">
   Popularity is measured in 2026:<br>a 2018 film is ranked at age 8,<br>a 2023 film at age 3.<br>
   So we counted <b>all releases</b> per genre and year.</p>
-<img src="{C}/survival.png" style="position:absolute; left:760px; top:200px; width:1100px;">
+<img src="{C}/survival.png" style="position:absolute; left:780px; top:190px; width:1000px;">
 <p style="position:absolute; left:760px; width:1100px; top:930px; text-align:center; font-size:38px;">
-  Same direction, smaller size: the shifts are real, <b class="amber">our lists exaggerate them</b></p>
+  16 of 19 genres <b>agree in direction</b>; <b class="amber">our lists exaggerate the shifts</b></p>
+<p class="sub" style="position:absolute; left:760px; width:1100px; top:1000px; font-size:26px;">8 of 19 genres shown, with the 3 that flip</p>
 """,
 9: f"""
 <h1>Lessons learned</h1>
@@ -64,8 +67,9 @@ SLIDES = {
 10: f"""
 <img src="{F}/empty_cinema.jpg" style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover;">
 <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,244,230,0.96) 0%, rgba(255,244,230,0.92) 45%, rgba(255,244,230,0.0) 80%);"></div>
-<div style="position:relative; z-index:2;"><h1 style="padding-top:150px; font-size:72px;">The pandemic barely moved the genre mix<br>of popular films on TMDB</h1>
-<p class="sub" style="font-size:40px; margin-top:34px;">and our own selection exaggerated what moved.</p>
+<div style="position:relative; z-index:2;"><h1 style="padding-top:140px; font-size:72px;">Genre shares moved by 2.5 points at most</h1>
+<p class="sub" style="font-size:36px; margin-top:30px; line-height:1.4;">between 2018-19 and 2022-23, among each year's 10 000 most popular films on TMDB.<br>
+The romantic TV comedy grew almost six times; all releases shift the same way, but less.</p>
 <p style="text-align:center; font-size:46px; margin-top:70px; font-weight:700;">Thank you. Questions?</p></div>
 """,
 }

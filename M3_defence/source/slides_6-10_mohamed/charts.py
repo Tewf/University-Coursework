@@ -47,10 +47,13 @@ fig, ax = frame(9, 6)
 ax.axhline(1, color=MUTED, ls="--", lw=1.5)
 ax.text(1.25, 0.88, "threshold for triples: 1 %", va="top", color=MUTED, fontsize=17)
 ax.plot(eras, ht, "-o", color=BROWN, lw=4, ms=12)
-ax.plot(eras, crt, "-o", color=AMBER, lw=4, ms=12)
+ax.plot(eras[1:], crt[1:], "-o", color=AMBER, lw=4, ms=12)
+ax.plot(eras[:2], crt[:2], "--", color=AMBER, lw=3)
+ax.plot([0], crt[:1], "o", color=AMBER, mfc=BG, mew=3, ms=12)   # hollow: below the floor, not an itemset in 2018-19
 ax.text(2.18, ht[-1], "Horror + Thriller", va="center", color=BROWN, fontsize=20, weight="bold")
 ax.text(2.18, crt[-1], "Comedy + Romance\n+ TV Movie", va="center", color=AMBER, fontsize=20, weight="bold")
-for x, v in enumerate(crt):
+ax.text(0.3, 0.2, "0.35 %: under the 1 % floor, not listed in 2018-19", va="center", color=AMBER, fontsize=16)
+for x, v in list(enumerate(crt))[1:]:
     ax.text(x - 0.08, v + 0.12, f"{v:.2f} %", ha="right", color=AMBER, fontsize=18, weight="bold")
 ax.set_xticks(range(3), ["2018-19\nbefore", "2020-21\nduring", "2022-23\nafter"])
 ax.set_ylabel("share of films (support), %")
@@ -88,8 +91,8 @@ fig.savefig(OUT / "kmeans.png", facecolor=BG)
 
 # 3. the survival check: change after vs before, our lists against all releases
 sc = pd.read_csv(TABLES / "survival_control.csv", index_col=0)
-genres = ["Thriller", "Comedy", "Drama", "Horror", "Romance", "Documentary"]
-fig, ax = frame(10, 6.4)
+genres = ["Thriller", "Comedy", "Drama", "Horror", "Romance", "Crime", "Animation", "Documentary"]   # the 3 flips shown
+fig, ax = frame(10, 7.2)
 y = range(len(genres))
 ax.barh([i - 0.2 for i in y], sc.loc[genres, "top_change_pp"], height=0.38, color=AMBER, label="our lists (10 000 most popular)")
 ax.barh([i + 0.2 for i in y], sc.loc[genres, "all_change_pp"], height=0.38, color=BROWN, label="all releases (whatever the popularity)")

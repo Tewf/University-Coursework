@@ -9,8 +9,8 @@ Every term used here is defined in [the explanation of the project](to_rehearse/
 **What the professor asks:** exactly 5 minutes; the scope and dataset, what was done (cleaning, mining), the lessons
 learned; both of us present; then at most **one question**, answered **within one minute**.
 
-**The point, said first and last:** the pandemic barely moved the genre mix of popular films on TMDB, and part of
-what moved is only which films are still watched in 2026.
+**The point, said first and last:** between 2018-19 and 2022-23, no genre's share among TMDB's most popular films
+moved by more than 2.5 points. Part of what moved is only which films are still watched in 2026.
 
 ## The five minutes
 

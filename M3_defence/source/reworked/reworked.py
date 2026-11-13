@@ -1,6 +1,7 @@
 """The reworked deck: Yousra's part redrawn, Mohamed's slides kept, in one 9-slide deck for Canva.
 
-Slide 1 is Yousra's title slide as she made it. Slides 2 to 4 rework her part: her scope and datasets slides become one,
+Slide 1 is Yousra's title slide with the title she asked to change (her feedback of 13 November); the main deck uses
+it too. Slides 2 to 4 rework her part: her scope and datasets slides become one,
 the pipeline gets its own slide, and her two code screenshots of the cleaning become one figure. Slides 5 to 9 are
 Mohamed's slides 6 to 10. Writes to_present/reworked/: the nine images, a PDF, and a PPTX whose speaker notes come
 from to_rehearse/defence_script_reworked.md (slides 1 to 4) and defence_script.md (slides 5 to 9).
@@ -25,7 +26,20 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 ERA = "flex:1; border:4px solid #4A3A33; padding:18px; text-align:center; font-size:32px; line-height:1.35;"
 CARD = "flex:1; text-align:center; font-size:30px; line-height:1.45;"
+Y = (HERE.parent / "slides_1-5_yousra").as_uri()
 SLIDES = {
+# Yousra's title slide with the title she asked to change: her names, course and film strips kept, the old title
+# covered by a band of her background colour, and the claim moved to the subtitle with its number.
+1: f"""
+<img src="{Y}/1.webp" style="position:absolute; inset:0; width:1920px; height:1080px;">
+<div style="position:absolute; left:0; right:0; top:270px; height:350px;
+  background:linear-gradient(180deg, rgba(255,244,230,0) 0%, #FFF4E6 18%, #FFF4E6 82%, rgba(255,244,230,0) 100%);"></div>
+<div style="position:absolute; left:0; right:0; top:320px; text-align:center;">
+  <h1 style="padding-top:0; font-size:72px;">Genre popularity before, during<br>and after the pandemic</h1>
+  <p class="sub" style="font-size:34px; margin-top:22px;">TMDB's 10 000 most popular films a year, 2018-2023:
+  no genre's share moved by more than 2.5 points</p>
+</div>
+""",
 2: f"""
 <h1>Scope and data: TMDB's most popular films, in three eras</h1>
 <p class="sub" style="font-size:32px; max-width:1500px; margin:22px auto 0;">Films released between 2018 and 2023, mined to
@@ -86,8 +100,7 @@ def notes_by_slide():
 
 if __name__ == "__main__":
     render(SLIDES, BUILT / "reworked")
-    sources = {1: DEFENCE / "source" / "slides_1-5_yousra" / "1.webp"}
-    sources.update({n: BUILT / "reworked" / f"{n}.png" for n in SLIDES})
+    sources = {n: BUILT / "reworked" / f"{n}.png" for n in SLIDES}
     sources.update({n: BUILT / "slides" / f"{n + 1}.png" for n in range(5, 10)})
     images = []
     for n in range(1, 10):
