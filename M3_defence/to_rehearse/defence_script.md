@@ -49,12 +49,12 @@ A frequent itemset is a set of genres that appear together on many films.
 We counted them per era in DuckDB, with a support of 2 percent for pairs and 1 percent for triples. Apriori finds
 exactly the same 37 itemsets.
 
-[point at the hollow dot] Before the pandemic it is under the 1 percent floor, so it is not listed in that era.
-
 [point at the brown line] Horror and thriller go together in every era.
 
 [point at the orange line] The new one is the romantic TV comedy: 0.35 percent of films before the pandemic, 2
 percent after.
+
+[point at the hollow dot] Before the pandemic it is under the 1 percent floor, so it is not listed in that era.
 
 [point at the box] After the pandemic, 80 percent of comedy TV movies are also romances: a lift of 8, eight times what
 chance would give.
