@@ -22,6 +22,9 @@ pages[0].save("build/out/slides_6-10.pdf", save_all=True, append_images=pages[1:
 PYEOF
 # The deck: her vector pages first, ours after.
 qpdf --empty --pages $Y/canva_export.pdf build/out/slides_6-10.pdf -- to_present/defence_deck.pdf
+# The reworked deck: Yousra's part redrawn (slides 2 to 4), as images, PDF and a PPTX with notes for Canva.
+dot -Tpng -Gdpi=150 source/reworked/pipeline.dot -o build/out/charts/pipeline.png
+$PY source/reworked/reworked.py
 # The script: each slide beside its speaker's words.
 $PY build/make_script.py
 google-chrome --headless --disable-gpu --no-pdf-header-footer --allow-file-access-from-files \

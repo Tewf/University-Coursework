@@ -1,0 +1,18 @@
+// The course pipeline applied to TMDB, in the order we ran it, in the palette of the Canva deck.
+// Brown: the course's steps; amber: the check we added on our own selection.
+digraph pipeline {
+  graph [rankdir=LR, nodesep=0.35, ranksep=0.45, bgcolor="#FFF4E6", pad=0.3, fontname="Lato"];
+  node  [shape=box, style="rounded,filled", fontname="Lato", fontsize=22, margin="0.25,0.14", penwidth=2.5,
+         fontcolor="#4A3A33", fillcolor="#FFFFFF", color="#4A3A33"];
+  edge  [color="#4A3A33", penwidth=2.5, arrowsize=1.1];
+  A [label=<<font point-size="16" color="#6B5B53">week 3</font><br/><b>acquire</b><br/><font point-size="17">TMDB API, cached</font>>];
+  S [label=<<font point-size="16" color="#6B5B53">week 1</font><br/><b>store</b><br/><font point-size="17">Parquet, 60 000</font>>];
+  E [label=<<font point-size="16" color="#6B5B53">week 5</font><br/><b>explore</b><br/><font point-size="17">missing values</font>>];
+  C [label=<<font point-size="16" color="#6B5B53">week 6</font><br/><b>clean</b><br/><font point-size="17">53 276 films</font>>];
+  D [label=<<font point-size="16" color="#6B5B53">week 2</font><br/><b>relate</b><br/><font point-size="17">DuckDB</font>>];
+  I [label=<<font point-size="16" color="#6B5B53">week 8</font><br/><b>itemsets</b><br/><font point-size="17">genre combinations</font>>];
+  K [label=<<font point-size="16" color="#6B5B53">week 7</font><br/><b>k-means</b><br/><font point-size="17">7 clusters</font>>];
+  X [label=<<font point-size="16" color="#B5651D">our check</font><br/><b>all releases</b><br/><font point-size="17">selection bias</font>>,
+     fillcolor="#FBE6D2", color="#B5651D"];
+  A -> S -> E -> C -> D; D -> I; D -> K; D -> X [color="#B5651D"];
+}

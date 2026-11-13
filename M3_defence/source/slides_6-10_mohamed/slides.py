@@ -9,7 +9,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent             # M3_defence/source/slides_6-10_mohamed/
 BUILT = HERE.parent.parent / "build" / "out"        # M3_defence/build/out/, ignored by git
 OUT = BUILT / "slides"
-OUT.mkdir(parents=True, exist_ok=True)
 C, F = (BUILT / "charts").as_uri(), (HERE / "photos").as_uri()
 
 CSS = """
@@ -71,11 +70,18 @@ SLIDES = {
 """,
 }
 
-for n, body in SLIDES.items():
-    html = OUT / f"{n}.html"
-    html.write_text(f"<!doctype html><meta charset='utf-8'><style>{CSS}</style><body>{body}</body>")
-    subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                    "--allow-file-access-from-files", "--window-size=1920,1080",
-                    f"--screenshot={OUT / f'{n}.png'}", html.as_uri()],
-                   check=True, capture_output=True)
-    print(OUT / f"{n}.png")
+def render(slides, out):
+    """Write each slide body as one HTML page in this deck's style, then screenshot it at 1920x1080."""
+    out.mkdir(parents=True, exist_ok=True)
+    for n, body in slides.items():
+        html = out / f"{n}.html"
+        html.write_text(f"<!doctype html><meta charset='utf-8'><style>{CSS}</style><body>{body}</body>")
+        subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                        "--allow-file-access-from-files", "--window-size=1920,1080",
+                        f"--screenshot={out / f'{n}.png'}", html.as_uri()],
+                       check=True, capture_output=True)
+        print(out / f"{n}.png")
+
+
+if __name__ == "__main__":
+    render(SLIDES, OUT)

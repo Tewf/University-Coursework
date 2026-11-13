@@ -7,9 +7,9 @@ conclusion). Each folder holds one kind of file.
 | Folder or file | Holds | Use it to |
 |---|---|---|
 | [defence_questions.md](defence_questions.md) | who presents what, and the likely questions with their answers | prepare |
-| [to_present/](to_present/) | `defence_deck.pdf`, the ten slides; `slides/`, the same ten as images, to drop into Canva or show from any viewer | present |
-| [to_rehearse/](to_rehearse/) | `defence_script.md` and `.pdf`, each slide beside its speaker's words; `project_explained.pdf`, the whole project from scratch with questions | rehearse, learn |
-| [source/](source/) | `slides_1-5_yousra/`, her Canva export as she sent it; `slides_6-10_mohamed/`, the charts and the layout of slides 6 to 10 with their photos; `workflow.*`, the pipeline figure of the explanation | edit |
+| [to_present/](to_present/) | `defence_deck.pdf`, the ten slides; `slides/`, the same ten as images, to drop into Canva or show from any viewer; `reworked/`, a 9-slide variant with Yousra's part redrawn (PDF, images, PPTX with notes) | present |
+| [to_rehearse/](to_rehearse/) | `defence_script.md` and `.pdf`, each slide beside its speaker's words; `defence_script_reworked.md`, the words of the reworked deck; `project_explained.pdf`, the whole project from scratch with questions | rehearse, learn |
+| [source/](source/) | `slides_1-5_yousra/`, her Canva export as she sent it; `slides_6-10_mohamed/`, the charts and the layout of slides 6 to 10 with their photos; `reworked/`, the reworked slides 2 to 4 and the pipeline figure; `workflow.*`, the pipeline figure of the explanation | edit |
 | [build/](build/) | `build_deck.sh`, which rebuilds `to_present/` and `to_rehearse/` from the sources | rebuild |
 | [checks/](checks/) | the lesson check (learning family), the figure check (presentations family), and our answers | check |
 

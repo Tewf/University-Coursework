@@ -103,3 +103,26 @@ ax.tick_params(left=False)
 fig.tight_layout()
 fig.savefig(OUT / "survival.png", facecolor=BG)
 print("written to", OUT)
+
+# 4. cleaning, for the reworked deck: rows each step touched, coloured by what was done to them
+cd = pd.read_csv(TABLES / "cleaning_decisions.csv").set_index("step")
+steps = [("vote_average -> NaN", "no vote: rating set missing", AMBER),
+         ("language 'xx' -> 'unknown'", "language 'xx': set to unknown", AMBER),
+         ("remove repeated genre ids", "genre listed twice: fixed", AMBER),
+         ("genre kept, flagged no_genre", "empty genre list: flagged, kept", BROWN),
+         ("flag popularity outliers", "popularity outlier: flagged, kept", BROWN),
+         ("drop films with no genre and no votes", "no genre and no vote: dropped", INK)]
+fig, ax = frame(10, 6.2)
+for i, (key, label, c) in enumerate(steps):
+    v = int(cd.loc[key, "rows_affected"])
+    ax.barh(i, v, color=c, height=0.62)
+    ax.text(v + 400, i, f"{v:,}".replace(",", " "), va="center", fontsize=20, color=c, weight="bold")
+ax.set_yticks(range(len(steps)), [s[1] for s in steps])
+ax.invert_yaxis()
+ax.set_xlim(0, 32000)
+ax.set_xticks([])
+for s in ("bottom", "left"):
+    ax.spines[s].set_visible(False)
+ax.tick_params(left=False)
+fig.tight_layout()
+fig.savefig(OUT / "cleaning.png", facecolor=BG)
