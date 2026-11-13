@@ -1,8 +1,12 @@
 # Defence script
 
-Ten slides, five minutes. Mohamed opens with slide 1. Yousra presents the scope, the datasets and the cleaning (slides
-2 to 5) in her own words, about 2 minutes. Mohamed presents the rest (slides 6 to 10), about 2 minutes 35 at 140 words a
-minute. A line in [brackets] is a gesture, not said.
+Ten slides, five minutes:
+
+- Mohamed opens with slide 1;
+- Yousra presents the scope, the datasets and the cleaning (slides 2 to 5) in her own words, about 2 minutes;
+- Mohamed presents the rest (slides 6 to 10), about 2 minutes 35 at 140 words a minute.
+
+A line in [brackets] is a gesture, not said.
 
 ## Slide 1: Genre popularity before, during and after the pandemic
 
