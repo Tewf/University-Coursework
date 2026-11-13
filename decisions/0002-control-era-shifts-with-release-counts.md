@@ -12,7 +12,8 @@ moves between eras may be a change in what was released, or only that selection.
 ## Decision
 `acquire_movies.py` counts the films released per year and genre (`total_results` of `/discover/movie`, month
 by month where a year reaches TMDB's 20 001 ceiling; 270 cached requests). The notebook compares both shares per
-genre and era; a shift is called real only when both move the same way.
+genre and era; a shift is reported as agreeing in direction when both move the same way,
+a sign rather than a proof.
 
 ## Options
 | Option | Consequences | Outcome |
@@ -23,9 +24,10 @@ genre and era; a shift is called real only when both move the same way.
 | pull every release | 84 000 to 104 000 films per era, past the 500-page cap, and a different data set | rejected: changes the scope |
 
 ## Consequences
-- Good: the shifts agree in direction for 16 of 19 genres, so most are real; the top lists exaggerate the growing
+- Good: the shifts agree in direction for 16 of 19 genres; the top lists exaggerate the growing
   genres by 0.7 to 1.1 points, and Romance, Crime and Animation flip.
-- Bad: one more data file and a section to explain in five minutes.
+- Bad: one more data file and a section to explain in five minutes. The counts measure what was released, not what
+  was watched, so they separate production from selection, not from audience taste.
 - To keep it true: the counts are reread from the cache, never re-pulled for the notebook.
 
 ## See also
