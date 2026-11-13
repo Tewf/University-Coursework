@@ -20,6 +20,7 @@ h1 { font-weight: 700; font-size: 64px; text-align: center; padding-top: 70px; l
 .amber { color: #B5651D; } b { font-weight: 700; }
 .card { border: 6px solid #4A3A33; padding: 34px 40px; font-size: 34px; line-height: 1.45; text-align: center; }
 .photo { object-fit: cover; border-radius: 6px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 0.85em; background: #F6E4CE; padding: 0 6px; border-radius: 4px; white-space: nowrap; }
 """
 
 SLIDES = {

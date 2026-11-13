@@ -1,8 +1,21 @@
 # Defence script, reworked deck
 
-Nine slides, about four minutes. Yousra presents slides 1 to 4, a draft of 213 words for her to change as she likes,
-about 1 minute 30; Mohamed presents slides 5 to 9, 359 words, about 2 minutes 35. A line in [brackets] is a gesture, not
-said. The original deck and its script are `to_present/defence_deck.pdf` and `defence_script.md`.
+Nine slides, in the order of the professor's mail of 9 November:
+
+- the scope and dataset: slide 2;
+- what has been done, cleaning and mining: slides 3 to 7;
+- the lessons learned: slide 8.
+
+Each of those slides names its part, top left. The slot is exactly 5 minutes; the words take about four, the rest is
+pointing and the hand-over.
+
+| Who | Slides | Words | Time |
+|---|---|---|---|
+| Yousra | 1 to 4 | a draft of 244, hers to change | about 1:45 |
+| Mohamed | 5 to 9 | 359 | about 2:35 |
+
+A line in [brackets] is a gesture, not said. The original deck and its script are `to_present/defence_deck.pdf` and
+`defence_script.md`.
 
 ## Slide 1: Genre popularity before, during and after the pandemic
 
@@ -45,9 +58,11 @@ Every response is cached, so the pull reruns offline, and the key stays in a .en
 
 **Yousra** · 0:45
 
-Pandas found no missing value, because they hide behind placeholders.
+Pandas found no missing value, because TMDB writes 0, an empty list or 'xx' where nothing is known.
 
-[point at the top bar] An average of 0 means nobody voted: 26 901 films, 45 percent. Their rating becomes missing.
+[point at the first row] An average of 0 with no vote means nobody voted: 26 901 films. We set it to NaN.
+
+[point at the next two rows] The language 'xx' becomes 'unknown', and a genre listed twice is kept once.
 
 [point at the brown bars] An empty genre list and a popularity outlier are flagged, not removed.
 
