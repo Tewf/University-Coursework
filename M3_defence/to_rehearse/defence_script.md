@@ -1,117 +1,125 @@
 # Defence script
 
-9 slides, 504 spoken words, about 3.6 minutes.
+Ten slides, five minutes. Yousra presents slides 1 to 5 in about 2 minutes, in her own words; Mohamed presents slides 6
+to 10, 359 spoken words, about 2 minutes 35 at 140 words a minute. A line in [brackets] is a gesture, not said.
 
 ## Slide 1: The pandemic barely moved the genre mix of popular films on TMDB
 
-**Mohamed** · 0:15
+**Yousra** · 0:15
 
-Good afternoon. We are Mohamed and Yousra.
+Her own words. The slide shows the title, both names and the course.
 
-Our question: did the pandemic change the genres of popular films?
+## Slide 2: Scope
 
-Our answer: barely, and part of the change we first saw came from how the films were selected.
+**Yousra** · 0:25
 
-## Slide 2: Our scope: popular TMDB films, compared across three eras
+Her own words. The slide shows the registered scope: films released 2018 to 2023, mined to contrast the pre-, mid- and
+post-pandemic eras.
 
-**Mohamed** · 0:30
+## Slide 3: Datasets
 
-Our source is TMDB, and this is the scope we registered.
+**Yousra** · 0:30
 
-One row is one film.
+Her own words. The slide shows the main table: the 10 000 most popular films per year, 60 000 rows, 10 columns.
+Beside it are the two helpers: TMDB's 19 genres, and the release counts per genre and year (126 rows).
 
-[click] For each year from 2018 to 2023, we take the 10 000 most popular films: 60 000 films.
+## Slide 4: Cleaning: what the raw table hides
 
-The eras are 2018-19 before the pandemic, 2020-21 during it, and 2022-23 after.
+**Yousra** · 0:25
 
-## Slide 3: What we did: the course pipeline, end to end
+Her own words. The slide shows the placeholders pandas misses: 7 994 empty genre lists, 26 901 films with no vote,
+4 668 blank overviews, 301 films in language `xx`, and 6 films with a repeated genre id.
 
-**Mohamed** · 0:30
+## Slide 5: Cleaning: the steps
 
-We followed the course's pipeline in its order.
+**Yousra** · 0:25
 
-[point at each box, left to right] Acquire, store, explore, clean, query in DuckDB, then mine.
+Her own words. The slide shows the logged steps (duplicates, release dates, outliers flagged, films with no genre and
+no vote dropped, logs of the skewed counts) and the clean shape: 53 276 films, 15 columns.
 
-The client pages through the API, retries with backoff, and caches every response, so the pull reruns offline.
+## Slide 6: Frequent itemsets
 
-The key is read from a .env file, never from the code.
+**Mohamed** · 0:40
 
-Yousra presents the cleaning and the mining.
+Thank you, Yousra. With the clean table, we mine.
 
-## Slide 4: Cleaning: the missing values hid behind placeholders
+A frequent itemset is a set of genres that appear together on many films.
 
-**Yousra** · 0:40
+We counted them per era in DuckDB, with a support of 2 percent for pairs and 1 percent for triples. Apriori finds
+exactly the same 37 itemsets.
 
-Pandas found no missing value, because they hide behind placeholders.
+[point at the brown line] Horror and thriller go together in every era.
 
-[point at the orange bar] An average of 0 means nobody voted: 45 percent of the films.
+[point at the orange line] The new one is the romantic TV comedy: 0.35 percent of films before the pandemic, 2
+percent after.
 
-Empty genre lists and the language code xx are placeholders too.
+[point at the box] After the pandemic, 80 percent of comedy TV movies are also romances: a lift of 8, eight times what
+chance would give.
 
-It is not random: the unrated share depends on the language and rises with the year.
-
-[click] Each finding became one logged step: a rating with no vote becomes missing, and films with no genre and no vote are dropped.
-
-We keep 53 276 films.
-
-## Slide 5: Frequent itemsets: the romantic TV comedy took off
-
-**Yousra** · 0:35
-
-We mine genre itemsets per era, with a support of 2 percent for pairs and 1 percent for triples.
-
-We count them in DuckDB, and Apriori finds exactly the same itemsets and supports.
-
-[point at the grey line] Horror and thriller go together in every era.
-
-[point at the green line] The new one is the made-for-TV romantic comedy: under 1 percent before, 2 percent after.
-
-[click] After the pandemic, 80 percent of comedy TV movies are romances: a lift of 8.
-
-## Slide 6: k-means: seven genre clusters, and the era barely changes them
-
-**Yousra** · 0:35
-
-Then week 7's k-means, on the 19 genres, log popularity and log votes, standardised.
-
-k = 2 scored best but only split films by audience, so we kept k = 7, the most stable value above it, and named each cluster.
-
-Era is not a feature: we count each era's films afterwards.
-
-[point along the bars] They barely move. [click] Cramer's V is 0.036, negligible.
-
-## Slide 7: Our check: all releases shift the same way, less than our lists
+## Slide 7: k-means
 
 **Mohamed** · 0:35
 
-Popularity is measured in 2026, so a 2018 film is ranked at age 8 and a 2023 film at age 3.
+Our second method is the week 7 k-means.
 
+Each film is described by its 19 genres, its log popularity and its log votes, standardised.
+
+k = 2 scored best but only split films by audience, so we kept k = 7 and named each cluster after its genres.
+
+The era is not a feature: we count each era's films afterwards.
+
+[point along the three bars] The bars barely move. Only thrillers and horror grow, from 10 to 13 percent.
+
+Cramér's V is 0.036: negligible.
+
+## Slide 8: Our check
+
+**Mohamed** · 0:40
+
+Then we checked our own selection.
+
+[point at the projector] Popularity is measured today, in 2026. A 2018 film is ranked at age 8, a 2023 film at age 3.
 Old years keep only the films that lasted.
 
 So we counted every film released per genre and year, whatever its popularity, inside the same scope.
 
-[point at a pair of bars] Blue is our lists, orange all releases.
+[point at Thriller] Orange is our lists, brown is all releases.
 
-[click] Most shifts point the same way, so they are real, but our lists exaggerate them.
+Most shifts point the same way, so they are real, but our lists exaggerate them. [point at Romance] For romance the
+sign even flips.
 
-## Slide 8: Lessons learned: data hides its gaps, and a ranking hides a selection
+## Slide 9: Lessons learned
 
-**Yousra** · 0:20
+**Mohamed** · 0:35
 
-[click] First, missing values can look complete: check what a 0 or an empty list means.
+Four lessons.
 
-[click] Second, with 52 000 films every test is significant, so we report the strength, not the p-value.
+First, a complete table can hide its gaps: an average of 0 meant that nobody voted.
 
-**Mohamed** · 0:20
+Second, with 52 000 films every test is significant, so we report the strength, not the p-value.
 
-[click] Third, a list ranked today is not a neutral sample of the past: compare it with the whole population.
+Third, a list ranked today is not a sample of the past: compare it with all releases.
 
-[click] Fourth, an API's answer changes: two pulls of the same query differed by 6 301 films, so we cache everything.
+Fourth, an API's answer changes: two pulls of the same query differed by 6 301 films, so we cache every response.
 
-## Slide 9: The pandemic barely moved the genre mix of popular films on TMDB
+## Slide 10: Conclusion
 
 **Mohamed** · 0:15
 
-So, the pandemic barely moved the genre mix of popular films, and our own selection exaggerated what moved.
+So the pandemic barely moved the genre mix of popular films on TMDB, and our own selection exaggerated what moved.
 
-Thank you.
+Thank you. We are happy to take your question.
+
+## Where each number of slides 6 to 10 comes from
+
+| Number | Source |
+|---|---|
+| supports 2 % and 1 %, the 37 itemsets, Apriori | `pipeline_notebook.ipynb`, the itemset and Apriori cells |
+| 0.35 %, 1.07 %, 1.99 % | `itemsets_by_era.csv`; 0.35 % recomputed from the cleaned Parquet, under the threshold |
+| confidence 0.80, lift 8 | `association_rules_by_era.csv`, post, Comedy + TV Movie -> Romance (0.803, 8.024) |
+| 10 % to 13 % | `cluster_by_era.csv`, Thrillers and horror (0.104 to 0.127) |
+| k = 2, k = 7 | `k_selection.csv` (silhouette 0.300 and 0.190) |
+| Cramér's V 0.036 | `pipeline_notebook.ipynb`, the cluster-by-era test |
+| the paired bars, romance flipping | `survival_control.csv` (Romance: +0.20 against -0.76) |
+| 52 000 films | films with at least one genre: 17 330 + 17 113 + 17 563 |
+| 6 301 films | `decisions/0001-keep-one-raw-pull.md`: merging the two pulls gives 66 301 films, 6 301 more than one pull |

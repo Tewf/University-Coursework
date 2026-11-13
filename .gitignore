@@ -6,3 +6,5 @@ dist/
 checks/out/
 # The defence build scripts are sources, though a parent .gitignore ignores build/ folders.
 !M3_defence/build/
+# What the defence build writes on the way, rebuilt each run.
+M3_defence/build/out/

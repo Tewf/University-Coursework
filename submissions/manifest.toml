@@ -31,5 +31,5 @@ marked = "out of 20"
 sent = "the pipeline notebook, a report of 3 to 5 pages, the updated data card"
 files = ["M3_pipeline/pipeline_notebook.ipynb", "M3_report/report.pdf", "data_card.md"]
 extra = ["M1_acquisition/acquire_movies.py"]   # not asked for: the notebook finds the project root by it, and it rebuilds the raw Parquet
-presented = "M3_defence/to_present/defence_slides.slides.html: 5 minutes in the week 8 lab, not uploaded"
+presented = "M3_defence/to_present/defence_deck.pdf (the Canva deck): 5 minutes in the week 8 lab, not uploaded"
 pending = { "M3_report/report.pdf" = "issue #13" }

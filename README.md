@@ -37,11 +37,11 @@ M3_pipeline/
   results/tables/              the CSV tables the notebook writes
   results/figures/             the PNG figures it writes
 M3_report/                     the 3 to 5 page report (to write, #13)
-M3_defence/                    the 5-minute defence; its README says what to open
+M3_defence/                    the 5-minute defence; its README says what to open and who presents what
   defence_questions.md         who presents what, and the likely questions
+  to_present/                  the Canva deck: defence_deck.pdf and its ten slide images
   to_rehearse/                 the script beside the slides; project_explained.pdf, the project from scratch
-  to_present/                  the deck, HTML and PDF
-  source/, build/, checks/     the deck notebook and figure, the build, the family's checks
+  source/, build/, checks/     Yousra's slides 1-5, Mohamed's 6-10 with their charts, the build, the checks
 data_card.md                   M2 and M3: one page
 decisions/                     the choices that had alternatives, one record each
 submissions/                   manifest.toml (what each milestone sends), pack.py and its tests
