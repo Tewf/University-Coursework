@@ -20,6 +20,7 @@ somebody can read.
 | [Lab5-eda-taxi-data/](Lab5-eda-taxi-data/) | Back to the taxi sample: trace why five columns go blank on the same rows, sort impossible, extreme and ambiguous values, and write a ranked findings report | pandas, seaborn | subject notebook, findings template, the taxi sample |
 | [Lab6-cleaning-and-leakage/](Lab6-cleaning-and-leakage/) | Turn Lab 5's findings into a logged cleaning pipeline, then find and remove the three leaks behind a 0.996 AUC on a synthetic churn file | pandas, scikit-learn | subject notebook, the churn file (the taxi sample is Lab 1's) |
 | [Lab7-kmeans-clustering/](Lab7-kmeans-clustering/) | Write Lloyd's k-means in NumPy and check it against scikit-learn, then cluster 50 000 taxi trips, name the four groups and find the broken meters among them | NumPy, scikit-learn | subject notebook (the taxi sample is Lab 1's, the zone table Lab 2's) |
+| [Lab8-association-rules-online-retail/](Lab8-association-rules-online-retail/) | Take-home: turn 541 909 line items of a UK online shop into baskets, run Apriori and read its rules by lift and support, measure what halving the threshold costs, then write Apriori by hand | mlxtend, pandas | subject notebook, the Online Retail file |
 
 ## The project
 
