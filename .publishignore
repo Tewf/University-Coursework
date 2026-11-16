@@ -186,6 +186,8 @@ Master/M1/S7/Logic/Project/solution/alpes-advisor/README.md
 Master/M1/S7/Logic/Project/CONTRIBUTING.md
 # Les étapes qui montent la machine de l'université pour ce projet.
 Master/M1/S7/Logic/uni-machine-setup.txt
+# De même pour la VM du TP4 Python, vue depuis un autre ordinateur.
+Master/M1/S7/Programming/Python/TP4-ai-coding/setup-laptop.sh
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier
