@@ -8,7 +8,7 @@ under `-Wall -Wextra -Wpedantic -Werror`. [cmake/](cmake/) holds the build, one 
 
 The reader compiles and handles every instance in the archive: explicit
 weights and the EUC_2D, GEO and ATT distances, all as integers per TSPLIB 95.
-The choice was made with the teacher ([decision 0001](../decisions/0001-each-file-declares-its-distance.md)). `TSPsolver` takes the
+The choice was made with the teacher, and recorded as our decision 0001. `TSPsolver` takes the
 command line of the subject, runs the method `-m` names and writes the tour
 file. The six methods of the table are written: `held-karp`, exact up to
 `heldKarpMaxCities()`; `furthest-pair-insertion`, our heuristic and the
@@ -72,6 +72,6 @@ follow, is in [`include/`](include/). No instance-specific constant inside
 `src/`. A test for anything meant to be reused.
 
 Why a design is the way it is does not belong here: that is what
-[the report](../report/main.pdf) is for.
+the report is for.
 
 Generated with Claude Code (Anthropic) from 2026-09-21 to 2026-11-02. DALIA D3, see the report.
