@@ -19,7 +19,7 @@ Started 2026-11-16.
   `AGENTS.md`, a uv project (click, pillow, tqdm) and an agent-written
   `.gitignore`. The smoke test matches the handout: 639 found, 191 duplicates,
   448 processed, one corrupted file skipped.
-- **Section 1.2, review: implemented on `fix/code-review`.** The agent's
+- **Section 1.2, review: merged.** The agent's
   PLAN-mode review listed 16 points. Seven were kept: the swapped
   `(height, width)` given to `ImageOps.pad`, a prompt that went ahead on "no",
   `OSError` caught instead of only `UnidentifiedImageError`, `os.makedirs` and
