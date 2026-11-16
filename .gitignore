@@ -88,6 +88,8 @@ Thumbs.db
 Master/M1/S7/AppliedProbabilityAndStatistics/Lab*/*.html
 # The filtered images Programming's Python TP2 demo writes; running demo.py writes them again
 Master/M1/S7/Programming/Python/TP2-image-processing/solution/output/
+# TP3's image dataset (639 .jpg, 100 MB), downloaded from the course; TP4 copies it to the VM.
+Master/M1/S7/Programming/Python/TP3-cli-tool/handout/images.zip
 # The datasets ML Lab 5 downloads into solution/data/ (about 420 MB); the notebook downloads them again.
 Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/*
 !Master/M1/S7/IntroductionToAI/MachineLearning/Lab5-deep-learning/solution/data/hitters.csv
