@@ -1,141 +1,63 @@
-# Project: acquire, clean, mine
+# Acquire, clean and mine: films released 2018-2023 on TMDB
 
-The course's graded work, done in a fixed pair and marked out of 20. One
-pipeline that pulls a chosen slice of a live API, cleans and explores it, and
-ends on a mining result that can be explained to someone who has not seen the
-data.
+Mohamed Ali Tewfik Hamlil and Yousra Amachat, M1 AI, Data Acquisition, Processing and Mining for AI.
 
-## State
+One row is one film. We pull each year's 10 000 most popular films from TMDB's `/discover/movie`, clean them,
+and mine how the genre mix differs between the pre-, mid- and post-pandemic eras (2018-19, 2020-21, 2022-23).
+The scope is registered and does not change.
 
-In progress. Source TMDB, pair fixed (with Yousra Amachat).
+## What each milestone sends
 
-- **M1, acquisition: pulled.** `/discover/movie`, films released 2018–2023 by
-  popularity, 60 000 rows × 10 columns, every response cached. The log carries
-  the scope sentence. Whether M1 has been submitted on Moodle is not recorded
-  here.
-- **M2: started.** The data card is drafted in `solution/data_card.md`; three
-  points in it are still open (the M0 scope sentence word for word, the TMDB
-  terms of use, the GDPR check after cleaning). The EDA notebook is not started.
-- **M3** (pipeline notebook, report, final data card): not started.
+The list is [submissions/manifest.toml](submissions/manifest.toml); `python submissions/pack.py M<n>` builds the
+archive from it, and refuses the data, `.env`, an API key, or a notebook not run top to bottom.
+
+| Milestone | Due | Sent on Moodle | State |
+|---|---|---|---|
+| M0, pass/fail | before the week 3 lab | the registration form: names, source, scope, accounts | done: the scope is registered |
+| M1, pass/fail | before the week 4 lab | `M1_acquisition/`: `acquire_movies.py`, `acquisition_log.json`, `shapes.txt` | `M1_acquisition/as_handed_in/` holds the files of the M1 archive |
+| M2, pass/fail | before the week 6 lab | `data_card.md`, `M2_exploration/exploration_notebook.ipynb`; Labs 5 and 6 add `findings.md` | the two files pass the checks; `findings.md` missing (#16); whether M2 was sent is not recorded |
+| M3, /20 | defence in the week 8 lab, files one week later | `M3_pipeline/pipeline_notebook.ipynb`, `M3_report/report.pdf`, `data_card.md`, and `M1_acquisition/acquire_movies.py` | the notebook and the card pass; report missing (#13); defence: `M3_defence/` (#14) |
+
+A missing M0, M1 or M2 costs one point of the final mark. Submission is by 20:00 the day before the lab.
 
 ## Layout
 
+Every folder is named by the milestone it serves; what serves several sits at the root.
+
 ```
-solution/                    what is handed in, and everything it reads or writes
-  acquire_movies.py          the pull: Lab 3's three functions, the Parquet, the log
-  acquisition_log.json       M1: what was asked, when, API version, what came back, the scope
-  shapes.txt                 M1: the shape of each Parquet file
-  data_card.md               M2, updated at M3; drafted from the pull
-  .env.example               which key to set; copy to .env (git-ignored)
-  data/                      never submitted, never published
-    cache/                   one JSON per API response, 3 000
-    raw/                     movies_raw_dataset.parquet, as pulled, never edited
-handout/                     the subject and the data card template
+M1_acquisition/
+  acquire_movies.py            the pull: films, genre names, release counts; cached, logged
+  acquisition_log.json         what was asked, when, and what came back
+  shapes.txt                   the shape of each Parquet file
+  as_handed_in/                the M1 archive's files, unchanged
+M2_exploration/
+  exploration_notebook.ipynb   the EDA notebook
+M3_pipeline/
+  pipeline_notebook.ipynb      raw Parquet to results: cleaning, DuckDB, itemsets, k-means, the survival control
+  results/tables/              the CSV tables the notebook writes
+  results/figures/             the PNG figures it writes
+M3_report/                     the 3 to 5 page report (to write, #13)
+M3_defence/                    the 5-minute defence; its README says what to open and who presents what
+  defence_questions.md         who presents what, and the likely questions
+  to_present/                  the Canva deck: defence_deck.pdf and its ten slide images
+  to_rehearse/                 the script beside the slides; project_explained.pdf, the project from scratch
+  source/, build/, checks/     Yousra's slides 1-5, Mohamed's 6-10 with their charts, the build, the checks
+data_card.md                   M2 and M3: one page
+decisions/                     the choices that had alternatives, one record each
+submissions/                   manifest.toml (what each milestone sends), pack.py and its tests
+data/                          cache/, raw/, processed/: never sent, deleted by 2027-04-03 (#15)
 ```
 
-**What to hand in for M1**: `acquire_movies.py`, `acquisition_log.json` and
-`shapes.txt`. Never `.env`, and never the data. M2 is `data_card.md` and the
-EDA notebook; M3 the pipeline notebook, the report and the data card again.
-The notebooks go in `solution/notebooks/` when they start.
+## Running it
 
-## Using it
+Python 3.12 with pandas, pyarrow, duckdb, scikit-learn, scipy, seaborn, jupyter and pytest.
 
 ```bash
-conda activate datacq               # the course env: ../Setup/handout/environment.yml
-cd solution
-cp .env.example .env                # then put your own TMDB key after TMDB_API_KEY=
-python acquire_movies.py            # -> data/raw/*.parquet, shapes.txt, acquisition_log.json
+python M1_acquisition/acquire_movies.py                               # rereads data/cache: no request, no key
+jupyter nbconvert --to notebook --execute --inplace M3_pipeline/pipeline_notebook.ipynb
+python submissions/pack.py M3 --check                                 # what M3 still lacks
+pytest submissions/                                                   # the packer's own tests
 ```
 
-The script finds its files from its own location, so it runs from any folder.
-Pages already in `data/cache/` are read from disk, so a rerun sends no request
-and needs no key; the key is asked for only when a page is missing. It is read
-from the `TMDB_API_KEY` environment variable, else from `solution/.env`, else
-typed in once, as in the labs.
-
-The script follows Lab 3: `http_get` retries, `cached_get` keeps every
-response on disk, one loop pages through each year, then the Parquet is
-checked by a round trip and the log written. What is asked (years, sort,
-page cap) is in the constants at its top.
-
-## What the pull shows (2026-10-03)
-
-| Finding | Count | What it means for cleaning or scope |
-|---|---|---|
-| each year stops at 500 pages | 10 000 of 20 001 reported per year | the **most popular part** of each year, at most half (the identical 20 001 for every year may be a ceiling of TMDB's count), not every film: say so, or split each year by month to stay under the cap |
-| `vote_count` = 0 | 26 908 (45 %) | their `vote_average` of 0 means "no votes", not a bad film: missing, not zero |
-| no genre | 8 032 (13 %) | drop from genre itemsets and clustering, or keep as their own group |
-| empty `overview` | 4 704 (8 %) | only matters if text is used |
-| duplicated `id` | 1 | a film moved pages between two requests: drop at cleaning |
-| `adult` | 0 | `include_adult=true` returned none; the column carries nothing |
-| `genre_ids` | numbers | names come from `/genre/movie/list`, one more cached call |
-| `popularity` | a snapshot | TMDB's score on the pull date, not a property of the film |
-
-No personal data beyond titles and studio-written overviews; the User-Agent
-carries a university address, which is the courtesy TMDB asks for.
-
-## The four submissions
-
-| Milestone | Due | Holds | Marked |
-|---|---|---|---|
-| M0 | before the week 3 lab | both names, the source, the scope in a sentence, and confirmation of the accounts it needs | pass/fail |
-| M1 | before the week 4 lab | a log of what was pulled, the code that pulled it, and the dimensions every Parquet file came out at — not the rows themselves | pass/fail |
-| M2 | before the week 6 lab | the one-page data card and the exploratory notebook | pass/fail |
-| M3 | defended in the week 8 lab, files a week later | pipeline notebook, a 3–5 page report, the updated data card | out of 20 |
-
-These are the project handout's dates; the Lab 4 and Lab 5 notebooks give one
-week later for M1 and M2 (before the week 5 and week 7 labs). Missing any of the
-first three costs a point off the final mark. The scope registered at M0 may be
-revised once, at M1, with a sentence in the log saying what the first real pull
-showed; after that it is fixed.
-
-## Choosing a source
-
-Eight are on offer: Crossref, GitHub, Hacker News, Open-Meteo, TMDB, MediaWiki,
-data.gouv.fr and Twitch. All but TMDB and Twitch answer an unauthenticated
-browser request, so each can be inspected before it is committed to — which is
-the point of looking first: how many fields come back populated, and how much
-one request actually returns.
-
-Two pairs may share a source but not a scope, so the entities, the time window
-and the filters have to be pinned down precisely at M0.
-
-## Rules that hold whichever source is picked
-
-- **Query the API, not the page.** Scraping is demonstrated in the course, not
-  used here.
-- **Bulk pulls happen outside class hours.** The lab is for testing the script.
-- **Credentials come from the environment**, never from a notebook cell, and
-  never from a submitted file.
-- **The final notebook runs top to bottom on a fresh kernel**, reading the
-  cached raw Parquet rather than re-pulling.
-- **Personal data is accounted for**: the report and the data card say what was
-  collected, what was dropped, and why what remains is justified.
-
-## What lives here, and what does not
-
-The code, the writing, and the data. `solution/data/` (the 3 000 cached
-responses and the raw Parquet) is committed in this private repository, so the
-pull can be reread without a key, but it is never submitted, since the course
-takes the shapes of the files and not the files, and `.publishignore` keeps it
-out of the public copy. `.env` stays on disk only.
-
-## Where the explanation lives
-
-A project is homework: its README and data card
-say what it does. The concepts behind it (pagination, caching, retries with backoff,
-personal data) are notes in the Notes vault, under
-`S7/Data Acquisition, Processing and Mining for AI/Web APIs/`, with the
-project's own note in `Project - Acquire, Clean and Mine.md`.
-
-## Done with a partner
-
-Done with Yousra Amachat. This folder is also kept in sync with a repository
-shared with her, joined here as a git subtree (no separate `.git` inside it).
-
-## Source material
-
-The project handout and the data card template are the course staff's and are
-not redistributed here: see [NOTICE](../../../../../NOTICE). Both sit with the
-work on the private side, in this folder's own `handout/`, which
-`.publishignore` withholds from this copy.
+A key is needed only for a page missing from `data/cache/`: from `TMDB_API_KEY`, else `.env` (copy
+`.env.example`), else typed in. `.env` and `dist/` are ignored by git.
