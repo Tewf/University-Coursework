@@ -40,6 +40,11 @@ handout warns.
 - `handout/` holds the subject (`TP4-ai-coding.pdf`, with a `.txt` extract for
   searching) and `assets/`, the files the course ships to copy onto the VM.
 
+## Where the explanation lives
+
+This folder holds the record. The concept note is in the Notes vault, under
+`S7/Programming/TP - Python/TP4 - Coding with an AI Agent/`.
+
 ## Source material
 
 The handout is by the Programming course team (UGA) and is **not redistributed
