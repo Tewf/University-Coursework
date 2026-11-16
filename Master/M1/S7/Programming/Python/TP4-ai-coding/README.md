@@ -19,8 +19,16 @@ Started 2026-11-16.
   `AGENTS.md`, a uv project (click, pillow, tqdm) and an agent-written
   `.gitignore`. The smoke test matches the handout: 639 found, 191 duplicates,
   448 processed, one corrupted file skipped.
-- **Section 1.2, review: in progress.** The agent's PLAN-mode review listed 16
-  points; they are being triaged into the fixes to keep.
+- **Section 1.2, review: implemented on `fix/code-review`.** The agent's
+  PLAN-mode review listed 16 points. Seven were kept: the swapped
+  `(height, width)` given to `ImageOps.pad`, a prompt that went ahead on "no",
+  `OSError` caught instead of only `UnidentifiedImageError`, `os.makedirs` and
+  `click.Path` for both folders (a missing source now fails at parsing, not in a
+  traceback), `click.IntRange(min=1)` for the sizes, a sorted file list, and the
+  typos. Nine were refused as beyond the TP3 tool: atomic saves, rerun guards,
+  symlink loops, races, piped stdin, EXIF rotation, the log's name and place,
+  logging skips. The diff held the seven and nothing else; each was tested
+  (`-H 128 -W 256` gives 256×128, "no" writes nothing).
 - **Section 2, specs and phases: not started.**
 
 Worth remembering from the baseline: the agent's `.gitignore` left out
