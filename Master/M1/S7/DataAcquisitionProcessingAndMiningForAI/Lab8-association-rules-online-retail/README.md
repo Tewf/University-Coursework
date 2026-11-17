@@ -13,12 +13,13 @@ itemsets at 5 %; the UK, 18 194 × 4 058 (75 MB), 392 itemsets at 2 % and 2 130 
 FP-Growth 30.9 s for identical results. The most confident UK rules all end in DOTCOM POSTAGE, the shipping line of
 web orders: an artefact of how the shop records sales. The scratch Apriori matches the lecture's five baskets (nine
 itemsets, one of two $C_3$ candidates pruned) and `mlxtend` on France; the scratch rules match `association_rules`.
-No explained book yet. Exercises 0 and 5 came solved. The notebook's last section asks the project to report its top
+Its explained book, `solution-explained/`, has seven chapters and the vault recap. Exercises 0 and 5 came solved. The notebook's last section asks the project to report its top
 rules by lift with their support, and is answered in the project, not here.
 
 ## Layout
 
 - `handout/` holds the subject notebook with its blanks and, in `data/raw/`, the dataset.
+- `solution-explained/` is the book: `quarto render` there, in `m1ai` (kernel `datacq`); the result in `_book/`.
 - `solution/lab8.ipynb` is the hand-in; `solution/data/raw/` links the handout's dataset, and the Parquet copy
   Exercise 0 writes there is ignored.
 
