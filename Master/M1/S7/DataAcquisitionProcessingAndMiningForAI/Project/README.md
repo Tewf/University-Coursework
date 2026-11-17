@@ -16,10 +16,12 @@ recorded here.
   genre names and the count of all releases per genre and year.
 - **M2: written.** `solution/M2_exploration/exploration_notebook.ipynb` and
   `solution/data_card.md`.
-- **M3: defence ready, report open.** The pipeline is
-  `solution/M3_pipeline/pipeline_notebook.ipynb`; the defence of 2026-11-12 is
-  `solution/M3_defence/` (deck, PDF copy, question sheet); the report is
-  partner issue #13. `solution/submissions/manifest.toml` lists what each
+- **M3: ready to upload.** The pipeline is
+  `solution/M3_pipeline/pipeline_notebook.ipynb`; the defence of 2026-11-13 is
+  `solution/M3_defence/` (deck, PDF copy, question sheet); the 5-page report is
+  `solution/M3_report/report.pdf`; the files to upload are `solution/M3_final/`,
+  zipped as `solution/dist/AMACHAT_HAMLIL_M3.zip` by
+  `python solution/submissions/pack.py M3`. `solution/submissions/manifest.toml` lists what each
   milestone sends.
 
 The rework of 2026-11-11 is on the local branch `datamining-rework` and the
