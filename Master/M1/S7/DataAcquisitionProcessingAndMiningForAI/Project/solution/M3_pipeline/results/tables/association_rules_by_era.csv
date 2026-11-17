@@ -5,20 +5,20 @@ mid,Action -> Adventure,0.01,0.182,6.201
 mid,Adventure -> Action,0.01,0.353,6.201
 mid,TV Movie -> Comedy + Romance,0.011,0.186,5.533
 mid,Comedy + Romance -> TV Movie,0.011,0.319,5.533
-mid,Family -> Animation,0.015,0.339,5.051
 mid,Animation -> Family,0.015,0.227,5.051
+mid,Family -> Animation,0.015,0.339,5.051
 mid,Action -> Crime,0.012,0.205,4.063
 mid,Crime -> Action,0.012,0.231,4.063
-mid,Thriller -> Crime,0.021,0.182,3.603
 mid,Crime -> Thriller,0.021,0.407,3.603
+mid,Thriller -> Crime,0.021,0.182,3.603
 mid,Mystery -> Thriller,0.016,0.406,3.587
 mid,Thriller -> Mystery,0.016,0.142,3.587
-mid,Fantasy -> Animation,0.011,0.237,3.54
 mid,Animation -> Fantasy,0.011,0.159,3.54
+mid,Fantasy -> Animation,0.011,0.237,3.54
 mid,Romance -> TV Movie,0.021,0.204,3.536
 mid,TV Movie -> Romance,0.021,0.364,3.536
-mid,Romance + TV Movie -> Comedy,0.011,0.51,2.743
 mid,Comedy -> Romance + TV Movie,0.011,0.058,2.743
+mid,Romance + TV Movie -> Comedy,0.011,0.51,2.743
 mid,Horror -> Mystery,0.012,0.101,2.553
 mid,Mystery -> Horror,0.012,0.295,2.553
 mid,Horror -> Thriller,0.032,0.274,2.42
@@ -47,16 +47,16 @@ post,Adventure -> Animation,0.01,0.294,5.064
 post,Animation -> Adventure,0.01,0.178,5.064
 post,Animation -> Family,0.013,0.222,4.994
 post,Family -> Animation,0.013,0.29,4.994
-post,TV Movie -> Romance,0.023,0.43,4.295
 post,Romance -> TV Movie,0.023,0.229,4.295
+post,TV Movie -> Romance,0.023,0.43,4.295
 post,Action -> Crime,0.014,0.217,3.901
 post,Crime -> Action,0.014,0.256,3.901
 post,Comedy -> Romance + TV Movie,0.02,0.088,3.827
 post,Romance + TV Movie -> Comedy,0.02,0.868,3.827
-post,Drama + Thriller -> Crime,0.01,0.202,3.635
 post,Crime -> Drama + Thriller,0.01,0.187,3.635
-post,Fantasy -> Animation,0.01,0.202,3.482
+post,Drama + Thriller -> Crime,0.01,0.202,3.635
 post,Animation -> Fantasy,0.01,0.175,3.482
+post,Fantasy -> Animation,0.01,0.202,3.482
 post,Mystery -> Thriller,0.025,0.482,3.463
 post,Thriller -> Mystery,0.025,0.178,3.463
 post,Crime -> Thriller,0.026,0.46,3.304
@@ -91,12 +91,12 @@ pre,Animation -> Family,0.016,0.248,5.346
 pre,Family -> Animation,0.016,0.339,5.346
 pre,Adventure -> Animation,0.012,0.322,5.076
 pre,Animation -> Adventure,0.012,0.191,5.076
-pre,Drama + Thriller -> Crime,0.01,0.251,4.432
 pre,Crime -> Drama + Thriller,0.01,0.182,4.432
+pre,Drama + Thriller -> Crime,0.01,0.251,4.432
 pre,Action -> Science Fiction,0.012,0.184,3.922
 pre,Science Fiction -> Action,0.012,0.261,3.922
-pre,Fantasy -> Animation,0.011,0.244,3.85
 pre,Animation -> Fantasy,0.011,0.173,3.85
+pre,Fantasy -> Animation,0.011,0.244,3.85
 pre,Mystery -> Thriller,0.018,0.433,3.792
 pre,Thriller -> Mystery,0.018,0.161,3.792
 pre,Thriller -> Crime,0.022,0.195,3.431
@@ -105,8 +105,8 @@ pre,Action -> Crime,0.013,0.191,3.373
 pre,Crime -> Action,0.013,0.225,3.373
 pre,Crime + Drama -> Thriller,0.01,0.362,3.175
 pre,Thriller -> Crime + Drama,0.01,0.09,3.175
-pre,TV Movie -> Romance,0.016,0.279,2.843
 pre,Romance -> TV Movie,0.016,0.161,2.843
+pre,TV Movie -> Romance,0.016,0.279,2.843
 pre,Horror -> Thriller,0.03,0.271,2.377
 pre,Thriller -> Horror,0.03,0.265,2.377
 pre,Horror -> Mystery,0.011,0.1,2.345
@@ -119,7 +119,7 @@ pre,Comedy + Drama -> Romance,0.011,0.184,1.876
 pre,Romance -> Comedy + Drama,0.011,0.11,1.876
 pre,Comedy -> Family,0.017,0.081,1.748
 pre,Family -> Comedy,0.017,0.359,1.748
-pre,History -> Documentary,0.011,0.348,1.705
 pre,Documentary -> History,0.011,0.053,1.705
+pre,History -> Documentary,0.011,0.348,1.705
 pre,Documentary -> Music,0.014,0.07,1.536
 pre,Music -> Documentary,0.014,0.313,1.536
