@@ -1,14 +1,13 @@
 # Data card: film releases on TMDB, 2018-2023
 
 Authors: Mohamed Ali Tewfik Hamlil, Yousra Amachat  
-Source: TMDB API  
 Scope: Movies released between 2018 and 2023 to mine and contrast how specific genre popularities evolved across the pre-pandemic, mid-pandemic, and post-pandemic eras.
 
 ## Source
 TMDB API v3: `/discover/movie` (films, release counts), `/genre/movie/list` (19 genre names).
 
 ## Collection method & dates
-Each year is paged by `popularity.desc` (retries, one cached JSON per response, a log), up to TMDB's 500 pages of 20: films pulled by 2026-10-05. Release counts (2026-11-11): `total_results` per year and genre, by month above TMDB's 20 001 ceiling.
+Each year is paged by `popularity.desc`, up to TMDB's 500 pages of 20: films pulled by 2026-10-05. Release counts (2026-11-11): `total_results` per year and genre, by month above TMDB's 20 001 ceiling.
 
 ## Scope & size
 One row is one film: each year's 10 000 most popular on the pull date, 60 000 × 10, cleaned to 53 276 × 15. They are 19 to 24 % of the 84 000 to 104 000 releases TMDB counts per era. The counts cover the same years and genres.
