@@ -15,16 +15,16 @@ One row is one film: each year's 10 000 most popular on the pull date, 60 000 ×
 ## Schema
 | Column | Data type | Meaning |
 |---|---|---|
-| `id` | int64 | Unique TMDB identifier code. |
-| `title` | string (object) | The official commercial display title of the film. |
-| `adult` | boolean | Flag indicating restricted age-segment status. |
-| `genre_ids` | object (list) | Array containing integer category code maps. |
-| `original_language` | string (object) | ISO 639-1 two-letter language designation code. |
-| `release_date` | string (object) | Distribution timestamp used for pandemic era grouping. |
-| `overview` | string (object) | Textual synopsis paragraph describing the plot summary. |
-| `popularity` | float64 | Dynamic daily query velocity metric tracked by TMDB. |
-| `vote_average` | float64 | Continuous average rating score ranging from 0 to 10. |
-| `vote_count` | int64 | Discrete absolute count of recorded user votes. |
+| `id` | int64 | TMDB's unique identifier of the film. |
+| `title` | string (object) | Title of the film as TMDB shows it. |
+| `adult` | boolean | TMDB's adult-content flag; false for all 60 000 films. |
+| `genre_ids` | object (list of int) | The film's TMDB genre ids, possibly none; names from `/genre/movie/list`. |
+| `original_language` | string (object) | ISO 639-1 code of the original language; `xx` where TMDB has none (301 films). |
+| `release_date` | string (object) | Primary release date, `YYYY-MM-DD`; its year sets the era. |
+| `overview` | string (object) | Plot synopsis; may be empty. |
+| `popularity` | float64 | TMDB's score on the pull date, from the day's votes, views, favourites and watchlist additions, the release date, the total votes and the previous score. |
+| `vote_average` | float64 | Mean user rating from 0 to 10; 0 when there is no vote. |
+| `vote_count` | int64 | Number of user votes. |
 
 Cleaned: adds `year`, `era` (pre 2018-19, mid 2020-21, post 2022-23), logs and four flags; drops the text.
 
