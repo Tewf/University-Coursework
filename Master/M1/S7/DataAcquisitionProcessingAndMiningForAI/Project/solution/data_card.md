@@ -13,7 +13,20 @@ Each year is paged by `popularity.desc`, up to TMDB's 500 pages of 20: films pul
 One row is one film: each year's 10 000 most popular on the pull date, 60 000 × 10, cleaned to 53 276 × 15. They are 19 to 24 % of the 84 000 to 104 000 releases TMDB counts per era. The counts cover the same years and genres.
 
 ## Schema
-Raw: `id`, `title`, `adult`, `genre_ids` (list), `original_language`, `release_date`, `overview`, `popularity` (on the pull date), `vote_average` (0-10), `vote_count`. Cleaned: adds `year`, `era` (pre 2018-19, mid 2020-21, post 2022-23), logs and four flags; drops the text.
+| Column | Data type | Meaning |
+|---|---|---|
+| `id` | int64 | Unique TMDB identifier code. |
+| `title` | string (object) | The official commercial display title of the film. |
+| `adult` | boolean | Flag indicating restricted age-segment status. |
+| `genre_ids` | object (list) | Array containing integer category code maps. |
+| `original_language` | string (object) | ISO 639-1 two-letter language designation code. |
+| `release_date` | string (object) | Distribution timestamp used for pandemic era grouping. |
+| `overview` | string (object) | Textual synopsis paragraph describing the plot summary. |
+| `popularity` | float64 | Dynamic daily query velocity metric tracked by TMDB. |
+| `vote_average` | float64 | Continuous average rating score ranging from 0 to 10. |
+| `vote_count` | int64 | Discrete absolute count of recorded user votes. |
+
+Cleaned: adds `year`, `era` (pre 2018-19, mid 2020-21, post 2022-23), logs and four flags; drops the text.
 
 | Finding | Decision | Rows |
 |---|---|---|
