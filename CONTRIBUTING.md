@@ -22,9 +22,14 @@ coursework, under the prefix `Master/M1/S7/Logic/Project`, so a plain
 ```bash
 PREFIX=Master/M1/S7/Logic/Project
 
-git subtree pull --prefix=$PREFIX alpes tewfik -m "Merge the Logic project's branch"
-git subtree push --rejoin -m "Merge the split pushed to tewfik" --prefix=$PREFIX alpes tewfik
+git subtree pull --squash --prefix=$PREFIX alpes tewfik -m "Merge the Logic project's branch"
+git subtree push --rejoin --squash -m "Merge the split pushed to tewfik" --prefix=$PREFIX alpes tewfik
 ```
+
+`--squash` brings the project in as one commit per sync rather than its whole
+history: the larger repository publishes a public copy, and the project's early
+commits hold lines that copy must not carry. Both commands need it; one plain
+pull or rejoin brings that history back.
 
 `--rejoin` records what was pushed; without it, the next pull merges from an
 older point and every line changed since conflicts with its own older copy
