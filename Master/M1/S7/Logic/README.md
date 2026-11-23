@@ -40,6 +40,9 @@ the same on every machine:
 conda activate m1ai
 ```
 
+How to run Prolog, Datalog and clingo, from the terminal and in VS Code:
+[running-prolog-datalog-and-asp.md](running-prolog-datalog-and-asp.md).
+
 ## Folder structure
 
 Each lab keeps its own `handout/`: whatever the staff shipped for that piece of
