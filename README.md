@@ -13,7 +13,14 @@ structure (10 %).
 
 ## State
 
-Not started: the starter is unpacked as shipped, skeletons untouched.
+Every part solved and run, on 2026-11-17, and merged into `main` as the hand-in on
+2026-11-21. `./check.sh` passed then; `study/answers.sh` reruns every number of the notebook.
+
+On 2026-11-22 the hand-in was finalised: both names in the notebook, the generated-by
+lines removed from every file, and the two PDFs (the one-page notebook and the hand
+proofs) printed anew from `study/pdf-sources/`. `solution/alpes-advisor/` and
+`submission/alpes-advisor/` are identical apart from what `pack.sh` leaves out.
+`submission/alpes-advisor/` is the tree to zip and upload, rebuilt by `submission/pack.sh`.
 
 ## Layout
 
@@ -26,12 +33,19 @@ solution/alpes-advisor/      the starter unpacked: the hand-in, in its required 
   fol/axioms.md              Part 1
   resolution/kb.py           provided: propositional extract of n entities
   resolution/resolution.py   Part 2: resolve() and prove(), three strategies
+  resolution/hand-proofs.*   Part 2 by hand: the .md text and the .pdf handed in
   prolog/rules.pl            Part 3: the required predicates, exact names
   asp/*.lp                   Part 4: params, stay, default, quality
-  notebook/notebook.md       the one-page notebook, exported to notebook.pdf
+  notebook/notebook.md       the one-page notebook; notebook.pdf is the copy handed in
+submission/                  pack.sh copies only the allowed items into alpes-advisor/, to zip
+study/                       outside the hand-in tree: answers.pl and answers.sh rerun
+                             every notebook number; extensions/ holds ten practice
+                             extensions, each solved and run; pdf-sources/ holds the
+                             HTML the two PDFs are printed from
 ```
 
-The hand proofs of Part 2 go in `resolution/` as a scan or PDF.
+The statement wants the hand proofs of Part 2 in `resolution/` as a scan or PDF:
+`hand-proofs.pdf` is that PDF, and only it is handed in.
 
 ## What the handout provides
 

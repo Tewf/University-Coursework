@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpes Advisor Hand Proofs</title>
+<style>
+  @page { size: A4; margin: 11mm 16mm; }
+  .tables td, .tables th { padding-top: 1.2pt; padding-bottom: 1.2pt; }
+  body { font-family: Cambria, "Cambria Math", Georgia, serif; font-size: 9.6pt; line-height: 1.32; color: #1a1a1a; margin: 0; }
+  table { break-inside: avoid; }
+  .tables td { white-space: nowrap; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; }
+  header { padding-bottom: 3pt; margin-bottom: 8pt; display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 15pt; margin: 0; color: #000; }
+  .meta { font-size: 9pt; color: #333; }
+  h2 { font-size: 11.5pt; color: #000; margin: 12pt 0 4pt; }
+  p { margin: 3pt 0; }
+  ol, ul { margin: 2pt 0 4pt; padding-left: 20pt; }
+  li { margin: 1pt 0; }
+  .f { padding: 0; margin: 4pt 0; }
+  table { border-collapse: collapse; margin: 4pt 0 6pt; }
+  th, td { text-align: left; padding: 2pt 10pt 2pt 6pt; border-bottom: .5pt solid #d5dbe3; vertical-align: top; }
+  th { color: #000; border-bottom: .8pt solid #000; }
+  .ok, .no { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Part 2: Resolution by hand</h1>
+  <div class="meta">Alpes Advisor · Mohamed Hamlil, Helena Dardha</div>
+</header>
+
+<h2>1. Clausal forms (Q2.1)</h2>
+
+<div class="f"><b>(E2)</b> ∀m ( Massif(m) → ∃s ( Summit(s) ∧ InMassif(s,m) ∧ High(s) ) )</div>
+<ol>
+  <li>Remove →: ∀m ( ¬Massif(m) ∨ ∃s ( Summit(s) ∧ InMassif(s,m) ∧ High(s) ) )</li>
+  <li>Skolemise: ∃s lies under ∀m, so s becomes a function of m, written f(m) (f is a new function symbol: “a high summit chosen for massif m”).</li>
+  <li>Distribute ∨ over ∧, drop ∀. Three clauses:
+    <ul>
+      <li>C1: ¬Massif(m) ∨ Summit(f(m))</li>
+      <li>C2: ¬Massif(m) ∨ InMassif(f(m), m)</li>
+      <li>C3: ¬Massif(m) ∨ High(f(m))</li>
+    </ul>
+  </li>
+</ol>
+
+<div class="f"><b>(c)</b> ∀c ∀d₁ ∀d₂ ( Commune(c) ∧ Department(d₁) ∧ Department(d₂) ∧ LocatedIn(c,d₁) ∧ LocatedIn(c,d₂) → d₁ = d₂ )</div>
+<p>No existential, so no Skolem function. ¬(A ∧ B) ≡ ¬A ∨ ¬B gives one clause:</p>
+<ul>
+  <li>C4: ¬Commune(c) ∨ ¬Department(d₁) ∨ ¬Department(d₂) ∨ ¬LocatedIn(c,d₁) ∨ ¬LocatedIn(c,d₂) ∨ d₁ = d₂</li>
+</ul>
+<p><code>kb.py</code> instantiates it on distinct department constants, where d₁ = d₂ is false, so the propositional version drops the equality and the type literals: ¬LocatedIn(c,d₁) ∨ ¬LocatedIn(c,d₂).</p>
+
+<h2>2. Unifications (Q2.2)</h2>
+<p><i>s</i> vs. <i>t</i> reads “can s and t be made equal by one substitution?”</p>
+
+<div class="f"><b>(i)</b> Neighbour(x, g(a)) vs. Neighbour(h(z), g(z))</div>
+<ul>
+  <li>argument 1: x = h(z), so σ = {x ↦ h(z)}</li>
+  <li>argument 2: g(a) = g(z), so a = z, so σ = {x ↦ h(a), z ↦ a}</li>
+  <li><span class="ok">unifiable</span>, mgu {x ↦ h(a), z ↦ a}; both become Neighbour(h(a), g(a)).</li>
+</ul>
+
+<div class="f"><b>(ii)</b> LocatedIn(f(x), y) vs. LocatedIn(f(a), g(y))</div>
+<ul>
+  <li>argument 1: f(x) = f(a), so σ = {x ↦ a}</li>
+  <li>argument 2: y = g(y): y occurs in g(y), the <b>occurs check</b> fails (no finite term t satisfies t = g(t)).</li>
+  <li><span class="no">not unifiable.</span></li>
+</ul>
+
+<h2>3. A refutation by hand</h2>
+<p>Goal: the summit <code>aiguille_croche</code> lies in the region <code>auvergne_rhone_alpes</code>.<br>
+Abbreviations: ac = aiguille_croche, mg = megeve, hs = haute_savoie, ara = auvergne_rhone_alpes, L = LocatedIn.</p>
+
+<div class="tables">
+<div><p>Useful clauses only:</p>
+<table>
+  <tr><th>#</th><th>Clause</th><th>Origin</th></tr>
+  <tr><td>1</td><td>L(ac, mg)</td><td>fact</td></tr>
+  <tr><td>2</td><td>L(mg, hs)</td><td>fact</td></tr>
+  <tr><td>3</td><td>L(hs, ara)</td><td>fact</td></tr>
+  <tr><td>4</td><td>¬L(x,y) ∨ ¬L(y,z) ∨ L(x,z)</td><td>transitivity (a)</td></tr>
+  <tr><td>5</td><td>¬L(ac, ara)</td><td>negated goal</td></tr>
+</table></div>
+
+<div><p>Refutation:</p>
+<table>
+  <tr><th>Step</th><th>Resolve</th><th>Unifier</th><th>Resolvent</th></tr>
+  <tr><td>6</td><td>5 with 4</td><td>{x ↦ ac, z ↦ ara}</td><td>¬L(ac,y) ∨ ¬L(y,ara)</td></tr>
+  <tr><td>7</td><td>6 with 1</td><td>{y ↦ mg}</td><td>¬L(mg, ara)</td></tr>
+  <tr><td>8</td><td>7 with 4 (renamed x′, y′, z′)</td><td>{x′ ↦ mg, z′ ↦ ara}</td><td>¬L(mg,y′) ∨ ¬L(y′,ara)</td></tr>
+  <tr><td>9</td><td>8 with 2</td><td>{y′ ↦ hs}</td><td>¬L(hs, ara)</td></tr>
+  <tr><td>10</td><td>9 with 3</td><td>{}</td><td>□ (empty clause)</td></tr>
+</table></div>
+</div>
+
+<p>The empty clause means {1, …, 5} is unsatisfiable, so {1, …, 4} ⊨ L(ac, ara).
+Every step used the negated goal or one of its descendants: this proof is in the set-of-support style, which is why <code>sos</code> finds it.</p>
+
+</body>
+</html>

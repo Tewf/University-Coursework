@@ -1,19 +1,17 @@
 # Working on this project, two of us
 
 The trunk is `main` on `Tewf/AlpesAdvisor`, private. `main` is the hand-in:
-what is on it at the deadline is what we submit. Each of us works on a branch
-named after ourselves (`tewfik`, and one for the partner) and merges into
-`main` when a part runs.
+what is on it at the deadline is what we submit. Mohamed works on the branch
+`tewfik` and merges into `main` when a part runs.
 
 ## We reach it from two different directions
 
-**The partner** clones the repository and works in it normally. The project
+**Helena** clones the repository and works in it normally. The project
 is the repository: `README.md`, `handout/` and `solution/` sit at the root.
 
 ```bash
 git clone git@github.com:Tewf/AlpesAdvisor.git
 cd AlpesAdvisor
-git switch -c <your-name>       # once; then git switch <your-name>
 ```
 
 **Mohamed** has this folder as a *subtree* of a larger private repository of
@@ -49,6 +47,24 @@ It runs every part with the statement's commands, on a copy of
 `solution/alpes-advisor/`, and lists what is missing. `main` should never
 gain a part that fails it. The extension at the defence is added to one of
 our files, so one file per part, in the required tree, is not negotiable.
+
+## Changing the hand-in
+
+Edit `solution/alpes-advisor/`, never `submission/alpes-advisor/` directly:
+`submission/pack.sh` deletes and rebuilds the submission tree from `solution/`,
+so an edit made only in `submission/` is lost on the next run.
+
+```bash
+submission/pack.sh                              # rebuild the submission tree
+cd submission && zip -r alpes-advisor.zip alpes-advisor
+```
+
+The two PDFs are printed from the HTML in `study/pdf-sources/`, not from the
+Markdown. A change to `notebook.md` or `hand-proofs.md` goes into its HTML too,
+then the PDF is printed again (`study/README.md` has the command). The notebook
+PDF stays one page: the statement asks for exactly that.
+
+Nothing in the hand-in carries a generated-by line or a note meant only for us.
 
 ## Commits
 

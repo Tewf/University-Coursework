@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpes Advisor Notebook</title>
+<style>
+  @page { size: A4; margin: 8mm 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Cambria, "Cambria Math", Georgia, serif; font-size: 7.9pt; line-height: 1.27; color: #1a1a1a; margin: 0; }
+  h1 { white-space: nowrap; }
+  .math { font-family: "Cambria Math", Cambria, serif; }
+  code, .m { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.93em; }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 2pt; margin-bottom: 4pt; }
+  h1 { font-size: 13pt; margin: 0; color: #000; }
+  .meta { font-size: 7.6pt; color: #333; text-align: right; }
+  .meta b { color: #1a1a1a; }
+  h2 { font-size: 9pt; color: #000; margin: 6pt 0 2pt; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { vertical-align: top; text-align: left; padding: 1.3pt 4pt; }
+  .qa td { border-bottom: .4pt solid #d5dbe3; }
+  .qa td.q { width: 2.4em; font-weight: 700; white-space: nowrap; }
+  .qa tr.part td { font-weight: 700; padding: 4pt 4pt 1pt; border-bottom: .6pt solid #000; }
+  .res { width: auto; margin: 2pt 0 1pt; }
+  .res th, .res td { border: .4pt solid #c3ccd8; padding: .8pt 5pt; text-align: center; }
+  .res th { font-weight: 600; }
+  .res td.best { font-weight: 700; }
+  .cmp th { color: #000; border-bottom: .6pt solid #000; }
+  .cmp td { border-bottom: .4pt solid #d5dbe3; }
+  .cmp td:first-child { font-weight: 600; width: 14%; }
+  .ax { columns: 2; column-gap: 14pt; margin: 0; padding: 0; list-style: none; }
+  .ax li { white-space: nowrap; font-size: 7.4pt; break-inside: avoid; margin-bottom: 1.4pt; }
+  .ax .t { font-weight: 700; display: inline-block; min-width: 2.3em; }
+  .note { margin-top: 3pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Alpes Advisor: Notebook</h1>
+  <div class="meta"><b>Pair:</b> Mohamed Hamlil, Helena Dardha &nbsp;·&nbsp; <b>Instance:</b> small (medium where stated) &nbsp;·&nbsp; <b>Tools:</b> SWI-Prolog 9.0.4, clingo 5.8.2, Python 3.12</div>
+</header>
+
+<h2>Numerical answers</h2>
+<table class="qa">
+  <tr class="part"><td colspan="2">Part 1: First-order logic</td></tr>
+  <tr><td class="q">1.1</td><td>On the raw facts: (a) F (<code>aiguille_croche</code>→<code>hauteluce</code>→<code>savoie</code>, no direct fact; 26 such pairs), (b) F, (c) T, (d) F, (E1) F, (E2) F, (E3) T, (E4) T</td></tr>
+  <tr><td class="q">1.2</td><td>(b) false: <code>neighbour(combloux,sallanches)</code>, no <code>neighbour(sallanches,combloux)</code>. Also (d): <code>plateau_des_saix</code>, <code>signal_de_bisanne</code> in no commune; (E1): <code>les_houches</code>; (E2): <code>massif_du_faucigny</code> (max 1 639 m), <code>massif_du_giffre</code> (2 000 m)</td></tr>
+
+  <tr class="part"><td colspan="2">Part 2: Resolution</td></tr>
+  <tr><td class="q">2.1</td><td>(E2): ¬Massif(m)∨Summit(f(m)); ¬Massif(m)∨InMassif(f(m),m); ¬Massif(m)∨High(f(m)). &nbsp;(c): ¬Commune(c)∨¬Department(d₁)∨¬Department(d₂)∨¬LocatedIn(c,d₁)∨¬LocatedIn(c,d₂)∨d₁=d₂</td></tr>
+  <tr><td class="q">2.2</td><td>(i) mgu {x↦h(a), z↦a}; (ii) fails: y = g(y), occurs check</td></tr>
+  <tr><td class="q">2.3</td><td>Resolvents generated, cap 100 000 (<i>cap</i> = stopped at the cap; <i>sat.</i> = saturated):
+    <table class="res">
+      <tr><th rowspan="2">n</th><th colspan="3">provable</th><th colspan="3">refute</th><th colspan="3">unprovable</th></tr>
+      <tr><th>naive</th><th>sos</th><th>unit</th><th>naive</th><th>sos</th><th>unit</th><th>naive</th><th>sos</th><th>unit</th></tr>
+      <tr><td>10</td><td>cap</td><td>25 199</td><td class="best">354</td><td>cap</td><td>377</td><td class="best">248</td><td>cap</td><td>cap</td><td class="best">842 (sat.)</td></tr>
+      <tr><td>12</td><td>cap</td><td>56 005</td><td class="best">470</td><td>cap</td><td>589</td><td class="best">346</td><td>cap</td><td>cap</td><td class="best">1 298 (sat.)</td></tr>
+      <tr><td>14</td><td>cap</td><td>cap</td><td class="best">602</td><td>cap</td><td>849</td><td class="best">460</td><td>cap</td><td>cap</td><td class="best">1 818 (sat.)</td></tr>
+    </table></td></tr>
+  <tr><td class="q">2.4</td><td>Unit wins on every goal: the KB is Horn (each clause ≤ 1 positive literal), where unit resolution is refutation-complete, and a unit resolvent is shorter than its parent. SOS is good on refute (the goal clashes with a fact at once), poor on long chains. Naive drowns in transitivity×transitivity. Unprovable goal: no empty clause; only unit saturates (842 resolvents), which, being complete here, <i>proves</i> non-entailment; the others stop at the cap and prove nothing</td></tr>
+  <tr><td class="q">2.5</td><td>clauses = F + n(n−1)(n−2) + U: 736, 1 338, 2 204 for n = 10, 12, 14, cubic. Whole small (28 entities): 19 696. Medium (501): ≈ 1.25·10⁸. Propositionalisation grounds every triple: hopeless; reason in first order (Prolog) or ground only what is needed (ASP)</td></tr>
+
+  <tr class="part"><td colspan="2">Part 3: Prolog</td></tr>
+  <tr><td class="q">3.1</td><td>haute_savoie: [aiguille_croche, arete_de_tricot, montagne_d_anterne, tete_de_la_cicle]; savoie: [aiguille_croche, chard_du_beurre, montagne_d_outray, tete_de_la_cicle]. high_resorts 1500: [flaine, les_saisies]; 2000: []</td></tr>
+  <tr><td class="q">3.2</td><td>findall 16, setof 8, count 16: findall/count keep one answer per proof (several resort neighbours; Passy has two resorts), setof sorts and deduplicates. setof with no solution <i>fails</i> (findall gives [], count 0). highest_summit(megeve) = aiguille_croche, 2 487 (two altitudes: max takes 2 487), via aggregate_all(max(A,S)); a commune with no known altitude: the predicate fails</td></tr>
+  <tr><td class="q">3.3</td><td>communes_within(megeve, N): 7, 11, 11 for N = 1, 2, 3 (all 11 others). reachable_naive: answers come, but the search never ends (cycle a→b→a), findall loops. Tabled reachable: 12 answers, terminates. reaches/3: N bounds the depth</td></tr>
+  <tr><td class="q">3.4</td><td>not_snowy: 3 (domaine_de_praz_sur_arly, plaine_joux, saint_nicolas_de_veroce); without altitude: 2. Add altitude(saint_nicolas_de_veroce,1700): not_snowy drops to 2. NAF is non-monotonic and closed-world: unknown is read as false</td></tr>
+  <tr><td class="q">3.5</td><td>two_altitudes: aiguille_croche; asymmetric: combloux→sallanches; no department: les_houches; summit_without_massif: none on small (4 on medium). Debatable: “no in_massif fact” ≠ “in no massif” (closed world on incomplete data)</td></tr>
+  <tr><td class="q">3.6</td><td>see 1.1</td></tr>
+
+  <tr class="part"><td colspan="2">Part 4: ASP</td></tr>
+  <tr><td class="q">4.1</td><td>k=2: optimum 5 773, 1 stay {les_saisies, saint_nicolas_de_veroce}; k=3: 7 773, 2 stays (+plaine_joux or +flaine, same commune Passy). Without projection, answer sets differ in hidden <code>step/2</code> (a resort in a commune with summits of two massifs): medium k=3 gives 185 optimal answer sets for 5 stays. <b><code>#project</code> acts only with <code>--project</code></b> in clingo 5.8</td></tr>
+  <tr><td class="q">4.2</td><td>−5 773 / −7 773: clingo minimises; #maximize is minimising the opposite sum</td></tr>
+  <tr><td class="q">4.3</td><td>medium k=3, distinct communes dropped: 15 optimal stays instead of 5, same optimum 22 583</td></tr>
+  <tr><td class="q">4.4</td><td>medium k=3: 0.03 s, 5 optimal stays (optimum 22 583), 4 337 atoms, 4 852 rules. Resolution needed 10⁴–10⁵ resolvents for one goal on 14 entities</td></tr>
+  <tr><td class="q">4.5</td><td>brave: flaine, les_saisies, domaine_de_praz_sur_arly, saint_nicolas_de_veroce; cautious: flaine, les_saisies. + exception(flaine): flaine leaves both. Default negation: a new fact retracts a conclusion; brave = possible, cautious = certain</td></tr>
+  <tr><td class="q">4.6</td><td>ASP = Prolog on both instances: small 1+1+1 (two altitudes, no department, asymmetric), 0 summit without massif; medium 7 two_altitudes, 4 summit_without_massif. ASP gives the set at once (one model), Prolog one proof at a time</td></tr>
+</table>
+
+<h2>Comparison</h2>
+<table class="cmp">
+  <tr><th></th><th>Propositional resolution</th><th>Prolog</th><th>ASP</th></tr>
+  <tr><td>Expressiveness</td><td>no variables: every instance grounded</td><td>Horn clauses + NAF, terms, aggregates</td><td>rules + default negation, choice, constraints, optimisation</td></tr>
+  <tr><td>Missing information</td><td>must be absent: not provable, not false</td><td>closed world: unknown = false</td><td>closed world, but choice rules can say “possible”</td></tr>
+  <tr><td>Termination</td><td>yes (finite atoms), size explodes</td><td>depth-first SLD loops on cycles; tabling fixes it</td><td>always (finite grounding); grounding can blow up</td></tr>
+  <tr><td>Explainability</td><td>the refutation is a proof trace</td><td>the SLD tree / tracer</td><td>an answer set, no proof</td></tr>
+</table>
+
+<h2>First-order axioms</h2>
+<ul class="ax">
+  <li><span class="t">(a)</span> ∀xyz (L(x,y)∧L(y,z)→L(x,z))</li>
+  <li><span class="t">(b)</span> ∀xy (N(x,y)→N(y,x))</li>
+  <li><span class="t">(c)</span> ∀c d₁ d₂ (Com(c)∧Dep(d₁)∧Dep(d₂)∧L(c,d₁)∧L(c,d₂)→d₁=d₂)</li>
+  <li><span class="t">(d)</span> ∀s (Sum(s)→∃c (Com(c)∧L(s,c)))</li>
+  <li><span class="t">(E1)</span> ∀c (Com(c)→∃d (Dep(d)∧L(c,d)))</li>
+  <li><span class="t">(E2)</span> ∀m (Mas(m)→∃s (Sum(s)∧InM(s,m)∧High(s)))</li>
+  <li><span class="t">(E3)</span> ∃c c′ (Com(c)∧¬∃r (Res(r)∧L(r,c))∧N(c,c′)∧Com(c′)∧∃r′ (Res(r′)∧L(r′,c′)))</li>
+  <li><span class="t">(E4)</span> ¬∃r c (Res(r)∧Com(c)∧L(r,c)∧¬∃d (Dep(d)∧L(c,d)))</li>
+</ul>
+<p class="note">{T, I, S} has only infinite models (an infinite L-chain; finite ⇒ repeat ⇒ L(x,x)); model (<span class="math">ℕ</span>, &lt;). Instance: (S) false, the region lies in nothing.</p>
+
+</body>
+</html>
