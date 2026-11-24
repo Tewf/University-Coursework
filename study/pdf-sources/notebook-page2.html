@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpes Advisor Notebook, page 2</title>
+<style>
+  @page { size: A4; margin: 7mm 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Cambria, "Cambria Math", Georgia, serif; font-size: 7.7pt; line-height: 1.22; color: #1a1a1a; margin: 0; }
+  code, .m { font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; font-size: 0.92em; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3pt; }
+  h1 { font-size: 11pt; margin: 0; white-space: nowrap; }
+  .meta { font-size: 7pt; color: #333; }
+  h2 { font-size: 8.2pt; margin: 4pt 0 1.5pt; border-bottom: .6pt solid #000; break-after: avoid; }
+  .cols { columns: 2; column-gap: 11pt; }
+  .cols > * { break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { vertical-align: top; text-align: left; padding: .6pt 3pt; border-bottom: .4pt solid #d5dbe3; }
+  th { font-weight: 700; border-bottom: .6pt solid #000; }
+  ul { margin: 0; padding-left: 9pt; }
+  li { margin: 0 0 .8pt; }
+  b { color: #000; }
+  .x { color: #8a1c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Notebook, page 2: the data, the rules, the traps</h1>
+  <div class="meta">Mohamed Hamlil, Helena Dardha · all values from runs on <b>small</b> unless stated · <span class="x">red</span> = anomaly</div>
+</header>
+
+<h2>The small instance (32 entities, 28 without the massifs: 12 communes, 2 departments, 1 region, 5 resorts, 8 summits, 4 massifs; 47 neighbour facts)</h2>
+<table>
+<tr><th>Summit</th><th>Communes</th><th>Massif</th><th>Altitude</th><th style="width:1%"></th><th>Resort</th><th>Commune</th><th>Alt.</th><th>Massif(s) via commune</th></tr>
+<tr><td>aiguille_croche</td><td>hauteluce, les_contamines, megeve, st_gervais</td><td>beaufortain</td><td class="x">2472 &amp; 2487</td><td></td><td>flaine</td><td>passy</td><td>1600</td><td>giffre</td></tr>
+<tr><td>arete_de_tricot</td><td>st_gervais</td><td>mont_blanc</td><td>3221</td><td></td><td>les_saisies</td><td>hauteluce</td><td>1650</td><td>beaufortain</td></tr>
+<tr><td>chard_du_beurre</td><td>hauteluce</td><td>beaufortain</td><td>1893</td><td></td><td>plaine_joux</td><td>passy</td><td>1360</td><td>giffre</td></tr>
+<tr><td>montagne_d_anterne</td><td>passy</td><td>giffre</td><td>2000</td><td></td><td>st_nicolas_de_veroce</td><td>st_gervais</td><td class="x">none</td><td>beaufortain, mont_blanc</td></tr>
+<tr><td>montagne_d_outray</td><td>hauteluce</td><td>beaufortain</td><td>2346</td><td></td><td>dom._de_praz_sur_arly</td><td>praz_sur_arly</td><td class="x">none</td><td>none (no summit)</td></tr>
+<tr><td>plateau_des_saix</td><td class="x">none</td><td>faucigny</td><td>1639</td><td></td><td colspan="4"><b>Best summit per commune</b>: st_gervais 3221, hauteluce 2552,</td></tr>
+<tr><td>signal_de_bisanne</td><td class="x">none</td><td>beaufortain</td><td>1941</td><td></td><td colspan="4">les_contamines 2552, megeve 2487, passy 2000; the 7 others: none</td></tr>
+<tr><td>tete_de_la_cicle</td><td>hauteluce, les_contamines</td><td>beaufortain</td><td>2552</td><td></td><td colspan="4">Massifs: beaufortain (5 summits), mont_blanc, giffre, faucigny (1 each)</td></tr>
+</table>
+<table style="margin-top:2pt">
+<tr><th>Commune</th><th>Dept</th><th>Neighbours as recorded</th><th>Commune</th><th>Dept</th><th>Neighbours as recorded</th></tr>
+<tr><td>combloux</td><td>HS</td><td>demi_quartier, domancy, megeve, st_gervais, <span class="x">sallanches</span></td><td>les_houches</td><td class="x">none</td><td>passy, st_gervais</td></tr>
+<tr><td>demi_quartier</td><td>HS</td><td>combloux, megeve, st_gervais</td><td>megeve</td><td>HS</td><td>combloux, demi_quartier, hauteluce, la_giettaz, praz, st_gervais, sallanches</td></tr>
+<tr><td>domancy</td><td>HS</td><td>combloux, passy, st_gervais, sallanches</td><td>passy</td><td>HS</td><td>domancy, les_houches, st_gervais, sallanches</td></tr>
+<tr><td>hauteluce</td><td>S</td><td>les_contamines, megeve, praz</td><td>praz_sur_arly</td><td>HS</td><td>hauteluce, la_giettaz, megeve</td></tr>
+<tr><td>la_giettaz</td><td>S</td><td>megeve, praz, sallanches</td><td>st_gervais</td><td>HS</td><td>combloux, demi_quartier, domancy, les_contamines, les_houches, megeve, passy</td></tr>
+<tr><td>les_contamines</td><td>HS</td><td>hauteluce, st_gervais</td><td>sallanches</td><td>HS</td><td>domancy, la_giettaz, megeve, passy <span class="x">(not combloux)</span></td></tr>
+</table>
+<div>HS = haute_savoie, S = savoie, both in auvergne_rhone_alpes (which lies in nothing). Resorts in: hauteluce, passy (2), praz_sur_arly, st_gervais.
+<b>Variants:</b> communes_within N=1/N=2: st_gervais 7/11, passy 4/9, hauteluce 3/8, les_houches 2/8.
+Stay k=1: 3221 ({st_nicolas}); <span class="x">k=4, 5: UNSATISFIABLE</span> (only 3 massifs reachable: giffre, beaufortain, mont_blanc).
+Default rule, threshold 1360/1600/1650/1700 → cautious: {flaine, les_saisies, plaine_joux} / {flaine, les_saisies} / {les_saisies} / {}; brave always adds the 2 resorts with no altitude.</div>
+
+<div class="cols">
+<div>
+<h2>Prolog (SLD resolution, Horn clauses, depth first, left to right)</h2>
+<table>
+<tr><th>Built-in</th><th>No solution</th><th>Duplicates</th><th>Free variables</th></tr>
+<tr><td><code>findall(T,G,L)</code></td><td><code>L = []</code></td><td>kept</td><td>ignored (one list)</td></tr>
+<tr><td><code>bagof(T,G,L)</code></td><td><b>fails</b></td><td>kept</td><td>one answer per group</td></tr>
+<tr><td><code>setof(T,G,L)</code></td><td><b>fails</b></td><td>removed, sorted</td><td>one answer per group; <code>V^G</code> = ∃V</td></tr>
+<tr><td><code>aggregate_all(count,G,N)</code></td><td><code>N = 0</code></td><td>counted</td><td>—</td></tr>
+<tr><td><code>aggregate_all(max(V,W),G,max(M,Who))</code></td><td><b>fails</b></td><td>—</td><td>—</td></tr>
+</table>
+<ul>
+<li><b>Count proofs vs values</b>: findall/count = one per proof (16); setof = distinct values (8).</li>
+<li><code>\+ G</code> = negation as failure: true when G is <b>not provable</b>. Closed world: unknown = false. <b>Non-monotonic</b>: adding a fact can remove an answer (not_snowy 3 → 2).</li>
+<li><b>Termination</b>: left recursion or a cycle loops (reachable_naive on symmetric adjacent). Fixes: a <b>bound</b> N that decreases (reaches/3), or <b>tabling</b> <code>:- table p/2.</code> (SLG, memoises calls and answers: ends, no duplicates).</li>
+<li><code>N1 is N-1</code> evaluates; <code>=</code> only unifies terms. <code>(C -> T ; E)</code> = if-then-else. <code>once(G)</code> = first proof. <code>distinct(X,G)</code> drops repeats.</li>
+<li>No answer ≠ false in the world: "no massif fact" is not "in no massif" (Q3.5).</li>
+</ul>
+
+<h2>ASP (stable models; ground, then solve)</h2>
+<ul>
+<li><code>a :- b, not c.</code> default negation. <code>{a; b}.</code> choice. <code>{stay(R):resort(R)} = k.</code> exactly k. <code>1{…}1</code> exactly one. <code>:- body.</code> constraint (kills answer sets).</li>
+<li><b>Answer set</b> = a stable model, a whole world. Several = several possible worlds. Facts only, no choice: 1 answer set (quality.lp).</li>
+<li><b>Brave</b> = true in <i>some</i> answer set (union, "possible"); <b>cautious</b> = true in <i>all</i> (intersection, "certain").</li>
+<li><code>#max{V:…}</code> = aggregate (a value; empty set gives #inf, guard it). <code>#maximize{W,T:…}</code> = optimisation. clingo <b>minimises</b>: prints −5773 for 5773.</li>
+<li>Sum is over distinct tuples (W,T): <code>{A,R:…}</code> counts two equal altitudes twice, <code>{A:…}</code> would count once.</li>
+<li><code>#project stay/1</code> + <b><code>--project</code></b>: count stays, not hidden step/2 variants (medium: 185 sets, 5 stays). <code>#show</code> only hides atoms, it does not merge answers.</li>
+<li><b>Safety</b>: every variable in a positive body atom (domain predicate like <code>commune(C)</code>).</li>
+<li><code>0</code> all models · <code>--opt-mode=optN</code> all optima · <code>-c k=2</code> · <code>--enum-mode=brave|cautious</code> · <code>--stats</code></li>
+</ul>
+</div>
+<div>
+<h2>First-order logic</h2>
+<ul>
+<li><b>∀ goes with →, ∃ goes with ∧.</b> "At most one" needs <b>=</b> (c); "at least one" needs <b>∃</b> (d).</li>
+<li>A ∀ statement is false on an interpretation iff one <b>counterexample</b> exists; a ∃ statement is true iff one <b>witness</b> exists.</li>
+<li>Instance read as raw facts: (a) false (no direct fact ac→savoie; the closure inside/2 is transitive), (b) false (combloux/sallanches).</li>
+<li>{trans, I, S} ⇒ infinite: x₀ L x₁ L x₂…; finite ⇒ xᵢ = xⱼ ⇒ L(xᵢ,xᵢ), contradicts (I). Model (ℕ,&lt;). Any finite acyclic hierarchy breaks (S) at its top.</li>
+</ul>
+
+<h2>Clausal form (Q2.1) and unification (Q2.2)</h2>
+<ul>
+<li>Steps: remove → (A→B ≡ ¬A∨B) · push ¬ inside (De Morgan, ¬∀ ≡ ∃¬) · rename variables apart · <b>Skolemise</b> · drop ∀ · distribute ∨ over ∧ · one clause per conjunct.</li>
+<li><b>Skolem</b>: ∃y under ∀x₁…xₙ → y := f(x₁…xₙ), a new function; ∃ under no ∀ → a new constant.</li>
+<li>Unify: same function symbol → unify arguments pairwise; different symbols or arities → <b>fail</b> (clash); x vs t with x in t → <b>fail (occurs check)</b>; else bind x ↦ t and apply it everywhere. mgu = most general unifier.</li>
+<li>Horn clause = at most one positive literal. Facts, rules, transitivity, uniqueness are all Horn.</li>
+</ul>
+
+<h2>Resolution (Q2.3–2.5)</h2>
+<ul>
+<li>(A ∨ l), (B ∨ ¬l) ⊢ (A ∨ B). <b>Refutation</b>: KB ⊨ G iff KB ∪ {¬G} derives □ (empty clause). Sound and complete.</li>
+<li><code>prove X</code> adds ¬X; <code>refute X</code> adds X (to show X is false: derive □ from X).</li>
+<li><b>Naive</b>: all pairs, drops repeats; explodes (transitivity × transitivity): hits the cap.</li>
+<li><b>Set of support</b>: each step uses the goal or a descendant. Complete if the KB alone is consistent. Fast when the goal clashes at once (refute: 377); slow on long chains.</li>
+<li><b>Unit</b>: one parent has one literal; resolvents shrink. Complete on <b>Horn</b> clauses only: here it wins every goal.</li>
+<li><b>Saturation</b> (no new clause) without □ = not provable; only unit saturates the unprovable goal (842), so only it shows non-entailment; the cap shows nothing.</li>
+<li>Resolution tracks entailment from the facts: unprovable ≠ false (open world), unlike Prolog's NAF (closed world).</li>
+<li>Clauses ≈ n(n−1)(n−2) transitivity instances: cubic. kb.py on all of small keeps 22 entities: 9 276 clauses; the notebook's 19 696 extrapolates n = 28.</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

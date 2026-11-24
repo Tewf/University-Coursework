@@ -15,8 +15,6 @@ Signature: the entities as constants; `Commune`, `Department`, `Region`, `Summit
 - (d) No summit is outside every commune:
   ∀s ( Summit(s) → ∃c ( Commune(c) ∧ LocatedIn(s,c) ) )
 
-"At most one" needs equality, (c); "at least one" needs an existential, (d). Together
-they would say "exactly one".
 
 ## 2. Formalisations
 
@@ -31,8 +29,6 @@ they would say "exactly one".
   ¬∃r ∃c ( Resort(r) ∧ Commune(c) ∧ LocatedIn(r,c) ∧ ¬∃d ( Department(d) ∧ LocatedIn(c,d) ) )
   equivalently ∀r ∀c ( Resort(r) ∧ Commune(c) ∧ LocatedIn(r,c) → ∃d ( Department(d) ∧ LocatedIn(c,d) ) )
 
-Pattern to remember: ∀ goes with →, ∃ goes with ∧. "∀x (Massif(x) ∧ …)" would claim
-that everything is a massif.
 
 ## 3. Models of {transitivity, I, S}
 
@@ -57,7 +53,21 @@ a finite hierarchy is always a counterexample to (S).
 
 The interpretation: LocatedIn = the `located_in/2` facts as given (not their closure),
 Neighbour = the `neighbour/2` facts, High(s) = a known altitude of s above 2 400 m.
-Checked with the Prolog predicates of Part 3 (`../../../study/answers.pl` prints them).
+Checked with Prolog over `data/small/facts.pl` and `prolog/rules.pl` (start with
+`swipl data/small/facts.pl prolog/rules.pl`). Each query looks for a counterexample, so
+(a)-(d), (E1), (E2) and (E4) are true when it has no answer; (E3) is existential, true when
+its query has an answer:
+
+| Formula | Query | On small |
+|---|---|---|
+| (a) | `located_in(X,Y), located_in(Y,Z), \+ located_in(X,Z).` | 26 answers: false |
+| (b) | `asymmetric_neighbour(A,B).` | 1 answer: false |
+| (c) | `commune(C), located_in(C,D1), department(D1), located_in(C,D2), department(D2), D1 \== D2.` | none: true |
+| (d) | `summit(S), \+ (located_in(S,C), commune(C)).` | 2 answers: false |
+| (E1) | `commune_without_department(C).` | 1 answer: false |
+| (E2) | `massif(M), \+ (in_massif(S,M), altitude(S,A), A > 2400).` | 2 answers: false |
+| (E3) | `commune_without_resort_near_resort(C).` | answers: true |
+| (E4) | `resort(R), located_in(R,C), commune_without_department(C).` | none: true |
 
 | Formula | On small | Witness |
 |---|---|---|

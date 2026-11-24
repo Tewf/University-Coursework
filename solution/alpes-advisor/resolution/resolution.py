@@ -7,6 +7,32 @@ Modes:      prove X  -> the clause -X is added (refutation)   |   refute X -> th
 Strategies: naive | sos | unit
 A clause is a frozenset of integers (atom i > 0, negative literal = -i). The empty clause is frozenset().
 
+HOW TO RUN (from alpes-advisor/)
+  python resolution/kb.py data/small/facts.pl 10      # writes extract_10.txt (10 entities)
+  python resolution/resolution.py extract_10.txt prove "LocatedIn(aiguille_croche,auvergne_rhone_alpes)" unit
+  The three goals of the notebook (Q2.3):
+    provable    prove  "LocatedIn(aiguille_croche,auvergne_rhone_alpes)"
+    false       refute "LocatedIn(megeve,savoie)"   (megeve is in haute_savoie: uniqueness)
+    unprovable  prove  "LocatedIn(les_houches,haute_savoie)"   (les_houches has no department)
+
+[reader]
+REFUTATION IN ONE LINE: to show KB |= G, add not-G and derive the empty clause.
+  Resolution: from (A or l) and (B or not-l) derive (A or B). Empty clause = contradiction.
+[/reader]
+
+RESULTS (resolvents generated, cap 100 000; "cap" = stopped at the cap, proves nothing)
+            provable              refute                unprovable
+  n   clauses  naive  sos    unit    naive  sos  unit    naive  sos  unit
+  10    736    cap  25 199   354     cap    377  248     cap    cap   842 (saturated)
+  12  1 338    cap  56 005   470     cap    589  346     cap    cap  1 298 (saturated)
+  14  2 204    cap    cap    602     cap    849  460     cap    cap  1 818 (saturated)
+  clauses = facts + n(n-1)(n-2) transitivity + 5 uniqueness   (cubic in n)
+  whole small, extrapolated with n = 28: 19 696 clauses (the notebook's figure);
+  medium (501): about 1.25e8 -> hopeless.
+  (kb.py run with 28 keeps only 22 entities: 9 276 clauses = 24 + 22*21*20 + 12.)
+  Unit wins: the KB is Horn, where unit resolution is complete, and unit resolvents
+  shrink. Unprovable goal: no empty clause; only unit SATURATES (nothing new to
+  derive), which, being complete on Horn clauses, shows the goal does not follow.
 """
 import sys, time
 

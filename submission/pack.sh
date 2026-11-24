@@ -14,4 +14,14 @@ cp "$src/resolution/kb.py" "$src/resolution/resolution.py" "$src/resolution/hand
 cp "$src/prolog/rules.pl" "$out/prolog/"
 cp "$src"/asp/{params,stay,default,quality}.lp "$out/asp/"
 cp "$src/notebook/notebook.md" "$src/notebook/notebook.pdf" "$out/notebook/"
+# Reader-only blocks (they restate the task or teach a language) are removed from the
+# copies: lines between "% [reader]" and "% [/reader]" (.pl, .lp), "[reader]" and
+# "[/reader]" (docstring in .py), "<!-- reader -->" and "<!-- /reader -->" (.md),
+# markers included.
+strip_reader() {
+  sed -i -E '/^(% )?\[reader\]$|^<!-- reader -->$/,/^(% )?\[\/reader\]$|^<!-- \/reader -->$/d' "$1"
+}
+for f in "$out/fol/axioms.md" "$out/resolution/resolution.py" "$out/prolog/rules.pl" "$out"/asp/*.lp; do
+  strip_reader "$f"
+done
 find "$out" -type f | sed "s|$here/||" | sort
