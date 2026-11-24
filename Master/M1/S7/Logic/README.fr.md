@@ -41,6 +41,9 @@ verrous, à l'identique sur chaque machine :
 conda activate m1ai
 ```
 
+Lancer Prolog, Datalog et clingo, au terminal et dans VS Code :
+[running-prolog-datalog-and-asp.md](running-prolog-datalog-and-asp.md) (en anglais).
+
 ## Structure des dossiers
 
 Chaque TP garde son propre `handout/` : ce que les enseignants ont distribué
