@@ -1,0 +1,81 @@
+// Where to add what: from the task to the file, the construct and the test.
+// Render:  dot -Tsvg decision-tree.dot -o decision-tree.svg
+digraph where_to_add {
+  rankdir=LR;
+  ordering=out;
+  graph [fontname="Helvetica", nodesep=0.18, ranksep=0.45, bgcolor="white"];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#8a96a3"];
+  edge  [fontname="Helvetica", fontsize=9, color="#5b6673"];
+
+  task [label="What does the task ask for?", fillcolor="#1f3b57", fontcolor="white", fontsize=12];
+
+  // ---------- files
+  node [fillcolor="#dbe8f5", color="#2f6aa3", fontname="Helvetica-Bold"];
+  pl   [label="prolog/rules.pl"];
+  stay [label="asp/stay.lp"];
+  par  [label="asp/params.lp"];
+  def  [label="asp/default.lp"];
+  qual [label="asp/quality.lp\n(and/or prolog/rules.pl)"];
+  res  [label="resolution/resolution.py"];
+  fol  [label="fol/axioms.md"];
+
+  task -> pl   [label="a new question\nabout the data"];
+  task -> stay [label="change the stay"];
+  task -> par  [label="change k or\nthe threshold"];
+  task -> def  [label="snow, exception,\npossible vs certain"];
+  task -> qual [label="detect a new\nanomaly"];
+  task -> res  [label="a new strategy"];
+  task -> fol  [label="a new formula"];
+
+  // ---------- constructs (leaves)
+  node [fillcolor="#f4f6f8", color="#8a96a3", fontname="Courier", fontsize=9, shape=box, style="rounded,filled"];
+
+  pl1 [label="sorted list, no repeats:\nsetof(X, Goal, L)   (fails if none)"];
+  pl2 [label="list that may be empty:\nfindall(X, Goal, L)"];
+  pl3 [label="how many:\naggregate_all(count, Goal, N)"];
+  pl4 [label="highest / lowest + who:\naggregate_all(max(V,X), Goal, max(M,Who))"];
+  pl5 [label="has no ..., missing ...:\n\\+ Goal"];
+  pl6 [label="inside / above anything:\nreuse inside/2"];
+  pl7 [label="along neighbours:\nreuse adjacent/2, reaches/3;\nnew recursion needs :- table,\na bound N or a visited list"];
+  pl -> {pl1 pl2 pl3 pl4 pl5 pl6 pl7};
+
+  st1 [label="forbid / require:\n:- stay(r).     :- not stay(r)."];
+  st2 [label="every step must meet C:\n:- stay(R), <C broken by R>."];
+  st3 [label="at least / at most n:\n:- #count{ R : stay(R), kind(R) } < n."];
+  st4 [label="second thing to optimise:\n#minimize{ W@-1, R : ... }.  (tie-break)"];
+  stay -> {st1 st2 st3 st4};
+
+  pa1 [label="threshold(1500).   #const k=3.\nor on the command line: -c k=2"];
+  par -> pa1;
+
+  de1 [label="snowy(R) :- ..., not exception(R).\n{ snowy(R) } :- unknown altitude.\nbrave = possible, cautious = certain"];
+  def -> de1;
+
+  qu1 [label="ASP: inconsistency(kind, X) :-\n       domain(X), not has_thing(X)."];
+  qu2 [label="Prolog: kind(X) :-\n       domain(X), \\+ thing(X, _)."];
+  qual -> {qu1 qu2};
+
+  re1 [label="1. add the name to the check in prove()\n2. in the loop: if strategy == 'name'\n   and <pair not allowed>: continue"];
+  re2 [label="different goal only: no code,\nchange the atom on the command line"];
+  res -> {re1 re2};
+
+  fo1 [label="write it: forall with ->, exists with and;\ncheck it with a Prolog query that\nsearches for a counterexample"];
+  fol -> fo1;
+
+  // ---------- tests
+  node [fillcolor="#e6f2e6", color="#3c8a3c", fontname="Courier", fontsize=8.5];
+  tpl  [label="TEST  swipl data/small/facts.pl prolog/rules.pl\n      ?- your_predicate(...)."];
+  tst  [label="TEST  clingo data/small/facts.lp asp/params.lp asp/stay.lp\n      0 --opt-mode=optN --project"];
+  tde  [label="TEST  clingo data/small/facts.lp asp/params.lp asp/default.lp\n      0 --enum-mode=brave   (then cautious)"];
+  tqu  [label="TEST  clingo data/small/facts.lp asp/quality.lp"];
+  tre  [label="TEST  python resolution/kb.py data/small/facts.pl 10\n      python resolution/resolution.py extract_10.txt prove \"<Atom>\" <strategy>"];
+
+  edge [style=dashed, color="#3c8a3c"];
+  {pl1 pl2 pl3 pl4 pl5 pl6 pl7} -> tpl;
+  {st1 st2 st3 st4 pa1} -> tst;
+  de1 -> tde;
+  {qu1} -> tqu;
+  qu2 -> tpl;
+  {re1 re2} -> tre;
+  fo1 -> tpl;
+}

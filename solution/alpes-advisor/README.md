@@ -89,55 +89,12 @@ clingo data/small/facts.lp asp/quality.lp
 
 ## Where to add what
 
-Start from what the task asks, follow one branch, add the code **at the end** of the
-file named, then run the test line of that branch on small.
+![From the task to the file, the construct and the test](decision-tree.svg)
 
-```
-What does the task ask for?
-│
-├─ A new question about the data ............................ prolog/rules.pl
-│   ├─ a list, sorted, no repeats ........ setof(X, Goal, L)          (fails if empty)
-│   ├─ a list that may be empty ........... findall(X, Goal, L)
-│   ├─ "how many" ......................... aggregate_all(count, Goal, N)
-│   ├─ highest / lowest + who ............. aggregate_all(max(V, X), Goal, max(M, Who))
-│   ├─ "has no …", "missing …" ............ \+ Goal          (negation as failure)
-│   ├─ "anywhere above / inside" .......... reuse inside/2   (closure of located_in)
-│   └─ along neighbours (paths, steps) .... reuse adjacent/2, reaches/3; a new recursion
-│                                           needs :- table, a bound N, or a visited list
-│   test:  swipl data/small/facts.pl prolog/rules.pl   then  ?- your_predicate(…).
-│
-├─ Change the stay (forbid, require, a minimum, a limit) ....... asp/stay.lp
-│   ├─ forbid / require a resort .......... :- stay(r).      :- not stay(r).
-│   ├─ a condition every step must meet ... :- stay(R), <condition broken by R>.
-│   ├─ at least / at most n of a kind ..... :- #count { R : stay(R), kind(R) } < n.
-│   └─ a second thing to optimise ......... #minimize { W@-1, R : … }.   (-1 = tie-break)
-│   test:  clingo data/small/facts.lp asp/params.lp asp/stay.lp 0 --opt-mode=optN --project
-│
-├─ Change a setting (k, the snow threshold) .................... asp/params.lp
-│   (or without editing:  -c k=2  on the clingo command line)
-│
-├─ Snow, exceptions, "possible" vs "certain" ................... asp/default.lp
-│   test:  clingo data/small/facts.lp asp/params.lp asp/default.lp 0 --enum-mode=brave
-│          (then cautious)
-│
-├─ Detect a new anomaly in the data .... asp/quality.lp  and/or  prolog/rules.pl
-│   ├─ ASP:    inconsistency(new_kind, X) :- domain(X), not has_thing(X).
-│   └─ Prolog: new_kind(X) :- domain(X), \+ thing(X, _).
-│   test:  clingo data/small/facts.lp asp/quality.lp
-│
-├─ A new resolution strategy, or a different goal ......... resolution/resolution.py
-│   ├─ strategy: add its name to the check at the top of prove(), then one
-│   │            "if strategy == 'name' and <pair not allowed>: continue" in the loop
-│   └─ goal only: no code; change the atom on the command line
-│   test:  python resolution/kb.py data/small/facts.pl 10
-│          python resolution/resolution.py extract_10.txt prove "<Atom>" <strategy>
-│
-└─ A new formula / axiom ........................................ fol/axioms.md
-    write it (∀ with →, ∃ with ∧), then check it on the data with a Prolog query
-    that searches for a counterexample (the table in that file shows how)
-```
-
-Every branch: change one thing, test at once, compare with the data by hand.
+Start from what the task asks, follow one branch to the file, add the code **at the
+end** of that file, then run the green test line on small. Change one thing, test at
+once, compare with the data by hand. The diagram's source is `decision-tree.dot`
+(rebuild: `dot -Tsvg decision-tree.dot -o decision-tree.svg`).
 
 Where the results are: each predicate in `prolog/rules.pl` and each `.lp` file carries
 its run command and its output on small (`RUN`, `SMALL`, `RESULTS` comments; `KEY` marks
