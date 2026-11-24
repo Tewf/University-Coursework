@@ -15,8 +15,10 @@ HOW TO RUN (from alpes-advisor/)
     false       refute "LocatedIn(megeve,savoie)"   (megeve is in haute_savoie: uniqueness)
     unprovable  prove  "LocatedIn(les_houches,haute_savoie)"   (les_houches has no department)
 
+[reader]
 REFUTATION IN ONE LINE: to show KB |= G, add not-G and derive the empty clause.
   Resolution: from (A or l) and (B or not-l) derive (A or B). Empty clause = contradiction.
+[/reader]
 
 RESULTS (resolvents generated, cap 100 000; "cap" = stopped at the cap, proves nothing)
             provable              refute                unprovable

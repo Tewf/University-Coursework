@@ -15,7 +15,7 @@
 %   plaine_joux (1360 m, known, below 1500) is in neither.
 %   + exception(flaine): flaine leaves BOTH; brave = les_saisies + the 2 unknown,
 %     cautious = les_saisies.
-%   QUIZ  adding a fact removed a conclusion: default negation is non-monotonic.
+%   KEY   adding a fact removed a conclusion: default negation is non-monotonic.
 
 #defined exception/1. % avoids a warning if no exception is given
 

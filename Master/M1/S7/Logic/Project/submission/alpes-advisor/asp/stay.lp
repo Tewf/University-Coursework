@@ -11,16 +11,8 @@
 %   -c k=2         = override #const k from params.lp
 %   --stats        = atoms, rules, choices, time
 %
-% ASP IN SIX LINES
-%   a :- b, not c.        a holds if b holds and c is NOT in the answer set (default negation)
-%   { a ; b }.            choice: any subset of {a, b}
-%   { stay(R) : resort(R) } = k.   choose exactly k resorts
-%   :- a, b.              constraint: no answer set has both a and b
-%   #maximize { W, T : body }.     optimise the sum of W over distinct tuples (W, T)
-%   An answer set is a whole consistent world; clingo first GROUNDS (replaces variables
-%   by constants), then SOLVES. Generate (choice) / test (constraints) / optimise.
 %
-% RESULTS ON SMALL (rerun: ../../study/answers.sh)
+% RESULTS ON SMALL (rerun: the clingo command above, with -c k=2 or -c k=3)
 %   k=2  optimum 5773, 1 stay: {les_saisies, saint_nicolas_de_veroce}
 %        = 2552 (hauteluce: tete_de_la_cicle) + 3221 (saint_gervais: arete_de_tricot)
 %   k=3  optimum 7773, 2 stays: the two above + plaine_joux OR + flaine

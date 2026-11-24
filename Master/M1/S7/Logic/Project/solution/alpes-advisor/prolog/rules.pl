@@ -1,7 +1,7 @@
 :- encoding(utf8).
 :- use_module(library(aggregate)).
 :- use_module(library(solution_sequences)).
-% Alpes Advisor, Part 3. Predicate names and arities are REQUIRED (see the statement).
+% Alpes Advisor, Part 3. Predicate names and arities are REQUIRED: they are fixed, other code calls them by name.
 %
 % HOW TO RUN (from alpes-advisor/)
 %   swipl data/small/facts.pl prolog/rules.pl        then type queries at ?-
@@ -12,19 +12,21 @@
 %   Without a prompt (options BEFORE the files, or -g is ignored):
 %   swipl -q -g "consult('data/small/facts.pl'),consult('prolog/rules.pl')" -g "inside(a,X),print(X),nl" -t halt
 %
+% [reader]
 % PROLOG IN FIVE LINES
 %   fact      located_in(flaine, passy).           true, full stop
 %   rule      head(X) :- goal1(X), goal2(X).       head holds IF goal1 AND goal2
 %   two rules with the same head = OR.   Variables start with a capital or _.
 %   \+ G      negation as failure: true if G cannot be PROVED (not "G is false")
 %   Search: top to bottom, left to right, depth first; ; asks for another proof.
+% [/reader]
 %
-% Reading the data (statement, "The data"): no altitude fact means the altitude is
-% unknown, not zero; a summit may lie in several communes; neighbour/2 need not be
-% symmetric. Nothing below repairs the data: each predicate either copes with a gap
-% or reports it.
+% Reading the data: no altitude fact means the altitude is unknown, not zero; a summit
+% may lie in several communes; neighbour/2 need not be symmetric. Nothing below
+% repairs the data: each predicate either copes with a gap or reports it.
 %
-% The SMALL lines below are real outputs on data/small (rerun: ../../study/answers.sh).
+% The SMALL lines below are real outputs on data/small (rerun: the RUN query above each
+% one, from alpes-advisor/, with data/small/facts.pl and this file loaded).
 
 :- discontiguous threshold/1.
 
@@ -37,7 +39,7 @@
 %   SMALL  12 answers, 7 distinct: its 4 communes (hauteluce, les_contamines_montjoie,
 %          megeve, saint_gervais_les_bains), savoie, haute_savoie, auvergne_rhone_alpes.
 %          Each path reaches the department and region again: duplicates = one per proof.
-%   QUIZ   base case + recursive case = transitive closure; this is axiom (a) of Part 1.
+%   KEY    base case + recursive case = transitive closure; this is axiom (a) of Part 1.
 inside(X, Y) :- located_in(X, Y).
 inside(X, Z) :- located_in(X, Y), inside(Y, Z).
 
@@ -46,7 +48,7 @@ inside(X, Z) :- located_in(X, Y), inside(Y, Z).
 %   RUN    ?- adjacent(sallanches, X).
 %   SMALL  5: domancy, la_giettaz, megeve, passy, combloux (combloux only through the
 %          2nd clause: the data has neighbour(combloux,sallanches) but not the reverse).
-%   QUIZ   this is axiom (b), symmetry, made true by a rule; the data alone violates it.
+%   KEY    this is axiom (b), symmetry, made true by a rule; the data alone violates it.
 adjacent(A, B) :- neighbour(A, B).
 adjacent(A, B) :- neighbour(B, A), \+ neighbour(A, B).
 
@@ -56,18 +58,20 @@ adjacent(A, B) :- neighbour(B, A), \+ neighbour(A, B).
 %   SMALL  5 pairs: flaine-giffre, les_saisies-beaufortain, plaine_joux-giffre,
 %          saint_nicolas_de_veroce-beaufortain AND -mont_blanc (two massifs: its commune
 %          Saint-Gervais has summits of both). domaine_de_praz_sur_arly has none.
-%   QUIZ   a resort can have 0, 1 or 2 massifs; this is why ASP picks one per step.
+%   KEY    a resort can have 0, 1 or 2 massifs; this is why ASP picks one per step.
 resort_massif(R, M) :-
     distinct(R-M, ( resort(R), located_in(R, C), commune(C),
                     summit(S), located_in(S, C), in_massif(S, M) )).
 
 % ---------------------------------------------------------------- collecting
+% [reader]
 % findall(T, G, L)  every solution, duplicates kept, [] if none (never fails)
 % bagof(T, G, L)    like findall but groups by free variables, FAILS if none
 % setof(T, G, L)    like bagof, sorted and without duplicates, FAILS if none
 % V^G               V is "there exists": not a grouping variable
 % aggregate_all(count, G, N)  N = number of proofs, 0 if none
 % aggregate_all(max(V, W), G, max(M, Who))  max with witness, FAILS if none
+% [/reader]
 
 % summits_in_department(D, L): L is the sorted list, without repeats, of the summits
 % inside D. setof/3 sorts and deduplicates; it FAILS when D holds no summit.
@@ -75,7 +79,7 @@ resort_massif(R, M) :-
 %   SMALL  haute_savoie: [aiguille_croche, arete_de_tricot, montagne_d_anterne, tete_de_la_cicle]
 %          savoie:       [aiguille_croche, chard_du_beurre, montagne_d_outray, tete_de_la_cicle]
 %          aiguille_croche and tete_de_la_cicle are in both: their communes straddle the border.
-%   QUIZ   no duplicates although inside/2 gives several proofs: setof removes them.
+%   KEY    no duplicates although inside/2 gives several proofs: setof removes them.
 summits_in_department(D, L) :-
     department(D),
     setof(S, (summit(S), inside(S, D)), L).
@@ -86,9 +90,11 @@ summits_in_department(D, L) :-
 %   RUN    ?- high_resorts(1500, L).
 %   SMALL  1500: [flaine, les_saisies]   (1600 m, 1650 m; plaine_joux is 1360 m)
 %          2000: []                      (the -> ; branch: setof alone would FAIL)
-%   QUIZ   without A^, setof gives one answer PER altitude value (grouping):
+%   KEY    without A^, setof gives one answer PER altitude value (grouping):
 %          [flaine] for A=1600, then [les_saisies] for A=1650, instead of one list.
+% [reader]
 %   (C -> T ; E) = if C then T else E.
+% [/reader]
 high_resorts(Threshold, L) :-
     (   setof(R, A^(resort(R), altitude(R, A), A >= Threshold), L0)
     ->  L = L0
@@ -109,7 +115,7 @@ commune_with_resort(C) :- commune(C), resort(R), located_in(R, C).
 %          la_giettaz, les_contamines_montjoie, les_houches, megeve, sallanches.
 %          domancy, les_houches, megeve appear 3 times each: several resort neighbours,
 %          and Passy (2 resorts) counts twice.
-%   QUIZ   findall and count count PROOFS; setof counts distinct VALUES.
+%   KEY    findall and count count PROOFS; setof counts distinct VALUES.
 %          setof with no solution FAILS; findall gives []; count gives 0.
 %          This is (E3) of Part 1: at least one answer, so (E3) is true.
 commune_without_resort_near_resort(C) :-
@@ -125,7 +131,7 @@ commune_without_resort_near_resort(C) :-
 %   SMALL  megeve: aiguille_croche, 2487 (it has two altitudes, 2472 and 2487: max keeps 2487)
 %          saint_gervais_les_bains: arete_de_tricot 3221   hauteluce: tete_de_la_cicle 2552
 %          passy: montagne_d_anterne 2000    combloux, sallanches, ...: false (no summit known)
-%   QUIZ   aggregate used = aggregate_all(max(V, W)); empty goal -> FAILS (count would give 0).
+%   KEY    aggregate used = aggregate_all(max(V, W)); empty goal -> FAILS (count would give 0).
 highest_summit(C, S, A) :-
     commune(C),
     aggregate_all(max(V, S0),
@@ -138,7 +144,7 @@ highest_summit(C, S, A) :-
 % N bounds the depth, so the recursion terminates even though adjacent/2 has cycles.
 % A itself is reached in two steps (there and back); communes_within/3 leaves it out.
 %   RUN    ?- reaches(megeve, B, 1).
-%   QUIZ   N decreases at each call (N1 is N - 1): bounded recursion always stops.
+%   KEY    N decreases at each call (N1 is N - 1): bounded recursion always stops.
 %          "is" evaluates arithmetic; "=" would only build the term N-1.
 reaches(A, B, N) :- N >= 1, adjacent(A, B).
 reaches(A, B, N) :- N > 1, adjacent(A, C), N1 is N - 1, reaches(C, B, N1).
@@ -160,7 +166,7 @@ communes_within(A, N, L) :-
 % adjacent/2 is symmetric, hence cyclic: the query enumerates answers forever and
 % findall/3 over it never returns (Q3.3). Kept to show the failure; do not collect it.
 %   RUN    ?- reachable_naive(megeve, X).    answers come, ; forever (Ctrl-C, then a)
-%   QUIZ   does it terminate? NO: megeve -> combloux -> megeve -> ... (depth-first SLD).
+%   KEY    does it terminate? NO: megeve -> combloux -> megeve -> ... (depth-first SLD).
 reachable_naive(A, B) :- adjacent(A, B).
 reachable_naive(A, B) :- adjacent(A, C), reachable_naive(C, B).
 
@@ -168,7 +174,7 @@ reachable_naive(A, B) :- adjacent(A, C), reachable_naive(C, B).
 % its answers, so a variant call is answered from the table and the search ends.
 %   RUN    ?- findall(X, reachable(megeve, X), L), length(L, N).
 %   SMALL  12 answers (the 11 other communes AND megeve itself, via there and back), ends.
-%   QUIZ   tabling = memoisation of calls and answers: terminates, no duplicates.
+%   KEY    tabling = memoisation of calls and answers: terminates, no duplicates.
 :- table reachable/2.
 reachable(A, B) :- adjacent(A, B).
 reachable(A, B) :- reachable(A, C), adjacent(C, B).
@@ -190,7 +196,7 @@ snowy(R) :-
 %   SMALL  3: domaine_de_praz_sur_arly, plaine_joux, saint_nicolas_de_veroce
 %          only plaine_joux is really low (1360 m); the other 2 have NO altitude.
 %          ?- assertz(altitude(saint_nicolas_de_veroce, 1700)).   then not_snowy -> 2
-%   QUIZ   adding a fact REMOVED an answer: NAF is non-monotonic, closed world
+%   KEY    adding a fact REMOVED an answer: NAF is non-monotonic, closed world
 %          (what is not provable is taken as false).
 not_snowy(R) :- resort(R), \+ snowy(R).
 
@@ -203,7 +209,7 @@ resort_without_altitude(R) :- resort(R), \+ altitude(R, _).
 % summit_without_massif(S): no in_massif/2 fact for S. Under the closed-world
 % assumption this reads "S is in no massif"; the data only says "not recorded" (Q3.5).
 %   SMALL  none (every summit of small has a massif)   MEDIUM 4
-%   QUIZ   debatable: "no fact" is not "in no massif"; the data is incomplete.
+%   KEY    debatable: "no fact" is not "in no massif"; the data is incomplete.
 summit_without_massif(S) :- summit(S), \+ in_massif(S, _).
 
 % ---------------------------------------------------------------- inconsistencies
