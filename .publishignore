@@ -188,6 +188,8 @@ Master/M1/S7/Logic/Project/CONTRIBUTING.md
 Master/M1/S7/Logic/uni-machine-setup.txt
 # De même pour la VM du TP4 Python, vue depuis un autre ordinateur.
 Master/M1/S7/Programming/Python/TP4-ai-coding/setup-laptop.sh
+# Les étapes qui montent VS Code sur la machine de l'université (sync, Copilot, jour d'examen).
+Master/M1/environment/uni-machine-vscode-setup.txt
 
 # Projet TSP, fait en binôme dans un dépôt qui lui est propre (voir PRIVATE.md).
 # Tout est retenu, puis seules les sortes nommées sont publiées ; un fichier

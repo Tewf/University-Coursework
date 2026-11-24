@@ -21,6 +21,7 @@ un résultat de fouille lisible par quelqu'un d'autre.
 | [Lab5-eda-taxi-data/](Lab5-eda-taxi-data/) | Retour à l'échantillon taxi : trouver pourquoi cinq colonnes se vident sur les mêmes courses, trier les valeurs impossibles, extrêmes et ambiguës, et rédiger un rapport de constats classés | pandas, seaborn | notebook sujet, modèle de rapport, l'échantillon taxi |
 | [Lab6-cleaning-and-leakage/](Lab6-cleaning-and-leakage/) | Transformer les constats du Lab 5 en pipeline de nettoyage journalisé, puis trouver et retirer les trois fuites derrière une AUC de 0,996 sur un fichier de churn synthétique | pandas, scikit-learn | notebook sujet, le fichier churn (l'échantillon taxi est celui du Lab 1) |
 | [Lab7-kmeans-clustering/](Lab7-kmeans-clustering/) | Écrire les k-moyennes de Lloyd en NumPy et les vérifier contre scikit-learn, puis partitionner 50 000 courses de taxi, nommer les quatre groupes et y trouver les compteurs restés allumés | NumPy, scikit-learn | notebook sujet (l'échantillon taxi est celui du Lab 1, la table des zones celle du Lab 2) |
+| [Lab8-association-rules-online-retail/](Lab8-association-rules-online-retail/) | À la maison : transformer 541 909 lignes de vente d'une boutique en ligne britannique en paniers, lancer Apriori et lire ses règles par lift et support, mesurer ce que coûte un seuil divisé par deux, puis écrire Apriori à la main | mlxtend, pandas | notebook sujet, le fichier Online Retail |
 
 ## Le projet
 
