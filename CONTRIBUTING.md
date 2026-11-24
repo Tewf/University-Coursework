@@ -1,8 +1,8 @@
 # Working on this project, two of us
 
 The trunk is `main` on `Tewf/AlpesAdvisor`, private. `main` is the hand-in:
-what is on it at the deadline is what we submit. Mohamed works on the branch
-`tewfik` and merges into `main` when a part runs.
+what is on it at the deadline is what we submit. It is the only branch: we both
+work on it, and `./check.sh` passes before anything is pushed.
 
 ## We reach it from two different directions
 
@@ -16,14 +16,14 @@ cd AlpesAdvisor
 
 **Mohamed** has this folder as a *subtree* of a larger private repository of
 coursework, under the prefix `Master/M1/S7/Logic/Project`, so a plain
-`git push` would send the wrong thing. His subtree syncs with his branch
-`tewfik`. Two commands do it, from the root of that repository:
+`git push` would send the wrong thing. His subtree syncs with
+`main`. Two commands do it, from the root of that repository:
 
 ```bash
 PREFIX=Master/M1/S7/Logic/Project
 
-git subtree pull --squash --prefix=$PREFIX alpes tewfik -m "Merge the Logic project's branch"
-git subtree push --rejoin --squash -m "Merge the split pushed to tewfik" --prefix=$PREFIX alpes tewfik
+git subtree pull --squash --prefix=$PREFIX alpes main -m "Merge the Logic project's main"
+git subtree push --rejoin --squash -m "Merge the split pushed to main" --prefix=$PREFIX alpes main
 ```
 
 `--squash` brings the project in as one commit per sync rather than its whole
@@ -39,9 +39,9 @@ older point and every line changed since conflicts with its own older copy
 
 A subtree push is refused when the remote has moved ahead, and the recovery
 is a merge. So pull at the start of a session, push at the end of it, and
-keep the branches within a few commits of each other.
+push small commits often, so neither of us drifts far from the other.
 
-## Before merging into main
+## Before pushing
 
 ```bash
 conda activate m1ai     # or any Python 3.10+ with `pip install clingo`
