@@ -45,6 +45,15 @@ Master/**/examen*/
 Bachelor/L3/S6/ComplementMath2/Projet/**/fra_cleaned.csv
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/**/acquisition_log.json
 
+# What only my machine needs: a LaTeX build archive whose logs carry local
+# paths beside the report/ it duplicates, a notebook whose output prints one,
+# and links into handout/ or provided-files/, which would dangle publicly.
+Master/M1/S7/AlgorithmicProblemSolving/APP3-scheduling/solution/report.zip
+Master/M1/S7/Programming/Python/TP1-environments/solution/venv-and-pip/environment_check.ipynb
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab3-web-api-open-library/solution/fixtures
+Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab4-web-scraping-books/solution/fixtures
+Master/M1/S7/Programming/Python/TP2-image-processing/solution/sample_images
+
 # --- Supports de cours de tiers ; voir NOTICE --------------------------------
 # Sujets de TP/TD, polycopiés et articles publiés restent ici mais ne sont pas
 # redistribués : ils ne sont pas mon travail et la licence MIT ne s'y applique pas.
@@ -181,6 +190,12 @@ Master/M1/S7/Logic/**/handout/
 Master/M1/S7/Logic/Project/solution/alpes-advisor/data/
 Master/M1/S7/Logic/Project/solution/alpes-advisor/resolution/kb.py
 Master/M1/S7/Logic/Project/solution/alpes-advisor/README.md
+# submission/ is the same kit as handed in: the same three withheld.
+Master/M1/S7/Logic/Project/submission/alpes-advisor/data/
+Master/M1/S7/Logic/Project/submission/alpes-advisor/resolution/kb.py
+Master/M1/S7/Logic/Project/submission/alpes-advisor/README.md
+# study/ prepares the graded quiz and extension: pedagogical layer.
+Master/M1/S7/Logic/Project/study/
 # Le projet vit aussi dans un dépôt privé en binôme (voir PRIVATE.md) : la page
 # qui en donne l'adresse et le chemin du subtree reste de ce côté.
 Master/M1/S7/Logic/Project/CONTRIBUTING.md
@@ -215,6 +230,9 @@ Master/M1/S7/Programming/Project-TSPSolver/**
 !Master/M1/S7/Programming/Project-TSPSolver/solution/third_party/**
 !Master/M1/S7/Programming/Project-TSPSolver/solution/CMakePresets.json
 !Master/M1/S7/Programming/Project-TSPSolver/solution/README.md
+# TSPLIB states no terms for redistributing its instances: the public copy
+# carries the script that fetches them instead (issue #1, 2026-12-05).
+!Master/M1/S7/Programming/Project-TSPSolver/fetch-instances.sh
 Master/M1/S7/Programming/Project-TSPSolver/**/handout/
 Master/M1/S7/Programming/Project-TSPSolver/**/data/
 Master/M1/S7/Programming/Project-TSPSolver/**/*.dat
