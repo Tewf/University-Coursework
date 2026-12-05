@@ -3,8 +3,10 @@
 # path that .publishignore matches removed from every commit, pushed to the
 # `public` remote. Run it after `git push`; nothing here touches the work tree.
 #
-#   ./publish            add the new commits to the public repository
-#   ./publish --force    rewrite its history (a rule changed what is hidden)
+#   ./publish                 add the new commits to the public repository
+#   ./publish --force         rewrite its history (a rule changed what is hidden)
+#   ./publish --dry-run DIR   build the copy, push nothing; DIR gets the lists
+#                             (PUBLISH_BRANCH=other-branch reviews a branch)
 #
 # The rewrite is deterministic: the same private history and the same rules
 # give the same public commits, so a later run only appends. When the result
@@ -20,14 +22,19 @@
 # the script refuses to run without it (PRIVATE.md, "On a new machine").
 set -euo pipefail
 
-BRANCH=main
+BRANCH="${PUBLISH_BRANCH:-main}"
 REMOTE=public
 FORCE=0
+DRY=""
 case "${1:-}" in
   --force) FORCE=1 ;;
+  --dry-run) DRY="${2:?--dry-run needs a directory for the lists}"; mkdir -p "$DRY"; DRY="$(cd "$DRY" && pwd)" ;;
   "") ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
 esac
+if [ -z "$DRY" ] && [ "$BRANCH" != main ]; then
+  echo "publish: only main is published; PUBLISH_BRANCH is for --dry-run" >&2; exit 2
+fi
 
 ROOT="$(git rev-parse --show-toplevel)"
 PUBLIC_URL="$(git -C "$ROOT" config --get "remote.$REMOTE.url")"
@@ -42,10 +49,13 @@ trap 'rm -rf "$WORK"' EXIT
 # 1. Every path the branch ever committed, run through the committed rules.
 #    A temporary index holds the paths and ls-files applies only the file it is
 #    given, so no .gitignore takes part. Paths deleted long ago still count:
-#    the commits that held them are rewritten too.
+#    the commits that held them are rewritten too. -m diffs merges against
+#    each parent: a subtree join adds its files in the merge commit only, and
+#    without -m those paths never met the rules (found 2026-12-05: 3,696 paths
+#    of the partner folders, data and caches included, would have gone public).
 git -C "$ROOT" show "$BRANCH:.publishignore" >"$WORK/rules"
 EMPTY_BLOB="$(git -C "$ROOT" hash-object -w --stdin </dev/null)"
-git -C "$ROOT" -c core.quotePath=false log --format= --name-only --no-renames --diff-filter=A "$BRANCH" \
+git -C "$ROOT" -c core.quotePath=false log --format= --name-only --no-renames --diff-filter=A -m "$BRANCH" \
   | grep . | sort -u >"$WORK/paths"
 awk -v blob="$EMPTY_BLOB" '{print "100644 " blob "\t" $0}' "$WORK/paths" \
   | GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" update-index --index-info
@@ -85,6 +95,16 @@ if git -C "$WORK/repo" log --format=%B "$BRANCH" | grep -E -q -- "$SCRUB" \
 fi
 git -C "$ROOT" config --get-all tells.allow 2>/dev/null \
   | while read -r allow; do git -C "$WORK/repo" config --add tells.allow "$allow"; done || true
+
+if [ -n "$DRY" ]; then
+  sed 's/^literal://' "$WORK/hidden" >"$DRY/withheld.txt"
+  git -C "$WORK/repo" -c core.quotePath=false ls-tree -r --name-only "$BRANCH" >"$DRY/published.txt"
+  git -C "$WORK/repo" -c core.quotePath=false ls-tree -r -l "$BRANCH" >"$DRY/published-sizes.txt"
+  rm -rf "$DRY/repo"; mv "$WORK/repo" "$DRY/repo"
+  echo "publish: dry run of $BRANCH, nothing pushed: $(wc -l <"$DRY/published.txt") files published," \
+       "$(wc -l <"$DRY/withheld.txt") paths withheld; lists and the rewritten bare repo in $DRY"
+  exit 0
+fi
 
 # 3. Compare with what is published, then push through the hooks.
 git -C "$WORK/repo" remote add "$REMOTE" "$PUBLIC_URL"
