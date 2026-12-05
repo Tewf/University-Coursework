@@ -47,22 +47,26 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 # 1. Every path the branch ever committed, run through the committed rules.
-#    A temporary index holds the paths and ls-files applies only the file it is
-#    given, so no .gitignore takes part. Paths deleted long ago still count:
-#    the commits that held them are rewritten too. -m diffs merges against
+#    An empty repository holds the rules as its only exclude file, and
+#    check-ignore --no-index matches each path against them, so no .gitignore
+#    takes part. (A temporary index did this until 2026-12-05; an index cannot
+#    hold a file and a folder of the same name, so a path that was both in
+#    history, a link replacing a folder, silently escaped.) Paths deleted
+#    long ago still count: the commits that held them are rewritten too. -m diffs merges against
 #    each parent: a subtree join adds its files in the merge commit only, and
 #    without -m those paths never met the rules (found 2026-12-05: 3,696 paths
 #    of the partner folders, data and caches included, would have gone public).
 git -C "$ROOT" show "$BRANCH:.publishignore" >"$WORK/rules"
-EMPTY_BLOB="$(git -C "$ROOT" hash-object -w --stdin </dev/null)"
 git -C "$ROOT" -c core.quotePath=false log --format= --name-only --no-renames --diff-filter=A -m "$BRANCH" \
   | grep . | sort -u >"$WORK/paths"
-awk -v blob="$EMPTY_BLOB" '{print "100644 " blob "\t" $0}' "$WORK/paths" \
-  | GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" update-index --index-info
+git init --quiet "$WORK/probe"
+cp "$WORK/rules" "$WORK/probe/.git/info/exclude"
 {
-  GIT_INDEX_FILE="$WORK/index" git -C "$ROOT" -c core.quotePath=false ls-files --cached --ignored --exclude-from="$WORK/rules"
+  git -C "$WORK/probe" -c core.quotePath=false -c core.excludesFile=/dev/null \
+    check-ignore --no-index --stdin <"$WORK/paths" || [ $? -eq 1 ]   # 1: nothing matched
   grep -E -- "$SCRUB" "$WORK/paths" || true
 } | sort -u | sed 's/^/literal:/' >"$WORK/hidden"
+[ -s "$WORK/hidden" ] || { echo "publish: no path matched the rules; nothing pushed." >&2; exit 1; }
 
 # 2. Rewrite a throwaway clone. filter-repo drops the listed paths from every
 #    commit, prunes the commits left empty, and runs only in a fresh clone,
