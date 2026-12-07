@@ -66,6 +66,8 @@ function render(manifest) {
 
   const foot = el('footer', { class: 'site-foot' },
     el('div', { class: 'wrap' },
+      el('p', { class: 'credit' },
+        'Licence MIASHS and M1 Artificial Intelligence at Universit\u00e9 Grenoble Alpes; the M1 with an EFELIA-MIAI scholarship.'),
       el('p', {},
         'Code and writing are MIT. ',
         el('a', { href: base + 'NOTICE' }, 'NOTICE'),

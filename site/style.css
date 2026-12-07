@@ -2,8 +2,13 @@
    The motif is the grid: a battleship board, a confusion matrix and a
    correlation heatmap are the same object. Colours come from the heatmap
    ramp; hit/miss/ship are the ones GrilleNavaleGraphique actually paints.
-   The accent is the figure palette's blue, shared with the explained books
-   (Master/M1/explained/theme.scss and figures.mplstyle). */
+   The palette is the university's: ink is UGA's navy and the one warm mark is
+   UGA's orange, both read from the logo the university serves
+   (logo_epe_couleur.svg: #2A2E46, #E84E0F). The accent is MIAI's blue, and the
+   stripe on the header is MIAI's orange-to-blue gradient, from the cluster's
+   logo (LogoMIAICluster RVB: #FF4E02 to #3E51A1), because the M1 is funded by
+   its scholarship. Colours only: the logos themselves come with conditions of
+   use and are not reproduced. */
 
 /* The typeface is served from site/fonts/ (Source Sans 3, OFL, licence beside
    the files), so the site makes no third-party request. */
@@ -17,20 +22,29 @@
 }
 
 :root {
-  --paper:   #F4F6F9;
+  /* The institutions' colours, named for where they come from. */
+  --uga-navy:    #2A2E46;
+  --uga-orange:  #E84E0F;
+  --miai-blue:   #3E51A1;
+  --miai-orange: #FF4E02;
+
+  --paper:   #F5F6FA;
   --surface: #FFFFFF;
-  --sunken:  #ECEFF4;
-  --ink:     #0F1B2A;
-  --muted:   #5A6B80;
-  --line:    #D7DEE7;
+  --sunken:  #ECEEF5;
+  --ink:     var(--uga-navy);   /* 12.3:1 on paper */
+  --muted:   #5E6278;           /* 5.6:1 on paper */
+  --line:    #D9DCE8;
 
   /* --accent paints marks: bands, bars, strokes, the current node of the map.
-     --accent-text is the same hue two steps darker, because #2A78D6 on paper
-     is 4.1:1 and running text needs 4.5. --teal is kept as an alias so
-     chart.js and replay.js read the same variable they always did. */
-  --accent:      #2A78D6;
-  --accent-text: #1F63B8;
-  --accent-lo:   #E6F0FB;
+     MIAI's blue is 6.7:1 on paper, so it also sets links and needs no darker
+     twin. UGA's orange is 3.5:1: a mark, never text; as text it is darkened to
+     --orange-text, 5.2:1. --teal is kept as an alias so chart.js and
+     replay.js read the same variable they always did. */
+  --accent:      var(--miai-blue);
+  --accent-text: var(--miai-blue);
+  --accent-lo:   #E8EBF6;
+  --orange:      var(--uga-orange);
+  --orange-text: #B83E0A;
   --teal:        var(--accent);
   --teal-lo:     var(--accent-lo);
   --gold:        #B4820E;
@@ -63,16 +77,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper:   #0B131E;
-    --surface: #121D2A;
-    --sunken:  #0F1926;
-    --ink:     #E7EEF6;
-    --muted:   #93A5BA;
-    --line:    #23334699;
+    /* the navy becomes the ground; the two hues are lifted until they read on it */
+    --paper:   #181B2C;
+    --surface: #20243A;
+    --sunken:  #1C1F33;
+    --ink:     #E9EBF5;   /* 14.3:1 */
+    --muted:   #A2A8C4;   /* 7.3:1 */
+    --line:    #34385399;
 
-    --accent:      #5B9CE8;
-    --accent-text: #8ABBF2;
-    --accent-lo:   #14253A;
+    --accent:      #8F9CE6;   /* 6.6:1 */
+    --accent-text: #9AA6EA;   /* 7.3:1 */
+    --accent-lo:   #262B48;
+    --orange:      #FF6A2B;   /* 6.0:1 */
+    --orange-text: #FF6A2B;
     --gold:        #E0B93F;
 
     --hit:     #E0605F;
@@ -116,7 +133,8 @@ h2 + p, h3 + p { margin-top: 0; }
    .eyebrow is the old name and keeps working until every page is renamed. */
 .context, .eyebrow {
   font-size: 1rem;
-  color: var(--muted);
+  color: var(--orange-text);
+  font-weight: 600;
   margin: 0 0 .6rem;
 }
 
@@ -153,6 +171,17 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 @media (max-width: 640px) {
   .site-head .wrap { gap: .4rem 1rem; padding-top: .35rem; padding-bottom: .35rem; }
   .crumbs { order: 3; flex-basis: 100%; }
+}
+/* MIAI's gradient, orange into blue, along the top of every page. */
+.site-head::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, var(--miai-orange), var(--miai-blue));
+}
+.site-foot .credit { color: var(--muted); }
+.site-foot .credit::before {
+  content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em;
+  border-radius: 50%; vertical-align: -.02em;
+  background: linear-gradient(135deg, var(--miai-orange), var(--miai-blue));
 }
 
 .site-foot {
