@@ -17,6 +17,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../../site/style.css">
+<style>
+/* The weather figure: everything else it needs is already in style.css
+   (.controls, .legend, .num, figure, svg text). These rules are only about
+   the map's own dots. */
+.weather-draw { max-width: 880px; }
+.weather-map .town { cursor: pointer; }
+.weather-map .town circle { transition: stroke-width .12s; }
+.weather-map .town:hover circle,
+.weather-map .town:focus-visible circle { stroke-width: 3.5; }
+</style>
 </head>
 <body data-base="../../../../../">
 
@@ -29,6 +39,36 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>One real run of the weather map</h2>
+  <p>
+    TP1 ends with a tkinter map of France: one request to Open-Meteo for every
+    town in its table, each answer drawn at that town's own pixel. The notebook
+    that checks the app's environment recorded one such run, on 9 September 2026
+    at 20:39 UTC, and the figure below redraws exactly that run, reading the
+    towns, the pixels and the colour scale from the program, the span of the
+    grid from the app's tests, and the temperatures from the notebook. That
+    evening Lille read 14.5&nbsp;°C and Ajaccio 25.3&nbsp;°C. Hover a town for
+    its reading, or rank the ten.
+  </p>
+  <figure>
+    <div class="controls" id="weather-view" role="group" aria-label="View of the readings">
+      <button data-view="map" aria-pressed="true">Map</button>
+      <button data-view="ranked" aria-pressed="false">Ranked</button>
+    </div>
+    <p class="legend" id="weather-legend"></p>
+    <div class="weather-draw" data-viz="weather"></div>
+    <p class="num" id="weather-status" style="color:var(--muted);font-size:.9rem;margin:.5rem 0 0"></p>
+    <figcaption>
+      The ten readings as the app draws them: a dot per town, placed at the
+      town's pixel on the 960 × 923 picture and coloured by the app's own
+      scale, over the grid the picture's geographic box spans. Ranked sorts
+      the same readings and marks the warmest. Sources:
+      <code>TP1-environments/solution/WeatherMapApp/main.py</code> for towns,
+      pixels and scale, <code>test_main.py</code> for the box,
+      <code>environment_check.ipynb</code> for the recorded run.
+    </figcaption>
+  </figure>
 
   <h2>The practicals</h2>
 <!-- practicals -->
@@ -78,5 +118,156 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../../site/chart.js';
+
+/* Everything on this figure comes from web/weather.json, which
+   web/build.py writes from TP1's own files: the TOWNS table and the colour
+   scale out of WeatherMapApp/main.py, the geographic box out of
+   test_main.py, and one recorded fetch_temperatures run out of
+   environment_check.ipynb. */
+const data = await (await fetch('web/weather.json')).json();
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+
+/* main.py's colour_for, over the scale exactly as the app declares it. */
+const colourFor = c => {
+  for (const step of data.scale) if (c < step.below) return step.colour;
+  return data.hottest_colour;
+};
+
+const draw = document.querySelector('.weather-draw');
+const status = document.getElementById('weather-status');
+const legend = document.getElementById('weather-legend');
+
+/* The legend above the figure: the app's scale, one chip per bin. */
+const bounds = data.scale.map(s => s.below);
+const chip = (colour, text) => {
+  const span = document.createElement('span');
+  const i = document.createElement('i');
+  i.style.background = colour;
+  span.append(i, document.createTextNode(text));
+  return span;
+};
+const scaleChips = data.scale.map((s, i) =>
+  chip(s.colour, i === 0 ? `under ${s.below} °C` : `${bounds[i - 1]} to ${s.below} °C`));
+scaleChips.push(chip(data.hottest_colour, `${bounds[bounds.length - 1]} °C and over`));
+
+/* The status line: what the run was, and what is under the pointer. */
+const ran = new Date(data.recorded);
+const when = ran.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  + ' at ' + ran.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+const idle = () => { status.textContent = `Recorded ${when}; hover a town for its reading.`; };
+
+const ew = d => d < 0 ? `${-d}° W` : d === 0 ? '0°' : `${d}° E`;
+
+function drawMap() {
+  const { width, height } = data.map;
+  const M = { left: 58, top: 10, right: 10, bottom: 40 };
+  const svg = el('svg', {
+    viewBox: `${-M.left} ${-M.top} ${width + M.left + M.right} ${height + M.top + M.bottom}`,
+    role: 'img',
+    'aria-label': 'France: one dot per town, coloured by the temperature recorded for it',
+    class: 'weather-map'
+  });
+
+  svg.append(el('rect', {
+    x: 0, y: 0, width, height, rx: 6,
+    fill: 'var(--sunken)', stroke: 'var(--line)'
+  }));
+  data.grid.meridians.forEach(m => {
+    svg.append(el('line', { x1: m.x, x2: m.x, y1: 0, y2: height, class: 'grid-line' }));
+    const t = el('text', { x: m.x, y: height + 30, 'text-anchor': 'middle', 'font-size': 22 });
+    t.textContent = ew(m.degrees);
+    svg.append(t);
+  });
+  data.grid.parallels.forEach(p => {
+    svg.append(el('line', { x1: 0, x2: width, y1: p.y, y2: p.y, class: 'grid-line' }));
+    const t = el('text', { x: -14, y: p.y + 6, 'text-anchor': 'end', 'font-size': 22 });
+    t.textContent = `${p.degrees}° N`;
+    svg.append(t);
+  });
+
+  draw.replaceChildren(svg);
+
+  data.towns.forEach(town => {
+    const g = el('g', { class: 'town', tabindex: 0 });
+    const title = el('title');
+    title.textContent = `${town.name}: ${town.celsius.toFixed(1)} °C`;
+    const dot = el('circle', {
+      cx: town.x, cy: town.y, r: 9,
+      fill: colourFor(town.celsius), stroke: 'var(--ink)', 'stroke-width': 1.5
+    });
+    const name = el('text', {
+      x: town.x, y: town.y + 32, 'text-anchor': 'middle', 'font-size': 27,
+      class: 'val', 'font-weight': 600
+    });
+    name.textContent = town.name;
+    const value = el('text', {
+      x: town.x, y: town.y + 58, 'text-anchor': 'middle', 'font-size': 24
+    });
+    value.textContent = `${town.celsius.toFixed(1)} °C`;
+    g.append(title, dot, name, value);
+    svg.append(g);
+
+    // The plate under the label, measured from the text as the app measures
+    // its own, then pushed underneath: main.py's draw_reading does the same.
+    const a = name.getBBox(), b = value.getBBox();
+    const x0 = Math.min(a.x, b.x) - 10, x1 = Math.max(a.x + a.width, b.x + b.width) + 10;
+    const y0 = a.y - 6, y1 = b.y + b.height + 6;
+    g.insertBefore(el('rect', {
+      x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 5,
+      fill: 'var(--surface)', stroke: 'var(--line)'
+    }), dot);
+
+    const say = () => {
+      status.textContent = `${town.name}: ${town.celsius.toFixed(1)} °C, ` +
+        `${Math.abs(town.latitude).toFixed(4)}° N ${Math.abs(town.longitude).toFixed(4)}° ` +
+        `${town.longitude < 0 ? 'W' : 'E'}, drawn at pixel ${town.x}, ${town.y}`;
+    };
+    g.addEventListener('mouseenter', say);
+    g.addEventListener('focus', say);
+    g.addEventListener('mouseleave', idle);
+    g.addEventListener('blur', idle);
+  });
+}
+
+function drawRanked() {
+  const rows = [...data.towns].sort((a, b) => a.celsius - b.celsius)
+    .map(t => ({ label: t.name, value: t.celsius }));
+  const warmest = rows[rows.length - 1];
+  barChart(draw, {
+    rows,
+    format: v => `${v.toFixed(1)} °C`,
+    alt: r => r === warmest,
+    axisLabel: '°C at the recorded run'
+  });
+}
+
+const buttons = document.getElementById('weather-view');
+function pick(view) {
+  [...buttons.children].forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  if (view === 'map') {
+    legend.replaceChildren(...scaleChips);
+    drawMap();
+    idle();
+  } else {
+    legend.replaceChildren(chip('var(--gold)', 'the warmest of the run'));
+    drawRanked();
+    status.textContent = 'The same ten readings, coolest first; the marked bar is the warmest.';
+  }
+}
+buttons.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) pick(b.dataset.view);
+});
+pick('map');
+</script>
 </body>
 </html>
