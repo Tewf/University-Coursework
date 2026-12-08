@@ -8,8 +8,15 @@ prints, as numbers; nothing is recomputed here, so the page shows what the repor
 machine; counts, lengths and ratios depend on the seeds only. Beside those tables:
   app1.maze   a 24 x 24 maze from APP1's generator, its doors and the one route to the far corner
   app4.board  the first board of APP4's benchmark (seed 2025, 100 holes) and the four orders over it
+It also writes traces.json, the steps the page lets a reader play, recorded by the films' own models:
+  app1  for three mazes, the cells A* settles in order, and the events of the tree walk (Route), from
+        APP1's animation/maze_model.py, the report's pseudocode transcribed
+  app2  for the films' three sticks, every step of the iterative programme and of RecoverCuts, from
+        APP2's animation-iterative/iterative_model.py
+`python build_data.py traces` writes traces.json alone, without running the benchmarks.
 Standard library, plus whatever the APPs import.
 """
+import ast
 import json
 import random
 import re
@@ -19,6 +26,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 COURSE = HERE.parent
+ANIMATION = {
+    "app1": COURSE / "APP1-maze" / "solution" / "animation",
+    "app2": COURSE / "APP2-candy-crush" / "solution" / "animation-iterative",
+}
+MAZES = [(9, 6, 17), (16, 10, 3), (24, 16, 7)]  # width, height, seed; the first is the film's
 IMPLEMENTATION = {
     "app1": COURSE / "APP1-maze" / "solution" / "implementation" / "python",
     "app2": COURSE / "APP2-candy-crush" / "solution" / "implementation",
@@ -97,6 +109,59 @@ def drawn_board():
             "orders": {name: {"order": tour, "length": tour_length(board, tour)} for name, tour in orders.items()}}
 
 
+def maze_race(width, height, seed):
+    """One maze, its tree of divisions, and both solvers' traces from its top-left cell to its bottom-right one."""
+    sys.path.insert(0, str(ANIMATION["app1"]))
+    from maze_model import astar_trace, generate, tree_trace
+    maze = generate(width, height, seed)
+    start, exit_cell = (0, 0), (width - 1, height - 1)
+    nodes = {}
+
+    def number(node):
+        if node not in nodes:
+            nodes[node] = len(nodes)
+        return nodes[node]
+
+    def visit(node):
+        number(node)
+        if not node.is_leaf:
+            visit(node.left)
+            visit(node.right)
+    visit(maze.root)
+    settled, route = astar_trace(maze, start, exit_cell)
+    events, tree_route = tree_trace(maze, start, exit_cell)
+    assert route == tree_route, "both solvers must find the one route"
+    tree_events = []
+    for event in events:
+        kind, node = event[0], number(event[1])
+        tree_events.append([kind, node] + ([[list(c) for c in event[2]]] if kind == "corridor" else []))
+    return {"width": width, "height": height, "seed": seed,
+            "doors": sorted([list(a) + list(b) for a, b in map(sorted, map(tuple, maze.doors))]),
+            "nodes": [[list(n.p), list(n.q), n.axis, n.wall, n.door] for n in nodes],
+            "astar": [list(cell) for cell, _, _ in settled], "tree": tree_events,
+            "route": [list(c) for c in route]}
+
+
+def stick_runs():
+    """Every step of the iterative programme and of RecoverCuts, on each stick the film plays."""
+    sys.path.insert(0, str(ANIMATION["app2"]))
+    from dataclasses import asdict
+    from iterative_model import run
+    # the sticks the film plays, read from its scene file without importing Manim
+    scenes = ast.parse((ANIMATION["app2"] / "iterative_scenes.py").read_text())
+    STICKS = next(ast.literal_eval(node.value) for node in scenes.body
+                  if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "STICKS")
+    return [{"stick": stick, "dp": r.dp, "cut": r.cut, "cuts": r.cuts,
+             "steps": [asdict(s) for s in r.steps], "back": [asdict(b) for b in r.back]}
+            for stick, r in ((stick, run(stick)) for stick in STICKS)]
+
+
+def traces():
+    data = {"app1": [maze_race(*maze) for maze in MAZES], "app2": stick_runs()}
+    (HERE / "traces.json").write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print("wrote", HERE / "traces.json")
+
+
 def main():
     app1, app2, app3, app4 = (benchmark(app) for app in ("app1", "app2", "app3", "app4"))
     app2_tables, app3_tables, app4_tables = pipe_tables(app2), pipe_tables(app3), pipe_tables(app4)
@@ -116,4 +181,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] != ["traces"]:
+        main()
+    traces()

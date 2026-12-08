@@ -18,6 +18,31 @@
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
 <style>#app4-chart svg .bar.alt { fill: var(--orange); } #maze .edge { stroke-width: 12; stroke-linecap: round; }</style>
+<style>
+.race { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.race h3 { font-size: 1rem; margin: 0 0 .4rem; }
+@media (max-width: 700px) { .race { grid-template-columns: 1fr; } }
+.race svg, #dp-table { width: 100%; height: auto; display: block; }
+.race .wall { stroke: var(--ink); stroke-width: 4; stroke-linecap: square; fill: none; }
+.race .seen { fill: var(--accent); opacity: .35; }
+.race .dropped { fill: var(--muted); opacity: .18; }
+.race .focus { fill: none; stroke: var(--accent); stroke-width: 6; }
+.race .door { fill: var(--orange); }
+.race .edge { fill: none; stroke: var(--orange); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.race .dot-orange { fill: var(--orange); }
+#dp-table .seg-one { fill: var(--accent); }
+#dp-table .seg-zero { fill: var(--sunken, var(--line)); stroke: var(--line); }
+#dp-table .in-piece { stroke: var(--orange); stroke-width: 4; }
+#dp-table .seg-text { fill: var(--paper); font-family: var(--mono); font-size: 20px; }
+#dp-table .seg-zero + .seg-text { fill: var(--ink); }
+#dp-table .cut-mark { stroke: var(--orange); stroke-width: 5; }
+#dp-table .dp-cell { fill: none; stroke: var(--line); }
+#dp-table .dp-from { stroke: var(--accent); stroke-width: 4; }
+#dp-table .dp-here { stroke: var(--orange); stroke-width: 4; }
+#dp-table .dp-text, #dp-table .row-name { fill: var(--ink); font-family: var(--mono); font-size: 18px; }
+#dp-table .row-name { fill: var(--muted); }
+.play-status { color: var(--muted); font-size: 1rem; min-height: 3em; }
+</style>
 </head>
 <body data-base="../../../../">
 
@@ -41,6 +66,22 @@
   <div class="site-map" data-map></div>
 
   <h2>APP1: the maze is a tree, so the way out is a tree walk</h2>
+  <figure>
+    <div class="race">
+      <div><h3>A* on the graph</h3><svg id="race-astar" role="img" aria-label="The maze, with the cells A* has settled so far"></svg></div>
+      <div><h3>The walk down the tree of divisions</h3><svg id="race-tree" role="img" aria-label="The same maze, with the part of the tree of divisions walked so far"></svg></div>
+    </div>
+    <div class="controls" id="race-mazes" role="group" aria-label="Maze"></div>
+    <div class="controls" id="race-controls"></div>
+    <p class="play-status" id="race-status" aria-live="polite"></p>
+    <figcaption>
+      Play both solvers on the same maze, one step each at a time: the tree walk reads the route while A* is
+      still settling cells. Left, the cells A* has settled, in its order. Right, the region of the tree node
+      just entered (outlined), the halves it discards without looking (greyed), the doors it fixes and the
+      corridors it reads. Recorded by the film's model, <code>APP1-maze/solution/animation/maze_model.py</code>,
+      into <code>results/traces.json</code>.
+    </figcaption>
+  </figure>
   <figure>
     <div id="app1-chart" data-alt="Reading the maze as a tree examines far fewer cells than Dijkstra or A*, and the gap widens as the maze grows."></div>
     <figcaption>
@@ -70,6 +111,18 @@
   </figure>
 
   <h2>APP2: dynamic programming against two to the <i>N</i></h2>
+  <figure>
+    <div class="controls" id="dp-sticks" role="group" aria-label="Stick" style="margin-top:0"></div>
+    <svg id="dp-table" role="img" aria-label="The stick, and the table dp and cut filled so far"></svg>
+    <div class="controls" id="dp-controls"></div>
+    <p class="play-status" id="dp-status" aria-live="polite"></p>
+    <figcaption>
+      Play the final report's iterative programme: each prefix tries every last piece, keeps the best, and the
+      cuts are read back from the table at the end. Ones in blue; the last piece tried is outlined in orange on
+      the stick, dp[j] in blue and dp[i] in orange in the table. Recorded by
+      <code>APP2-candy-crush/solution/animation-iterative/iterative_model.py</code> into <code>results/traces.json</code>.
+    </figcaption>
+  </figure>
   <div class="stats" id="app2-stats"></div>
   <figure>
     <div id="app2-chart" data-alt="The plain recursion's calls grow exponentially with the stick's length, the dynamic programme's iterations only polynomially."></div>
@@ -207,5 +260,6 @@
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
 <script type="module" src="results/page.js"></script>
+<script type="module" src="results/play.js"></script>
 </body>
 </html>
