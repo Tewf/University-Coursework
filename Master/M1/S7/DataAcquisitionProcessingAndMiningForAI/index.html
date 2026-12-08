@@ -30,6 +30,37 @@
 
   <div class="site-map" data-map></div>
 
+  <h2>The project: six years of films, by era</h2>
+  <p>
+    With Yousra Amachat: each year's 10&nbsp;000 most popular films on TMDB, 2018 to 2023, read
+    as three eras around the pandemic (2018-19, 2020-21, 2022-23), cleaned, explored and mined
+    with frequent itemsets and k-means.
+  </p>
+  <div class="stats" id="dm-stats"></div>
+  <figure>
+    <div id="dm-shift"></div>
+    <figcaption>
+      Change in each genre's share of films, 2022-23 against 2018-19, in percentage points. A list
+      ranked by today's popularity favours the films that lasted, so every shift is checked against
+      the count of all releases: thrillers, comedies, dramas and horror grow either way, documentaries
+      shrink either way. Source: <code>Project/solution/M3_pipeline/results/tables/survival_control.csv</code>.
+    </figcaption>
+  </figure>
+  <figure>
+    <div id="dm-clusters"></div>
+    <figcaption>
+      Films in each of the k-means clusters, named after the genres that dominate them.
+      Source: <code>Project/solution/M3_pipeline/results/tables/cluster_profile.csv</code>.
+    </figcaption>
+  </figure>
+  <p>
+    The pull is cached and replayable without a key; every cleaning step is a logged decision
+    with its row count; the survival control and the choice of seven clusters each have a
+    decision record. The deliverables were a pipeline notebook, a five-page report, a data card
+    and a defence. This project uses TMDB and the TMDB APIs but is not endorsed, certified, or
+    otherwise approved by TMDB.
+  </p>
+
   <h2>Two tracks, one pipeline</h2>
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Lab1-pandas-taxi-data">
@@ -131,5 +162,42 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+import { parseCsv, barChart, dumbbellChart } from '../../../../site/chart.js';
+const TABLES = 'Project/solution/M3_pipeline/results/tables/';
+const csv = async name => parseCsv(await (await fetch(TABLES + name)).text());
+const [cleaning, survival, clusters] = await Promise.all(
+  ['cleaning_decisions.csv', 'survival_control.csv', 'cluster_profile.csv'].map(csv));
+
+const int = v => v.toLocaleString('en');
+const stats = [
+  [int(cleaning[0].rows_left), 'films pulled from the TMDB API', 'cleaning_decisions.csv'],
+  [int(cleaning[cleaning.length - 1].rows_left), `kept after ${cleaning.length - 1} logged cleaning steps`, 'cleaning_decisions.csv'],
+  [String(clusters.length), 'clusters, from genres, popularity and votes', 'cluster_profile.csv']
+];
+document.getElementById('dm-stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  for (const [cls, text] of [['v', v], ['k', k], ['src', src]]) {
+    const e = document.createElement('span');
+    e.className = cls;
+    e.textContent = text;
+    d.append(e);
+  }
+  return d;
+}));
+
+const signed = v => `${v > 0 ? '+' : ''}${v.toFixed(2)} pp`;
+dumbbellChart(document.getElementById('dm-shift'), {
+  rows: survival.map(r => ({ label: r[''], a: r.top_change_pp, b: r.all_change_pp })),
+  names: ['the 10 000 most popular a year', 'all releases'],
+  format: signed, axisLabel: 'share in 2022-23 minus 2018-19, points'
+});
+
+barChart(document.getElementById('dm-clusters'), {
+  rows: clusters.map(r => ({ label: r.name, value: r.films })).sort((a, b) => b.value - a.value),
+  format: int, axisLabel: 'films', gutter: 290
+});
+</script>
 </body>
 </html>
