@@ -17,6 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
+<style>
+  #validation svg .pt { fill: var(--accent); fill-opacity: .3; }
+  #hump svg .pt { fill: var(--accent); fill-opacity: .25; }
+  svg .mean-line { fill: none; stroke: var(--gold); stroke-width: 2.5; }
+  svg .mean-dot { fill: var(--gold); }
+  svg .diag { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+</style>
 </head>
 <body data-base="../../../../">
 
@@ -27,6 +34,35 @@
     <h1>Applied Probability and Statistics</h1>
     <p class="lede">Four practical sessions in Python, from vectorised code and first random draws to forecasting temperatures over France by kriging.</p>
   </section>
+
+  <h2>The measured result: 150 runs predict 850</h2>
+  <p>
+    The last practical builds a kriging surrogate of an expensive building
+    simulator: 1000 annual EnergyPlus runs of one small cabin, each a
+    configuration of eight inputs and three outputs. The surrogate is fitted on
+    150 of them, keeping only the two inputs most correlated with its output,
+    and then asked to predict the 850 it has never seen. Each point below is one
+    of those held-out runs, the simulator's output against the surrogate's
+    prediction; a perfect surrogate would put every point on the dashed
+    diagonal. Pick an output and hover a point for its two values.
+  </p>
+  <div class="stats" id="r2stats"></div>
+  <figure>
+    <div class="controls">
+      <label for="viz-output">Output</label>
+      <select id="viz-output" aria-label="Output predicted"></select>
+      <span class="num" id="viz-score" style="color:var(--muted)"></span>
+    </div>
+    <div id="validation" data-viz="validation"></div>
+    <figcaption>
+      Predictions of the kriging surrogate on the 850 held-out runs, one point per
+      run, drawn on the scale where the dashed line is a perfect prediction.
+      Source: <code>Lab3-kriging-surrogate-model/handout/out_py.csv</code>, the
+      split and the fitted range and nugget of the executed notebooks in
+      <code>Lab3-kriging-surrogate-model/solution/</code>, rebuilt by
+      <code>web/build.py</code>.
+    </figcaption>
+  </figure>
 
   <div class="site-map" data-map></div>
 
@@ -60,6 +96,51 @@
   </div>
 <!-- /practicals -->
 
+  <h2>What the correlations cannot see</h2>
+  <p>
+    The surrogate keeps only two of the eight inputs, the two a correlation
+    ranks first. For the life-cycle cost that is the daytime heating setpoint
+    and the air leakage. The thermal comfort is the instructive one: no input is
+    correlated with it above 0.25, so the ranking looks like noise, yet its
+    surrogate is the best of the three. The reason is in the second figure
+    below: the comfort rises with the daytime setpoint up to about 20.5 °C and
+    falls after, a hump a correlation cannot see but a kriging surface can. The
+    bars rank the eight inputs for the output you pick, by correlation (linear)
+    or by correlation ratio (any change of the mean); the gold bars are the two
+    the surrogate keeps.
+  </p>
+  <figure>
+    <div class="controls">
+      <label for="inputs-output">Output</label>
+      <select id="inputs-output" aria-label="Output ranked"></select>
+      <button id="metric-corr" aria-pressed="true">Correlation</button>
+      <button id="metric-ratio" aria-pressed="false">Correlation ratio</button>
+    </div>
+    <div id="inputs" data-viz="inputs"></div>
+    <figcaption>
+      The eight inputs of the simulator ranked for the chosen output. The
+      correlation is Pearson's, shown with its sign, the bar drawn on its
+      absolute value; the correlation ratio is the share of the output's
+      variance its mean within each tenth of the input explains. The labels
+      shorten the column names: Daytime, Night and Extended are the three
+      heating setpoints (the base, the night setback and the extended
+      setback), Leakage the air leakage, Insulation the glass wool thickness,
+      Weather the weather file. Source:
+      <code>Lab3-kriging-surrogate-model/handout/out_py.csv</code>, rebuilt by
+      <code>web/build.py</code>.
+    </figcaption>
+  </figure>
+  <figure>
+    <div id="hump" data-viz="hump"></div>
+    <figcaption>
+      Every run of the table, the thermal comfort against the daytime setpoint;
+      the gold line joins the means of successive tenths of the setpoint, whose
+      position explains 0.897 of the comfort's variance while the correlation
+      is only 0.248. Hover a point for its values. Source:
+      <code>Lab3-kriging-surrogate-model/handout/out_py.csv</code>.
+    </figcaption>
+  </figure>
+
   <h2>Reading it</h2>
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/AppliedProbabilityAndStatistics">
@@ -82,5 +163,142 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const data = await (await fetch('web/kriging.json')).json();
+
+function el(tag, attrs = {}) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+const fmt = v => v.toLocaleString('en', { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 1 });
+
+/* ---- a scatter, drawn by hand from the data; equal scales when it carries a diagonal ---- */
+function ticks(lo, hi, n = 5) {
+  const span = hi - lo, step0 = span / n;
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const first = Math.ceil(lo / step) * step, out = [];
+  for (let v = first; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function scatter(host, points, { xLabel, yLabel, diag = false, line = null, tip = null }) {
+  const W = 640, H = 560, mL = 96, mB = 46, mT = 14, mR = 14;
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const span = vs => { let lo = Math.min(...vs), hi = Math.max(...vs); const p = (hi - lo) * 0.04; return [lo - p, hi + p]; };
+  const [xlo, xhi] = diag ? span([...xs, ...ys]) : span(xs);
+  const [ylo, yhi] = diag ? [xlo, xhi] : span(ys);
+  const x = v => mL + (v - xlo) / (xhi - xlo) * (W - mL - mR);
+  const y = v => H - mB - (v - ylo) / (yhi - ylo) * (H - mB - mT);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `${yLabel} against ${xLabel}, ${points.length} points` });
+  for (const t of ticks(ylo, yhi, 6)) {
+    svg.append(el('line', { x1: mL, x2: W - mR, y1: y(t), y2: y(t), class: 'grid-line' }));
+    const label = el('text', { x: mL - 8, y: y(t) + 4, 'text-anchor': 'end', 'dominant-baseline': 'middle' });
+    label.textContent = fmt(t);
+    svg.append(label);
+  }
+  for (const t of ticks(xlo, xhi, 6)) {
+    svg.append(el('line', { x1: x(t), x2: x(t), y1: mT, y2: H - mB, class: 'grid-line' }));
+    const label = el('text', { x: x(t), y: H - mB + 8, 'text-anchor': 'middle', 'dominant-baseline': 'hanging' });
+    label.textContent = fmt(t);
+    svg.append(label);
+  }
+  if (diag) svg.append(el('line', { x1: x(xlo), y1: y(xlo), x2: x(xhi), y2: y(xhi), class: 'diag' }));
+  if (diag) svg.append(el('line', { x1: x(xlo), y1: y(xlo), x2: x(xhi), y2: y(xhi), class: 'diag' }));
+  if (line) {
+    svg.append(el('polyline', { class: 'mean-line',
+      points: line.points.map(p => `${x(p[0])},${y(p[1])}`).join(' ') }));
+    line.points.forEach(p => {
+      const c = el('circle', { cx: x(p[0]), cy: y(p[1]), r: 5, class: 'mean-dot' });
+      const t = el('title'); t.textContent = line.tip(p); c.append(t);
+      svg.append(c);
+    });
+  }
+  const dots = el('g');
+  points.forEach(p => {
+    const c = el('circle', { cx: x(p[0]), cy: y(p[1]), r: 3.2, class: 'pt' });
+    const t = el('title'); t.textContent = tip(p); c.append(t);
+    dots.append(c);
+  });
+  svg.append(dots);
+  const xl = el('text', { x: mL, y: H - 10, 'text-anchor': 'start', class: 'val' });
+  xl.textContent = xLabel;
+  const yl = el('text', { x: mL, y: mT + 2, 'text-anchor': 'start', class: 'val' });
+  yl.textContent = yLabel;
+  svg.append(xl, yl);
+  host.replaceChildren(svg);
+}
+
+/* ---- the stats: one cell per output, its R squared and its source ---- */
+document.getElementById('r2stats').replaceChildren(...data.outputs.map(o => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+  d.querySelector('.v').textContent = o.r2_display;
+  d.querySelector('.k').textContent = `R² of the surrogate on the 850 held-out runs, ${o.label.toLowerCase()}`;
+  d.querySelector('.src').textContent = `${o.notebook}, out_py.csv`;
+  return d;
+}));
+
+/* ---- the validation figure: pick an output, hover a run ---- */
+const outSel = document.getElementById('viz-output');
+const score = document.getElementById('viz-score');
+data.outputs.forEach(o => {
+  const opt = document.createElement('option');
+  opt.value = o.key; opt.textContent = o.label;
+  outSel.append(opt);
+});
+function showOutput(key) {
+  const o = data.outputs.find(v => v.key === key);
+  scatter(document.getElementById('validation'), o.points, {
+    xLabel: 'observed', yLabel: 'predicted', diag: true,
+    tip: p => `observed ${fmt(p[0])}, predicted ${fmt(p[1])}`
+  });
+  score.textContent = `R² ${o.r2_display} on 850 held-out runs, RMSE ${o.rmse_display}` +
+    `, fitted on ${o.input_labels.join(' and ')}`;
+}
+outSel.addEventListener('change', () => showOutput(outSel.value));
+showOutput(outSel.value);
+
+/* ---- the ranking of the eight inputs, correlation or correlation ratio ---- */
+const inSel = document.getElementById('inputs-output');
+data.outputs.forEach(o => {
+  const opt = document.createElement('option');
+  opt.value = o.key; opt.textContent = o.label;
+  inSel.append(opt);
+});
+const buttons = { corr: document.getElementById('metric-corr'), ratio: document.getElementById('metric-ratio') };
+function showInputs(key, metric) {
+  for (const m in buttons) buttons[m].setAttribute('aria-pressed', String(m === metric));
+  const rows = data.inputs[key]
+    .map(r => ({ ...r, value: metric === 'corr' ? Math.abs(r.corr) : r.ratio }))
+    .sort((a, b) => b.value - a.value);
+  const host = document.getElementById('inputs');
+  barChart(host, {
+    rows,
+    format: v => v.toFixed(2), alt: r => r.used,
+    axisLabel: metric === 'corr' ? 'correlation with the output (bar on its absolute value)'
+                                 : 'share of the variance the means of tenths explain'
+  });
+  // the printed correlation keeps its sign, which the bar length drops
+  if (metric === 'corr')
+    host.querySelectorAll('text.val').forEach((t, i) => { if (i < rows.length) t.textContent = rows[i].corr.toFixed(2); });
+}
+inSel.addEventListener('change', () => showInputs(inSel.value, 'corr'));
+buttons.corr.addEventListener('click', () => showInputs(inSel.value, 'corr'));
+buttons.ratio.addEventListener('click', () => showInputs(inSel.value, 'ratio'));
+showInputs(inSel.value, 'corr');
+
+/* ---- the hump: comfort against the daytime setpoint ---- */
+scatter(document.getElementById('hump'), data.hump.points, {
+  xLabel: data.hump.x_label, yLabel: data.hump.y_label,
+  line: { points: data.hump.deciles, tip: p => `mean of a tenth: setpoint ${fmt(p[0])} °C, comfort ${fmt(p[1])}` },
+  tip: p => `setpoint ${fmt(p[0])} °C, comfort ${fmt(p[1])}`
+});
+</script>
 </body>
 </html>
