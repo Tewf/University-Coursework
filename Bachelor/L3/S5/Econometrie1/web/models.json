@@ -1,0 +1,32 @@
+{
+  "source": "ModelTraining/LinearRegression.md, the statsmodels summaries printed for the apartment subset; the fitted models themselves are not committed",
+  "held": "each curve holds the other characteristics at the apartment subset's medians: 2 rooms, 1 m2 of land",
+  "specs": {
+    "linear": {
+      "label": "OLS, base specification",
+      "target": "price",
+      "dataset": "raw_appartement",
+      "n": 194,
+      "r2": 0.096,
+      "coef": {
+        "Intercept": 131800.0,
+        "surface_bati": 404.0749,
+        "surface_terrain": 622.9559,
+        "nb_pieces": 26520.0
+      }
+    },
+    "loglinear": {
+      "label": "OLS, log-linear",
+      "target": "log_price",
+      "dataset": "raw_appartement_log",
+      "n": 194,
+      "r2": 0.275,
+      "coef": {
+        "Intercept": 10.0119,
+        "nb_pieces": 0.0712,
+        "log_surface_bati": 0.4408,
+        "log_surface_terrain": 0.2642
+      }
+    }
+  }
+}
