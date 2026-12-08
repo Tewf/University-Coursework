@@ -54,6 +54,31 @@
     answers every goal, at every size, including the last one, where reaching
     saturation without the empty clause proves the goal does not follow.
   </p>
+<style>
+#rf-base { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+#rf-base .cl, #rf-ladder .cl { font-family: var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem; background: var(--sunken); }
+#rf-base .cl.used { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+#rf-base .n, #rf-ladder .n { color: var(--muted); margin-right: .4rem; }
+#rf-ladder { list-style: none; margin: 0; padding: 0; }
+#rf-ladder li { margin: 0; }
+#rf-ladder .via { color: var(--muted); padding: .25rem 0 .25rem 1.4rem; border-left: 2px solid var(--line); margin-left: .8rem; font-size: .95rem; }
+#rf-ladder .via code { color: var(--ink); }
+#rf-ladder li.now .cl { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#rf-ladder .cl { display: inline-block; }
+#rf-ladder .empty { color: var(--accent); font-weight: 600; }
+</style>
+  <figure>
+    <p id="rf-goal"></p>
+    <div id="rf-base" aria-label="The clauses the proof uses"></div>
+    <div class="controls" id="rf-controls"></div>
+    <ol id="rf-ladder" aria-live="polite"></ol>
+    <figcaption>
+      The pair's proof by hand reaches the empty clause using only the negated goal and what it derives, the
+      set-of-support style, which is why the <code>sos</code> strategy finds it. Step through it: each step
+      resolves the latest clause with one clause of the base, outlined above, under the unifier shown.
+      Read at load time from <code>Project/solution/alpes-advisor/resolution/hand-proofs.md</code>.
+    </figcaption>
+  </figure>
 
 <script type="module">
 import { barChart, parseCsv } from '../../../../site/chart.js';
@@ -106,6 +131,86 @@ ns.forEach(n => {
   buttons.append(b);
 });
 show(largest);
+
+/* ---- the hand refutation, read from the pair's own write-up ---- */
+{
+  const md = await (await fetch('Project/solution/alpes-advisor/resolution/hand-proofs.md')).text();
+  const part = md.slice(md.indexOf('## 3.'));
+  const cells = line => line.split('|').slice(1, -1).map(c => c.trim());
+  const tables = [];
+  let rowsNow = null;
+  for (const line of part.split('\n')) {
+    if (line.startsWith('|')) {
+      if (!rowsNow) tables.push(rowsNow = []);
+      if (!/^\|[-| ]+\|$/.test(line)) rowsNow.push(cells(line));
+    } else rowsNow = null;
+  }
+  const base = tables[0].slice(1).map(([n, clause, origin]) => ({ n, clause, origin }));
+  const steps = tables[1].slice(1).map(([n, resolve, unifier, resolvent]) => {
+    const [, from, side, note] = resolve.match(/^(\d+) with (\d+)\s*(.*)$/);
+    return { n, from, side, note, unifier, resolvent };
+  });
+  const line = prefix => (part.split('\n').find(l => l.startsWith(prefix)) || '').replace(/`/g, '');
+  document.getElementById('rf-goal').textContent = `${line('Goal:')} ${line('Abbreviations:')} ${line('L = ')}`.trim();
+
+  const clauseBox = (n, text) => {
+    const span = document.createElement('span');
+    span.className = 'cl';
+    const num = document.createElement('span');
+    num.className = 'n';
+    num.textContent = n;
+    span.append(num, text);
+    return span;
+  };
+  const baseBoxes = base.map(c => {
+    const b = clauseBox(c.n, c.clause);
+    b.title = c.origin;
+    return b;
+  });
+  document.getElementById('rf-base').replaceChildren(...baseBoxes);
+  const ladder = document.getElementById('rf-ladder');
+  const start = base[base.length - 1];
+
+  function draw(k) {
+    const items = [];
+    const first = document.createElement('li');
+    first.append(clauseBox(start.n, start.clause), ` ${start.origin}`);
+    items.push(first);
+    steps.slice(0, k).forEach((s, i) => {
+      const via = document.createElement('li');
+      via.className = 'via';
+      const u = document.createElement('code');
+      u.textContent = s.unifier;
+      via.append(`resolve with ${s.side} ${s.note}`.trim() + ', unifier ', u);
+      const out = document.createElement('li');
+      if (i === k - 1) out.className = 'now';
+      const box = clauseBox(s.n, s.resolvent);
+      if (s.resolvent.startsWith('\u25a1')) box.classList.add('empty');
+      out.append(box);
+      items.push(via, out);
+    });
+    ladder.replaceChildren(...items);
+    const used = k > 0 ? steps[k - 1].side : null;
+    baseBoxes.forEach((b, i) => b.classList.toggle('used', base[i].n === used));
+  }
+
+  const controls = document.getElementById('rf-controls');
+  let k = 0, timer = null;
+  const slider = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: steps.length, value: 0 });
+  slider.setAttribute('aria-label', 'Step of the proof');
+  const button = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', fn); return b; };
+  const show = v => { k = v; slider.value = v; draw(v); };
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = 'Play'; };
+  const play = button('Play', () => {
+    if (timer) return stop();
+    if (k >= steps.length) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (k >= steps.length ? stop() : show(k + 1)), 1100);
+  });
+  slider.addEventListener('input', () => { stop(); show(+slider.value); });
+  controls.append(play, button('Step', () => { stop(); show(Math.min(steps.length, k + 1)); }), slider);
+  show(0);
+}
 </script>
 
   <h2>The practicals</h2>
