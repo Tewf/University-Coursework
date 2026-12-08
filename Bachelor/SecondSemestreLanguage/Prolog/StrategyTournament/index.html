@@ -34,40 +34,41 @@
 
   <div class="site-map" data-map></div>
 
-  <div class="cards">
-    <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Bachelor/SecondSemestreLanguage/Prolog/StrategyTournament">
-      <span class="tag">Source</span>
-      <span class="t">The agents</span>
-      <span class="d">Code.pl, four strategies behind a single <code>joue/3</code>.</span>
-    </a>
-    <a class="card" href="Algorithme_Explication.pdf">
-      <span class="tag">PDF</span>
-      <span class="t">The game and the strategy</span>
-      <span class="d">Payoff matrices derived from the rule, and the equilibrium proposed.</span>
-    </a>
-    <a class="card" href="data2.pdf">
-      <span class="tag">Log</span>
-      <span class="t">The tournament</span>
-      <span class="d">636 pages of rounds. The standings are on page 1.</span>
-    </a>
-  </div>
-
   <h2>What the standings measure</h2>
 
   <figure>
-    <div id="wins"></div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>picked agent's score</span>
+      <span><i style="background:var(--gold)"></i>opponent's score</span>
+    </div>
+    <div class="controls">
+      <select id="agent" aria-label="Pick an agent"></select>
+      <span class="num" id="agent-status" style="color:var(--muted);font-size:.85rem"></span>
+    </div>
+    <div data-viz="matches"></div>
     <figcaption>
-      Matches won out of 15, in final tournament order from 1st at the top. The champion
-      won 6. The agent that won 13 finished 14th. Source:
+      Every match of one agent, both scores on a logarithmic scale: the dot further to
+      the right won that match, whatever the standings then did with it. Pick an agent
+      and hover a match for the exact scores. Source:
       <code>results/head_to_head.csv</code>.
     </figcaption>
   </figure>
 
   <figure>
-    <div id="score"></div>
+    <div data-viz="wins"></div>
+    <figcaption>
+      Matches won out of 15, in final tournament order from 1st at the top. The champion
+      won 6. The agent that won 13 finished 14th. Hover a bar for the agent behind it.
+      Source: <code>results/head_to_head.csv</code>.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <div data-viz="scores"></div>
     <figcaption>
       The same sixteen agents by cumulative score, as powers of ten, which is the quantity
-      the tournament actually ranked. Source: <code>results/leaderboard.csv</code>.
+      the tournament actually ranked. Hover a bar for the full score. Source:
+      <code>results/leaderboard.csv</code>.
     </figcaption>
   </figure>
 
@@ -92,9 +93,19 @@
     Both entered agents are stateless: they sample from a fixed distribution and never read
     the history. Their longest runs are 10 and 9, and they repeat 32.9% and 35.4% of the
     time, which is exactly what independent sampling gives by chance. Every agent placed
-    above them reached runs of 37 to 100. A fixed mixed strategy cannot exploit a rule that
+    above them reached runs of 47 to 100. A fixed mixed strategy cannot exploit a rule that
     rewards deliberate repetition, and that is the whole of the gap between 7th and 1st.
   </p>
+
+  <figure>
+    <div data-viz="runs"></div>
+    <figcaption>
+      The longest unbroken run of the same pick by each agent, in final tournament order.
+      The six agents placed above the entrants all reached at least 47; the entrants
+      themselves never passed 10. Hover a bar for the agent behind it. Source:
+      <code>results/repetition.csv</code>.
+    </figcaption>
+  </figure>
 
   <h2>The equilibrium the agents were built on</h2>
 
@@ -107,7 +118,7 @@
   </p>
 
   <figure>
-    <div id="game"></div>
+    <div data-viz="game"></div>
     <figcaption>
       The game. Payoff to the row player for its pick against the column player's, taken
       from the pure-against-pure rows of <code>equilibrium/strategy_payoffs.csv</code>.
@@ -116,7 +127,7 @@
   </figure>
 
   <figure>
-    <div id="support"></div>
+    <div data-viz="support"></div>
     <figcaption>
       What each pick earns against a Nash opponent. Picks 3, 4 and 5 all pay exactly
       35/9&nbsp;=&nbsp;3.8889, which is why the equilibrium mixes over those three and
@@ -135,7 +146,7 @@
   </p>
 
   <figure>
-    <div id="margin"></div>
+    <div data-viz="margin"></div>
     <figcaption>
       How much more the Nash mixture earns than <code>stage_test</code> does, against the
       same opponent. Every bar is positive, and the shortest is 0.1402. The absolute
@@ -176,6 +187,24 @@
     </ul>
   </div>
 
+  <div class="cards">
+    <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Bachelor/SecondSemestreLanguage/Prolog/StrategyTournament">
+      <span class="tag">Source</span>
+      <span class="t">The agents</span>
+      <span class="d">Code.pl, four strategies behind a single <code>joue/3</code>.</span>
+    </a>
+    <a class="card" href="Algorithme_Explication.pdf">
+      <span class="tag">PDF</span>
+      <span class="t">The game and the strategy</span>
+      <span class="d">Payoff matrices derived from the rule, and the equilibrium proposed.</span>
+    </a>
+    <a class="card" href="data2.pdf">
+      <span class="tag">Log</span>
+      <span class="t">The tournament</span>
+      <span class="d">636 pages of rounds. The standings are on page 1.</span>
+    </a>
+  </div>
+
 </main>
 
 <script type="module" src="../../../../site/nav.js"></script>
@@ -183,62 +212,192 @@
 <script type="module">
 import { parseCsv, barChart, matrixChart } from '../../../../site/chart.js';
 
-const csv = async path => parseCsv(await (await fetch(path)).text());
+const NS = 'http://www.w3.org/2000/svg';
 const MINE = new Set(['stage_test', 'nash_equilibrium']);
+const ord = n => n % 10 === 1 && n % 100 !== 11 ? 'st'
+  : n % 10 === 2 && n % 100 !== 12 ? 'nd'
+  : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th';
 
-Promise.all([csv('results/leaderboard.csv'), csv('results/head_to_head.csv')])
-  .then(([board, matches]) => {
-    // The `won` column is decided in Python on exact integers. Two matches are
-    // separated by 1 point in 10**54, which a JavaScript double cannot see.
-    const won = Object.fromEntries(board.map(r => [r.agent, 0]));
-    for (const m of matches) won[m.won ? m.agent : m.opponent] += 1;
+/* The tournament files hold integers up to 63 digits, so they are parsed as
+   written: a JavaScript double would silently rewrite their lower half. */
+const splitCsv = text => {
+  const [head, ...lines] = text.trim().split(/\r?\n/);
+  const keys = head.split(',');
+  return lines.filter(Boolean).map(l =>
+    Object.fromEntries(keys.map((k, i) => [k, l.split(',')[i] || ''])));
+};
+const raw = async path => (await (await fetch(path))).text();
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
 
-    barChart(document.getElementById('wins'), {
-      rows: board.map(r => ({ label: `${r.rank}. ${r.agent}`, value: won[r.agent] })),
-      format: v => `${v} of 15`, max: 15, alt: r => MINE.has(r.label.split(' ')[1]),
-      axisLabel: 'matches won'
+/* Hover values on a finished bar chart: the exact figures behind each bar. */
+const withTitles = (svg, rows, what) => svg.querySelectorAll('rect.bar').forEach((bar, i) => {
+  const t = document.createElementNS(NS, 'title');
+  t.textContent = what(rows[i]);
+  bar.append(t);
+});
+
+const [boardRaw, matchesRaw] = await Promise.all([
+  raw('results/leaderboard.csv'), raw('results/head_to_head.csv')
+]);
+const board = splitCsv(boardRaw).map(r => ({
+  rank: +r.rank, agent: r.agent, score: r.cumulative_score
+}));
+const matches = splitCsv(matchesRaw).map(r => ({
+  agent: r.agent, opponent: r.opponent, mine: r.score, theirs: r.opponent_score, won: +r.won
+}));
+const rankOf = Object.fromEntries(board.map(r => [r.agent, r.rank]));
+
+/* Matches won per agent. The `won` column is decided on exact integers: two
+   matches are separated by 1 point in 10**54, which a double cannot see. */
+const won = Object.fromEntries(board.map(r => [r.agent, 0]));
+for (const m of matches) won[m.won ? m.agent : m.opponent] += 1;
+
+/* ---- one agent's fifteen matches, both scores ---- */
+const picker = document.getElementById('agent');
+const agentStatus = document.getElementById('agent-status');
+board.forEach(r => {
+  const o = document.createElement('option');
+  o.value = r.agent;
+  o.textContent = `${r.rank}. ${r.agent}`;
+  picker.append(o);
+});
+
+function drawMatches(agent) {
+  const rows = matches
+    .filter(m => m.agent === agent || m.opponent === agent)
+    .map(m => m.agent === agent
+      ? { opp: m.opponent, mine: m.mine, theirs: m.theirs, won: m.won === 1 }
+      : { opp: m.agent, mine: m.theirs, theirs: m.mine, won: m.won === 0 })
+    .sort((a, b) => rankOf[a.opp] - rankOf[b.opp]);
+
+  const log10 = s => Math.log10(Number(s));
+  let lo = Infinity, hi = -Infinity;
+  for (const r of rows) {
+    lo = Math.min(lo, log10(r.mine), log10(r.theirs));
+    hi = Math.max(hi, log10(r.mine), log10(r.theirs));
+  }
+  if (hi - lo < 2) { const m = (hi + lo) / 2; lo = m - 1; hi = m + 1; }
+
+  // the gutter holds the widest label, "8. nash_equilibrium" at 183 units, inside
+  // the frame: a label hanging out of the viewBox is unreadable on a narrow screen
+  const rowH = 30, padT = 10, padB = 34, gutter = 202, right = 16, width = 640;
+  const height = padT + rows.length * rowH + padB;
+  const plot = width - gutter - right;
+  const x = v => gutter + (log10(v) - lo) / (hi - lo) * plot;
+
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img',
+    'aria-label': `The fifteen matches of ${agent}, both scores` });
+
+  const step = Math.max(1, Math.ceil((hi - lo) / 6));
+  for (let d = Math.ceil(lo / step) * step; d <= hi; d += step) {
+    const gx = gutter + (d - lo) / (hi - lo) * plot;
+    svg.append(el('line', {
+      x1: gx, x2: gx, y1: padT, y2: padT + rows.length * rowH, class: 'grid-line'
+    }));
+    const t = el('text', { x: gx, y: height - 12, 'text-anchor': 'middle' });
+    t.textContent = `1e${d}`;
+    svg.append(t);
+  }
+
+  rows.forEach((r, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const label = el('text', { x: gutter - 10, y: cy + 4, 'text-anchor': 'end' });
+    label.textContent = `${rankOf[r.opp]}. ${r.opp}`;
+    svg.append(label);
+
+    // a row-height hover target carries the exact integers, straight from the file
+    const hit = el('rect', {
+      x: gutter, y: cy - rowH / 2 + 3, width: plot, height: rowH - 6, fill: 'transparent'
     });
+    const t = document.createElementNS(NS, 'title');
+    t.textContent = `vs ${r.opp}, ${rankOf[r.opp]}${ord(rankOf[r.opp])}: ${r.mine} to ${r.theirs}, ${agent} ${r.won ? 'won' : 'lost'}`;
+    hit.append(t);
+    svg.append(hit);
 
-    barChart(document.getElementById('score'), {
-      // 10**62 against 5,226 is unreadable on a linear axis, so the bar is the exponent
-      rows: board.map(r => ({
-        label: `${r.rank}. ${r.agent}`, value: Math.log10(r.cumulative_score)
-      })),
-      format: v => `10^${v.toFixed(0)}`, alt: r => MINE.has(r.label.split(' ')[1]),
-      axisLabel: 'cumulative score, powers of ten'
-    });
+    const a = x(r.mine), b = x(r.theirs);
+    svg.append(el('line', { x1: Math.min(a, b), x2: Math.max(a, b), y1: cy, y2: cy, class: 'err' }));
+    svg.append(el('circle', { cx: a, cy, r: 6, class: 'bar' }));
+    // the paper stroke keeps both dots visible when the two scores nearly coincide
+    svg.append(el('circle', { cx: b, cy, r: 6, class: 'bar alt', stroke: 'var(--paper)', 'stroke-width': 2 }));
   });
 
+  document.querySelector('[data-viz="matches"]').replaceChildren(svg);
+
+  const me = board.find(r => r.agent === agent);
+  agentStatus.textContent =
+    `${me.rank}${ord(me.rank)} of 16 by score, ${won[agent]} of 15 matches won`;
+}
+
+picker.addEventListener('change', () => drawMatches(picker.value));
+picker.value = 'stage_test';
+drawMatches('stage_test');
+
+/* ---- the standings against the wins ---- */
+const winsRows = board.map(r => ({
+  rank: r.rank, agent: r.agent, label: `${r.rank}. ${r.agent}`, value: won[r.agent]
+}));
+withTitles(barChart(document.querySelector('[data-viz="wins"]'), {
+  rows: winsRows, format: v => `${v} of 15`, max: 15, alt: r => MINE.has(r.agent),
+  axisLabel: 'matches won'
+}), winsRows, r =>
+  `${r.agent}: won ${won[r.agent]} of 15 matches, finished ${r.rank}${ord(r.rank)} of 16 by score`);
+
+const scoreRows = board.map(r => ({
+  agent: r.agent, label: `${r.rank}. ${r.agent}`, value: Math.log10(Number(r.score))
+}));
+withTitles(barChart(document.querySelector('[data-viz="scores"]'), {
+  // 10**62 against 5,226 is unreadable on a linear axis, so the bar is the exponent
+  rows: scoreRows, format: v => `10^${v.toFixed(0)}`, alt: r => MINE.has(r.agent),
+  axisLabel: 'cumulative score, powers of ten'
+}), scoreRows, r => `${r.agent}: cumulative score ${r.score}`);
+
+/* ---- repetition against the rule ---- */
+raw('results/repetition.csv').then(text => {
+  const runsRows = splitCsv(text).map(r => ({
+    agent: r.agent, run: +r.longest_run, share: r.repeat_share, rounds: r.rounds,
+    label: `${r.rank}. ${r.agent}`, value: +r.longest_run
+  }));
+  withTitles(barChart(document.querySelector('[data-viz="runs"]'), {
+    rows: runsRows, format: v => `${v}`, max: 100, alt: r => MINE.has(r.agent),
+    axisLabel: 'longest run of the same pick'
+  }), runsRows, r =>
+    `${r.agent}: longest run ${r.run}, repeating ${r.share} of ${r.rounds} rounds`);
+});
+
+/* ---- the equilibrium figures ---- */
 // The pure picks come back from parseCsv as numbers and the mixtures as strings,
 // so every lookup goes through the same string key.
 const PICKS = ['1', '2', '3', '4', '5'];
 const ALL = [...PICKS, 'stage_test', 'nash_equilibrium'];
 const show = name => name === 'nash_equilibrium' ? 'Nash' : name;
 
-csv('equilibrium/strategy_payoffs.csv').then(rows => {
-  const cell = new Map(rows.map(r => [`${r.strategy} vs ${r.opponent}`, r]));
-  const payoff = (mine, theirs) => cell.get(`${mine} vs ${theirs}`).payoff;
+const payoffRows = parseCsv(await raw('equilibrium/strategy_payoffs.csv'));
+const cell = new Map(payoffRows.map(r => [`${r.strategy} vs ${r.opponent}`, r]));
+const payoff = (mine, theirs) => cell.get(`${mine} vs ${theirs}`).payoff;
 
-  matrixChart(document.getElementById('game'), {
-    labels: PICKS, get: payoff, format: v => v.toFixed(0),
-    note: 'payoff to the row player'
-  });
+matrixChart(document.querySelector('[data-viz="game"]'), {
+  labels: PICKS, get: payoff, format: v => v.toFixed(0),
+  note: 'payoff to the row player'
+});
 
-  barChart(document.getElementById('support'), {
-    rows: ALL.map(s => ({ label: show(s), value: payoff(s, 'nash_equilibrium') })),
-    // the three picks that tie for the best reply are exactly the equilibrium's support
-    format: v => v.toFixed(4), alt: r => ['3', '4', '5'].includes(r.label), max: 4,
-    axisLabel: 'payoff against a Nash opponent'
-  });
+barChart(document.querySelector('[data-viz="support"]'), {
+  rows: ALL.map(s => ({ label: show(s), value: payoff(s, 'nash_equilibrium') })),
+  // the three picks that tie for the best reply are exactly the equilibrium's support
+  format: v => v.toFixed(4), alt: r => ['3', '4', '5'].includes(r.label), max: 4,
+  axisLabel: 'payoff against a Nash opponent'
+});
 
-  barChart(document.getElementById('margin'), {
-    rows: ALL.map(o => ({
-      label: show(o),
-      value: payoff('nash_equilibrium', o) - payoff('stage_test', o)
-    })),
-    format: v => `+${v.toFixed(4)}`,
-    axisLabel: "Nash's payoff minus stage_test's, against the same opponent"
-  });
+barChart(document.querySelector('[data-viz="margin"]'), {
+  rows: ALL.map(o => ({
+    label: show(o),
+    value: payoff('nash_equilibrium', o) - payoff('stage_test', o)
+  })),
+  format: v => `+${v.toFixed(4)}`,
+  axisLabel: "Nash's payoff minus stage_test's, against the same opponent"
 });
 </script>
 </body>
