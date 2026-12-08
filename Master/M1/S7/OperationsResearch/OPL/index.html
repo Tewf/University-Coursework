@@ -28,6 +28,65 @@
     <p class="lede">Twenty-six Caseine exercises solved with CPLEX: linear programming from a first tutorial model through blending, scheduling and network flow, duality and sensitivity analysis, then integer programs and branch and bound.</p>
   </section>
 
+  <h2>Where the optimum sits</h2>
+  <p>
+    Four of the models ask for exactly two decisions, so the whole program fits
+    in a plane: one line per row of the model, and the polygon that every row
+    still allows. Pick a model, then slide the level line of its objective and
+    watch where it last touches the polygon: that corner is the optimum, with
+    the value the check script measured. The rows and the objective are read
+    from the model file itself, and the build refuses to draw a region whose
+    corners do not reproduce the recorded optimum.
+  </p>
+  <figure>
+    <div class="controls">
+      <select id="region-model" aria-label="Model to draw" style="max-width:100%"></select>
+      <input type="range" id="region-level" aria-label="Objective level">
+      <button id="region-snap" type="button">At the measured optimum</button>
+    </div>
+    <div class="legend" id="region-legend"></div>
+    <div data-viz="region"></div>
+    <p class="num" id="region-readout" style="color:var(--muted);font-size:.95rem;margin:.5rem 0 0"></p>
+    <figcaption>
+      The feasible region of the selected model, its rows as coloured lines
+      (hover one for its equation), the dashed level line of the objective at
+      the level the slider sets, and the measured optimum at the corner it
+      marks. The optimum, its corner and the rows all come from the practical's
+      own files, collected in <code>web/results.json</code> by
+      <code>web/build.py</code>.
+    </figcaption>
+  </figure>
+
+  <h2>Every answer, checked without the solver</h2>
+  <p>
+    Each practical's model was solved by its check script, a twin of the OPL
+    model built for the PuLP solver. Its optimum was then found again by a
+    second method that uses no solver at all: plain arithmetic on the solution
+    values for most exercises, a dynamic programme for the lot sizing and the
+    matrix sum, a full enumeration for the coal blend and the parking split,
+    and a counting bound for the bin packing and the warehouse assignment. The
+    two methods agreed on every exercise, which is what the equal bars show.
+  </p>
+  <figure>
+    <div class="controls">
+      <select id="answer-model" aria-label="Exercise" style="max-width:100%"></select>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>the solver's optimum</span>
+      <span><i style="background:var(--gold)"></i>the second method's value</span>
+    </div>
+    <div data-viz="optima"></div>
+    <p class="num" id="answer-readout" style="color:var(--muted);font-size:.95rem;margin:.5rem 0 0"></p>
+    <figcaption>
+      For the selected exercise, the optimum the solver returned and the value
+      the second method found, drawn on the same scale so agreement reads as a
+      pair of equal bars. The recorded line under the figure is the check
+      script's own output. Source: <code>web/results.json</code>, built by
+      <code>web/build.py</code> from the recorded run of each practical's check
+      script and from its model file.
+    </figcaption>
+  </figure>
+
   <div class="site-map" data-map></div>
 
   <h2>The practicals</h2>
@@ -215,5 +274,217 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { barChart, rampColour } from '../../../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const data = await (await fetch('web/results.json')).json();
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const fmt = v => Number.isInteger(+v)
+  ? (+v).toLocaleString('en')
+  : (+v).toLocaleString('en', { maximumFractionDigits: 4 });
+const withUnit = (v, unit) => fmt(v) + (unit ? ' ' + unit : '');
+
+/* ---- the region explorer: one model, its rows, a level line, the optimum ---- */
+const W = 640, H = 470, ML = 58, MR = 20, MT = 18, MB = 46;
+const regionHost = document.querySelector('[data-viz="region"]');
+const regionSelect = document.getElementById('region-model');
+const regionSlider = document.getElementById('region-level');
+const regionSnap = document.getElementById('region-snap');
+const regionLegend = document.getElementById('region-legend');
+const regionReadout = document.getElementById('region-readout');
+
+function niceStep(span) {
+  const raw = span / 5, mag = 10 ** Math.floor(Math.log10(raw));
+  for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+}
+
+/* the segment of a*x + b*y = c inside the box [0,x1] x [0,y1] */
+function rowSegment(a, b, c, x1, y1) {
+  const cand = [];
+  if (Math.abs(b) > 1e-12)
+    for (const x of [0, x1]) { const y = (c - a * x) / b; if (y >= -1e-9 && y <= y1 + 1e-9) cand.push([x, y]); }
+  if (Math.abs(a) > 1e-12)
+    for (const y of [0, y1]) { const x = (c - b * y) / a; if (x >= -1e-9 && x <= x1 + 1e-9) cand.push([x, y]); }
+  return cand.filter((p, i) => cand.findIndex(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-9) === i);
+}
+
+function drawRegion(r, level) {
+  const xs = r.vertices.map(v => v[0]), ys = r.vertices.map(v => v[1]);
+  const x1 = Math.max(...xs) * 1.14, y1 = Math.max(...ys) * 1.14;
+  const X = v => ML + (v / x1) * (W - ML - MR);
+  const Y = v => H - MB - (v / y1) * (H - MT - MB);
+  const z = p => r.objective[0] * p[0] + r.objective[1] * p[1];
+  const zMin = Math.min(...r.vertices.map(z)), zMax = Math.max(...r.vertices.map(z));
+
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `Feasible region of ${r.title}, optimum ${fmt(r.optimum)}${r.unit ? ' ' + r.unit : ''}` });
+
+  const step = { x: niceStep(x1), y: niceStep(y1) };
+  for (let t = step.x; t <= x1; t += step.x)
+    svg.append(el('line', { x1: X(t), x2: X(t), y1: Y(0), y2: Y(y1), class: 'grid-line' }));
+  for (let t = step.y; t <= y1; t += step.y)
+    svg.append(el('line', { x1: X(0), x2: X(x1), y1: Y(t), y2: Y(t), class: 'grid-line' }));
+  svg.append(el('line', { x1: X(0), x2: X(x1), y1: Y(0), y2: Y(0), stroke: 'var(--muted)' }));
+  svg.append(el('line', { x1: X(0), x2: X(0), y1: Y(0), y2: Y(y1), stroke: 'var(--muted)' }));
+  const xTicks = el('g');
+  for (let t = step.x; t <= x1; t += step.x) {
+    const label = el('text', { x: X(t), y: H - MB + 22, 'text-anchor': 'middle' });
+    label.textContent = fmt(t);
+    xTicks.append(label);
+  }
+  const yTicks = el('g');
+  for (let t = step.y; t <= y1; t += step.y) {
+    const label = el('text', { x: X(0) - 8, y: Y(t) + 4, 'text-anchor': 'end' });
+    label.textContent = fmt(t);
+    yTicks.append(label);
+  }
+  svg.append(xTicks, yTicks);
+  const xName = el('text', { x: (ML + W - MR) / 2, y: H - 8, 'text-anchor': 'middle', class: 'val' });
+  xName.textContent = r.vars[0].key;
+  const yName = el('text', { x: 16, y: (H - MB + MT) / 2, 'text-anchor': 'middle',
+    class: 'val', transform: `rotate(-90 16 ${(H - MB + MT) / 2})` });
+  yName.textContent = r.vars[1].key;
+  svg.append(xName, yName);
+
+  const region = el('polygon', {
+    points: r.vertices.map(p => `${X(p[0])},${Y(p[1])}`).join(' '),
+    fill: 'var(--accent-lo)', stroke: 'var(--accent)', 'stroke-width': 1
+  });
+  const regionTitle = el('title');
+  regionTitle.textContent = 'feasible plans: every row of the model holds';
+  region.append(regionTitle);
+  svg.append(region);
+
+  r.rows.forEach((row, i) => {
+    const seg = rowSegment(row.a[0], row.a[1] ?? 0, row.rhs, x1, y1);
+    if (seg.length < 2) return;
+    const line = el('line', {
+      x1: X(seg[0][0]), y1: Y(seg[0][1]), x2: X(seg[1][0]), y2: Y(seg[1][1]),
+      stroke: rampColour(r.rows.length === 1 ? 0 : i / (r.rows.length - 1)), 'stroke-width': 2.4
+    });
+    const title = el('title');
+    title.textContent = `${row.name}: ${row.text}`;
+    line.append(title);
+    svg.append(line);
+  });
+
+  const levelSeg = rowSegment(r.objective[0], r.objective[1], level, x1, y1);
+  if (levelSeg.length === 2) {
+    const line = el('line', {
+      x1: X(levelSeg[0][0]), y1: Y(levelSeg[0][1]), x2: X(levelSeg[1][0]), y2: Y(levelSeg[1][1]),
+      stroke: 'var(--gold)', 'stroke-width': 2, 'stroke-dasharray': '7 5'
+    });
+    const title = el('title');
+    title.textContent = `${r.objective_text} = ${fmt(level)}`;
+    line.append(title);
+    svg.append(line);
+  }
+
+  const [px, py] = r.optimum_point;
+  const dot = el('circle', { cx: X(px), cy: Y(py), r: 6, fill: 'var(--accent)',
+    stroke: 'var(--paper)', 'stroke-width': 1.5 });
+  const dotTitle = el('title');
+  dotTitle.textContent = `the measured optimum: (${fmt(px)}, ${fmt(py)})`;
+  dot.append(dotTitle);
+  svg.append(dot);
+  const label = el('text', {
+    x: X(px) + (px / x1 > 0.6 ? -10 : 10), y: Y(py) - 10,
+    'text-anchor': X(px) + (px / x1 > 0.6 ? 'end' : 'start'), class: 'val'
+  });
+  label.textContent = `(${fmt(px)}, ${fmt(py)})`;
+  svg.append(label);
+
+  regionHost.replaceChildren(svg);
+  const reachable = level >= zMin - 1e-9 && level <= zMax + 1e-9;
+  regionReadout.textContent =
+    `${r.sense} ${r.objective_text} = ${withUnit(level, r.unit)}; ` +
+    (reachable ? 'a feasible plan still reaches this level.' : 'no feasible plan reaches this level.') +
+    ` The measured optimum is ${withUnit(r.optimum, r.unit)}. Model: ${r.folder}/${r.model}.`;
+}
+
+function regionKeys(r) {
+  const keys = [`<span><i style="background:var(--accent-lo);border:1px solid var(--accent)"></i>feasible plans</span>`];
+  r.rows.forEach((row, i) => {
+    const colour = rampColour(r.rows.length === 1 ? 0 : i / (r.rows.length - 1));
+    keys.push(`<span><i style="background:${colour}"></i>${row.name}</span>`);
+  });
+  keys.push(`<span><i style="background:var(--gold)"></i>level line of the objective</span>`);
+  keys.push(`<span><i style="background:var(--accent);border-radius:50%"></i>measured optimum</span>`);
+  const [a, b] = r.vars;
+  if (a.note && a.note === b.note)
+    keys.push(`<span>${a.key}, ${b.key}: ${a.note}</span>`);
+  else
+    keys.push(...r.vars.filter(v => v.note).map(v => `<span>${v.key}: ${v.note}</span>`));
+  regionLegend.innerHTML = keys.join('');
+}
+
+function pickRegion(i) {
+  const r = data.regions[i];
+  regionSelect.selectedIndex = i;
+  regionKeys(r);
+  const z = p => r.objective[0] * p[0] + r.objective[1] * p[1];
+  const zs = r.vertices.map(z);
+  const lo = Math.min(...zs), hi = Math.max(...zs), span = Math.max(hi - lo, 1e-9);
+  regionSlider.min = r.sense === 'maximize' ? lo : lo - 0.15 * span;
+  regionSlider.max = r.sense === 'maximize' ? hi + 0.15 * span : hi;
+  regionSlider.step = span / 400;
+  regionSlider.value = r.optimum;
+  drawRegion(r, r.optimum);
+}
+
+data.regions.forEach((r, i) => {
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = `${r.id} ${r.title}`;
+  regionSelect.append(o);
+});
+regionSelect.addEventListener('change', () => pickRegion(+regionSelect.value));
+regionSlider.addEventListener('input', () => {
+  const r = data.regions[+regionSelect.value];
+  drawRegion(r, +regionSlider.value);
+});
+regionSnap.addEventListener('click', () => {
+  const r = data.regions[+regionSelect.value];
+  regionSlider.value = r.optimum;
+  drawRegion(r, r.optimum);
+});
+pickRegion(0);
+
+/* ---- the ledger: every exercise's optimum beside the second method's value ---- */
+const answerHost = document.querySelector('[data-viz="optima"]');
+const answerSelect = document.getElementById('answer-model');
+const answerReadout = document.getElementById('answer-readout');
+
+function showAnswer(i) {
+  const e = data.exercises[i];
+  const top = Math.max(e.optimum, e.recheck);
+  barChart(answerHost, {
+    rows: [
+      { label: 'the solver', value: e.optimum },
+      { label: 'no solver', value: e.recheck }
+    ],
+    format: fmt, max: top * 1.28, alt: r => r.label === 'no solver',
+    axisLabel: `${e.sense}d objective` + (e.unit ? `, ${e.unit}` : '')
+  });
+  answerReadout.textContent =
+    `${e.id} ${e.title}: ${e.sense}, ${e.kind} model, ${e.model}. ` +
+    `Recorded: ${e.status_line}. ` +
+    `Second method, ${e.recheck_how}: ${withUnit(e.recheck, e.unit)}.`;
+}
+
+data.exercises.forEach((e, i) => {
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = `${e.id} ${e.title}`;
+  answerSelect.append(o);
+});
+answerSelect.addEventListener('change', () => showAnswer(+answerSelect.value));
+showAnswer(0);
+</script>
 </body>
 </html>

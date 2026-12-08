@@ -1,0 +1,712 @@
+{
+ "exercises": [
+  {
+   "id": "01",
+   "folder": "01-opl-example",
+   "title": "Worked example from the short OPL tutorial",
+   "model": "solution/example.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 114,
+   "unit": "",
+   "status_line": "status Optimal, optimum 114",
+   "recheck": 114,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "02",
+   "folder": "02-vegetables",
+   "title": "Vegetable production planning",
+   "model": "solution/legumes.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 436,
+   "unit": "hours",
+   "status_line": "status Optimal, optimum 436 hours",
+   "recheck": 436,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "03",
+   "folder": "03-sandbox",
+   "title": "Free-form sandbox model",
+   "model": "solution/mymodel.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 237621,
+   "unit": "euros per day",
+   "status_line": "status Optimal, optimum 237621.00 euros per day",
+   "recheck": 237621,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "04",
+   "folder": "04-dairy-q1",
+   "title": "Dairy product mix, question 1",
+   "model": "solution/laiterieQ1.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 20119.0476,
+   "unit": "euros",
+   "status_line": "status Optimal, optimum 20119.0476 euros",
+   "recheck": 20119.0476,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "05",
+   "folder": "05-apple-q4",
+   "title": "Smartphone production allocation across plants (Pomme, question 4)",
+   "model": "solution/pommeQ4.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 238579,
+   "unit": "euros per day",
+   "status_line": "status Optimal, optimum 238579.00 euros per day",
+   "recheck": 238579,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "06",
+   "folder": "06-wines",
+   "title": "Wine production with data abstraction",
+   "model": "solution/wines.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 48000,
+   "unit": "euros",
+   "status_line": "status Optimal, optimum 48000 euros",
+   "recheck": 48000,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "07",
+   "folder": "07-jam",
+   "title": "Jam production planning",
+   "model": "solution/confiture.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 36,
+   "unit": "euros",
+   "status_line": "status Optimal, optimum 36 euros",
+   "recheck": 36,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "08",
+   "folder": "08-alloy",
+   "title": "Steel alloy blending",
+   "model": "solution/steel.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 1288000,
+   "unit": "euros",
+   "status_line": "status Optimal, optimum 1288000.00 euros",
+   "recheck": 1288000,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "09",
+   "folder": "09-water-network",
+   "title": "Water network flow management",
+   "model": "solution/flot.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 547.2648,
+   "unit": "litres drawn",
+   "status_line": "status Optimal, optimum 547.2648 litres drawn (demand 485)",
+   "recheck": 547.2648,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "10",
+   "folder": "10-bill-of-materials",
+   "title": "Bill-of-materials production planning",
+   "model": "solution/billmaterial.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 6514.2857,
+   "unit": "",
+   "status_line": "objective (HiGHS)      = 6514.2857",
+   "recheck": 6514.2857,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "11",
+   "folder": "11-cocktail",
+   "title": "Cocktail blending",
+   "model": "solution/cocktail.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 1.4,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 1.4000",
+   "recheck": 1.4,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "12",
+   "folder": "12-airline",
+   "title": "Airline scheduling with data abstraction",
+   "model": "solution/airline.mod",
+   "sense": "minimize",
+   "kind": "integer",
+   "optimum": 30610,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 30610.0000",
+   "recheck": 30610,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "13",
+   "folder": "13-garden-sensitivity",
+   "title": "Garden planning, sensitivity analysis",
+   "model": "solution/garden.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 22,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 22.0000",
+   "recheck": 22,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "14",
+   "folder": "14-wines-q2",
+   "title": "Wine pricing from dual solution",
+   "model": "solution/wines.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 50000,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 50000.0000",
+   "recheck": 50000,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "15",
+   "folder": "15-vitamins",
+   "title": "Diet problem, vitamin requirements",
+   "model": "solution/vitamins.mod",
+   "sense": "minimize",
+   "kind": "linear",
+   "optimum": 179,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 179.0000",
+   "recheck": 179,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "16",
+   "folder": "16-vitamins-q2",
+   "title": "Competitive pricing for synthetic vitamins",
+   "model": "solution/vitamins2.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 179,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 179.0000",
+   "recheck": 179,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "17",
+   "folder": "17-dual-program",
+   "title": "Write the dual of a program",
+   "model": "solution/dual.mod",
+   "sense": "maximize",
+   "kind": "linear",
+   "optimum": 104,
+   "unit": "",
+   "status_line": "dual: Optimal, objective (HiGHS) = 104.0000",
+   "recheck": 104,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "18",
+   "folder": "18-bouquets",
+   "title": "Flower bouquet selection",
+   "model": "solution/bouquets.mod",
+   "sense": "minimize",
+   "kind": "integer",
+   "optimum": 38,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 38.0000",
+   "recheck": 38,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "19",
+   "folder": "19-wipers",
+   "title": "Windscreen wiper production, integer",
+   "model": "solution/wipers.mod",
+   "sense": "minimize",
+   "kind": "mixed integer",
+   "optimum": 2613.33,
+   "unit": "euros",
+   "status_line": "Question 1: status Optimal, optimum 2613.33 euros",
+   "recheck": 2613.33,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "20",
+   "folder": "20-coals",
+   "title": "Coal blending, integer",
+   "model": "solution/coals.mod",
+   "sense": "minimize",
+   "kind": "mixed integer",
+   "optimum": 11.05,
+   "unit": "euros per kg of mix",
+   "status_line": "Mixed-integer model: status Optimal, optimum 11.05 euros per kg of mix",
+   "recheck": 11.05,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "21",
+   "folder": "21-cars",
+   "title": "Car parking minimizing street length",
+   "model": "solution/cars.mod",
+   "sense": "minimize",
+   "kind": "mixed integer",
+   "optimum": 28.6,
+   "unit": "m",
+   "status_line": "Model: status Optimal, optimum 28.6 m",
+   "recheck": 28.6,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "22",
+   "folder": "22-lot-sizing",
+   "title": "Lot sizing with .dat files",
+   "model": "solution/lotsizing.mod",
+   "sense": "minimize",
+   "kind": "mixed integer",
+   "optimum": 132500,
+   "unit": "",
+   "status_line": "Model on data1.dat: status Optimal, optimum 132500",
+   "recheck": 132500,
+   "recheck_how": "dynamic programme"
+  },
+  {
+   "id": "23",
+   "folder": "23-bin-packing",
+   "title": "Bin packing formulation",
+   "model": "solution/binpack.mod",
+   "sense": "minimize",
+   "kind": "integer",
+   "optimum": 7,
+   "unit": "bins",
+   "status_line": "Model: status Optimal, optimum 7 bins, solved in 0.10 s",
+   "recheck": 7,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "24",
+   "folder": "24-matrix-sum-euler-345",
+   "title": "Project Euler 345, matrix sum",
+   "model": "solution/euler.mod",
+   "sense": "maximize",
+   "kind": "integer",
+   "optimum": 13938,
+   "unit": "",
+   "status_line": "Model on data1.dat: status Optimal, optimum 13938",
+   "recheck": 13938,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "25",
+   "folder": "25-toxic-warehouse",
+   "title": "Incompatible chemical product warehouse assignment",
+   "model": "solution/entrepot.mod",
+   "sense": "minimize",
+   "kind": "integer",
+   "optimum": 4,
+   "unit": "warehouses",
+   "status_line": "Model on InstanceA.dat: status Optimal, optimum 4 warehouses",
+   "recheck": 4,
+   "recheck_how": "recomputed from the solution values"
+  },
+  {
+   "id": "26",
+   "folder": "26-toys",
+   "title": "Toy production planning",
+   "model": "solution/toysQ1.mod",
+   "sense": "maximize",
+   "kind": "integer",
+   "optimum": 62215,
+   "unit": "euros",
+   "status_line": "Question 1: status Optimal, optimum 62215 euros",
+   "recheck": 62215,
+   "recheck_how": "recomputed from the solution values"
+  }
+ ],
+ "regions": [
+  {
+   "id": "07",
+   "folder": "07-jam",
+   "title": "Jam production planning",
+   "model": "solution/confiture.mod",
+   "vars": [
+    {
+     "key": "xR",
+     "note": "pots of rhubarb jam made"
+    },
+    {
+     "key": "xS",
+     "note": "pots of strawberry jam made"
+    }
+   ],
+   "sense": "maximize",
+   "objective": [
+    3,
+    5
+   ],
+   "objective_text": "3xR + 5xS",
+   "rows": [
+    {
+     "name": "rhubarb",
+     "a": [
+      1,
+      0
+     ],
+     "op": "<=",
+     "rhs": 4,
+     "text": "xR <= 4"
+    },
+    {
+     "name": "strawberries",
+     "a": [
+      0,
+      2
+     ],
+     "op": "<=",
+     "rhs": 12,
+     "text": "2xS <= 12"
+    },
+    {
+     "name": "sugar",
+     "a": [
+      3,
+      2
+     ],
+     "op": "<=",
+     "rhs": 18,
+     "text": "3xR + 2xS <= 18"
+    }
+   ],
+   "optimum_point": [
+    2,
+    6
+   ],
+   "optimum": 36,
+   "unit": "euros",
+   "status_line": "status Optimal, optimum 36 euros",
+   "vertices": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "folder": "11-cocktail",
+   "title": "Cocktail blending",
+   "model": "solution/cocktail.mod",
+   "vars": [
+    {
+     "key": "x[1]",
+     "note": "centilitres of drink b1 and of drink b2 in one cocktail"
+    },
+    {
+     "key": "x[2]",
+     "note": "centilitres of drink b1 and of drink b2 in one cocktail"
+    }
+   ],
+   "sense": "maximize",
+   "objective": [
+    0.1,
+    0.2
+   ],
+   "objective_text": "0.1x[1] + 0.2x[2]",
+   "rows": [
+    {
+     "name": "minVolume",
+     "a": [
+      1,
+      1
+     ],
+     "op": ">=",
+     "rhs": 4,
+     "text": "x[1] + x[2] >= 4"
+    },
+    {
+     "name": "taste",
+     "a": [
+      -4,
+      3
+     ],
+     "op": ">=",
+     "rhs": 0,
+     "text": "-4x[1] + 3x[2] >= 0"
+    },
+    {
+     "name": "maxB2",
+     "a": [
+      0,
+      1
+     ],
+     "op": "<=",
+     "rhs": 6,
+     "text": "x[2] <= 6"
+    },
+    {
+     "name": "maxAlcohol",
+     "a": [
+      0.3,
+      0.2
+     ],
+     "op": "<=",
+     "rhs": 1.8,
+     "text": "0.3x[1] + 0.2x[2] <= 1.8"
+    }
+   ],
+   "optimum_point": [
+    2,
+    6
+   ],
+   "optimum": 1.4,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 1.4000",
+   "vertices": [
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1.714286,
+     2.285714
+    ],
+    [
+     3.176471,
+     4.235294
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "folder": "13-garden-sensitivity",
+   "title": "Garden planning, sensitivity analysis",
+   "model": "solution/garden.mod",
+   "vars": [
+    {
+     "key": "x[1]",
+     "note": "square metres of zucchini"
+    },
+    {
+     "key": "x[2]",
+     "note": "square metres of turnips"
+    }
+   ],
+   "sense": "maximize",
+   "objective": [
+    4,
+    5
+   ],
+   "objective_text": "4x[1] + 5x[2]",
+   "rows": [
+    {
+     "name": "fertilizerA",
+     "a": [
+      2,
+      1
+     ],
+     "op": "<=",
+     "rhs": 8,
+     "text": "2x[1] + x[2] <= 8"
+    },
+    {
+     "name": "fertilizerB",
+     "a": [
+      1,
+      2
+     ],
+     "op": "<=",
+     "rhs": 7,
+     "text": "x[1] + 2x[2] <= 7"
+    },
+    {
+     "name": "antiParasite",
+     "a": [
+      0,
+      1
+     ],
+     "op": "<=",
+     "rhs": 3,
+     "text": "x[2] <= 3"
+    }
+   ],
+   "optimum_point": [
+    3,
+    2
+   ],
+   "optimum": 22,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 22.0000",
+   "vertices": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "folder": "16-vitamins-q2",
+   "title": "Competitive pricing for synthetic vitamins",
+   "model": "solution/vitamins2.mod",
+   "vars": [
+    {
+     "key": "w[1]",
+     "note": "selling price of one unit of vitamin v in tablets"
+    },
+    {
+     "key": "w[2]",
+     "note": "selling price of one unit of vitamin v in tablets"
+    }
+   ],
+   "sense": "maximize",
+   "objective": [
+    9,
+    19
+   ],
+   "objective_text": "9w[1] + 19w[2]",
+   "rows": [
+    {
+     "name": "competitive 1",
+     "a": [
+      1,
+      0
+     ],
+     "op": "<=",
+     "rhs": 35,
+     "text": "w[1] <= 35"
+    },
+    {
+     "name": "competitive 2",
+     "a": [
+      0,
+      1
+     ],
+     "op": "<=",
+     "rhs": 30,
+     "text": "w[2] <= 30"
+    },
+    {
+     "name": "competitive 3",
+     "a": [
+      2,
+      3
+     ],
+     "op": "<=",
+     "rhs": 60,
+     "text": "2w[1] + 3w[2] <= 60"
+    },
+    {
+     "name": "competitive 4",
+     "a": [
+      2,
+      1
+     ],
+     "op": "<=",
+     "rhs": 50,
+     "text": "2w[1] + w[2] <= 50"
+    },
+    {
+     "name": "competitive 5",
+     "a": [
+      1,
+      3
+     ],
+     "op": "<=",
+     "rhs": 27,
+     "text": "w[1] + 3w[2] <= 27"
+    },
+    {
+     "name": "competitive 6",
+     "a": [
+      2,
+      2
+     ],
+     "op": "<=",
+     "rhs": 22,
+     "text": "2w[1] + 2w[2] <= 22"
+    }
+   ],
+   "optimum_point": [
+    3,
+    8
+   ],
+   "optimum": 179,
+   "unit": "",
+   "status_line": "objective (HiGHS) = 179.0000",
+   "vertices": [
+    [
+     0,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     0,
+     9
+    ]
+   ]
+  }
+ ]
+}
