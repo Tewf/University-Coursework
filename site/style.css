@@ -443,6 +443,7 @@ p.pending { color: var(--muted); font-style: italic; }
 
 figure { margin: 1.4rem 0; }
 figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; max-width: var(--measure); }
+figcaption code { overflow-wrap: anywhere; } /* a source path must not widen a phone's page */
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg.matrix { max-width: 540px; }
 svg.line-chart { max-width: 760px; }

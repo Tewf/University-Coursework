@@ -60,11 +60,11 @@ export function rampColour(t) {
 
 /**
  * Horizontal bars with optional standard-error whiskers.
- * rows: [{ label, value, err? }]
+ * rows: [{ label, value, err? }]; gutter is the room left of the bars for the labels.
  */
-export function barChart(host, { rows, format = v => v, max = null, alt = null, axisLabel = '' }) {
+export function barChart(host, { rows, format = v => v, max = null, alt = null, axisLabel = '', gutter = 108 }) {
   const rowH = 34, padT = 8, padB = axisLabel ? 30 : 12;
-  const gutter = 108, right = 76, width = 640;
+  const right = 76, width = 640;
   const height = padT + rows.length * rowH + padB;
   const top = max ?? Math.max(...rows.map(r => r.value + (r.err || 0)));
   const plot = width - gutter - right;
@@ -315,10 +315,12 @@ export function dumbbellChart(host, { rows, names, format = v => v, axisLabel = 
   const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
   const x = v => gutter + ((v - lo) / (hi - lo || 1)) * (width - gutter - right);
   const s = frame(width, height);
+  s.setAttribute('class', 'line-chart');
 
   s.append(svg('line', { x1: x(0), x2: x(0), y1: padT - 6, y2: padT + rows.length * rowH, class: 'grid-line' }));
+  // a monospace character is about 0.6 of the 18px font, so the second key starts after the first
   names.forEach((name, i) => {
-    const cx = gutter + i * 220;
+    const cx = i === 0 ? gutter : gutter + 18 + names[0].length * 11 + 30;
     s.append(svg('circle', { cx: cx + 6, cy: 12, r: 6, class: i === 0 ? 'dot orange' : 'dot accent' }));
     const t = svg('text', { x: cx + 18, y: 17 });
     t.textContent = name;
