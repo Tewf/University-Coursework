@@ -17,6 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../../site/style.css">
+<style>
+.box-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.box-grid span { display: block; font-size: 1rem; color: var(--muted); margin-top: .2rem; }
+.box-grid .frame { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.box-grid .truth { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.box-grid .guess { fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 5 3; }
+</style>
 </head>
 <body data-base="../../../../../">
 
@@ -29,6 +36,31 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>Lab6: a pretrained ResNet18, turned into an object detector</h2>
+  <div class="stats" id="ft-stats"></div>
+  <figure>
+    <div id="ft-curves"></div>
+    <figcaption>
+      Accuracy of the classification head on the training and validation images, epoch by epoch,
+      the ImageNet trunk frozen. Source: <code>Lab6-fine-tuning/solution/curves.json</code>.
+    </figcaption>
+  </figure>
+  <figure>
+    <div class="box-grid" id="ft-boxes"></div>
+    <figcaption>
+      The first ten validation images, as frames: the true box in blue, the predicted one in
+      orange, with the class and the overlap. The regressor learnt a large box near the middle,
+      which fits big central objects and misses small ones in a corner.
+      Source: <code>Lab6-fine-tuning/solution/predictions.json</code>.
+    </figcaption>
+  </figure>
+  <p>
+    Two heads on the frozen features of an ImageNet ResNet18, one scoring the twenty Pascal VOC
+    classes and one regressing the box, trained together with cross-entropy plus smooth L1. The
+    class is right four times in five; the box beats the constant mean box, but not by much, and
+    the lab's answers say why.
+  </p>
 
   <h2>The practicals</h2>
 <!-- practicals -->
@@ -101,5 +133,60 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { lineChart } from '../../../../../site/chart.js';
+const LAB = 'Lab6-fine-tuning/solution/';
+const [curves, pred, utils] = await Promise.all([
+  fetch(LAB + 'curves.json').then(r => r.json()),
+  fetch(LAB + 'predictions.json').then(r => r.json()),
+  fetch(LAB + 'utils.py').then(r => r.text())
+]);
+// the class names, in index order, as utils.py lists them
+const classes = [...utils.match(/classes = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+
+const pct = v => `${(v * 100).toFixed(1)}%`;
+const stats = [
+  [pct(pred.accuracy), `of the ${pred.labels_true.length.toLocaleString('en')} validation images given the right class`, 'predictions.json'],
+  [pred.mean_iou.toFixed(3), `mean box overlap (IoU), against ${pred.baseline_mean_iou.toFixed(3)} for the mean box`, 'predictions.json'],
+  [pct(pred.iou_at_least_half), 'of the boxes overlapping the truth by at least half', 'predictions.json']
+];
+document.getElementById('ft-stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  for (const [cls, text] of [['v', v], ['k', k], ['src', src]]) {
+    const e = document.createElement('span');
+    e.className = cls;
+    e.textContent = text;
+    d.append(e);
+  }
+  return d;
+}));
+
+const epochs = curves.train_accuracy.map((_, i) => i + 1);
+lineChart(document.getElementById('ft-curves'), {
+  series: [
+    { label: 'Training', tone: 'accent', points: epochs.map(e => [e, curves.train_accuracy[e - 1]]) },
+    { label: 'Validation', tone: 'orange', points: epochs.map(e => [e, curves.validation_accuracy[e - 1]]) }
+  ],
+  yMin: 0.5, xLabel: 'epoch', yLabel: 'accuracy', formatX: v => v, formatY: v => v.toFixed(2),
+  xTicks: [1, 3, 5, 7, 9, 11, 13, 15], yTicks: [0.5, 0.6, 0.7, 0.8, 0.9]
+});
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+const rect = ([cx, cy, w, h], cls) => el('rect', { x: (cx - w / 2) * 100, y: (cy - h / 2) * 100, width: w * 100, height: h * 100, class: cls });
+document.getElementById('ft-boxes').replaceChildren(...pred.first_ten_boxes_true.map((truth, i) => {
+  const fig = document.createElement('div');
+  const svg = el('svg', { viewBox: '-2 -2 104 104', role: 'img',
+    'aria-label': `${classes[pred.labels_true[i]]}: true and predicted boxes, IoU ${pred.iou[i]}` });
+  svg.append(el('rect', { x: 0, y: 0, width: 100, height: 100, class: 'frame' }),
+             rect(truth, 'truth'), rect(pred.first_ten_boxes_pred[i], 'guess'));
+  const cap = document.createElement('span');
+  cap.className = 'num';
+  cap.textContent = `${classes[pred.labels_pred[i]]}, IoU ${pred.iou[i].toFixed(2)}`;
+  fig.append(svg, cap);
+  return fig;
+}));
+</script>
 </body>
 </html>
