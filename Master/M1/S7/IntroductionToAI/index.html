@@ -30,6 +30,32 @@
 
   <div class="site-map" data-map></div>
 
+  <h2>Nine labs, side by side</h2>
+  <p>The course's whole work in one view: one bar per lab, measured by the code its
+  solution holds. The machine-learning bars count the code cells of each solved notebook,
+  and Lab 6 adds the two modules beside its notebook; the symbolic bars count the half's
+  Python scripts. Switch the measure with the buttons, and hover a bar for the lab and
+  the files behind it.</p>
+  <div class="controls" id="lab-measure" role="group" aria-label="Measure">
+    <button data-m="lines" aria-pressed="true">Lines of code</button>
+    <button data-m="blocks" aria-pressed="false">Code blocks</button>
+  </div>
+  <p class="legend" style="margin:.6rem 0 0">
+    <span><i style="background:var(--accent)"></i><a href="MachineLearning/">Machine learning</a>, seven labs</span>
+    <span><i style="background:var(--gold)"></i><a href="SymbolicAI/">Symbolic AI</a>, two labs</span>
+  </p>
+  <p class="num" id="lab-status" style="margin:.4rem 0 0;color:var(--muted)"></p>
+  <figure>
+    <div data-viz="labs" aria-label="One bar per lab: the solution code it holds"></div>
+    <figcaption>
+      Labs in course order, machine learning first. A block is one code cell of a solved
+      notebook, or one Python script of the symbolic half; the shared seed module and the
+      staff-provided helpers are left out. Every number is counted by
+      <code>web/build.py</code> from the solved files and written to
+      <code>web/labs.json</code>, which this figure reads.
+    </figcaption>
+  </figure>
+
   <h2>Two halves, one course</h2>
   <div class="cards">
     <a class="card" href="MachineLearning/">
@@ -131,5 +157,59 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../site/chart.js';
+
+/* The parent page's figure: the two child units side by side, one bar per
+   lab, from the counts web/build.py wrote into web/labs.json. */
+const data = await (await fetch('web/labs.json')).json();
+const labs = data.halves.flatMap(h => h.labs.map(l => ({ ...l, half: h })));
+const MEASURES = {
+  lines: { label: 'lines of code', axis: 'lines of code in the solution',
+           value: l => l.lines, show: v => v.toLocaleString('en') },
+  blocks: { label: 'code blocks', axis: 'code blocks in the solution',
+            value: l => l.blocks, show: v => String(v) }
+};
+const host = document.querySelector('[data-viz="labs"]');
+const status = document.getElementById('lab-status');
+const buttons = [...document.querySelectorAll('#lab-measure button')];
+
+function totals(m) {
+  status.textContent = data.halves.map(h => {
+    const n = h.labs.reduce((a, l) => a + m.value(l), 0);
+    return `${h.name}: ${m.show(n)} ${m.label} in ${h.labs.length} labs`;
+  }).join(' · ');
+}
+
+function draw(key) {
+  const m = MEASURES[key];
+  const svg = barChart(host, {
+    rows: labs.map(l => ({ label: l.tag, value: m.value(l), lab: l })),
+    format: m.show,
+    alt: r => r.lab.half.key === 'sym',
+    axisLabel: m.axis
+  });
+  /* a bar names the lab behind it, and its files */
+  svg.querySelectorAll('rect.bar').forEach((bar, i) => {
+    const lab = labs[i];
+    const files = lab.files.map(f => f.split('/').pop()).join(', ');
+    const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    tip.textContent = `${lab.title}: ${m.show(m.value(lab))} ${m.label} (${files})`;
+    bar.append(tip);
+    bar.addEventListener('mouseenter', () => {
+      status.textContent = `${lab.tag}, ${lab.title}: ${m.show(m.value(lab))} `
+        + `${m.label} in ${lab.files.length} ${lab.files.length === 1 ? 'file' : 'files'}`;
+    });
+  });
+  svg.addEventListener('mouseleave', () => totals(m));
+  totals(m);
+}
+
+buttons.forEach(b => b.addEventListener('click', () => {
+  buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  draw(b.dataset.m);
+}));
+draw('lines');
+</script>
 </body>
 </html>

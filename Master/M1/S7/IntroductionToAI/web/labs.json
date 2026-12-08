@@ -1,0 +1,113 @@
+{
+  "halves": [
+    {
+      "key": "ml",
+      "name": "Machine learning",
+      "page": "MachineLearning/",
+      "labs": [
+        {
+          "tag": "ML 1",
+          "title": "Evaluating a classifier on the breast-cancer data",
+          "lines": 252,
+          "blocks": 13,
+          "files": [
+            "MachineLearning/Lab1-performance-evaluation/solution/Lab1-performance-evaluation.ipynb"
+          ]
+        },
+        {
+          "tag": "ML 2",
+          "title": "SVMs, trees and forests on avalanche data",
+          "lines": 273,
+          "blocks": 12,
+          "files": [
+            "MachineLearning/Lab2-supervised-ml/solution/Lab2-supervised-ml.ipynb"
+          ]
+        },
+        {
+          "tag": "ML 3",
+          "title": "Clustering and reducing handwritten digits",
+          "lines": 175,
+          "blocks": 11,
+          "files": [
+            "MachineLearning/Lab3-unsupervised-learning/solution/Lab3-unsupervised-learning.ipynb"
+          ]
+        },
+        {
+          "tag": "ML 4",
+          "title": "A sparse logistic regression for IBD",
+          "lines": 193,
+          "blocks": 13,
+          "files": [
+            "MachineLearning/Lab4-regularization/solution/Lab4-regularization.ipynb"
+          ]
+        },
+        {
+          "tag": "ML 5",
+          "title": "From linear regression to CNNs in PyTorch",
+          "lines": 285,
+          "blocks": 27,
+          "files": [
+            "MachineLearning/Lab5-deep-learning/solution/Lab5-deep-learning.ipynb"
+          ]
+        },
+        {
+          "tag": "ML 6",
+          "title": "Fine-tuning a pretrained ResNet18",
+          "lines": 391,
+          "blocks": 13,
+          "files": [
+            "MachineLearning/Lab6-fine-tuning/solution/Lab6-fine-tuning.ipynb",
+            "MachineLearning/Lab6-fine-tuning/solution/model.py",
+            "MachineLearning/Lab6-fine-tuning/solution/utils.py"
+          ]
+        },
+        {
+          "tag": "ML 7",
+          "title": "Recurrent networks for time-series prediction",
+          "lines": 244,
+          "blocks": 23,
+          "files": [
+            "MachineLearning/Lab7-recurrent-networks/solution/Lab7-recurrent-networks.ipynb"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sym",
+      "name": "Symbolic AI",
+      "page": "SymbolicAI/",
+      "labs": [
+        {
+          "tag": "SY 1",
+          "title": "Datalog rule bases, family trees and journeys",
+          "lines": 503,
+          "blocks": 5,
+          "files": [
+            "SymbolicAI/Lab1-datalog/solution/family_toy.py",
+            "SymbolicAI/Lab1-datalog/solution/got_queries.py",
+            "SymbolicAI/Lab1-datalog/solution/loan_decision.py",
+            "SymbolicAI/Lab1-datalog/solution/loan_decision_explained.py",
+            "SymbolicAI/Lab1-datalog/solution/trains_queries.py"
+          ]
+        },
+        {
+          "tag": "SY 2",
+          "title": "N-queens, Sudoku, cryptarithmetic and family models",
+          "lines": 658,
+          "blocks": 9,
+          "files": [
+            "SymbolicAI/Lab2-constraint-programming/solution/cryptarithmetic.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/discover_ortools.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/got_ancestors.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/got_family.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/got_parents.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/got_siblings_cousins.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/n_queens.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/n_queens_timing.py",
+            "SymbolicAI/Lab2-constraint-programming/solution/sudoku.py"
+          ]
+        }
+      ]
+    }
+  ]
+}
