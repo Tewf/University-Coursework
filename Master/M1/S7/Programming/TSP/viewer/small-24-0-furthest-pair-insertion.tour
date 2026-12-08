@@ -1,0 +1,30 @@
+NAME : small-24-0-furthest-pair-insertion.tour
+TYPE : TOUR
+DIMENSION : 24
+TOUR_SECTION
+1
+24
+5
+7
+9
+4
+17
+22
+6
+20
+8
+10
+19
+18
+12
+16
+14
+3
+2
+11
+13
+15
+23
+21
+-1
+EOF

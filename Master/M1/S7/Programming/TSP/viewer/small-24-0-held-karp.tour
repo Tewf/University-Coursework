@@ -1,0 +1,30 @@
+NAME : small-24-0-held-karp.tour
+TYPE : TOUR
+DIMENSION : 24
+TOUR_SECTION
+1
+24
+5
+15
+9
+7
+17
+22
+4
+6
+20
+8
+10
+19
+18
+3
+12
+16
+14
+2
+11
+13
+23
+21
+-1
+EOF

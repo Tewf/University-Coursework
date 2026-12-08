@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSP solver &middot; M1 Artificial Intelligence</title>
+<meta name="description" content="A Travelling Salesman solver in C++: Held-Karp for the exact tour, furthest-pair insertion for a fast one, measured against the TSPLIB optima, with an interactive 3D tour viewer.">
+<link rel="canonical" href="https://tewf.github.io/University-Coursework/Master/M1/S7/Programming/TSP/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tewf.github.io/University-Coursework">
+<meta property="og:title" content="TSP solver &middot; M1 Artificial Intelligence">
+<meta property="og:description" content="A Travelling Salesman solver in C++: Held-Karp for the exact tour, furthest-pair insertion for a fast one, measured against the TSPLIB optima, with an interactive 3D tour viewer.">
+<meta property="og:url" content="https://tewf.github.io/University-Coursework/Master/M1/S7/Programming/TSP/">
+<meta property="og:image" content="https://tewf.github.io/University-Coursework/site/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../../site/style.css">
+<style>#gaps svg .bar.alt { fill: var(--orange); }</style>
+</head>
+<body data-base="../../../../../">
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="context">M1 Artificial Intelligence, Programming, C++ project with Yousra Amachat</p>
+    <div class="hero-grid">
+      <div>
+        <h1>One method proves the shortest tour. Ours comes close, at a fraction of the cost.</h1>
+        <p class="lede">
+          A Travelling Salesman solver in C++20 with six methods: Held-Karp, which proves the
+          optimum, and five heuristics led by our furthest-pair insertion. Every tour on this
+          page was written by the solver itself.
+        </p>
+      </div>
+      <div>
+        <div class="tour-plot"><svg id="hero-plot" viewBox="0 0 1000 1000" role="img" aria-label="A tour through 200 cities"></svg></div>
+        <div class="controls" id="hero-methods" role="group" aria-label="Method"></div>
+        <p class="num" id="hero-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="site-map" data-map></div>
+
+  <h2>Twenty-four cities, the optimum beside the heuristics</h2>
+  <p>
+    At 24 cities Held-Karp still answers, so each heuristic can be held against the proven
+    shortest tour. Same instance, one panel per method.
+  </p>
+  <div class="tour-figures" id="small-tours"></div>
+
+  <h2>How far from the best known tour</h2>
+  <figure>
+    <div id="gaps"></div>
+    <figcaption>
+      Median length above the published optimum over the fifteen TSPLIB&nbsp;95 instances the
+      course provides (14 to 1002 cities); Held-Karp only where it finishes.
+      <span id="off-scale"></span>
+      Source: <code>evaluation/results/provided.csv</code> and <code>evaluation/optima.csv</code>.
+    </figcaption>
+  </figure>
+
+  <h2>What exactness costs</h2>
+  <figure>
+    <div id="times"></div>
+    <figcaption>
+      Mean time of one solve on random instances, three per size, both axes logarithmic. Held-Karp
+      runs in <i>O</i>(<i>n</i>&sup2;&nbsp;2<sup><i>n</i></sup>) and stops being usable in the mid-twenties;
+      the heuristics stay polynomial up to 2000 cities. Hover a point for its value.
+      Source: <code>evaluation/results/generated.csv</code>.
+    </figcaption>
+  </figure>
+
+  <h2>The tour viewer</h2>
+  <p>
+    The project's own viewer, the extra we handed in beside the solver: an instance placed in
+    3D from its distances alone, its distance matrix, and the solver's tours over it. Drag to
+    turn the drawing, drag a city to move it, and switch tours on and off in the legend.
+  </p>
+  <iframe class="embed" id="viewer" title="TSP tour viewer, with two instances and their tours open"
+          src="../Project-TSPSolver/features/visualization/index.html" loading="lazy"></iframe>
+  <div class="cards embed-link">
+    <a class="card" href="../Project-TSPSolver/features/visualization/index.html">
+      <span class="tag">Viewer</span>
+      <span class="t">Open the tour viewer</span>
+      <span class="d">Laid out for a wider screen: a desktop or a tablet in landscape.</span>
+    </a>
+  </div>
+
+  <h2>What was done</h2>
+  <p>
+    With Yousra Amachat, a solver for the symmetric TSP that reads TSPLIB files, with
+    coordinates or with an explicit distance matrix, and writes the tour it finds. Held-Karp
+    is the dynamic programme over subsets that returns a proven optimum; furthest-pair
+    insertion, our default, starts from the two furthest cities and inserts each next city
+    where it lengthens the tour least. Greedy edge, nearest neighbour, a random tour and the
+    identity order are there to measure it against. Google Test checks every method against
+    brute force on small graphs, and a separate program times all six on the provided and
+    generated instances, which is where every number above comes from.
+  </p>
+
+  <div class="cards">
+    <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/Programming/Project-TSPSolver">
+      <span class="tag">Source</span>
+      <span class="t">The solver</span>
+      <span class="d">C++20 and CMake, the six methods, the tests and the evaluation.</span>
+    </a>
+    <a class="card" href="../Project-TSPSolver/features/visualization/index.html">
+      <span class="tag">Viewer</span>
+      <span class="t">The tour viewer, full page</span>
+      <span class="d">Open your own graph files and tours in it.</span>
+    </a>
+    <a class="card" href="../">
+      <span class="tag">Course</span>
+      <span class="t">Programming</span>
+      <span class="d">The Python and C++ practicals this project closes.</span>
+    </a>
+  </div>
+
+</main>
+
+<script type="module" src="../../../../../site/nav.js"></script>
+<script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { parseCsv, barChart, lineChart } from '../../../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const RESULTS = '../Project-TSPSolver/evaluation/';
+const NAMES = {
+  'held-karp': 'Held-Karp', 'furthest-pair-insertion': 'Furthest pair',
+  'greedy-edge': 'Greedy edge', 'nearest-neighbour': 'Nearest neighbour',
+  'random': 'Random', 'trivial': 'Identity order'
+};
+const TONE = { 'held-karp': 'accent', 'furthest-pair-insertion': 'orange' };
+const csv = async p => parseCsv(await (await fetch(p)).text());
+const median = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+const gap = (length, best) => 100 * (length - best) / best;
+const seconds = v => v >= 1 ? `${v.toPrecision(3)} s` : v >= 1e-3 ? `${(v * 1e3).toPrecision(3)} ms` : `${(v * 1e6).toPrecision(3)} µs`;
+
+const [provided, generated, optima, tours] = await Promise.all([
+  csv(RESULTS + 'results/provided.csv'), csv(RESULTS + 'results/generated.csv'),
+  csv(RESULTS + 'optima.csv'), fetch('tours.json').then(r => r.json())
+]);
+const best = Object.fromEntries(optima.map(r => [r.instance, r.optimum]));
+
+/* ---- a tour, drawn from the instance's coordinates ---- */
+function el(tag, attrs = {}) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+function drawTour(svg, instance, method, animate) {
+  const pts = instance.points;
+  // TSPLIB's y grows upwards; the screen's grows downwards
+  const order = instance.tours[method].order;
+  const line = el('polygon', {
+    points: order.map(i => `${pts[i][0]},${1000 - pts[i][1]}`).join(' '),
+    class: method === 'held-karp' ? 'edge optimal' : 'edge'
+  });
+  const r = instance.cities > 300 ? 5 : instance.cities > 50 ? 8 : 13;
+  const cities = el('g');
+  pts.forEach(([x, y]) => cities.append(el('circle', { cx: x, cy: 1000 - y, r, class: 'city' })));
+  svg.replaceChildren(line, cities);
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const total = line.getTotalLength();
+    line.style.strokeDasharray = total;
+    line.style.strokeDashoffset = total;
+    line.getBoundingClientRect();
+    line.style.transition = 'stroke-dashoffset 1.6s ease-in-out';
+    line.style.strokeDashoffset = 0;
+  }
+}
+
+/* ---- the hero: 200 cities, one button per method ---- */
+const big = tours.instances.find(i => i.name === 'large-200-0');
+const heroPlot = document.getElementById('hero-plot');
+const heroStatus = document.getElementById('hero-status');
+const buttons = document.getElementById('hero-methods');
+function pick(method) {
+  [...buttons.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === method)));
+  drawTour(heroPlot, big, method, true);
+  const ours = big.tours['furthest-pair-insertion'].length;
+  const len = big.tours[method].length;
+  heroStatus.textContent = `${big.cities} cities, ${NAMES[method]}: length ${len.toLocaleString('en')}` +
+    (method === 'furthest-pair-insertion' ? '' : `, ${gap(len, ours).toFixed(1)}% longer than furthest pair`);
+}
+Object.keys(big.tours).forEach(m => {
+  const b = document.createElement('button');
+  b.dataset.m = m;
+  b.textContent = NAMES[m];
+  b.addEventListener('click', () => pick(m));
+  buttons.append(b);
+});
+pick('furthest-pair-insertion');
+
+/* ---- the stats, computed from the CSVs ---- */
+const providedGaps = m => provided.filter(r => r.method === m).map(r => gap(r.length, best[r.instance]));
+const timeAt = (m, n) => mean(generated.filter(r => r.method === m && r.cities === n).map(r => r.seconds));
+const hkLargest = Math.max(...generated.filter(r => r.method === 'held-karp' && r.instance.startsWith('small')).map(r => r.cities));
+const largest = Math.max(...generated.map(r => r.cities));
+const stats = [
+  [`${median(providedGaps('furthest-pair-insertion')).toFixed(1)}%`, 'median above the optimum, furthest pair, 15 TSPLIB instances', 'provided.csv, optima.csv'],
+  [seconds(timeAt('held-karp', hkLargest)), `Held-Karp, one exact solve at ${hkLargest} cities`, 'generated.csv'],
+  [seconds(timeAt('furthest-pair-insertion', largest)), `furthest pair at ${largest.toLocaleString('en')} cities`, 'generated.csv']
+];
+document.getElementById('stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = `<span class="v"></span><span class="k"></span><span class="src"></span>`;
+  d.querySelector('.v').textContent = v;
+  d.querySelector('.k').textContent = k;
+  d.querySelector('.src').textContent = src;
+  return d;
+}));
+
+/* ---- 24 cities, small multiples ---- */
+const small = tours.instances.find(i => i.name === 'small-24-0');
+const optimum = small.tours['held-karp'].length;
+const host = document.getElementById('small-tours');
+['held-karp', 'furthest-pair-insertion', 'greedy-edge', 'nearest-neighbour'].forEach(m => {
+  const fig = document.createElement('figure');
+  const box = document.createElement('div');
+  box.className = 'tour-plot';
+  const svg = el('svg', { viewBox: '-20 -20 1040 1040', role: 'img', 'aria-label': `${NAMES[m]} tour of 24 cities` });
+  box.append(svg);
+  const cap = document.createElement('figcaption');
+  const len = small.tours[m].length;
+  cap.textContent = m === 'held-karp'
+    ? `${NAMES[m]}: ${len.toLocaleString('en')}, the optimum`
+    : `${NAMES[m]}: ${len.toLocaleString('en')}, +${gap(len, optimum).toFixed(1)}%`;
+  fig.append(box, cap);
+  host.append(fig);
+  drawTour(svg, small, m, false);
+});
+
+/* ---- gap to the published optimum ---- */
+const methods = Object.keys(NAMES);
+const offScale = ['random', 'trivial'];
+document.getElementById('off-scale').textContent = 'Off this scale: ' + offScale
+  .map(m => `${NAMES[m].toLowerCase()} ${median(providedGaps(m)).toFixed(0)}%`).join(', ') + '.';
+barChart(document.getElementById('gaps'), {
+  rows: methods.filter(m => !offScale.includes(m)).map(m => ({ label: NAMES[m], value: median(providedGaps(m)), m }))
+    .sort((a, b) => a.value - b.value),
+  format: v => `${v.toFixed(1)}%`, alt: r => r.m === 'furthest-pair-insertion',
+  axisLabel: 'median % above the optimum'
+});
+
+/* ---- time against size ---- */
+lineChart(document.getElementById('times'), {
+  series: methods.map(m => {
+    const sizes = [...new Set(generated.filter(r => r.method === m && !r.instance.startsWith('limit')).map(r => r.cities))];
+    return { label: NAMES[m], tone: TONE[m], points: sizes.map(n => [n, timeAt(m, n)]) };
+  }),
+  logX: true, logY: true, xLabel: 'cities', yLabel: 'seconds per solve',
+  formatX: v => v.toLocaleString('en'), formatY: seconds,
+  xTicks: [6, 12, 24, 50, 100, 200, 500, 2000]
+});
+
+/* ---- the viewer, opened on two instances and their tours ---- */
+const frame = document.getElementById('viewer');
+frame.addEventListener('load', async () => {
+  const w = frame.contentWindow;
+  if (!w || typeof w.openGraph !== 'function') return;
+  for (const inst of tours.instances.filter(i => i.viewer.length)) {
+    const text = await (await fetch(`viewer/${inst.name}.json`)).text();
+    w.openGraph(w.readGraphFile(text), `${inst.name}.json`);
+    for (const m of inst.viewer) {
+      const file = `${inst.name}-${m}.tour`;
+      w.openTourOfInstance(await (await fetch(`viewer/${file}`)).text(), file);
+    }
+  }
+});
+</script>
+</body>
+</html>
