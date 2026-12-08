@@ -1,0 +1,732 @@
+{
+  "halves": [
+    {
+      "key": "OPL",
+      "label": "OPL",
+      "blurb": "linear and integer programs in OPL, solved with CPLEX",
+      "model_kind": "OPL model",
+      "check_kind": "PuLP twin",
+      "exercises": [
+        {
+          "n": "01",
+          "slug": "01-opl-example",
+          "title": "Worked example from the short OPL tutorial",
+          "model": [
+            {
+              "name": "example.mod",
+              "lines": 28
+            }
+          ],
+          "check": [
+            {
+              "name": "check_example.py",
+              "lines": 51
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "02",
+          "slug": "02-vegetables",
+          "title": "Vegetable production planning",
+          "model": [
+            {
+              "name": "legumes.mod",
+              "lines": 31
+            }
+          ],
+          "check": [
+            {
+              "name": "check_legumes.py",
+              "lines": 55
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "03",
+          "slug": "03-sandbox",
+          "title": "Free-form sandbox model",
+          "model": [
+            {
+              "name": "mymodel.mod",
+              "lines": 62
+            }
+          ],
+          "check": [
+            {
+              "name": "check_mymodel.py",
+              "lines": 86
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "04",
+          "slug": "04-dairy-q1",
+          "title": "Dairy product mix, question 1",
+          "model": [
+            {
+              "name": "laiterieQ1.mod",
+              "lines": 37
+            }
+          ],
+          "check": [
+            {
+              "name": "check_laiterieQ1.py",
+              "lines": 59
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "05",
+          "slug": "05-apple-q4",
+          "title": "Smartphone production allocation across plants",
+          "model": [
+            {
+              "name": "pommeQ4.mod",
+              "lines": 50
+            }
+          ],
+          "check": [
+            {
+              "name": "check_pommeQ4.py",
+              "lines": 72
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "06",
+          "slug": "06-wines",
+          "title": "Wine production with data abstraction",
+          "model": [
+            {
+              "name": "wines.mod",
+              "lines": 48
+            }
+          ],
+          "check": [
+            {
+              "name": "check_wines.py",
+              "lines": 78
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "07",
+          "slug": "07-jam",
+          "title": "Jam production planning",
+          "model": [
+            {
+              "name": "confiture.mod",
+              "lines": 30
+            }
+          ],
+          "check": [
+            {
+              "name": "check_confiture.py",
+              "lines": 55
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "08",
+          "slug": "08-alloy",
+          "title": "Steel alloy blending",
+          "model": [
+            {
+              "name": "steel.mod",
+              "lines": 45
+            }
+          ],
+          "check": [
+            {
+              "name": "check_steel.py",
+              "lines": 68
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "09",
+          "slug": "09-water-network",
+          "title": "Water network flow management",
+          "model": [
+            {
+              "name": "flot.mod",
+              "lines": 64
+            }
+          ],
+          "check": [
+            {
+              "name": "check_flot.py",
+              "lines": 110
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "10",
+          "slug": "10-bill-of-materials",
+          "title": "Bill-of-materials production planning",
+          "model": [
+            {
+              "name": "billmaterial.mod",
+              "lines": 38
+            }
+          ],
+          "check": [
+            {
+              "name": "check_billmaterial.py",
+              "lines": 81
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "11",
+          "slug": "11-cocktail",
+          "title": "Cocktail blending",
+          "model": [
+            {
+              "name": "cocktail.mod",
+              "lines": 32
+            }
+          ],
+          "check": [
+            {
+              "name": "check_cocktail.py",
+              "lines": 71
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "12",
+          "slug": "12-airline",
+          "title": "Airline scheduling with data abstraction",
+          "model": [
+            {
+              "name": "airline.mod",
+              "lines": 38
+            }
+          ],
+          "check": [
+            {
+              "name": "check_airline.py",
+              "lines": 82
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "13",
+          "slug": "13-garden-sensitivity",
+          "title": "Garden planning, sensitivity analysis",
+          "model": [
+            {
+              "name": "garden.mod",
+              "lines": 30
+            }
+          ],
+          "check": [
+            {
+              "name": "check_garden.py",
+              "lines": 73
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "14",
+          "slug": "14-wines-q2",
+          "title": "Wine pricing from dual solution",
+          "model": [
+            {
+              "name": "wines.mod",
+              "lines": 35
+            }
+          ],
+          "check": [
+            {
+              "name": "check_wines.py",
+              "lines": 56
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "15",
+          "slug": "15-vitamins",
+          "title": "Diet problem, vitamin requirements",
+          "model": [
+            {
+              "name": "vitamins.mod",
+              "lines": 40
+            }
+          ],
+          "check": [
+            {
+              "name": "check_vitamins.py",
+              "lines": 42
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "16",
+          "slug": "16-vitamins-q2",
+          "title": "Competitive pricing for synthetic vitamins",
+          "model": [
+            {
+              "name": "vitamins2.mod",
+              "lines": 40
+            }
+          ],
+          "check": [
+            {
+              "name": "check_vitamins2.py",
+              "lines": 43
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "17",
+          "slug": "17-dual-program",
+          "title": "Write the dual of a program",
+          "model": [
+            {
+              "name": "dual.mod",
+              "lines": 40
+            }
+          ],
+          "check": [
+            {
+              "name": "check_dual.py",
+              "lines": 46
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "18",
+          "slug": "18-bouquets",
+          "title": "Flower bouquet selection",
+          "model": [
+            {
+              "name": "bouquets.mod",
+              "lines": 31
+            }
+          ],
+          "check": [
+            {
+              "name": "check_bouquets.py",
+              "lines": 41
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "19",
+          "slug": "19-wipers",
+          "title": "Windscreen wiper production, integer",
+          "model": [
+            {
+              "name": "wipers.mod",
+              "lines": 41
+            },
+            {
+              "name": "wipers2.mod",
+              "lines": 45
+            }
+          ],
+          "check": [
+            {
+              "name": "check_wipers.py",
+              "lines": 86
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "20",
+          "slug": "20-coals",
+          "title": "Coal blending, integer",
+          "model": [
+            {
+              "name": "coals.mod",
+              "lines": 47
+            }
+          ],
+          "check": [
+            {
+              "name": "check_coals.py",
+              "lines": 101
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "21",
+          "slug": "21-cars",
+          "title": "Car parking minimizing street length",
+          "model": [
+            {
+              "name": "cars.mod",
+              "lines": 36
+            }
+          ],
+          "check": [
+            {
+              "name": "check_cars.py",
+              "lines": 62
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "22",
+          "slug": "22-lot-sizing",
+          "title": "Lot sizing with .dat files",
+          "model": [
+            {
+              "name": "lotsizing.mod",
+              "lines": 62
+            }
+          ],
+          "check": [
+            {
+              "name": "check_lotsizing.py",
+              "lines": 71
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "23",
+          "slug": "23-bin-packing",
+          "title": "Bin packing formulation",
+          "model": [
+            {
+              "name": "binpack.mod",
+              "lines": 42
+            }
+          ],
+          "check": [
+            {
+              "name": "check_binpack.py",
+              "lines": 76
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "24",
+          "slug": "24-matrix-sum-euler-345",
+          "title": "Project Euler 345, matrix sum",
+          "model": [
+            {
+              "name": "euler.mod",
+              "lines": 41
+            }
+          ],
+          "check": [
+            {
+              "name": "check_euler.py",
+              "lines": 70
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "25",
+          "slug": "25-toxic-warehouse",
+          "title": "Incompatible chemical product warehouse assignment",
+          "model": [
+            {
+              "name": "entrepot.mod",
+              "lines": 48
+            }
+          ],
+          "check": [
+            {
+              "name": "check_entrepot.py",
+              "lines": 79
+            }
+          ],
+          "instances": 1
+        },
+        {
+          "n": "26",
+          "slug": "26-toys",
+          "title": "Toy production planning",
+          "model": [
+            {
+              "name": "toysQ1.mod",
+              "lines": 43
+            },
+            {
+              "name": "toysQ2.mod",
+              "lines": 49
+            }
+          ],
+          "check": [
+            {
+              "name": "check_toys.py",
+              "lines": 105
+            }
+          ],
+          "instances": 1
+        }
+      ]
+    },
+    {
+      "key": "Choco",
+      "label": "Choco",
+      "blurb": "constraint programs in pychoco",
+      "model_kind": "pychoco model",
+      "check_kind": "recomputing script",
+      "exercises": [
+        {
+          "n": "01",
+          "slug": "01-toy-meeting",
+          "title": "Toy meeting scheduling",
+          "model": [
+            {
+              "name": "extended_toy_meeting.py",
+              "lines": 119
+            },
+            {
+              "name": "main.py",
+              "lines": 23
+            },
+            {
+              "name": "toy_meeting.py",
+              "lines": 42
+            }
+          ],
+          "check": [
+            {
+              "name": "brute_force_check.py",
+              "lines": 14
+            },
+            {
+              "name": "search_trace.py",
+              "lines": 40
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "02",
+          "slug": "02-magic-square",
+          "title": "Magic square",
+          "model": [
+            {
+              "name": "magic_square.py",
+              "lines": 88
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 48
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "03",
+          "slug": "03-abcde",
+          "title": "Find digits where ABCDE*4=EDCBA",
+          "model": [
+            {
+              "name": "abcde.py",
+              "lines": 95
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 39
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "04",
+          "slug": "04-birthday",
+          "title": "Guess a birth year from clues",
+          "model": [
+            {
+              "name": "birthday.py",
+              "lines": 99
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 39
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "05",
+          "slug": "05-sujiko",
+          "title": "Sujiko puzzle",
+          "model": [
+            {
+              "name": "sujiko.py",
+              "lines": 103
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 38
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "06",
+          "slug": "06-heterosquare",
+          "title": "Heterosquare puzzle",
+          "model": [
+            {
+              "name": "heterosquare.py",
+              "lines": 126
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 64
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "07",
+          "slug": "07-magic-series",
+          "title": "Magic series",
+          "model": [
+            {
+              "name": "magic_series.py",
+              "lines": 87
+            }
+          ],
+          "check": [
+            {
+              "name": "brute_force_check.py",
+              "lines": 24
+            },
+            {
+              "name": "search_trace.py",
+              "lines": 81
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "08",
+          "slug": "08-n-queens",
+          "title": "N-queens",
+          "model": [
+            {
+              "name": "n_queens.py",
+              "lines": 86
+            }
+          ],
+          "check": [
+            {
+              "name": "brute_force_check.py",
+              "lines": 30
+            },
+            {
+              "name": "search_trace.py",
+              "lines": 75
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "09",
+          "slug": "09-warehouse-location",
+          "title": "Warehouse location problem",
+          "model": [
+            {
+              "name": "warehouse_location.py",
+              "lines": 153
+            }
+          ],
+          "check": [
+            {
+              "name": "independent_check.py",
+              "lines": 41
+            },
+            {
+              "name": "search_trace.py",
+              "lines": 65
+            }
+          ],
+          "instances": 0
+        },
+        {
+          "n": "10",
+          "slug": "10-car-sequencing",
+          "title": "Car sequencing, several instance sizes",
+          "model": [
+            {
+              "name": "car_seq_solver.py",
+              "lines": 167
+            }
+          ],
+          "check": [
+            {
+              "name": "exact_search_check.py",
+              "lines": 48
+            },
+            {
+              "name": "search_trace.py",
+              "lines": 75
+            },
+            {
+              "name": "solution_check.py",
+              "lines": 42
+            }
+          ],
+          "instances": 7
+        },
+        {
+          "n": "11",
+          "slug": "11-steel-production",
+          "title": "Steel production, several instance sizes",
+          "model": [
+            {
+              "name": "steel_prod_solver_m2.py",
+              "lines": 132
+            }
+          ],
+          "check": [
+            {
+              "name": "search_trace.py",
+              "lines": 60
+            },
+            {
+              "name": "solution_check.py",
+              "lines": 44
+            }
+          ],
+          "instances": 9
+        }
+      ]
+    }
+  ]
+}

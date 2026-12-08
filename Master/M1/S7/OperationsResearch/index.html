@@ -17,6 +17,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
+<style>
+/* The halves figure: one lane per half, one dot per exercise. The two series
+   are the site's two hues; in the dark theme each is nudged to the nearest
+   step that clears the palette validator's lightness band on the dark paper. */
+.viz { position: relative; }
+.stats.two { grid-template-columns: repeat(2, 1fr); }
+.legend .sw-opl { background: var(--accent); }
+.legend .sw-cho { background: var(--orange); }
+.viz-plot { min-height: 180px; }
+.viz-plot svg text { font-size: 13px; }
+.viz-plot svg .tick, .viz-plot svg .axis, .viz-plot svg .lane-count { font-size: 12px; }
+.viz-plot svg .lane { fill: var(--accent-text); font-size: 14px; font-weight: 600; }
+.viz-plot svg a:hover .lane { text-decoration: underline; }
+.viz-plot svg .pt { stroke: var(--paper); stroke-width: 1.5; }
+.viz-plot svg .pt-OPL { fill: var(--accent); }
+.viz-plot svg .pt-Choco { fill: var(--orange); }
+.viz-plot svg .hit { fill: transparent; }
+.viz-plot svg a.dot { text-decoration: none; }
+.viz-plot svg a.dot:hover .pt { stroke: var(--ink); }
+.viz-plot svg a.dot:focus-visible .pt { stroke: var(--accent); stroke-width: 3; }
+.viz-tip { position: absolute; max-width: 320px; background: var(--surface); border: 1px solid var(--line);
+           border-radius: var(--r-chip); padding: .45rem .65rem; font-size: .95rem; color: var(--ink);
+           box-shadow: 0 2px 10px rgb(0 0 0 / .15); pointer-events: none; z-index: 5; }
+.viz-tip b { display: block; }
+.viz-tip .what { display: block; }
+.viz-tip .files { display: block; color: var(--muted); font-family: var(--mono); font-size: .85rem; }
+.viz-data { margin-top: .8rem; }
+.viz-data summary { cursor: pointer; color: var(--muted); min-height: 24px; }
+@media (prefers-color-scheme: dark) {
+  .legend .sw-opl { background: #8493DF; }
+  .legend .sw-cho { background: #F4631F; }
+  .viz-plot svg .pt-OPL { fill: #8493DF; }
+  .viz-plot svg .pt-Choco { fill: #F4631F; }
+}
+</style>
 </head>
 <body data-base="../../../../">
 
@@ -29,6 +64,31 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>Both halves, measured from their own files</h2>
+  <p>Every exercise below is one dot, placed by the size of its files: the model handed in, and the
+  independent check written beside it that re-derives the answer on its own, a PuLP twin that
+  re-solves each OPL model and scripts that recompute each Choco solution from its instance. Switch
+  measure, hover a dot for the exercise behind it, and follow a half's name to its page.</p>
+  <figure class="viz">
+    <div class="controls" role="group" aria-label="What the figure measures">
+      <button type="button" data-measure="model" aria-pressed="true">Handed-in models</button>
+      <button type="button" data-measure="check" aria-pressed="false">Independent checks</button>
+    </div>
+    <div class="stats two" id="half-stats"></div>
+    <p class="legend"><span><i class="sw-opl"></i>OPL, linear and integer programs</span><span><i class="sw-cho"></i>Choco, constraint programs</span></p>
+    <div class="viz-plot" data-viz="halves"></div>
+    <div class="viz-tip" id="viz-tip" role="tooltip" hidden></div>
+    <details class="viz-data">
+      <summary>The same numbers as a table</summary>
+      <div class="tw"><p class="pending">This table is written by the page's script from <code>web/halves.json</code>.</p></div>
+    </details>
+    <figcaption>Counted from this folder's own files by <code>web/build.py</code> and read from
+    <code>web/halves.json</code>: model lines from each exercise's <code>solution/</code> folder, the
+    grader's linked runner and instance readers excluded, and check lines from the scripts beside
+    each explained book. The answers those checks certify, every OPL optimum and every recomputed
+    Choco solution, are recorded in the books' rendered runs.</figcaption>
+  </figure>
 
   <h2>Two halves, one grader</h2>
   <div class="cards">
@@ -299,5 +359,186 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+/* The halves figure: web/halves.json drawn as one lane per half, one dot per
+   exercise, the same numbers again as a table. The chart itself is drawn here
+   rather than with site/chart.js because none of its exports lays out dots:
+   barChart draws aggregate rows, matrixChart a square heatmap, groupedBars
+   clusters of bars. */
+const NS = 'http://www.w3.org/2000/svg';
+const REPO = 'https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/';
+const MEASURES = {
+  model: { axis: 'lines of the handed-in model', stat: 'handed-in models', from: 'solution/', what: 'lines of model' },
+  check: { axis: 'lines of the independent check', stat: 'independent checks', from: 'solution-explained/', what: 'lines of check' }
+};
+
+const plot = document.querySelector('.viz-plot');
+const tip = document.getElementById('viz-tip');
+const figure = plot.closest('figure');
+const stats = document.getElementById('half-stats');
+const buttons = [...document.querySelectorAll('.controls [data-measure]')];
+let measure = 'model';
+
+const s = (tag, attrs = {}, parent) => {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.append(node);
+  return node;
+};
+const label = (parent, attrs, content) => { const t = s('text', attrs, parent); t.textContent = content; return t; };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const value = e => sum(e[measure].map(f => f.lines));
+const fmt = n => n.toLocaleString('en');
+const niceStep = raw => {
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * pow >= raw) return m * pow;
+};
+
+const data = await (await fetch('web/halves.json')).json();
+
+function dot(it, px, cy, half, svg, narrow) {
+  const a = s('a', { href: `${REPO}${half.key}/${it.e.slug}`, class: 'dot' }, svg);
+  a.setAttribute('aria-label', `${it.e.n} ${it.e.title}: ${fmt(it.v)} ${MEASURES[measure].what}`);
+  s('circle', { cx: px, cy, r: 7, class: 'hit' }, a);
+  s('circle', { cx: px, cy, r: narrow ? 4.5 : 5.5, class: `pt pt-${half.key}` }, a);
+  const show = () => showTip(a, it, half);
+  a.addEventListener('pointerenter', show);
+  a.addEventListener('pointerleave', hideTip);
+  a.addEventListener('focus', show);
+  a.addEventListener('blur', hideTip);
+}
+
+function drawPlot() {
+  const W = Math.max(300, plot.clientWidth || 640), H = W < 480 ? 430 : 330;
+  const mL = W < 480 ? 54 : 60, mR = 14, mT = 22, mB = 48;
+  const maxV = Math.max(...data.halves.flatMap(h => h.exercises.map(value)), 1);
+  const step = niceStep(maxV / 4);
+  const top = Math.ceil(maxV / step) * step;
+  const x = v => mL + (v / top) * (W - mL - mR);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `One dot per exercise, placed by ${MEASURES[measure].axis}: OPL in the upper lane, Choco in the lower` });
+
+  for (let t = 0; t <= top + 1e-9; t += step) {
+    s('line', { x1: x(t), x2: x(t), y1: mT, y2: H - mB, class: 'grid-line' }, svg);
+    label(svg, { x: x(t), y: H - mB + 20, 'text-anchor': 'middle', class: 'tick' }, fmt(t));
+  }
+  label(svg, { x: W - mR, y: H - 8, 'text-anchor': 'end', class: 'axis' }, MEASURES[measure].axis);
+
+  const laneArea = H - mB - mT;
+  data.halves.forEach((half, i) => {
+    const cy = mT + laneArea * (i === 0 ? 0.30 : 0.80);
+    s('line', { x1: x(0), x2: x(top), y1: cy, y2: cy, class: 'grid-line' }, svg);
+    const lane = s('a', { href: `${half.key}/` }, svg);
+    label(lane, { x: mL - 8, y: cy + 2, 'text-anchor': 'end', class: 'lane' }, half.label);
+    label(lane, { x: mL - 8, y: cy + 18, 'text-anchor': 'end', class: 'lane-count' }, `${half.exercises.length}`);
+
+    /* Beeswarm packing: each dot keeps its exact x (its value) and takes the
+       lowest stack level whose last dot is clear of it horizontally, so close
+       values stack vertically and the level count follows the local density. */
+    const STEP = 14, CLEAR = 13;
+    const levelOrder = l => (l % 2 ? Math.ceil(l / 2) : -Math.floor(l / 2));
+    const levels = [];
+    const items = half.exercises.map(e => ({ e, v: value(e) }))
+      .sort((p, q) => p.v - q.v || p.e.n.localeCompare(q.e.n));
+    for (const it of items) {
+      const px = x(it.v);
+      const free = levels.findIndex(last => px - last >= CLEAR);
+      const l = free === -1 ? (levels.push(px), levels.length - 1) : (levels[free] = px, free);
+      dot(it, px, cy + levelOrder(l) * STEP, half, svg, W < 480);
+    }
+  });
+  plot.replaceChildren(svg);
+}
+
+function showTip(anchor, it, half) {
+  const b = document.createElement('b');
+  b.textContent = `${it.e.n} ${it.e.title}`;
+  const what = document.createElement('span');
+  what.className = 'what';
+  what.textContent = `${half.label}: ${fmt(it.v)} ${MEASURES[measure].what}` +
+    (it.e.instances ? `, ${it.e.instances} instance file${it.e.instances > 1 ? 's' : ''}` : '');
+  const files = document.createElement('span');
+  files.className = 'files';
+  files.textContent = it.e[measure].map(f => `${f.name} ${f.lines}`).join(', ');
+  tip.replaceChildren(b, what, files);
+  tip.hidden = false;
+  const fr = figure.getBoundingClientRect(), r = anchor.getBoundingClientRect();
+  const left = Math.max(0, Math.min(fr.width - tip.offsetWidth, r.left - fr.left + r.width / 2 - tip.offsetWidth / 2));
+  tip.style.left = `${Math.round(left)}px`;
+  const above = r.top - fr.top > tip.offsetHeight + 24;
+  tip.style.top = `${Math.round(above ? r.top - fr.top - tip.offsetHeight - 10 : r.bottom - fr.top + 10)}px`;
+}
+function hideTip() { tip.hidden = true; }
+
+function renderStats() {
+  const m = MEASURES[measure];
+  stats.replaceChildren(...data.halves.map(h => {
+    const d = document.createElement('div');
+    d.className = 'stat';
+    d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+    d.querySelector('.v').textContent = fmt(sum(h.exercises.map(value)));
+    d.querySelector('.k').textContent = `lines across ${h.exercises.length} ${m.stat}, ${h.blurb}`;
+    d.querySelector('.src').textContent = `${h.key}/*/${m.from}, counted by web/build.py`;
+    return d;
+  }));
+}
+
+function renderTable() {
+  const host = document.querySelector('.viz-data .tw');
+  const table = document.createElement('table');
+  const thead = document.createElement('thead'), tr = document.createElement('tr');
+  for (const c of ['Exercise', 'Half', 'Model lines', 'Check lines', 'Instance files']) {
+    const th = document.createElement('th');
+    th.setAttribute('scope', 'col');
+    th.textContent = c;
+    tr.append(th);
+  }
+  thead.append(tr);
+  table.append(thead);
+  const tbody = document.createElement('tbody');
+  data.halves.forEach(h => h.exercises.forEach(e => {
+    const row = document.createElement('tr');
+    for (const c of [`${e.n} ${e.title}`, h.label,
+                     sum(e.model.map(f => f.lines)), sum(e.check.map(f => f.lines)), e.instances]) {
+      const td = document.createElement('td');
+      if (typeof c === 'number') { td.className = 'n'; td.textContent = fmt(c); }
+      else td.textContent = c;
+      row.append(td);
+    }
+    tbody.append(row);
+  }));
+  table.append(tbody);
+  const tfoot = document.createElement('tfoot'), foot = document.createElement('tr');
+  const corner = document.createElement('th');
+  corner.setAttribute('scope', 'row');
+  corner.textContent = 'Total';
+  foot.append(corner);
+  for (const c of [sum(data.halves.flatMap(h => h.exercises.map(e => sum(e.model.map(f => f.lines))))),
+                   sum(data.halves.flatMap(h => h.exercises.map(e => sum(e.check.map(f => f.lines))))),
+                   sum(data.halves.flatMap(h => h.exercises.map(e => e.instances)))]) {
+    const td = document.createElement('td');
+    td.className = 'n';
+    td.textContent = fmt(c);
+    foot.append(td);
+  }
+  tfoot.append(foot);
+  table.append(tfoot);
+  host.replaceChildren(table);
+}
+
+buttons.forEach(b => b.addEventListener('click', () => {
+  measure = b.dataset.measure;
+  buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawPlot();
+  renderStats();
+}));
+let raf = 0;
+const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawPlot); };
+if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(plot);
+else window.addEventListener('resize', redraw);
+drawPlot();
+renderStats();
+renderTable();
+</script>
 </body>
 </html>
