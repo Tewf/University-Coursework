@@ -2,9 +2,17 @@
 // The page's requests to its own server, solver-bridge/serve-page.js: the page's only fetch() calls, to its own origin.
 // Needs graph-file-reader.js loaded first.
 
-// True when the page came from its own server, which can translate, list and copy; false when it was opened from the file.
+// True when the page came from its own server, which can translate, list and copy; false when it was opened from the file
+// or is published on a static site.
 function pageIsServed() {
-    return window.location.protocol === "http:";
+    return window.location.protocol === "http:" && !pageIsStatic();
+}
+
+// True when the page is published on a static site, where there is no server and no reader to start one: over https,
+// or with "?static" in its address, as the coursework site embeds it. The solver's methods are then left out, with no
+// note about a server.
+function pageIsStatic() {
+    return window.location.protocol === "https:" || new URLSearchParams(window.location.search).has("static");
 }
 
 // What to do about a server older than the page: one sentence, said at the top and by every part that needs it.

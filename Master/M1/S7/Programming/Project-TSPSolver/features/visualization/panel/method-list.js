@@ -93,8 +93,13 @@ function serverNeededNote(panel) {
 
 // Builds the panel's list of methods, under its facts: served, one row per method the server lists, in its order,
 // each that can run with its "solve"; from the file, a note saying the server is needed, with the command lines.
+// Published on a static site, the section is left out.
 function buildMethodList(panel) {
     var list = panel.element.querySelector(".method-list");
+    if (pageIsStatic()) {
+        panel.element.querySelector(".methods").remove();
+        return;
+    }
     if (!pageIsServed()) {
         showMethodsNote(panel, serverNeededNote(panel));
         return;
