@@ -485,3 +485,8 @@ svg .dot.orange { fill: var(--orange); }
 /* a page laid out for a desktop screen gives way to a link to it on a phone */
 .embed-link { display: none; }
 @media (max-width: 700px) { .embed { display: none; } .embed-link { display: grid; } }
+
+/* ---------- a film: the poster stands in until the reader presses play ---------- */
+figure.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.report-link { margin-top: -.4rem; }
