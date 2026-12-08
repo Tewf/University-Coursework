@@ -30,6 +30,16 @@ conda activate manim
 ./render.sh ql     # 480p draft
 ```
 
+The course page plays a committed web copy, `iterative-final-report.mp4` beside this README, with
+`iterative-final-report.jpg` as its poster: the 720p30 render (`manim --resolution 1280,720 --frame_rate 30 iterative_scenes.py FinalReport`) re-encoded so it loads on a
+phone:
+
+```bash
+ffmpeg -i media/videos/iterative_scenes/720p30/FinalReport.mp4 -map 0:v:0 -map_chapters 0 -c:v libx264 -preset slow \
+  -tune animation -crf 28 -pix_fmt yuv420p -movflags +faststart -an iterative-final-report.mp4
+ffmpeg -ss 200 -i iterative-final-report.mp4 -frames:v 1 -q:v 4 iterative-final-report.jpg
+```
+
 ## Layout
 
 | File | Role |
@@ -37,3 +47,4 @@ conda activate manim
 | `iterative_model.py` | the loop and RecoverCuts, returning one record per step |
 | `iterative_scenes.py` | `FinalReport` and `FirstReport`; the sticks and the slow prefixes |
 | `render.sh` | both renders, copied to `media/` |
+| `iterative-final-report.mp4`, `iterative-final-report.jpg` | the web copy the course page plays, and its poster |

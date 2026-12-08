@@ -38,6 +38,16 @@ The script renders the seven scenes, joins them, burns the clock in with
 `ffmpeg drawtext`, writes the chapter marks, and prints the table above.
 `media/` is gitignored.
 
+The course page plays a committed web copy, `candy-stick-five-methods.mp4` beside this README, with
+`candy-stick-five-methods.jpg` as its poster: the 720p30 render (`./render.sh qm`) re-encoded so it loads on a
+phone, its chapter marks kept:
+
+```bash
+ffmpeg -i media/candy-stick-five-methods.mp4 -map 0:v:0 -map_chapters 0 -c:v libx264 -preset slow \
+  -tune animation -crf 28 -pix_fmt yuv420p -movflags +faststart -an candy-stick-five-methods.mp4
+ffmpeg -ss 235 -i candy-stick-five-methods.mp4 -frames:v 1 -q:v 4 candy-stick-five-methods.jpg
+```
+
 ## Layout
 
 | File | Role |
@@ -52,3 +62,4 @@ The script renders the seven scenes, joins them, burns the clock in with
 | `linear_scenes.py` | chapters 5 and 6, Methods 4 and 5 |
 | `summary_scene.py` | chapter 7, all five side by side |
 | `render.sh` | the seven renders, the join, the clock, the chapter marks |
+| `candy-stick-five-methods.mp4`, `candy-stick-five-methods.jpg` | the web copy the course page plays, and its poster |

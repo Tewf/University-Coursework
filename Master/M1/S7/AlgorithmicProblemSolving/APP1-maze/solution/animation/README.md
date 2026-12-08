@@ -32,6 +32,16 @@ The script renders the five scenes, joins them, burns the clock in with
 `ffmpeg drawtext`, writes the chapter marks, and prints the table above.
 `media/` is gitignored.
 
+The course page plays a committed web copy, `maze-generation-and-solving.mp4` beside this README, with
+`maze-generation-and-solving.jpg` as its poster: the 720p30 render (`./render.sh qm`) re-encoded so it loads on a
+phone, its chapter marks kept:
+
+```bash
+ffmpeg -i media/maze-generation-and-solving.mp4 -map 0:v:0 -map_chapters 0 -c:v libx264 -preset slow \
+  -tune animation -crf 28 -pix_fmt yuv420p -movflags +faststart -an maze-generation-and-solving.mp4
+ffmpeg -ss 150 -i maze-generation-and-solving.mp4 -frames:v 1 -q:v 4 maze-generation-and-solving.jpg
+```
+
 ## Layout
 
 | File | Role |
@@ -43,6 +53,7 @@ The script renders the five scenes, joins them, burns the clock in with
 | `graph_scenes.py` | chapters 3 and 4, the graph and A* |
 | `comparison_scene.py` | chapter 5, both side by side |
 | `render.sh` | the five renders, the join, the clock, the chapter marks |
+| `maze-generation-and-solving.mp4`, `maze-generation-and-solving.jpg` | the web copy the course page plays, and its poster |
 
 The maze shown is 9 by 6, seed 17: 7 divisions, 8 corridors, and a route of 41
 steps through 42 of the 54 cells, so it is close to the report's worst case.
