@@ -23,6 +23,20 @@
 .box-grid .frame { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
 .box-grid .truth { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 .box-grid .guess { fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 5 3; }
+.explorer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+@media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } }
+#cm svg, #cm-iou svg { width: 100%; height: auto; display: block; }
+#cm-iou svg { max-width: 360px; }
+#cm-iou svg text { font-size: 12px; }
+#cm .row { cursor: pointer; }
+#cm .row:focus { outline: none; }
+#cm .row:focus .hit, #cm .row.on .hit { stroke: var(--orange); stroke-width: 2; }
+#cm .hit { fill: transparent; }
+#cm-class { width: 100%; font: inherit; padding: .3rem; margin-bottom: .6rem; }
+#cm-detail .v { font-family: var(--mono); font-size: 1.6rem; font-weight: 600; }
+#cm-detail ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+#cm-iou .all { fill: var(--muted); opacity: .45; }
+#cm-iou .one { fill: var(--orange); }
 </style>
 </head>
 <body data-base="../../../../../">
@@ -39,6 +53,23 @@
 
   <h2>Lab6: a pretrained ResNet18, turned into an object detector</h2>
   <div class="stats" id="ft-stats"></div>
+  <figure>
+    <div class="explorer">
+      <div id="cm"></div>
+      <div>
+        <label for="cm-class">Class</label>
+        <select id="cm-class"></select>
+        <div id="cm-detail" aria-live="polite"></div>
+        <div id="cm-iou"></div>
+      </div>
+    </div>
+    <figcaption>
+      Choose a class, in the list or by clicking its row: how often the detector names it right, what it takes it
+      for otherwise, and how well its boxes overlap the truth. Each row of the matrix is one true class over the
+      validation images, darker where more of its images were given that column's class; the diagonal is
+      right. Source: <code>Lab6-fine-tuning/solution/predictions.json</code>, the class names from <code>utils.py</code>.
+    </figcaption>
+  </figure>
   <figure>
     <div id="ft-curves" data-alt="Validation accuracy levels off within the first epochs while training accuracy keeps climbing past it."></div>
     <figcaption>
@@ -188,6 +219,88 @@ document.getElementById('ft-boxes').replaceChildren(...pred.first_ten_boxes_true
   fig.append(svg, cap);
   return fig;
 }));
+
+/* ---- the confusion explorer: every validation image's true and predicted class, and its box overlap ---- */
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs = {}, text = '') => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return n;
+  };
+  const K = classes.length, truth = pred.labels_true, guess = pred.labels_pred;
+  const counts = Array.from({ length: K }, () => Array(K).fill(0));
+  truth.forEach((t, i) => counts[t][guess[i]]++);
+  const totals = counts.map(r => r.reduce((a, b) => a + b, 0));
+  const C = 22, G = 104, T = 78;
+  const svg = mk('svg', { viewBox: `0 0 ${G + K * C + 4} ${T + K * C + 4}`, role: 'img',
+    'aria-label': 'Confusion matrix of the twenty classes: true class in rows, predicted class in columns' });
+  classes.forEach((name, j) => svg.append(mk('text', { x: 0, y: 0, 'font-size': 12,
+    transform: `translate(${G + j * C + C / 2 + 4},${T - 6}) rotate(-60)` }, name)));
+  const rows = classes.map((name, i) => {
+    const g = mk('g', { class: 'row', tabindex: 0, role: 'button', 'aria-label': `Show ${name}` });
+    g.append(mk('text', { x: G - 6, y: T + i * C + C / 2 + 4, 'text-anchor': 'end', 'font-size': 12 }, name));
+    counts[i].forEach((n, j) => {
+      const share = totals[i] ? n / totals[i] : 0;
+      const cell = mk('rect', { x: G + j * C + 1, y: T + i * C + 1, width: C - 2, height: C - 2, rx: 2,
+        fill: n ? `var(--ramp-${Math.min(5, Math.ceil(share * 5))})` : 'var(--sunken)' });
+      cell.append(mk('title', {}, `${name} given as ${classes[j]}: ${n} of ${totals[i]}`));
+      g.append(cell);
+    });
+    g.append(mk('rect', { x: 0, y: T + i * C, width: G + K * C, height: C, class: 'hit' }));
+    g.addEventListener('click', () => show(i));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+    svg.append(g);
+    return g;
+  });
+  document.getElementById('cm').replaceChildren(svg);
+
+  const select = document.getElementById('cm-class');
+  classes.forEach((name, i) => select.append(new Option(`${name} (${totals[i]} images)`, i)));
+  select.addEventListener('change', () => show(+select.value));
+
+  const bins = 10;
+  const histogram = idx => {
+    const h = Array(bins).fill(0);
+    idx.forEach(i => h[Math.min(bins - 1, Math.floor(pred.iou[i] * bins))]++);
+    return h.map(v => v / (idx.length || 1));
+  };
+  const everyone = histogram(truth.map((_, i) => i));
+
+  function show(c) {
+    select.value = c;
+    rows.forEach((g, i) => g.classList.toggle('on', i === c));
+    const right = counts[c][c], n = totals[c];
+    const mistaken = counts[c].map((v, j) => [v, j]).filter(([v, j]) => j !== c && v > 0).sort((a, b) => b[0] - a[0]).slice(0, 3);
+    const mine = truth.map((t, i) => (t === c ? i : -1)).filter(i => i >= 0);
+    const meanIou = mine.reduce((a, i) => a + pred.iou[i], 0) / (mine.length || 1);
+    const d = document.getElementById('cm-detail');
+    d.replaceChildren();
+    const line = (v, k) => { const p = document.createElement('p'); const s = document.createElement('span');
+      s.className = 'v'; s.textContent = v; p.append(s, ' ', k); d.append(p); };
+    line(`${(100 * right / n).toFixed(1)}%`, `of ${n} ${classes[c]} images named right`);
+    line(meanIou.toFixed(3), `mean box overlap on them, against ${pred.mean_iou.toFixed(3)} over all classes`);
+    if (mistaken.length) {
+      const p = document.createElement('p');
+      p.textContent = 'Otherwise taken for:';
+      const ol = document.createElement('ol');
+      mistaken.forEach(([v, j]) => { const li = document.createElement('li'); li.textContent = `${classes[j]}, ${v} times`; ol.append(li); });
+      d.append(p, ol);
+    }
+    const one = histogram(mine), top = Math.max(...one, ...everyone);
+    const W = 300, H = 130, b = W / bins;
+    const h = mk('svg', { viewBox: `0 0 ${W} ${H + 34}`, role: 'img',
+      'aria-label': `Box overlap of the ${classes[c]} images, in tenths, against all images` });
+    everyone.forEach((v, i) => h.append(mk('rect', { x: i * b + 2, y: H - (v / top) * H, width: b / 2 - 2, height: (v / top) * H, class: 'all' })));
+    one.forEach((v, i) => h.append(mk('rect', { x: i * b + b / 2, y: H - (v / top) * H, width: b / 2 - 2, height: (v / top) * H, class: 'one' })));
+    h.append(mk('text', { x: 0, y: H + 16, 'font-size': 12 }, '0'), mk('text', { x: W, y: H + 16, 'font-size': 12, 'text-anchor': 'end' }, '1'),
+      mk('text', { x: W / 2, y: H + 30, 'font-size': 12, 'text-anchor': 'middle' }, `IoU: ${classes[c]} (orange), all (grey)`));
+    document.getElementById('cm-iou').replaceChildren(h);
+  }
+  // open on the class it names right least often
+  show(totals.map((n, i) => [counts[i][i] / n, i]).sort((a, b) => a[0] - b[0])[0][1]);
+}
 </script>
 </body>
 </html>
