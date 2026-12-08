@@ -17,6 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../site/style.css">
+<style>
+/* style.css caps only the matrix charts; these square viewBoxes need it too,
+   or they grow as tall as the column is wide */
+#region-plot svg, #fib-tree svg { max-width: 620px; }
+</style>
 </head>
 <body data-base="../../../">
 
@@ -28,19 +33,310 @@
     <p class="lede">Thinking in pure functions, recursion and immutable data, in DrRacket.</p>
   </section>
 
+  <div class="stats" id="stats"></div>
+
   <div class="site-map" data-map></div>
+
+  <h2>The regions of TD1, drawn by their own predicates</h2>
+  <p>
+    The first session asks, in its exercise 4, for predicates on the plane: each
+    one takes a point (x, y) and answers whether it belongs to a region. The
+    figure samples each predicate on its own grid of points and colours those it
+    accepts, so a drawing is the answer set of the code that made it. Pick a
+    region, then hover the plane to test a point.
+  </p>
+  <div class="controls" id="region-buttons" role="group" aria-label="Region"></div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>the predicate answers true</span>
+    <span><i style="border:1px solid var(--line)"></i>it answers false</span>
+  </div>
+  <figure>
+    <div data-viz="regions" id="region-plot"></div>
+    <p class="num" id="region-status" style="color:var(--muted);margin:.4rem 0 0"></p>
+    <figcaption>
+      Each grid is sampled by <code>web/build.py</code>, which reads the
+      predicate straight out of the session file and evaluates it: every 0.2 of
+      a unit, and at the integer points for the stripes, whose
+      <code>remainder</code> is defined on integers. Source:
+      <code>g1-td1.rkt</code>, through <code>web/regions.json</code>.
+    </figcaption>
+  </figure>
+
+  <h2>What the naive recursion of TD4 costs</h2>
+  <p>
+    The fourth session defines <code>fibonacci</code> the direct way: two base
+    cases, then the sum of the two calls before. The figure expands that very
+    definition into every call it makes: one dot per call, laid out by depth and
+    coloured by the n it is called with, so a subproblem solved twice shows as
+    two dots of the same colour. Drag n to grow the tree, and hover a call to
+    read it.
+  </p>
+  <div class="controls">
+    <label for="fib-n">n</label>
+    <input id="fib-n" type="range" min="0" max="10" value="10" step="1" aria-label="The n whose call tree is drawn">
+    <span class="num" id="fib-status" style="color:var(--muted)"></span>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--ramp-2)"></i>called with n = 0</span>
+    <span><i style="background:var(--ramp-3)"></i>called with n = 5</span>
+    <span><i style="background:var(--ramp-5)"></i>called with n = 10</span>
+  </div>
+  <figure>
+    <div data-viz="recursion" id="fib-tree"></div>
+    <figcaption>
+      The call tree of <code>fibonacci</code> as <code>g1-td4.rkt</code> defines
+      it, expanded by <code>web/build.py</code> into <code>web/recursion.json</code>.
+      Hover reads the nearest call.
+    </figcaption>
+  </figure>
+  <figure>
+    <div data-viz="calls" id="fib-counts"></div>
+    <figcaption>
+      How the number of calls grows with n. The file's own commented example,
+      <code>(fibonacci 25)</code>, expands to 242785 calls to produce 75025.
+      Source: <code>g1-td4.rkt</code>, through <code>web/recursion.json</code>.
+    </figcaption>
+  </figure>
+
+  <h2>The rest of the module</h2>
+  <p>
+    Around these two, the sessions stay in DrRacket. TD2 builds triangle areas
+    and weighted averages at the REPL, TD3 conjugates first-group verbs and
+    solves quadratic equations, TD5 mirrors strings, sorts lists by insertion
+    and splits sentences into words, and the mini-project drives turtle graphics
+    to draw ruled axes for a diagram. The sources are the deliverable; every
+    figure above is computed from them.
+  </p>
+
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Bachelor/SecondSemestreLanguage/DrRacket">
       <span class="tag">Source</span>
       <span class="t">The practicals</span>
       <span class="d">Racket sources for each session.</span>
     </a>
+    <a class="card" href="https://github.com/Tewf/University-Coursework/blob/main/Bachelor/SecondSemestreLanguage/DrRacket/README.md">
+      <span class="tag">Write-up</span>
+      <span class="t">README</span>
+      <span class="d">What each session's file covers, and how to run it.</span>
+    </a>
   </div>
-  <p>Racket runs in DrRacket rather than a browser, so there is nothing to publish here beyond the source.</p>
+  <p>Racket runs in DrRacket rather than a browser, so this page does not run the sources: web/build.py reads them, and the figures above are drawn from what it wrote.</p>
 
 </main>
 
 <script type="module" src="../../../site/nav.js"></script>
 <script type="module" src="../../../site/map.js"></script>
+<script type="module">
+import { barChart, rampColour } from '../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const pointer = (svg, e) => new DOMPoint(e.clientX, e.clientY)
+  .matrixTransform(svg.getScreenCTM().inverse());
+
+const [regionsData, rec] = await Promise.all([
+  fetch('web/regions.json').then(r => r.json()),
+  fetch('web/recursion.json').then(r => r.json())
+]);
+
+/* ---- the regions of TD1: one predicate, one answer set ---- */
+const regions = regionsData.regions;
+const rplot = document.getElementById('region-plot');
+const rstatus = document.getElementById('region-status');
+const rbuttons = document.getElementById('region-buttons');
+const S = 660, X0 = 36, Y0 = 16, PLOT = 608;
+let rsvg = null, cross = null, current = null;
+
+const defaultStatus = reg => {
+  const every = reg.step === 1 ? 'at the integer points'
+    : 'at every 0.2 of a unit';
+  rstatus.textContent =
+    `${reg.name}, line ${reg.line} of ${regionsData.source}, sampled ${every}; hover the plane to test a point.`;
+};
+
+function drawRegion(reg) {
+  current = reg;
+  const { lo, step, n } = reg;
+  const cell = PLOT / n;
+  const k = PLOT / (n * step);          // svg units per unit of the plane
+  const at = v => (v - lo) * k;         // distance from the window's left edge
+  rsvg = el('svg', {
+    viewBox: `0 0 ${S} ${S}`, role: 'img',
+    'aria-label': `The region of the plane where ${reg.name} answers true`
+  });
+  const paint = el('g');
+  reg.runs.forEach(([r, c0, c1]) => paint.append(el('rect', {
+    x: X0 + c0 * cell, y: Y0 + PLOT - (r + 1) * cell,
+    width: (c1 - c0 + 1) * cell, height: cell,
+    fill: 'var(--accent)', 'fill-opacity': '.55'
+  })));
+  rsvg.append(paint);
+  for (let v = Math.ceil(lo); v <= Math.floor(lo + n * step); v++) {
+    const axis = v === 0;
+    const attrs = axis
+      ? { stroke: 'var(--muted)', 'stroke-width': '1.4' }
+      : { class: 'grid-line' };
+    rsvg.append(el('line', { x1: X0 + at(v), x2: X0 + at(v), y1: Y0, y2: Y0 + PLOT, ...attrs }));
+    rsvg.append(el('line', { x1: X0, x2: X0 + PLOT, y1: Y0 + PLOT - at(v), y2: Y0 + PLOT - at(v), ...attrs }));
+    if (v % 5 === 0) {
+      const tx = el('text', { x: X0 + at(v), y: Y0 + PLOT + 18, 'text-anchor': 'middle', 'font-size': '12' });
+      tx.textContent = v;
+      const ty = el('text', { x: X0 - 8, y: Y0 + PLOT - at(v) + 4, 'text-anchor': 'end', 'font-size': '12' });
+      ty.textContent = v;
+      rsvg.append(tx, ty);
+    }
+  }
+  rsvg.append(el('rect', { x: X0, y: Y0, width: PLOT, height: PLOT, fill: 'none', stroke: 'var(--line)' }));
+  cross = el('g', { visibility: 'hidden' });
+  cross.append(
+    el('line', { x1: X0, x2: X0 + PLOT, y1: 0, y2: 0, stroke: 'var(--muted)', 'stroke-dasharray': '3 3' }),
+    el('line', { x1: 0, x2: 0, y1: Y0, y2: Y0 + PLOT, stroke: 'var(--muted)', 'stroke-dasharray': '3 3' }),
+    el('circle', { r: '4', fill: 'none', stroke: 'var(--ink)', 'stroke-width': '1.4' })
+  );
+  rsvg.append(cross);
+  rplot.replaceChildren(rsvg);
+}
+
+rsvg = null;
+rplot.addEventListener('pointermove', e => {
+  if (!rsvg || !current) return;
+  const p = pointer(rsvg, e);
+  const { lo, step, n } = current;
+  const cell = PLOT / n;
+  const c = Math.floor((p.x - X0) / cell);
+  const r = Math.floor((Y0 + PLOT - p.y) / cell);
+  if (c < 0 || c >= n || r < 0 || r >= n) return;
+  const x = lo + (c + 0.5) * step, y = lo + (r + 0.5) * step;
+  const inside = current.runs.some(([r0, a, b]) => r0 === r && c >= a && c <= b);
+  const fmt = v => step === 1 ? String(Math.round(v)) : v.toFixed(1);
+  rstatus.textContent = `${current.name}(${fmt(x)}, ${fmt(y)}) answers ${inside}`;
+  const [h, v] = cross.children;
+  h.setAttribute('y1', Y0 + PLOT - (r + 1) * cell + cell / 2);
+  h.setAttribute('y2', Y0 + PLOT - (r + 1) * cell + cell / 2);
+  v.setAttribute('x1', X0 + c * cell + cell / 2);
+  v.setAttribute('x2', X0 + c * cell + cell / 2);
+  const dot = cross.children[2];
+  dot.setAttribute('cx', X0 + c * cell + cell / 2);
+  dot.setAttribute('cy', Y0 + PLOT - (r + 1) * cell + cell / 2);
+  cross.setAttribute('visibility', 'visible');
+});
+rplot.addEventListener('pointerleave', () => {
+  if (cross) cross.setAttribute('visibility', 'hidden');
+  if (current) defaultStatus(current);
+});
+
+regions.forEach((reg, i) => {
+  const b = document.createElement('button');
+  b.textContent = reg.label;
+  b.addEventListener('click', () => pick(i));
+  rbuttons.append(b);
+});
+function pick(i) {
+  [...rbuttons.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  drawRegion(regions[i]);
+  defaultStatus(regions[i]);
+}
+pick(3);
+
+/* ---- the call tree of fibonacci ---- */
+const treeHost = document.getElementById('fib-tree');
+const fstatus = document.getElementById('fib-status');
+const slider = document.getElementById('fib-n');
+const W = 660;
+let tsvg = null, dots = null, lit = [];
+
+function drawTree(n) {
+  const nodes = rec.trees[n];
+  const depth = Math.max(...nodes.map(nd => nd[0]));
+  const leaves = Math.max(...nodes.map(nd => nd[1])) + 1;
+  const rowH = Math.min(52, 560 / Math.max(1, depth));
+  const top = 20;
+  const px = x => 30 + (x / Math.max(1, leaves - 1)) * (W - 60);
+  const py = d => top + d * rowH;
+  const r = Math.max(2.6, Math.min(9, 360 / nodes.length));
+  tsvg = el('svg', {
+    viewBox: `0 0 ${W} ${top * 2 + depth * rowH}`, role: 'img',
+    'aria-label': `The ${nodes.length} calls that compute fibonacci of ${n}`
+  });
+  nodes.forEach(([d, x, arg, val, parent], i) => {
+    if (parent >= 0) tsvg.append(el('line', {
+      x1: px(nodes[parent][1]), y1: py(nodes[parent][0]),
+      x2: px(x), y2: py(d), class: 'grid-line'
+    }));
+  });
+  dots = nodes.map(([d, x, arg], i) => {
+    const c = el('circle', { cx: px(x), cy: py(d), r,
+      fill: rampColour(0.3 + 0.7 * arg / rec.treeMaxN),
+      stroke: 'var(--line)', 'stroke-width': '0.6' });
+    tsvg.append(c);
+    return c;
+  });
+  treeHost.replaceChildren(tsvg);
+  fstatus.textContent = `${nodes.length} calls to compute fibonacci(${n}) = ${nodes[0][3]}`;
+}
+
+tsvg = null;
+treeHost.addEventListener('pointermove', e => {
+  if (!tsvg) return;
+  const p = pointer(tsvg, e);
+  let best = -1, bestD = Infinity;
+  dots.forEach((dot, i) => {
+    const cx = +dot.getAttribute('cx'), cy = +dot.getAttribute('cy');
+    const dist = (p.x - cx) ** 2 + (p.y - cy) ** 2;
+    if (dist < bestD) { bestD = dist; best = i; }
+  });
+  if (best < 0) return;
+  const nodes = rec.trees[+slider.value];
+  lit.forEach(c => c.removeAttribute('stroke'));
+  lit = [];
+  let i = best;
+  while (i >= 0) {
+    dots[i].setAttribute('stroke', 'var(--accent-text)');
+    dots[i].setAttribute('stroke-width', '1.4');
+    lit.push(dots[i]);
+    i = nodes[i][4];
+  }
+  const [d, , arg, val] = nodes[best];
+  const occ = nodes.filter(nd => nd[2] === arg).length;
+  fstatus.textContent =
+    `fibonacci(${arg}) = ${val}, at depth ${d}; ${occ} of the ${nodes.length} calls take n = ${arg}`;
+});
+treeHost.addEventListener('pointerleave', () => {
+  lit.forEach(c => c.removeAttribute('stroke'));
+  lit = [];
+  drawTree(+slider.value);
+});
+slider.addEventListener('input', () => drawTree(+slider.value));
+drawTree(10);
+
+/* ---- the growth of the call count ---- */
+barChart(document.getElementById('fib-counts'), {
+  rows: rec.counts.map(([n, c]) => ({ label: `n = ${n}`, value: c, n })),
+  format: v => v.toLocaleString('en'),
+  axisLabel: 'calls made by one fibonacci(n)',
+  alt: row => row.n === 10
+});
+
+/* ---- the stats row ---- */
+const noted = rec.noted;
+const stats = [
+  [String(regions.length), 'predicates from exercise 4 of TD1, each drawn as the region it accepts', regionsData.source],
+  [String(rec.trees[10].length), `calls to compute fibonacci(10), whose value is ${rec.trees[10][0][3]}`, 'web/recursion.json'],
+  [noted.calls.toLocaleString('en'), `calls in the naive expansion of the file's commented (fibonacci ${noted.n}), whose value is ${noted.value.toLocaleString('en')}`, 'web/recursion.json']
+];
+document.getElementById('stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+  d.querySelector('.v').textContent = v;
+  d.querySelector('.k').textContent = k;
+  d.querySelector('.src').textContent = src;
+  return d;
+}));
+</script>
 </body>
 </html>
