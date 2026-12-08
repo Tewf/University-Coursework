@@ -1,0 +1,160 @@
+{
+  "modules": [
+    {
+      "id": "racket",
+      "name": "Racket",
+      "href": "DrRacket/",
+      "files": 7,
+      "lines": 915
+    },
+    {
+      "id": "prolog",
+      "name": "Prolog",
+      "href": "Prolog/",
+      "files": 8,
+      "lines": 1126
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "href": "SQL/",
+      "files": 4,
+      "lines": 558
+    }
+  ],
+  "exercises": [
+    {
+      "module": "racket",
+      "label": "dm",
+      "file": "DrRacket/dm.rkt",
+      "lines": 127,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "TD-exam22-23",
+      "file": "DrRacket/g1-TD-exam22-23.rkt",
+      "lines": 57,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "td1",
+      "file": "DrRacket/g1-td1.rkt",
+      "lines": 67,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "td2",
+      "file": "DrRacket/g1-td2.rkt",
+      "lines": 129,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "td3",
+      "file": "DrRacket/g1-td3.rkt",
+      "lines": 239,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "td4",
+      "file": "DrRacket/g1-td4.rkt",
+      "lines": 114,
+      "project": false
+    },
+    {
+      "module": "racket",
+      "label": "td5",
+      "file": "DrRacket/g1-td5.rkt",
+      "lines": 182,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "Code",
+      "file": "Prolog/StrategyTournament/Code.pl",
+      "lines": 741,
+      "project": true
+    },
+    {
+      "module": "prolog",
+      "label": "TD5",
+      "file": "Prolog/TD5.pl",
+      "lines": 72,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TD6",
+      "file": "Prolog/TD6.pl",
+      "lines": 22,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TP",
+      "file": "Prolog/TP.pl",
+      "lines": 32,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TP2",
+      "file": "Prolog/TP2.pl",
+      "lines": 47,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TP3",
+      "file": "Prolog/TP3.pl",
+      "lines": 73,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TP5",
+      "file": "Prolog/TP5.pl",
+      "lines": 80,
+      "project": false
+    },
+    {
+      "module": "prolog",
+      "label": "TP6",
+      "file": "Prolog/TP6.pl",
+      "lines": 59,
+      "project": false
+    },
+    {
+      "module": "sql",
+      "label": "tp01",
+      "file": "SQL/tp01.sql",
+      "lines": 80,
+      "project": false
+    },
+    {
+      "module": "sql",
+      "label": "tp02",
+      "file": "SQL/tp02.sql",
+      "lines": 178,
+      "project": false
+    },
+    {
+      "module": "sql",
+      "label": "tp03",
+      "file": "SQL/tp03.sql",
+      "lines": 135,
+      "project": false
+    },
+    {
+      "module": "sql",
+      "label": "tp04",
+      "file": "SQL/tp04.sql",
+      "lines": 165,
+      "project": false
+    }
+  ]
+}

@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site/style.css">
+<style>[data-viz] svg a { cursor: pointer; }</style>
 </head>
 <body data-base="../../">
 
@@ -26,6 +27,36 @@
     <p class="context">Licence MIASHS, second semesters</p>
     <h1>Three paradigms, one block</h1>
     <p class="lede">Functional, logic and relational programming, taught together. The point of the block is contrast: the same problem is a recursion, a set of rules, or a query, depending on which room you are in.</p>
+  </section>
+
+  <section>
+    <h2>The block, counted from its own files</h2>
+    <p>
+      The one measure the whole block shares is the lines in its exercise files, so the
+      three modules sit side by side on it. Racket spreads 915 lines over seven files,
+      from first recursions to a practice exam and the <code>dm.rkt</code> mini-project.
+      Prolog holds 1126 lines, and 741 of them, more than half, are the strategy
+      tournament project carried by one file, <code>Code.pl</code>. SQL keeps 558 lines
+      across its four practicals, tp01 to tp04. Switch to By exercise to lay out every
+      file behind these totals, and hover a bar for its exact count; in the first view,
+      a module's name opens that module's page.
+    </p>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>an exercise file</span>
+      <span><i style="background:var(--gold)"></i>the tournament project, inside Prolog's total</span>
+    </div>
+    <div class="controls" id="viz-view" role="group" aria-label="Figure view">
+      <button data-view="modules" aria-pressed="true">By module</button>
+      <button data-view="exercises" aria-pressed="false">By exercise</button>
+    </div>
+    <figure>
+      <div data-viz="paradigms"></div>
+      <figcaption>
+        Lines per module, then per exercise file. Source: <code>web/paradigms.json</code>,
+        built by <code>web/build.py</code> from <code>DrRacket/*.rkt</code>,
+        <code>Prolog/**/*.pl</code> and <code>SQL/*.sql</code>.
+      </figcaption>
+    </figure>
   </section>
 
   <div class="site-map" data-map></div>
@@ -51,5 +82,53 @@
 
 <script type="module" src="../../site/nav.js"></script>
 <script type="module" src="../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const data = await (await fetch('web/paradigms.json')).json();
+const host = document.querySelector('[data-viz="paradigms"]');
+const en = v => v.toLocaleString('en');
+
+/* hover values: chart.js draws no titles on bars, so they are added here */
+function hover(svg, rows, text) {
+  svg.querySelectorAll('rect.bar').forEach((bar, i) => {
+    const t = document.createElementNS(NS, 'title');
+    t.textContent = text(rows[i]);
+    bar.append(t);
+  });
+}
+
+/* the module view: one bar per module, its label opens the module's page */
+function drawModules() {
+  const rows = data.modules.map(m => ({ label: m.name, value: m.lines, m }));
+  const svg = barChart(host, { rows, format: en, axisLabel: 'lines in the exercise files' });
+  hover(svg, rows, ({ m }) => `${m.name}: ${en(m.lines)} lines in ${m.files} files`);
+  svg.querySelectorAll('text[text-anchor="end"]').forEach((label, i) => {
+    const a = document.createElementNS(NS, 'a');
+    a.setAttribute('href', rows[i].m.href);
+    label.replaceWith(a);
+    a.append(label);
+  });
+}
+
+/* the exercise view: every file behind the totals, the project in gold */
+function drawExercises() {
+  const rows = data.exercises.map(e => ({ label: e.label, value: e.lines, e }));
+  const svg = barChart(host, { rows, format: en, alt: r => r.e.project, axisLabel: 'lines per file' });
+  hover(svg, rows, ({ e }) => `${e.file}: ${en(e.lines)} lines`);
+}
+
+const view = document.getElementById('viz-view');
+function pick(name) {
+  [...view.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+  (name === 'modules' ? drawModules : drawExercises)();
+}
+view.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) pick(b.dataset.view);
+});
+pick('modules');
+</script>
 </body>
 </html>
