@@ -233,6 +233,12 @@ Master/M1/S7/Programming/Project-TSPSolver/**
 # TSPLIB states no terms for redistributing its instances: the public copy
 # carries the script that fetches them instead (issue #1, 2026-12-05).
 !Master/M1/S7/Programming/Project-TSPSolver/fetch-instances.sh
+# The showcase page, Master/M1/S7/Programming/TSP/, plots the evaluation's results and
+# opens the tour viewer handed in beside the solver: both are the pair's own work, and
+# optima.csv is the published optimum of each instance, not the instance.
+!Master/M1/S7/Programming/Project-TSPSolver/evaluation/optima.csv
+!Master/M1/S7/Programming/Project-TSPSolver/evaluation/results/*.csv
+!Master/M1/S7/Programming/Project-TSPSolver/features/**
 Master/M1/S7/Programming/Project-TSPSolver/**/handout/
 Master/M1/S7/Programming/Project-TSPSolver/**/data/
 Master/M1/S7/Programming/Project-TSPSolver/**/*.dat
