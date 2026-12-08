@@ -1,0 +1,161 @@
+{
+  "source": "Lab2-constraint-programming/solution-explained/_book/sections/03-timing-the-two-models/section.html",
+  "settings": {
+    "workers": 1,
+    "cap_s": 60.0,
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "solve": {
+    "binary": {
+      "8": {
+        "constraints": 84,
+        "build_s": 0.001,
+        "solve_s": 0.005,
+        "status": "OPTIMAL"
+      },
+      "16": {
+        "constraints": 360,
+        "build_s": 0.001,
+        "solve_s": 0.017,
+        "status": "OPTIMAL"
+      },
+      "32": {
+        "constraints": 1488,
+        "build_s": 0.004,
+        "solve_s": 0.095,
+        "status": "OPTIMAL"
+      },
+      "64": {
+        "constraints": 6048,
+        "build_s": 0.014,
+        "solve_s": 0.715,
+        "status": "OPTIMAL"
+      },
+      "128": {
+        "constraints": 24384,
+        "build_s": 0.058,
+        "solve_s": 60.01,
+        "status": "UNKNOWN"
+      },
+      "256": {
+        "constraints": 97920,
+        "build_s": 0.225,
+        "solve_s": 60.032,
+        "status": "UNKNOWN"
+      }
+    },
+    "global": {
+      "8": {
+        "constraints": 3,
+        "build_s": 0.0,
+        "solve_s": 0.002,
+        "status": "OPTIMAL"
+      },
+      "16": {
+        "constraints": 3,
+        "build_s": 0.0,
+        "solve_s": 0.008,
+        "status": "OPTIMAL"
+      },
+      "32": {
+        "constraints": 3,
+        "build_s": 0.001,
+        "solve_s": 0.034,
+        "status": "OPTIMAL"
+      },
+      "64": {
+        "constraints": 3,
+        "build_s": 0.0,
+        "solve_s": 0.177,
+        "status": "OPTIMAL"
+      },
+      "128": {
+        "constraints": 3,
+        "build_s": 0.001,
+        "solve_s": 1.02,
+        "status": "OPTIMAL"
+      },
+      "256": {
+        "constraints": 3,
+        "build_s": 0.001,
+        "solve_s": 16.564,
+        "status": "OPTIMAL"
+      }
+    }
+  },
+  "counters": {
+    "sizes": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "binary": {
+      "8": {
+        "booleans": 96,
+        "branches": 521,
+        "conflicts": 0,
+        "propagations": 2993,
+        "wall_s": 0.004
+      },
+      "16": {
+        "booleans": 440,
+        "branches": 2437,
+        "conflicts": 15,
+        "propagations": 12563,
+        "wall_s": 0.016
+      },
+      "32": {
+        "booleans": 1896,
+        "branches": 10629,
+        "conflicts": 75,
+        "propagations": 74131,
+        "wall_s": 0.09
+      },
+      "64": {
+        "booleans": 7880,
+        "branches": 44298,
+        "conflicts": 291,
+        "propagations": 506681,
+        "wall_s": 0.679
+      }
+    },
+    "global": {
+      "8": {
+        "booleans": 60,
+        "branches": 485,
+        "conflicts": 8,
+        "propagations": 3418,
+        "wall_s": 0.002
+      },
+      "16": {
+        "booleans": 248,
+        "branches": 2159,
+        "conflicts": 55,
+        "propagations": 28228,
+        "wall_s": 0.008
+      },
+      "32": {
+        "booleans": 1008,
+        "branches": 8610,
+        "conflicts": 51,
+        "propagations": 218753,
+        "wall_s": 0.033
+      },
+      "64": {
+        "booleans": 4064,
+        "branches": 36144,
+        "conflicts": 169,
+        "propagations": 1748628,
+        "wall_s": 0.173
+      }
+    }
+  }
+}

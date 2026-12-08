@@ -28,6 +28,41 @@
     <p class="lede">Two labs in logic: a knowledge base written as Datalog rules, then the same kind of question answered instead as a constraint model.</p>
   </section>
 
+  <h2>What a global constraint saves</h2>
+  <p>
+    The measured result of Lab 2. The same N-queens puzzle is handed to CP-SAT,
+    Google OR-Tools' constraint solver, twice: once as a binary model, where
+    every pair of queens is told three times over that the two differ, and once
+    as three AllDifferent constraints, each of which sees the whole board. Every
+    point below is one solve for a first solution on a single worker; the figure
+    reads <code>web/queens.json</code>, which <code>web/build.py</code> copies
+    from the timing table the lab's book records. Pick a metric, and hover a
+    point for its value.
+  </p>
+  <div class="controls" id="metric" role="group" aria-label="Metric">
+    <button data-m="solve" aria-pressed="false">solve time</button>
+    <button data-m="branches" aria-pressed="false">branches</button>
+    <button data-m="conflicts" aria-pressed="false">conflicts</button>
+    <button data-m="propagations" aria-pressed="false">propagations</button>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--orange)"></i>binary model</span>
+    <span><i style="background:var(--accent)"></i>global model</span>
+  </div>
+  <p class="num" id="timing-note" style="color:var(--muted);font-size:1rem;margin:.4rem 0 0"></p>
+  <figure>
+    <div data-viz="queens-timing" id="timing"></div>
+    <figcaption>
+      Solver wall time for a first solution against the board size, both axes
+      logarithmic, one worker. The binary model sits above the global one at
+      every size and is stopped by the 60-second cap at 128 and 256 queens
+      (crosses): no board was found within the cap, not none exists. The global
+      model answers at 256 queens in 16.564&nbsp;s. Source:
+      <code>web/queens.json</code>.
+    </figcaption>
+  </figure>
+  <div class="stats" id="queens-stats"></div>
+
   <div class="site-map" data-map></div>
 
   <h2>The practicals</h2>
@@ -47,6 +82,52 @@
     </a>
   </div>
 <!-- /practicals -->
+
+  <h2>The search, frame by frame</h2>
+  <p>
+    Before timing the solver, Lab 2 traces what a solver does, by hand, on the
+    smallest interesting board. After each decision, propagation removes the
+    rows it rules out, and a column that empties ends the branch. Drag the
+    slider through the nine frames the lab's script recorded: a crossed cell is
+    a row no longer allowed in that column, a blue dot the queen the column has
+    settled on. The first decision dies when column 2 empties; the second is
+    carried to the end by propagation alone, to the board (1, 3, 0, 2). Source:
+    <code>web/queens-frames.json</code>.
+  </p>
+  <div class="controls">
+    <button id="trace-play" aria-pressed="false">Play</button>
+    <input id="trace-scrub" type="range" min="0" value="0" aria-label="Frame">
+    <span class="num" id="trace-label">0/8</span>
+  </div>
+  <p class="num" id="trace-note" style="color:var(--muted);font-size:1rem;margin:.4rem 0 0"></p>
+  <figure>
+    <div data-viz="queens-trace" id="trace" style="max-width:460px"></div>
+    <figcaption>
+      Forward checking then arc consistency on the 4 by 4 board, one frame per
+      domain change; row 3 is drawn on top, as the hand-in prints it.
+      Source: <code>web/queens-frames.json</code>.
+    </figcaption>
+  </figure>
+
+  <h2>The family tree, asked of a solver</h2>
+  <p>
+    Lab 1 walks the Game of Thrones family tree with recursive Datalog rules;
+    Lab 2 asks the same parent table of a constraint model, one chain of table
+    constraints per generation, because a model cannot create variables as the
+    search goes. Six models take Arya Stark six generations up in
+    0.01&nbsp;s: two parents, four grandparents, then only the Stark line is
+    recorded, four great-grandparents where a complete tree would have eight,
+    and two per generation after. Source: <code>web/ancestors.json</code>.
+  </p>
+  <figure>
+    <div data-viz="ancestors" id="ancestors"></div>
+    <figcaption>
+      Distinct ancestors of Arya Stark found per generation in got.csv. A
+      complete tree would double every generation (2, 4, 8, 16, 32, 64); the
+      data follows it for two generations, then keeps only the Stark line.
+      Source: <code>web/ancestors.json</code>.
+    </figcaption>
+  </figure>
 
   <h2>Reading it</h2>
   <div class="cards">
@@ -70,5 +151,251 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../../site/chart.js';
+
+/* Every figure is drawn from the data files web/build.py wrote out of the
+   labs' own recorded results; nothing here recomputes a measurement. */
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const num = v => v.toLocaleString('en');
+const tickCount = v => v >= 1e6 ? `${v / 1e6}M` : v >= 1e3 ? `${v / 1e3}k` : `${v}`;
+const seconds = v => v >= 1 ? `${v.toFixed(3)} s` : v >= 1e-3 ? `${(v * 1e3).toFixed(1)} ms` : `${(v * 1e6).toFixed(0)} µs`;
+const tickSeconds = v => v >= 1 ? `${v} s` : `${v * 1e3} ms`;
+
+const queens = await (await fetch('web/queens.json')).json();
+const framesData = await (await fetch('web/queens-frames.json')).json();
+const ancestors = await (await fetch('web/ancestors.json')).json();
+
+/* ---- the cost of each model, one metric at a time ---- */
+const SERIES = [
+  { key: 'binary', colour: 'var(--orange)' },
+  { key: 'global', colour: 'var(--accent)' }
+];
+const METRICS = {
+  solve: {
+    axis: 'wall time against board size N (queens)', log: true, domain: [0.001, 100], cap: true,
+    sizes: queens.settings.sizes,
+    value: (m, n) => queens.solve[m][n].solve_s, format: seconds, tick: tickSeconds,
+    note: 'One solve per size on a single worker. A cross sits at the 60 s cap: no board was found within it, not none exists.'
+  },
+  branches: {
+    axis: 'branches (decisions) against board size N (queens)', log: true, domain: [100, 100000],
+    sizes: queens.counters.sizes,
+    value: (m, n) => queens.counters[m][n].branches, format: num, tick: tickCount,
+    note: 'Decisions the search took; the global model needs fewer at every size, which is what the times follow.'
+  },
+  conflicts: {
+    axis: 'conflicts (dead ends) against board size N (queens)', log: false, domain: [0, 320],
+    sizes: queens.counters.sizes,
+    value: (m, n) => queens.counters[m][n].conflicts, format: num, tick: v => `${v}`,
+    note: 'Dead ends hit on the way. The counts move from run to run; the ordering does not.'
+  },
+  propagations: {
+    axis: 'propagations (domain reductions) against board size N (queens)', log: true, domain: [1000, 2000000],
+    sizes: queens.counters.sizes,
+    value: (m, n) => queens.counters[m][n].propagations, format: num, tick: tickCount,
+    note: 'AllDifferent reasons about all the rows at once: the global model propagates more per decision, and branches less.'
+  }
+};
+
+const timingHost = document.getElementById('timing');
+const timingNote = document.getElementById('timing-note');
+
+function drawTiming(metric) {
+  const M = METRICS[metric];
+  const W = 680, H = 360, gutter = 64, right = 58, padT = 16, padB = 54;
+  const sizes = M.sizes;
+  const [lo, hi] = M.domain;
+  const x0 = Math.log2(sizes[0]), x1 = Math.log2(sizes[sizes.length - 1]);
+  const X = n => gutter + (Math.log2(n) - x0) / (x1 - x0) * (W - gutter - right);
+  const Y = M.log
+    ? v => padT + (1 - (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * (H - padT - padB)
+    : v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+  const inDomain = v => M.log ? Math.max(v, lo) : Math.min(Math.max(v, lo), hi);
+
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  s.setAttribute('aria-label', `${M.axis}, binary against global model`);
+
+  const yTicks = [];
+  if (M.log) {
+    for (let k = Math.round(Math.log10(lo)); k <= Math.log10(hi) + 1e-9; k++) yTicks.push(10 ** k);
+  } else {
+    for (let g = 0; g <= 4; g++) yTicks.push(lo + g * (hi - lo) / 4);
+  }
+  yTicks.forEach(v => {
+    s.append(el('line', { x1: gutter, x2: W - right, y1: Y(v), y2: Y(v), class: 'grid-line' }));
+    const t = el('text', { x: gutter - 8, y: Y(v) + 4, 'text-anchor': 'end' });
+    t.textContent = M.tick(v);
+    s.append(t);
+  });
+  sizes.forEach(n => {
+    const t = el('text', { x: X(n), y: H - padB + 22, 'text-anchor': 'middle' });
+    t.textContent = n;
+    s.append(t);
+  });
+  const axis = el('text', { x: 0, y: H - 8 });
+  axis.textContent = M.axis;
+  s.append(axis);
+
+  if (M.cap) {
+    const y = Y(queens.settings.cap_s);
+    s.append(el('line', { x1: gutter, x2: W - right, y1: y, y2: y, stroke: 'var(--muted)', 'stroke-dasharray': '4 3' }));
+    const t = el('text', { x: gutter + 8, y: y - 6 });
+    t.textContent = '60 s cap';
+    s.append(t);
+  }
+
+  const lastY = {};
+  SERIES.forEach(series => {
+    lastY[series.key] = Y(inDomain(M.value(series.key, sizes[sizes.length - 1])));
+  });
+  const clash = Math.abs(lastY.binary - lastY.global) < 22;
+
+  SERIES.forEach(series => {
+    const pts = sizes.map(n => ({
+      n, v: M.value(series.key, n),
+      capped: metric === 'solve' && queens.solve[series.key][n].status !== 'OPTIMAL'
+    }));
+    s.append(el('polyline', {
+      points: pts.map(p => `${X(p.n)},${Y(inDomain(p.v))}`).join(' '),
+      fill: 'none', stroke: series.colour, 'stroke-width': 2
+    }));
+    pts.forEach(p => {
+      const x = X(p.n), y = Y(inDomain(p.v));
+      const title = `${series.key} model, N = ${p.n}: ` +
+        (p.capped ? `no board within ${queens.settings.cap_s} s` : M.format(p.v));
+      if (p.capped) {
+        const cross = el('g', { stroke: series.colour, 'stroke-width': 2.2 });
+        [[-1, -1, 1, 1], [-1, 1, 1, -1]].forEach(([a, b, c, d]) =>
+          cross.append(el('line', { x1: x + a * 7, y1: y + b * 7, x2: x + c * 7, y2: y + d * 7 })));
+        const t = el('title'); t.textContent = title; cross.append(t);
+        s.append(cross);
+      } else {
+        const c = el('circle', { cx: x, cy: y, r: 8, fill: 'var(--surface)', stroke: series.colour, 'stroke-width': 2 });
+        const t = el('title'); t.textContent = title; c.append(t);
+        s.append(c);
+      }
+    });
+    const above = lastY[series.key] <= lastY[SERIES.find(o => o !== series).key];
+    const label = el('text', {
+      x: X(pts[pts.length - 1].n) - 10,
+      y: lastY[series.key] + (clash ? (above ? -12 : 18) : -10),
+      'text-anchor': 'end', class: 'val'
+    });
+    label.textContent = series.key;
+    s.append(label);
+  });
+
+  timingHost.replaceChildren(s);
+  timingNote.textContent = M.note;
+}
+
+const metricButtons = [...document.querySelectorAll('#metric button')];
+function pickMetric(m) {
+  metricButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  drawTiming(m);
+}
+metricButtons.forEach(b => b.addEventListener('click', () => pickMetric(b.dataset.m)));
+pickMetric('solve');
+
+/* ---- the stat strip: every number names its source ---- */
+const stats = [
+  [seconds(queens.solve.global['256'].solve_s), 'one solve of the global model at 256 queens', 'web/queens.json'],
+  [`${num(queens.solve.binary['256'].constraints)} vs ${queens.solve.global['256'].constraints}`,
+    'constraints in the binary and the global model at 256 queens', 'web/queens.json'],
+  [`${num(queens.counters.binary['64'].branches)} vs ${num(queens.counters.global['64'].branches)}`,
+    'branches each model took at 64 queens, the largest size both finish', 'web/queens.json']
+];
+document.getElementById('queens-stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+  d.querySelector('.v').textContent = v;
+  d.querySelector('.k').textContent = k;
+  d.querySelector('.src').textContent = src;
+  return d;
+}));
+
+/* ---- the 4-queens search, frame by frame ---- */
+const frames = framesData.frames;
+const N = framesData.size;
+const boardHost = document.getElementById('trace');
+const scrub = document.getElementById('trace-scrub');
+const playBtn = document.getElementById('trace-play');
+const frameLabel = document.getElementById('trace-label');
+const traceNote = document.getElementById('trace-note');
+scrub.max = frames.length - 1;
+
+function drawFrame(k) {
+  const f = frames[k];
+  const unit = 52, pad = 26;
+  const size = pad * 2 + N * unit;
+  const s = el('svg', { viewBox: `0 0 ${size} ${size + 18}`, role: 'img' });
+  s.setAttribute('aria-label', `4-queens search, frame ${k} of ${frames.length - 1}: ${f.label}`);
+  for (let c = 0; c < N; c++) {
+    const queen = f.domains[c].length === 1 ? f.domains[c][0] : null;
+    for (let r = 0; r < N; r++) {
+      const allowed = f.domains[c].includes(r);
+      const x = pad + c * unit, y = pad + (N - 1 - r) * unit;
+      const g = el('g');
+      g.append(el('rect', {
+        x, y, width: unit, height: unit,
+        fill: (c + r) % 2 ? 'var(--sunken)' : 'var(--surface)', stroke: 'var(--line)'
+      }));
+      if (!allowed) {
+        [[13, 13, unit - 13, unit - 13], [13, unit - 13, unit - 13, 13]].forEach(([a, b, c2, d]) =>
+          g.append(el('line', { x1: x + a, y1: y + b, x2: x + c2, y2: y + d, stroke: 'var(--orange)', 'stroke-width': 2 })));
+      }
+      if (queen === r) {
+        g.append(el('circle', { cx: x + unit / 2, cy: y + unit / 2, r: 13, fill: 'var(--accent)' }));
+      }
+      const t = el('title');
+      t.textContent = `q${c}, row ${r}${allowed ? '' : ', removed'}${queen === r ? ', the queen' : ''}`;
+      g.append(t);
+      s.append(g);
+    }
+    const label = el('text', { x: pad + c * unit + unit / 2, y: size + 14, 'text-anchor': 'middle' });
+    label.textContent = `q${c}`;
+    s.append(label);
+  }
+  for (let r = 0; r < N; r++) {
+    const row = el('text', { x: pad - 8, y: pad + (N - 1 - r) * unit + unit / 2 + 4, 'text-anchor': 'end' });
+    row.textContent = r;
+    s.append(row);
+  }
+  boardHost.replaceChildren(s);
+  scrub.value = k;
+  frameLabel.textContent = `${k}/${frames.length - 1}`;
+  const empty = f.domains.findIndex(d => d.length === 0);
+  traceNote.textContent = `frame ${k}: ${f.label}${empty >= 0 ? `; column ${empty} is empty, the branch is dead` : ''}.`;
+}
+
+let traceTimer = null;
+function traceStop() {
+  clearInterval(traceTimer); traceTimer = null;
+  playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed', 'false');
+}
+function tracePlay() {
+  if (traceTimer) return traceStop();
+  playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true');
+  traceTimer = setInterval(() => drawFrame((+scrub.value + 1) % frames.length), 850);
+}
+scrub.addEventListener('input', () => { traceStop(); drawFrame(+scrub.value); });
+playBtn.addEventListener('click', tracePlay);
+drawFrame(0);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tracePlay();
+
+/* ---- Arya Stark's ancestors, per generation ---- */
+barChart(document.getElementById('ancestors'), {
+  rows: ancestors.generations.map((g, i) => ({ label: `generation ${i + 1}`, value: g.count })),
+  format: v => v,
+  axisLabel: 'distinct ancestors of Arya Stark, per generation up'
+});
+</script>
 </body>
 </html>

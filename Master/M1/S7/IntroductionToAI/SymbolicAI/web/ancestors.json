@@ -1,0 +1,59 @@
+{
+  "source": "Lab2-constraint-programming/solution-explained/_book/sections/07-ancestors-and-overlaps/section.html",
+  "who": "Arya Stark",
+  "runtime_s": 0.01,
+  "generations": [
+    {
+      "label": "parents",
+      "count": 2,
+      "names": [
+        "Catelyn Stark",
+        "Eddard Stark"
+      ]
+    },
+    {
+      "label": "grandparents",
+      "count": 4,
+      "names": [
+        "Minisa Whent",
+        "Hoster Tully",
+        "Lyarra Stark",
+        "Rickard Stark"
+      ]
+    },
+    {
+      "label": "great-grandparents",
+      "count": 4,
+      "names": [
+        "Edwyle Stark",
+        "Rodrik Stark",
+        "Marna Locke",
+        "Arya Flint"
+      ]
+    },
+    {
+      "label": "great-great-grandparents",
+      "count": 2,
+      "names": [
+        "Melantha Blackwood",
+        "Willam Stark"
+      ]
+    },
+    {
+      "label": "great-great-great-grandparents",
+      "count": 2,
+      "names": [
+        "Lorra Royce",
+        "Beron Stark"
+      ]
+    },
+    {
+      "label": "great-great-great-great-grandparents",
+      "count": 2,
+      "names": [
+        "Brandon Stark son of Cregan",
+        "Alys Karstark"
+      ]
+    }
+  ]
+}
