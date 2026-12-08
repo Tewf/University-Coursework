@@ -58,15 +58,23 @@
   <div class="demo">
     <div>
       <p>
-        Here, a Battleship bot playing a game that actually happened: both the shots
-        and the probability grid behind them were recorded out of the Java run.
-        <a href="Bachelor/Java/BattleshipAI/">Open the demo</a>.
+        Here, the strongest project of the M1: a travelling salesman solver in
+        C++, built with Yousra Amachat. Where Held-Karp proves the shortest tour,
+        the tour you pick is drawn against it; <a href="Master/M1/S7/Programming/TSP/">the
+        project page</a> measures all six methods on fifteen TSPLIB instances.
       </p>
-      <p class="num" id="status" style="color:var(--muted);font-size:.85rem"></p>
     </div>
-    <a href="Bachelor/Java/BattleshipAI/" style="text-decoration:none" aria-label="Battleship AI, the recorded game">
-      <div id="board"></div>
-    </a>
+    <div>
+      <div class="controls" role="group" aria-label="Tour to draw">
+        <label>Instance <select id="tour-instance"></select></label>
+        <label>Method <select id="tour-method"></select></label>
+      </div>
+      <p class="num" id="tour-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
+      <p class="legend" id="tour-legend" style="margin:.5rem 0 0"></p>
+      <div class="tour-plot" data-viz="tour">
+        <svg viewBox="-20 -20 1040 1040" role="img" aria-label="A tour through the solver's cities"></svg>
+      </div>
+    </div>
   </div>
 
   <h2>Projects</h2>
@@ -200,22 +208,12 @@
 <script type="module" src="site/nav.js"></script>
 <script type="module" src="site/map.js"></script>
 <script type="module">
-import { loadReplays, Replay } from './site/replay.js';
+import { mountTourDemo } from './web/home.js';
 
-const data = await loadReplays('Bachelor/Java/BattleshipAI/Results/replays.json');
-const game = data.games.find(g => g.bot === 'Markov');
-
-const player = new Replay(document.getElementById('board'), { board: data.board });
-const status = document.getElementById('status');
-player.onchange = () => {
-  const shot = player.game.shots[player.turn];
-  status.textContent = shot
-    ? `${player.hits()}/19 hit, ${player.turn} shots`
-    : `fleet sunk in ${player.total} shots, random fire needs 94`;
-};
-player.load(game);
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) player.play({ loop: true });
-else player.seek(game.shots.length);
+mountTourDemo(
+  document.querySelector('.demo [data-viz="tour"]'),
+  'Master/M1/S7/Programming/TSP/tours.json'
+);
 </script>
 </body>
 </html>
