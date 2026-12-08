@@ -17,6 +17,46 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../site/style.css">
+<style>
+/* The tournament ladder and its match strip. site/style.css has bars, boards
+   and matrices but no ranked dot plot, so these few rules sit here. */
+.ladder { display: grid; gap: 2px; margin: 1.1rem 0 .2rem; }
+.lhead, .lrow { display: grid; grid-template-columns: 10rem 1fr 3.4rem; gap: .7rem; align-items: center; }
+.lhead { font-size: .85rem; color: var(--muted); padding: 0 .45rem; }
+.lhead .lane { position: relative; height: 1.1rem; }
+.lhead .t { position: absolute; top: 0; font-family: var(--mono); }
+.lrow { width: 100%; padding: .14rem .45rem; border: 0; border-radius: var(--r-chip);
+        background: none; text-align: left; font: inherit; font-size: 1rem; color: inherit; }
+.lrow:hover, .lrow[aria-pressed="true"] { background: var(--sunken); }
+.lrow .who { font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; min-width: 0; }
+.lrow .who .r { font-family: var(--mono); color: var(--muted); margin-right: .3rem; }
+.lrow.entered .who { color: var(--accent-text); font-weight: 600; }
+.lrow .lane { position: relative; height: 24px;
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 5) 100%; }
+.lrow .dot { position: absolute; left: 0; top: 50%; width: 13px; height: 13px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: var(--accent); }
+.lrow.entered .dot { background: var(--gold); }
+.lrow[aria-pressed="true"] .dot { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lrow .n { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.strip { display: flex; gap: 4px; }
+.strip .cell { flex: 1; height: 32px; font-size: .9rem; border: 1px solid transparent; }
+.strip button.cell { padding: 0; }
+.strip .cell.w { background: var(--accent); color: var(--paper); }
+.strip .cell.l { background: var(--sunken); border-color: var(--line); color: var(--muted); }
+.strip .cell.w:hover { border-color: var(--ink); color: var(--paper); }
+.strip .cell.l:hover { border-color: var(--ink); }
+.strip-title { font-size: 1rem; color: var(--muted); margin: 1.1rem 0 .4rem; }
+.legend i.won { background: var(--accent); }
+.legend i.lost { background: var(--sunken); border: 1px solid var(--line); }
+.legend i.ours { background: var(--gold); border-radius: 50%; }
+#tstatus { color: var(--muted); font-size: 1rem; margin: .8rem 0 0; }
+@media (max-width: 480px) {
+  .lhead, .lrow { grid-template-columns: 8.4rem 1fr 2.2rem; gap: .45rem; }
+  .lrow .who { font-size: .85rem; }
+  .lrow .dot { width: 11px; height: 11px; }
+}
+</style>
 </head>
 <body data-base="../../../">
 
@@ -28,7 +68,64 @@
     <p class="lede">Instead of writing step-by-step instructions, you declare facts and rules, then ask questions, and the engine finds the answers.</p>
   </section>
 
+  <div class="stats">
+    <div class="stat">
+      <span class="v">7th and 8th</span>
+      <span class="k">where the two entered agents finished, of sixteen</span>
+      <span class="src">StrategyTournament/results/leaderboard.csv</span>
+    </div>
+    <div class="stat">
+      <span class="v">6 of 15</span>
+      <span class="k">matches won by the champion</span>
+      <span class="src">StrategyTournament/results/head_to_head.csv</span>
+    </div>
+    <div class="stat">
+      <span class="v">+0.62</span>
+      <span class="k">Spearman correlation, matches won against final position: winning more went with finishing lower</span>
+      <span class="src">web/tournament.json, from web/build.py</span>
+    </div>
+  </div>
+
   <div class="site-map" data-map></div>
+
+  <h2>What the standings measured</h2>
+  <p>
+    The tournament did not rank the agents by winning. It ranked a cumulative score that
+    compounds over repeated rounds, and the two measures move in opposite directions:
+    across the sixteen agents the Spearman correlation between matches won and final
+    position is +0.62, so winning more matches went with finishing lower. The figure
+    below reads the tournament's own result files, match by match.
+  </p>
+  <figure>
+    <div data-viz="tournament">
+      <div class="controls">
+        <label for="tagent">Agent</label>
+        <select id="tagent"></select>
+      </div>
+      <div class="legend">
+        <span><i class="ours"></i>the two entered agents</span>
+        <span><i class="won"></i>match won</span>
+        <span><i class="lost"></i>match lost</span>
+      </div>
+      <div class="ladder" id="tladder"></div>
+      <p class="strip-title" id="tstrip-title"></p>
+      <div class="strip" id="tstrip"></div>
+      <p class="num" id="tstatus" aria-live="polite"></p>
+    </div>
+    <figcaption>
+      Every row is one agent in final tournament order, its dot placed by the matches it
+      won out of fifteen; the strip underneath lines up that agent's fifteen matches
+      against the rest, in the same order. The champion, row 1, won 6 of 15; the agent
+      that won 13 finished 14th; both entered agents beat the champion head to head.
+      Hover a dot or a cell for the exact scores; click a cell to read that opponent's own
+      matches. The project's page carries
+      <a href="StrategyTournament/">the full analysis</a>. Sources:
+      <code>StrategyTournament/results/head_to_head.csv</code>,
+      <code>results/leaderboard.csv</code> and <code>results/repetition.csv</code>,
+      joined into <code>web/tournament.json</code> by <code>web/build.py</code>.
+    </figcaption>
+  </figure>
+
   <div class="cards">
     <a class="card" href="StrategyTournament/">
       <span class="tag">Project</span>
@@ -47,5 +144,124 @@
 
 <script type="module" src="../../../site/nav.js"></script>
 <script type="module" src="../../../site/map.js"></script>
+<script type="module">
+/* The tournament figure. Everything is drawn from web/tournament.json, which
+   web/build.py rebuilds from the StrategyTournament result CSVs. */
+const { agents } = await (await fetch('web/tournament.json')).json();
+const byName = Object.fromEntries(agents.map(a => [a.agent, a]));
+const $ = id => document.getElementById(id);
+
+/* 7 -> "7th"; the scores are kept as digit strings because two matches are
+   separated by one point in 10**54, which a double cannot see. */
+const ord = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const fmt = (digits, exp) => digits.length <= 7
+  ? Number(digits).toLocaleString('en')
+  : `about 10^${(exp ?? Math.log10(Number(digits))).toFixed(1)}`;
+
+/* the axis: matches won, 0 to 15 */
+const head = document.createElement('div');
+head.className = 'lhead';
+const headWho = document.createElement('span');
+headWho.textContent = 'final order';
+const headLane = document.createElement('span');
+headLane.className = 'lane';
+[0, 3, 6, 9, 12, 15].forEach(w => {
+  const t = document.createElement('span');
+  t.className = 't';
+  t.textContent = w;
+  t.style.left = (w / 15 * 100) + '%';
+  t.style.transform = w === 0 ? 'none' : w === 15 ? 'translateX(-100%)' : 'translateX(-50%)';
+  headLane.append(t);
+});
+const headWon = document.createElement('span');
+headWon.textContent = 'won';
+head.append(headWho, headLane, headWon);
+
+/* the ladder: one button per agent, the dot placed at its wins */
+const rows = new Map();
+for (const a of agents) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lrow' + (a.entered ? ' entered' : '');
+  b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', `${a.agent}, ${ord(a.rank)} of 16, won ${a.wins} of 15 matches`);
+  const who = document.createElement('span');
+  who.className = 'who';
+  const r = document.createElement('span');
+  r.className = 'r';
+  r.textContent = a.rank;
+  who.append(r, document.createTextNode(a.agent));
+  const lane = document.createElement('span');
+  lane.className = 'lane';
+  const dot = document.createElement('i');
+  dot.className = 'dot';
+  dot.style.left = (a.wins / 15 * 100) + '%';
+  lane.append(dot);
+  const n = document.createElement('span');
+  n.className = 'n';
+  n.textContent = a.wins;
+  b.append(who, lane, n);
+  b.addEventListener('click', () => pick(a.agent));
+  b.addEventListener('mouseenter', () => say(a));
+  b.addEventListener('mouseleave', () => say());
+  b.addEventListener('focus', () => say(a));
+  b.addEventListener('blur', () => say());
+  rows.set(a.agent, b);
+}
+$('tladder').append(head, ...agents.map(a => rows.get(a.agent)));
+
+/* the selector mirrors the ladder */
+const sel = $('tagent');
+for (const a of agents) {
+  const o = document.createElement('option');
+  o.value = a.agent;
+  o.textContent = `${a.rank} · ${a.agent}${a.entered ? ' (entered)' : ''}`;
+  sel.append(o);
+}
+sel.addEventListener('change', () => pick(sel.value));
+
+/* the strip: the picked agent's fifteen matches, opponents in final order.
+   Each cell switches the whole figure to that opponent, so a match can be
+   followed from both sides. */
+function strip(name) {
+  const a = byName[name];
+  $('tstrip-title').textContent =
+    `${a.agent}, ${ord(a.rank)} of 16: its fifteen matches, opponents in final order`;
+  const host = $('tstrip');
+  host.replaceChildren();
+  for (const m of a.matches) {
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'cell ' + (m.won ? 'w' : 'l');
+    c.textContent = m.orank;
+    const label = `vs ${m.orank} ${m.opponent}` +
+      (m.opponent === 'best_duo' ? ' (the champion)' : '') +
+      `: ${m.won ? 'won' : 'lost'} ${fmt(m.score)} to ${fmt(m.opponent_score)}`;
+    c.title = label;
+    c.setAttribute('aria-label', `${a.agent} ${label}`);
+    c.addEventListener('click', () => pick(m.opponent));
+    host.append(c);
+  }
+}
+
+/* one sentence that follows the pointer and then settles on the selection */
+function say(a) {
+  const x = a || byName[selected];
+  $('tstatus').textContent =
+    `${x.agent}, ${ord(x.rank)} of 16${x.entered ? ', an entered agent' : ''}: ` +
+    `won ${x.wins} of 15 matches; cumulative score ${fmt(x.score, x.score10)}; ` +
+    `longest run of one repeated pick: ${x.longest_run}.`;
+}
+
+let selected;
+function pick(name) {
+  selected = name;
+  sel.value = name;
+  for (const [n, b] of rows) b.setAttribute('aria-pressed', String(n === name));
+  strip(name);
+  say();
+}
+pick('stage_test');
+</script>
 </body>
 </html>
