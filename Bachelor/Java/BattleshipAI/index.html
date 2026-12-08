@@ -35,11 +35,12 @@
         <p>
           Below is a real recorded game, not a re-enactment. The shots and the grid behind
           them both come out of the Java run, so what you are watching is the program that
-          produced the numbers further down.
+          produced the numbers further down. Each game is played back from
+          <code>Results/replays.json</code>, written by <code>tools/ReplayRecorder.java</code>.
         </p>
       </div>
       <div>
-        <div id="board"></div>
+        <div id="board" data-viz="replay"></div>
         <div class="legend">
           <span><i style="background:var(--hit)"></i>hit</span>
           <span><i style="background:var(--miss)"></i>miss</span>
@@ -82,7 +83,7 @@
   <h2>Results</h2>
 
   <figure>
-    <div id="winrate"></div>
+    <div id="winrate" data-viz="winrate"></div>
     <figcaption>
       Win rate across 300 games per bot, whiskers are one standard error.
       Source: <code>Results/tournament_summary.csv</code>.
@@ -90,7 +91,7 @@
   </figure>
 
   <figure>
-    <div id="moves"></div>
+    <div id="moves" data-viz="moves"></div>
     <figcaption>
       Mean shots to finish, 100 trials, whiskers are one standard error. Markov clears a
       10&times;10 board in about 55 shots against 94 for random fire, and the board holds
@@ -99,7 +100,7 @@
   </figure>
 
   <figure>
-    <div id="pairwise"></div>
+    <div id="pairwise" data-viz="pairwise"></div>
     <figcaption>
       Head to head, wins by the row bot against the column bot out of 100.
       Source: <code>Results/tournament_pairwise.csv</code>.
@@ -129,16 +130,17 @@
   <h2>Same fleet, both bots</h2>
   <p>
     The identical ship layout, played by the heatmap bot and by random fire, advancing one
-    shot at a time. This is one game each, not an average.
+    shot at a time. This is one game each, not an average. Both games come from the same
+    <code>Results/replays.json</code> as the replay above.
   </p>
   <div class="race">
     <div>
       <h3>Markov <span class="count" id="cA"></span></h3>
-      <div id="boardA"></div>
+      <div id="boardA" data-viz="race-markov"></div>
     </div>
     <div>
       <h3>Uniform <span class="count" id="cB"></span></h3>
-      <div id="boardB"></div>
+      <div id="boardB" data-viz="race-uniform"></div>
     </div>
   </div>
   <div class="controls">
