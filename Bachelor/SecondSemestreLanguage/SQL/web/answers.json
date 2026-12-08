@@ -1,0 +1,167 @@
+{
+  "stats": [
+    {
+      "v": "701",
+      "k": "rows across the three databases the practicals query, 12 tables in all",
+      "src": "bd/, counted by web/build.py"
+    },
+    {
+      "v": "558",
+      "k": "lines of SQL across the four practicals",
+      "src": "tp01.sql to tp04.sql"
+    },
+    {
+      "v": "50",
+      "k": "products in 14 colours, the table the first practical groups",
+      "src": "bd/le_grand_bazard.db"
+    }
+  ],
+  "queries": [
+    {
+      "button": "TP01 products by colour",
+      "axis": "products",
+      "decimals": 0,
+      "sql": "SELECT COULEUR, COUNT(*) AS nombre\nFROM PRODUIT\nGROUP BY COULEUR",
+      "cap": "Question 11 of tp01.sql, run on bd/le_grand_bazard.db. The figure reads the answer from web/answers.json, which web/build.py writes.",
+      "status": "50 products in 14 colours; bleu is the most common with 9.",
+      "rows": [
+        {
+          "label": "bleu",
+          "value": 9
+        },
+        {
+          "label": "violet",
+          "value": 7
+        },
+        {
+          "label": "rose",
+          "value": 6
+        },
+        {
+          "label": "vert",
+          "value": 5
+        },
+        {
+          "label": "beige",
+          "value": 4
+        },
+        {
+          "label": "jaune",
+          "value": 4
+        },
+        {
+          "label": "blanc",
+          "value": 3
+        },
+        {
+          "label": "orange",
+          "value": 3
+        },
+        {
+          "label": "rouge",
+          "value": 3
+        },
+        {
+          "label": "cyan",
+          "value": 2
+        },
+        {
+          "label": "bordeau",
+          "value": 1
+        },
+        {
+          "label": "magenta",
+          "value": 1
+        },
+        {
+          "label": "marron",
+          "value": 1
+        },
+        {
+          "label": "noire",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "button": "TP02 mean salary by job",
+      "axis": "mean salary",
+      "decimals": 1,
+      "sql": "SELECT JOB, ROUND(AVG(SAL), 1) AS salaire_moyen\nFROM EMP\nGROUP BY JOB",
+      "cap": "Written by web/build.py on the practical's own table: tp02.sql groups its questions 11 and 12 by manager, and this keeps the labels as roles. Run on bd/les_employes.db; the figure reads web/answers.json.",
+      "status": "14 employees in 5 jobs; mean salaries run from 1037.5 to 5000.0.",
+      "rows": [
+        {
+          "label": "PRESIDENT",
+          "value": 5000.0
+        },
+        {
+          "label": "ANALYST",
+          "value": 3000.0
+        },
+        {
+          "label": "MANAGER",
+          "value": 2758.3
+        },
+        {
+          "label": "SALESMAN",
+          "value": 1400.0
+        },
+        {
+          "label": "CLERK",
+          "value": 1037.5
+        }
+      ]
+    },
+    {
+      "button": "TP03 days per circuit",
+      "axis": "days",
+      "decimals": 0,
+      "sql": "SELECT CIRCUIT.NC, CIRCUIT.NBETAPES, CIRCUIT.PRIX, SUM(ETAPE.DUREE) AS total_duree\nFROM CIRCUIT\nJOIN ETAPE ON CIRCUIT.NC = ETAPE.NC\nGROUP BY CIRCUIT.NC",
+      "cap": "Question 4.1 of tp03.sql, run on bd/agence_de_voyages.db. The figure reads the answer from web/answers.json, which web/build.py writes.",
+      "status": "10 circuits from 2 to 13 days; circuit 10 is the longest at 13 days.",
+      "rows": [
+        {
+          "label": "circuit 10",
+          "value": 13
+        },
+        {
+          "label": "circuit 9",
+          "value": 8
+        },
+        {
+          "label": "circuit 7",
+          "value": 7
+        },
+        {
+          "label": "circuit 8",
+          "value": 7
+        },
+        {
+          "label": "circuit 5",
+          "value": 5
+        },
+        {
+          "label": "circuit 4",
+          "value": 4
+        },
+        {
+          "label": "circuit 6",
+          "value": 4
+        },
+        {
+          "label": "circuit 3",
+          "value": 3
+        },
+        {
+          "label": "circuit 1",
+          "value": 2
+        },
+        {
+          "label": "circuit 2",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

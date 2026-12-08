@@ -28,7 +28,27 @@
     <p class="lede">From table creation to transactions and views, each practical building on the one before it.</p>
   </section>
 
+  <div class="stats" id="stats"></div>
+
   <div class="site-map" data-map></div>
+
+  <h2>One query per practical, answered by its own database</h2>
+  <p>
+    The folder keeps a database beside the queries, and the first three practicals each
+    run on one of them; the fourth builds its schema in SQL alone. Below, the bars are
+    the measured answer of one aggregation query per practical: web/build.py runs each
+    query on its database without touching it and writes web/answers.json, which this
+    figure reads. Pick a practical, hover a bar for its value, and read the query
+    itself under the figure.
+  </p>
+  <figure>
+    <div class="controls" id="query-picker" role="group" aria-label="Which practical"></div>
+    <div data-viz="answers" id="answers"></div>
+    <p class="num" id="answers-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
+    <div class="console" id="answers-sql" style="white-space:pre-wrap"></div>
+    <figcaption id="answers-cap"></figcaption>
+  </figure>
+
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Bachelor/SecondSemestreLanguage/SQL">
       <span class="tag">Source</span>
@@ -42,5 +62,56 @@
 
 <script type="module" src="../../../site/nav.js"></script>
 <script type="module" src="../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const data = await (await fetch('web/answers.json')).json();
+
+/* the three counts under the hero, written by web/build.py */
+document.getElementById('stats').replaceChildren(...data.stats.map(s => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+  d.querySelector('.v').textContent = s.v;
+  d.querySelector('.k').textContent = s.k;
+  d.querySelector('.src').textContent = s.src;
+  return d;
+}));
+
+/* one aggregation per practical, its answer drawn as bars */
+const host = document.getElementById('answers');
+const picker = document.getElementById('query-picker');
+const statusLine = document.getElementById('answers-status');
+const sqlBox = document.getElementById('answers-sql');
+const cap = document.getElementById('answers-cap');
+
+function pick(q) {
+  [...picker.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === q.button)));
+  const fmt = v => q.decimals ? v.toFixed(q.decimals) : String(v);
+  const svg = barChart(host, {
+    rows: q.rows.map(r => ({ label: r.label, value: r.value })),
+    format: fmt, axisLabel: q.axis
+  });
+  svg.setAttribute('aria-label', `${q.button}: ${q.status}`);
+  svg.querySelectorAll('rect.bar').forEach((bar, i) => {
+    const t = document.createElementNS(NS, 'title');
+    t.textContent = `${q.rows[i].label}: ${fmt(q.rows[i].value)} ${q.axis}`;
+    bar.append(t);
+  });
+  statusLine.textContent = q.status;
+  sqlBox.textContent = q.sql + ';';
+  cap.textContent = q.cap;
+}
+
+data.queries.forEach(q => {
+  const b = document.createElement('button');
+  b.dataset.q = q.button;
+  b.textContent = q.button;
+  b.addEventListener('click', () => pick(q));
+  picker.append(b);
+});
+pick(data.queries[0]);
+</script>
 </body>
 </html>
