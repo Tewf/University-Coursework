@@ -262,6 +262,9 @@ Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/.env.example
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/data_card.md
 !Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/notebooks/**
+# The course page plots the pipeline's result tables: aggregates over genres, eras and
+# clusters, with no film's row in them, as the TMDB terms allow.
+!Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/solution/M3_pipeline/results/tables/*.csv
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/handout/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/data/
 Master/M1/S7/DataAcquisitionProcessingAndMiningForAI/Project/**/*.dat
