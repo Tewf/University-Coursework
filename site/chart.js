@@ -207,16 +207,19 @@ export function groupedBars(host, { rows, metrics, format = v => v.toFixed(3), d
 /**
  * Lines on shared axes, linear or logarithmic, each series named at its last point.
  * series: [{ label, points: [[x, y], ...], tone? }], tone 'accent' | 'orange' | 'muted' (default).
+ * Ticks are drawn where given, or at each power of ten on a log axis.
  * Every point carries a <title>, so hovering a marker reads its exact value.
  */
 export function lineChart(host, { series, logX = false, logY = false, xLabel = '', yLabel = '',
-                                  formatX = v => v, formatY = v => v, xTicks = null, yTicks = null }) {
+                                  formatX = v => v, formatY = v => v, xTicks = null, yTicks = null,
+                                  yMin = null }) {
   const width = 640, height = 360, padL = 70, padR = 150, padT = 34, padB = 46;
   const all = series.flatMap(s => s.points);
   const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
   const tx = v => (logX ? Math.log10(v) : v), ty = v => (logY ? Math.log10(v) : v);
   const [x0, x1] = [Math.min(...xs.map(tx)), Math.max(...xs.map(tx))];
-  const [y0, y1] = [Math.min(...ys.map(ty)), Math.max(...ys.map(ty))];
+  // yMin widens the domain down to it, so a linear axis can start at zero
+  const [y0, y1] = [Math.min(...ys.map(ty), ...(yMin === null ? [] : [ty(yMin)])), Math.max(...ys.map(ty))];
   const x = v => padL + ((tx(v) - x0) / (x1 - x0 || 1)) * (width - padL - padR);
   const y = v => padT + (1 - (ty(v) - y0) / (y1 - y0 || 1)) * (height - padT - padB);
   const decades = (lo, hi) => {

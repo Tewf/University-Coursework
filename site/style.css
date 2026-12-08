@@ -475,6 +475,7 @@ svg .dot.orange { fill: var(--orange); }
 .tour-plot .edge { fill: none; stroke: var(--orange); stroke-width: 5; stroke-linejoin: round; }
 .tour-plot .edge.optimal { stroke: var(--accent); }
 .tour-plot .city { fill: var(--ink); }
+.tour-plot .wall { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: square; }
 .tour-figures { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .tour-figures figure { margin: 0; }
 
