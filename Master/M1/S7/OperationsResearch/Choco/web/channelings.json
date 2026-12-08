@@ -1,0 +1,89 @@
+{
+  "source": "10-car-sequencing/solution-explained/_book/sections/01-sequence-the-cars-so-no-option-overflows-its-window-two-channelings-compared/section.html",
+  "instances": [
+    {
+      "file": "ford10_3_4.car",
+      "M1-IfThen": {
+        "fails": 11,
+        "time": "0.0004"
+      },
+      "status": "SAT",
+      "M2-Element": {
+        "fails": 16,
+        "time": "0.0002"
+      }
+    },
+    {
+      "file": "ford10_6_5.car",
+      "M1-IfThen": {
+        "fails": 40,
+        "time": "0.0019"
+      },
+      "status": "SAT",
+      "M2-Element": {
+        "fails": 23,
+        "time": "0.0003"
+      }
+    },
+    {
+      "file": "ford17_7_5.car",
+      "M1-IfThen": {
+        "fails": 575,
+        "time": "0.0191"
+      },
+      "status": "SAT",
+      "M2-Element": {
+        "fails": 23,
+        "time": "0.0004"
+      }
+    },
+    {
+      "file": "ford25_5_5.car",
+      "M1-IfThen": {
+        "fails": 1945,
+        "time": "0.0659"
+      },
+      "status": "UNSAT",
+      "M2-Element": {
+        "fails": 3336,
+        "time": "0.0250"
+      }
+    },
+    {
+      "file": "ford25_10_5.car",
+      "M1-IfThen": {
+        "fails": 46,
+        "time": "0.0060"
+      },
+      "status": "SAT",
+      "M2-Element": {
+        "fails": 9,
+        "time": "0.0004"
+      }
+    },
+    {
+      "file": "ford33_7_5.car",
+      "M1-IfThen": {
+        "fails": 50532,
+        "time": "2.4748"
+      },
+      "status": "SAT",
+      "M2-Element": {
+        "fails": 81270,
+        "time": "0.8763"
+      }
+    },
+    {
+      "file": "ford100_19_5.car",
+      "M1-IfThen": {
+        "fails": 144566,
+        "time": "30.0000"
+      },
+      "status": "open",
+      "M2-Element": {
+        "fails": 2048380,
+        "time": "30.0000"
+      }
+    }
+  ]
+}

@@ -28,7 +28,37 @@
     <p class="lede">Eleven Caseine exercises in constraint programming, solved with pychoco: puzzles and combinatorial problems, from magic squares and N-queens to car sequencing and steel production.</p>
   </section>
 
+  <div class="stats">
+    <div class="stat"><span class="v">97</span><span class="k">fails of the complete magic-series search at length 100, with the two redundant sums</span><span class="src">07-magic-series/solution-explained, saved solver run</span></div>
+    <div class="stat"><span class="v">101768</span><span class="k">the same search without them, over a thousand times the dead ends</span><span class="src">07-magic-series/solution-explained, saved solver run</span></div>
+    <div class="stat"><span class="v">383</span><span class="k">the cheapest plan for the warehouse instance, proven by the search and found again by an independent dynamic program</span><span class="src">09-warehouse-location/solution-explained, saved solver run</span></div>
+  </div>
+
   <div class="site-map" data-map></div>
+
+  <h2>What two redundant constraints buy</h2>
+  <p>
+    The magic-series exercise searches for a series that counts its own values.
+    Two sums that every solution already obeys, added to the model as redundant
+    constraints, change no solution and shrink the search: at length 100 the
+    complete enumeration fails 97 times with them and 101768 times without.
+    Pick a length; both bars are the solver's own counters, as the rendered
+    book of practical 07 saved them.
+  </p>
+  <div class="controls" id="ms-controls" role="group" aria-label="Series length"></div>
+  <div class="legend"><span><i style="background:var(--gold)"></i>with the two sums</span> <span><i style="background:var(--accent)"></i>counts only</span></div>
+  <figure>
+    <div id="magic-series" data-viz="magic-series"></div>
+    <p class="num" id="ms-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
+    <figcaption>
+      Dead ends of the complete enumeration of every magic series of the chosen
+      length, linear scale, redrawn for each choice. With the sums the fails
+      stay just under the length itself, from 7 fails at n = 10 to 97 at
+      n = 100; without them they grow from 138 to 101768, a run of 10.7 s
+      against 0.01 s. Source: 07-magic-series/solution-explained, the saved
+      runs of search_trace.py and of the trap cell in its book.
+    </figcaption>
+  </figure>
 
   <h2>The practicals</h2>
 <!-- practicals -->
@@ -102,6 +132,31 @@
   </div>
 <!-- /practicals -->
 
+  <h2>Two channelings, one sequence</h2>
+  <p>
+    The car-sequencing exercise ties each slot on the line to the options its
+    car carries, and the book compares two ways to post that tie: reified
+    if-then implications, or one element constraint per slot and option. The
+    driver ran every Caseine instance under both. Which channeling searches
+    less depends on the instance; which one finishes first does not, element
+    being the faster in time on every settled instance.
+  </p>
+  <div class="legend"><span><i style="background:var(--accent)"></i>M1, reified if-then</span> <span><i style="background:var(--gold)"></i>M2, element</span></div>
+  <figure>
+    <div id="channelings" data-viz="channelings"></div>
+    <figcaption>
+      Fails of the search for one sequence, both channelings, logarithmic
+      scale: a row per Caseine instance, a dot per channeling's dead ends,
+      hover a dot for its time. ford17_7_5 falls 575 times under the reified
+      channeling and 23 under element; the infeasible ford25_5_5 and the
+      largest solved instance, ford33_7_5, go the other way, 1945 against 3336
+      and 50532 against 81270. The hollow dots are the 100-car instance, open
+      under both: the search stopped at the driver's 30 s limit after 144566
+      and 2048380 fails, so neither dot proves anything. Source:
+      10-car-sequencing/solution-explained, the saved run of solution_check.py.
+    </figcaption>
+  </figure>
+
   <h2>Reading it</h2>
   <div class="cards">
     <a class="card" href="https://github.com/Tewf/University-Coursework/tree/main/Master/M1/S7/OperationsResearch/Choco">
@@ -124,5 +179,112 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = v => v.toLocaleString('en');
+
+/* ---- the magic-series figure: one button per length, two bars of the
+   solver's own fail counter, redrawn on each choice ---- */
+const ms = await (await fetch('web/magic-series.json')).json();
+const msRuns = Object.fromEntries(ms.runs.map(r => [r.n, r]));
+const msNames = { with_sums: 'with the two sums', counts_only: 'counts only' };
+const msControls = document.getElementById('ms-controls');
+const msHost = document.getElementById('magic-series');
+const msStatus = document.getElementById('ms-status');
+
+function msPick(n) {
+  [...msControls.children].forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+  const run = msRuns[n];
+  barChart(msHost, {
+    rows: ['with_sums', 'counts_only'].map(m => ({ label: msNames[m], value: run[m].fails, m })),
+    format: fmt,
+    alt: r => r.m === 'with_sums',
+    axisLabel: `dead ends of the complete enumeration at n = ${n} (the axis rescales with the choice)`
+  });
+  const kept = run.with_sums, plain = run.counts_only;
+  msStatus.textContent = `n = ${n}: ${kept.fails} fails in ${kept.seconds} s with the sums, ` +
+    `${fmt(plain.fails)} fails in ${plain.seconds} s without, ` +
+    `${fmt(Math.round(plain.fails / kept.fails))} times as many dead ends.`;
+}
+for (const r of ms.runs) {
+  const b = document.createElement('button');
+  b.dataset.n = r.n;
+  b.textContent = `n = ${r.n}`;
+  b.addEventListener('click', () => msPick(r.n));
+  msControls.append(b);
+}
+msPick(100);
+
+/* ---- the channelings figure: a row per instance, both channelings' dead
+   ends as dots on a logarithmic axis, drawn by hand because no chart in
+   site/chart.js carries a log scale ---- */
+const ch = await (await fetch('web/channelings.json')).json();
+const chModels = [
+  ['M1-IfThen', 'M1, reified if-then', 'var(--accent)'],
+  ['M2-Element', 'M2, element', 'var(--gold)']
+];
+const chNotes = { UNSAT: 'no sequence exists', open: 'open, search stopped' };
+
+function svgEl(tag, attrs = {}) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+
+(function drawChannelings() {
+  const rows = ch.instances;
+  const lo = 1, hi = 6.4;                       // log10 axis, 10 fails to 2.5M
+  const gutter = 132, right = 24, width = 640;
+  const rowH = 36, padT = 26, padB = 48;
+  const height = padT + rows.length * rowH + padB;
+  const plot = width - gutter - right;
+  const x = v => gutter + (Math.log10(v) - lo) / (hi - lo) * plot;
+  const s = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img',
+    'aria-label': 'Dead ends of both car-sequencing channelings on every instance, logarithmic scale' });
+
+  for (let d = 1; d <= 6; d++) {
+    const px = x(10 ** d);
+    s.append(svgEl('line', { x1: px, x2: px, y1: padT - 8, y2: padT + rows.length * rowH, class: 'grid-line' }));
+    const t = svgEl('text', { x: px, y: height - 24, 'text-anchor': 'middle' });
+    t.textContent = fmt(10 ** d);
+    s.append(t);
+  }
+  const axis = svgEl('text', { x: gutter, y: height - 6 });
+  axis.textContent = 'fails of the search, logarithmic scale';
+  s.append(axis);
+
+  rows.forEach((inst, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const label = svgEl('text', { x: gutter - 10, y: cy + 4, 'text-anchor': 'end' });
+    label.textContent = inst.file.replace('.car', '');
+    s.append(label);
+    if (chNotes[inst.status]) {
+      const note = svgEl('text', { x: gutter - 10, y: cy + 18, 'text-anchor': 'end', 'font-size': '11' });
+      note.textContent = chNotes[inst.status];
+      s.append(note);
+    }
+    const ends = chModels.map(([m]) => x(inst[m].fails)).sort((a, b) => a - b);
+    s.append(svgEl('line', { x1: ends[0], x2: ends[1], y1: cy, y2: cy, stroke: 'var(--line)', 'stroke-width': 2 }));
+    chModels.forEach(([m, name, colour], k) => {
+      const run = inst[m];
+      const dot = svgEl('circle', { cx: x(run.fails), cy, r: 7,
+        fill: inst.status === 'open' ? 'var(--surface)' : colour,
+        stroke: colour, 'stroke-width': 2 });
+      const title = svgEl('title');
+      title.textContent = `${inst.file}, ${name}: ${fmt(run.fails)} fails, ${run.time} s` +
+        (inst.status === 'open' ? ' (search stopped at the time limit)' : '');
+      dot.append(title);
+      s.append(dot);
+      const val = svgEl('text', { x: x(run.fails), y: cy + (k === 0 ? -13 : 22),
+        'text-anchor': 'middle', class: 'val', 'font-size': '12' });
+      val.textContent = fmt(run.fails);
+      s.append(val);
+    });
+  });
+  document.getElementById('channelings').replaceChildren(s);
+})();
+</script>
 </body>
 </html>

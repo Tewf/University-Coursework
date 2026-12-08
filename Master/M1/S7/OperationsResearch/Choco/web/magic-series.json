@@ -1,0 +1,65 @@
+{
+  "source": "07-magic-series/solution-explained/_book/sections/01-find-the-series-that-counts-its-own-values-fast-enough-for-the-grader/section.html",
+  "runs": [
+    {
+      "n": 10,
+      "with_sums": {
+        "series": 1,
+        "nodes": 8,
+        "fails": 7,
+        "seconds": "0.00"
+      },
+      "counts_only": {
+        "series": 1,
+        "nodes": 139,
+        "fails": 138,
+        "seconds": "0.00"
+      }
+    },
+    {
+      "n": 20,
+      "with_sums": {
+        "series": 1,
+        "nodes": 18,
+        "fails": 17,
+        "seconds": "0.00"
+      },
+      "counts_only": {
+        "series": 1,
+        "nodes": 530,
+        "fails": 529,
+        "seconds": "0.01"
+      }
+    },
+    {
+      "n": 50,
+      "with_sums": {
+        "series": 1,
+        "nodes": 48,
+        "fails": 47,
+        "seconds": "0.00"
+      },
+      "counts_only": {
+        "series": 1,
+        "nodes": 11795,
+        "fails": 11794,
+        "seconds": "0.38"
+      }
+    },
+    {
+      "n": 100,
+      "with_sums": {
+        "series": 1,
+        "nodes": 98,
+        "fails": 97,
+        "seconds": "0.01"
+      },
+      "counts_only": {
+        "series": null,
+        "nodes": null,
+        "fails": 101768,
+        "seconds": "10.7"
+      }
+    }
+  ]
+}
