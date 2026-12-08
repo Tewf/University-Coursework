@@ -1,0 +1,28 @@
+n,clauses,goal,strategy,outcome,resolvents
+10,736,provable,naive,cap,100000
+10,736,provable,sos,empty clause,25199
+10,736,provable,unit,empty clause,354
+10,736,refutation,naive,cap,100000
+10,736,refutation,sos,empty clause,377
+10,736,refutation,unit,empty clause,248
+10,736,unprovable,naive,cap,100000
+10,736,unprovable,sos,cap,100000
+10,736,unprovable,unit,saturated,842
+12,1338,provable,naive,cap,100000
+12,1338,provable,sos,empty clause,56005
+12,1338,provable,unit,empty clause,470
+12,1338,refutation,naive,cap,100000
+12,1338,refutation,sos,empty clause,589
+12,1338,refutation,unit,empty clause,346
+12,1338,unprovable,naive,cap,100000
+12,1338,unprovable,sos,cap,100000
+12,1338,unprovable,unit,saturated,1298
+14,2204,provable,naive,cap,100000
+14,2204,provable,sos,cap,100000
+14,2204,provable,unit,empty clause,602
+14,2204,refutation,naive,cap,100000
+14,2204,refutation,sos,empty clause,849
+14,2204,refutation,unit,empty clause,460
+14,2204,unprovable,naive,cap,100000
+14,2204,unprovable,sos,cap,100000
+14,2204,unprovable,unit,saturated,1818
