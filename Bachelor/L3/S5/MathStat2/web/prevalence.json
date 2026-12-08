@@ -1,0 +1,13 @@
+{
+ "source": "data/post-199414-prevalsidafric.xls",
+ "output": "TPs/html/TP_Synthese_Fil_Conducteur.html",
+ "n": 147,
+ "positive": 10,
+ "negative": 137,
+ "p0": 0.1,
+ "p_hat": 0.06802721,
+ "chi2": 1.6697,
+ "p": 0.09815,
+ "ci_low": 0.0,
+ "ci_high": 0.110572
+}

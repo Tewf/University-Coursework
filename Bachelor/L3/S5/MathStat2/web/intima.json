@@ -1,0 +1,897 @@
+{
+ "source": "data/post-199413-Intima_Media.txt",
+ "output": "TPs/html/TP_Synthese_Fil_Conducteur.html",
+ "n": 110,
+ "n_obese": 9,
+ "n_other": 101,
+ "prop_obese": 0.0818,
+ "bmi_cut": 30,
+ "mu": 0.58,
+ "mean_obese": 0.6188889,
+ "t": 1.5272,
+ "df": 8,
+ "p": 0.08262,
+ "ci_low": 0.5715358,
+ "subjects": [
+  {
+   "age": 33,
+   "taille": 170,
+   "poids": 70,
+   "mesure": 0.52,
+   "bmi": 24.22,
+   "obese": false
+  },
+  {
+   "age": 33,
+   "taille": 177,
+   "poids": 67,
+   "mesure": 0.42,
+   "bmi": 21.39,
+   "obese": false
+  },
+  {
+   "age": 53,
+   "taille": 164,
+   "poids": 63,
+   "mesure": 0.65,
+   "bmi": 23.42,
+   "obese": false
+  },
+  {
+   "age": 42,
+   "taille": 169,
+   "poids": 76,
+   "mesure": 0.48,
+   "bmi": 26.61,
+   "obese": false
+  },
+  {
+   "age": 53,
+   "taille": 152,
+   "poids": 54,
+   "mesure": 0.45,
+   "bmi": 23.37,
+   "obese": false
+  },
+  {
+   "age": 50,
+   "taille": 162,
+   "poids": 53,
+   "mesure": 0.49,
+   "bmi": 20.2,
+   "obese": false
+  },
+  {
+   "age": 22,
+   "taille": 181,
+   "poids": 72,
+   "mesure": 0.42,
+   "bmi": 21.98,
+   "obese": false
+  },
+  {
+   "age": 26,
+   "taille": 162,
+   "poids": 61,
+   "mesure": 0.45,
+   "bmi": 23.24,
+   "obese": false
+  },
+  {
+   "age": 50,
+   "taille": 170,
+   "poids": 80,
+   "mesure": 0.65,
+   "bmi": 27.68,
+   "obese": false
+  },
+  {
+   "age": 47,
+   "taille": 178,
+   "poids": 73,
+   "mesure": 0.52,
+   "bmi": 23.04,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 160,
+   "poids": 53,
+   "mesure": 0.48,
+   "bmi": 20.7,
+   "obese": false
+  },
+  {
+   "age": 37,
+   "taille": 180,
+   "poids": 75,
+   "mesure": 0.45,
+   "bmi": 23.15,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 178,
+   "poids": 72,
+   "mesure": 0.48,
+   "bmi": 22.72,
+   "obese": false
+  },
+  {
+   "age": 30,
+   "taille": 180,
+   "poids": 75,
+   "mesure": 0.49,
+   "bmi": 23.15,
+   "obese": false
+  },
+  {
+   "age": 39,
+   "taille": 156,
+   "poids": 52,
+   "mesure": 0.45,
+   "bmi": 21.37,
+   "obese": false
+  },
+  {
+   "age": 33,
+   "taille": 178,
+   "poids": 70,
+   "mesure": 0.58,
+   "bmi": 22.09,
+   "obese": false
+  },
+  {
+   "age": 23,
+   "taille": 163,
+   "poids": 52,
+   "mesure": 0.48,
+   "bmi": 19.57,
+   "obese": false
+  },
+  {
+   "age": 26,
+   "taille": 162,
+   "poids": 50,
+   "mesure": 0.4,
+   "bmi": 19.05,
+   "obese": false
+  },
+  {
+   "age": 34,
+   "taille": 180,
+   "poids": 60,
+   "mesure": 0.5,
+   "bmi": 18.52,
+   "obese": false
+  },
+  {
+   "age": 46,
+   "taille": 163,
+   "poids": 53,
+   "mesure": 0.47,
+   "bmi": 19.95,
+   "obese": false
+  },
+  {
+   "age": 24,
+   "taille": 175,
+   "poids": 70,
+   "mesure": 0.46,
+   "bmi": 22.86,
+   "obese": false
+  },
+  {
+   "age": 23,
+   "taille": 171,
+   "poids": 61,
+   "mesure": 0.44,
+   "bmi": 20.86,
+   "obese": false
+  },
+  {
+   "age": 24,
+   "taille": 168,
+   "poids": 63,
+   "mesure": 0.49,
+   "bmi": 22.32,
+   "obese": false
+  },
+  {
+   "age": 24,
+   "taille": 159,
+   "poids": 47,
+   "mesure": 0.48,
+   "bmi": 18.59,
+   "obese": false
+  },
+  {
+   "age": 27,
+   "taille": 167,
+   "poids": 57,
+   "mesure": 0.46,
+   "bmi": 20.44,
+   "obese": false
+  },
+  {
+   "age": 27,
+   "taille": 175,
+   "poids": 60,
+   "mesure": 0.51,
+   "bmi": 19.59,
+   "obese": false
+  },
+  {
+   "age": 25,
+   "taille": 176,
+   "poids": 80,
+   "mesure": 0.47,
+   "bmi": 25.83,
+   "obese": false
+  },
+  {
+   "age": 22,
+   "taille": 177,
+   "poids": 77,
+   "mesure": 0.46,
+   "bmi": 24.58,
+   "obese": false
+  },
+  {
+   "age": 43,
+   "taille": 160,
+   "poids": 63,
+   "mesure": 0.53,
+   "bmi": 24.61,
+   "obese": false
+  },
+  {
+   "age": 43,
+   "taille": 156,
+   "poids": 53,
+   "mesure": 0.56,
+   "bmi": 21.78,
+   "obese": false
+  },
+  {
+   "age": 50,
+   "taille": 170,
+   "poids": 57,
+   "mesure": 0.53,
+   "bmi": 19.72,
+   "obese": false
+  },
+  {
+   "age": 47,
+   "taille": 169,
+   "poids": 53,
+   "mesure": 0.54,
+   "bmi": 18.56,
+   "obese": false
+  },
+  {
+   "age": 35,
+   "taille": 158,
+   "poids": 72,
+   "mesure": 0.51,
+   "bmi": 28.84,
+   "obese": false
+  },
+  {
+   "age": 23,
+   "taille": 175,
+   "poids": 74,
+   "mesure": 0.47,
+   "bmi": 24.16,
+   "obese": false
+  },
+  {
+   "age": 25,
+   "taille": 187,
+   "poids": 80,
+   "mesure": 0.58,
+   "bmi": 22.88,
+   "obese": false
+  },
+  {
+   "age": 25,
+   "taille": 187,
+   "poids": 80,
+   "mesure": 0.48,
+   "bmi": 22.88,
+   "obese": false
+  },
+  {
+   "age": 26,
+   "taille": 170,
+   "poids": 63,
+   "mesure": 0.49,
+   "bmi": 21.8,
+   "obese": false
+  },
+  {
+   "age": 26,
+   "taille": 170,
+   "poids": 68,
+   "mesure": 0.47,
+   "bmi": 23.53,
+   "obese": false
+  },
+  {
+   "age": 53,
+   "taille": 155,
+   "poids": 50,
+   "mesure": 0.82,
+   "bmi": 20.81,
+   "obese": false
+  },
+  {
+   "age": 55,
+   "taille": 154,
+   "poids": 55,
+   "mesure": 0.55,
+   "bmi": 23.19,
+   "obese": false
+  },
+  {
+   "age": 44,
+   "taille": 150,
+   "poids": 43,
+   "mesure": 0.49,
+   "bmi": 19.11,
+   "obese": false
+  },
+  {
+   "age": 41,
+   "taille": 158,
+   "poids": 66,
+   "mesure": 0.45,
+   "bmi": 26.44,
+   "obese": false
+  },
+  {
+   "age": 52,
+   "taille": 155,
+   "poids": 55,
+   "mesure": 0.69,
+   "bmi": 22.89,
+   "obese": false
+  },
+  {
+   "age": 51,
+   "taille": 155,
+   "poids": 90,
+   "mesure": 0.62,
+   "bmi": 37.46,
+   "obese": true
+  },
+  {
+   "age": 60,
+   "taille": 170,
+   "poids": 60,
+   "mesure": 0.55,
+   "bmi": 20.76,
+   "obese": false
+  },
+  {
+   "age": 48,
+   "taille": 159,
+   "poids": 55,
+   "mesure": 0.48,
+   "bmi": 21.76,
+   "obese": false
+  },
+  {
+   "age": 51,
+   "taille": 165,
+   "poids": 69,
+   "mesure": 0.56,
+   "bmi": 25.34,
+   "obese": false
+  },
+  {
+   "age": 46,
+   "taille": 163,
+   "poids": 84,
+   "mesure": 0.52,
+   "bmi": 31.62,
+   "obese": true
+  },
+  {
+   "age": 48,
+   "taille": 160,
+   "poids": 70,
+   "mesure": 0.49,
+   "bmi": 27.34,
+   "obese": false
+  },
+  {
+   "age": 30,
+   "taille": 178,
+   "poids": 56,
+   "mesure": 0.5,
+   "bmi": 17.67,
+   "obese": false
+  },
+  {
+   "age": 28,
+   "taille": 163,
+   "poids": 52,
+   "mesure": 0.55,
+   "bmi": 19.57,
+   "obese": false
+  },
+  {
+   "age": 45,
+   "taille": 158,
+   "poids": 61,
+   "mesure": 0.43,
+   "bmi": 24.44,
+   "obese": false
+  },
+  {
+   "age": 54,
+   "taille": 160,
+   "poids": 55,
+   "mesure": 0.52,
+   "bmi": 21.48,
+   "obese": false
+  },
+  {
+   "age": 30,
+   "taille": 158,
+   "poids": 56,
+   "mesure": 0.43,
+   "bmi": 22.43,
+   "obese": false
+  },
+  {
+   "age": 47,
+   "taille": 180,
+   "poids": 79,
+   "mesure": 0.48,
+   "bmi": 24.38,
+   "obese": false
+  },
+  {
+   "age": 34,
+   "taille": 162,
+   "poids": 53,
+   "mesure": 0.47,
+   "bmi": 20.2,
+   "obese": false
+  },
+  {
+   "age": 49,
+   "taille": 172,
+   "poids": 69,
+   "mesure": 0.46,
+   "bmi": 23.32,
+   "obese": false
+  },
+  {
+   "age": 26,
+   "taille": 176,
+   "poids": 76,
+   "mesure": 0.54,
+   "bmi": 24.54,
+   "obese": false
+  },
+  {
+   "age": 41,
+   "taille": 152,
+   "poids": 77,
+   "mesure": 0.55,
+   "bmi": 33.33,
+   "obese": true
+  },
+  {
+   "age": 48,
+   "taille": 185,
+   "poids": 75,
+   "mesure": 0.71,
+   "bmi": 21.91,
+   "obese": false
+  },
+  {
+   "age": 35,
+   "taille": 175,
+   "poids": 72,
+   "mesure": 0.44,
+   "bmi": 23.51,
+   "obese": false
+  },
+  {
+   "age": 30,
+   "taille": 181,
+   "poids": 85,
+   "mesure": 0.49,
+   "bmi": 25.95,
+   "obese": false
+  },
+  {
+   "age": 58,
+   "taille": 160,
+   "poids": 72,
+   "mesure": 0.59,
+   "bmi": 28.12,
+   "obese": false
+  },
+  {
+   "age": 29,
+   "taille": 158,
+   "poids": 44,
+   "mesure": 0.47,
+   "bmi": 17.63,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 165,
+   "poids": 72,
+   "mesure": 0.49,
+   "bmi": 26.45,
+   "obese": false
+  },
+  {
+   "age": 41,
+   "taille": 158,
+   "poids": 58,
+   "mesure": 0.54,
+   "bmi": 23.23,
+   "obese": false
+  },
+  {
+   "age": 29,
+   "taille": 183,
+   "poids": 84,
+   "mesure": 0.49,
+   "bmi": 25.08,
+   "obese": false
+  },
+  {
+   "age": 64,
+   "taille": 156,
+   "poids": 60,
+   "mesure": 0.7,
+   "bmi": 24.65,
+   "obese": false
+  },
+  {
+   "age": 47,
+   "taille": 168,
+   "poids": 53,
+   "mesure": 0.59,
+   "bmi": 18.78,
+   "obese": false
+  },
+  {
+   "age": 53,
+   "taille": 160,
+   "poids": 55,
+   "mesure": 0.64,
+   "bmi": 21.48,
+   "obese": false
+  },
+  {
+   "age": 28,
+   "taille": 174,
+   "poids": 68,
+   "mesure": 0.5,
+   "bmi": 22.46,
+   "obese": false
+  },
+  {
+   "age": 63,
+   "taille": 186,
+   "poids": 83,
+   "mesure": 0.69,
+   "bmi": 23.99,
+   "obese": false
+  },
+  {
+   "age": 34,
+   "taille": 183,
+   "poids": 80,
+   "mesure": 0.46,
+   "bmi": 23.89,
+   "obese": false
+  },
+  {
+   "age": 45,
+   "taille": 168,
+   "poids": 95,
+   "mesure": 0.59,
+   "bmi": 33.66,
+   "obese": true
+  },
+  {
+   "age": 35,
+   "taille": 178,
+   "poids": 65,
+   "mesure": 0.48,
+   "bmi": 20.52,
+   "obese": false
+  },
+  {
+   "age": 36,
+   "taille": 168,
+   "poids": 101,
+   "mesure": 0.59,
+   "bmi": 35.79,
+   "obese": true
+  },
+  {
+   "age": 32,
+   "taille": 175,
+   "poids": 72,
+   "mesure": 0.59,
+   "bmi": 23.51,
+   "obese": false
+  },
+  {
+   "age": 48,
+   "taille": 169,
+   "poids": 60,
+   "mesure": 0.61,
+   "bmi": 21.01,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 180,
+   "poids": 115,
+   "mesure": 0.65,
+   "bmi": 35.49,
+   "obese": true
+  },
+  {
+   "age": 54,
+   "taille": 160,
+   "poids": 55,
+   "mesure": 0.59,
+   "bmi": 21.48,
+   "obese": false
+  },
+  {
+   "age": 59,
+   "taille": 156,
+   "poids": 50,
+   "mesure": 0.79,
+   "bmi": 20.55,
+   "obese": false
+  },
+  {
+   "age": 58,
+   "taille": 157,
+   "poids": 62,
+   "mesure": 0.76,
+   "bmi": 25.15,
+   "obese": false
+  },
+  {
+   "age": 55,
+   "taille": 162,
+   "poids": 58,
+   "mesure": 0.52,
+   "bmi": 22.1,
+   "obese": false
+  },
+  {
+   "age": 25,
+   "taille": 174,
+   "poids": 71,
+   "mesure": 0.47,
+   "bmi": 23.45,
+   "obese": false
+  },
+  {
+   "age": 38,
+   "taille": 174,
+   "poids": 76,
+   "mesure": 0.57,
+   "bmi": 25.1,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 180,
+   "poids": 80,
+   "mesure": 0.52,
+   "bmi": 24.69,
+   "obese": false
+  },
+  {
+   "age": 36,
+   "taille": 182,
+   "poids": 75,
+   "mesure": 0.57,
+   "bmi": 22.64,
+   "obese": false
+  },
+  {
+   "age": 50,
+   "taille": 160,
+   "poids": 64,
+   "mesure": 0.59,
+   "bmi": 25.0,
+   "obese": false
+  },
+  {
+   "age": 41,
+   "taille": 170,
+   "poids": 68,
+   "mesure": 0.49,
+   "bmi": 23.53,
+   "obese": false
+  },
+  {
+   "age": 46,
+   "taille": 167,
+   "poids": 96,
+   "mesure": 0.63,
+   "bmi": 34.42,
+   "obese": true
+  },
+  {
+   "age": 46,
+   "taille": 177,
+   "poids": 72,
+   "mesure": 0.4,
+   "bmi": 22.98,
+   "obese": false
+  },
+  {
+   "age": 45,
+   "taille": 175,
+   "poids": 100,
+   "mesure": 0.79,
+   "bmi": 32.65,
+   "obese": true
+  },
+  {
+   "age": 45,
+   "taille": 175,
+   "poids": 75,
+   "mesure": 0.5,
+   "bmi": 24.49,
+   "obese": false
+  },
+  {
+   "age": 39,
+   "taille": 165,
+   "poids": 64,
+   "mesure": 0.5,
+   "bmi": 23.51,
+   "obese": false
+  },
+  {
+   "age": 23,
+   "taille": 176,
+   "poids": 65,
+   "mesure": 0.51,
+   "bmi": 20.98,
+   "obese": false
+  },
+  {
+   "age": 24,
+   "taille": 179,
+   "poids": 64,
+   "mesure": 0.43,
+   "bmi": 19.97,
+   "obese": false
+  },
+  {
+   "age": 50,
+   "taille": 180,
+   "poids": 85,
+   "mesure": 0.74,
+   "bmi": 26.23,
+   "obese": false
+  },
+  {
+   "age": 31,
+   "taille": 182,
+   "poids": 75,
+   "mesure": 0.5,
+   "bmi": 22.64,
+   "obese": false
+  },
+  {
+   "age": 32,
+   "taille": 150,
+   "poids": 50,
+   "mesure": 0.49,
+   "bmi": 22.22,
+   "obese": false
+  },
+  {
+   "age": 42,
+   "taille": 165,
+   "poids": 68,
+   "mesure": 0.48,
+   "bmi": 24.98,
+   "obese": false
+  },
+  {
+   "age": 49,
+   "taille": 175,
+   "poids": 80,
+   "mesure": 0.53,
+   "bmi": 26.12,
+   "obese": false
+  },
+  {
+   "age": 38,
+   "taille": 168,
+   "poids": 62,
+   "mesure": 0.51,
+   "bmi": 21.97,
+   "obese": false
+  },
+  {
+   "age": 40,
+   "taille": 176,
+   "poids": 100,
+   "mesure": 0.63,
+   "bmi": 32.28,
+   "obese": true
+  },
+  {
+   "age": 56,
+   "taille": 172,
+   "poids": 80,
+   "mesure": 0.47,
+   "bmi": 27.04,
+   "obese": false
+  },
+  {
+   "age": 48,
+   "taille": 172,
+   "poids": 85,
+   "mesure": 0.57,
+   "bmi": 28.73,
+   "obese": false
+  },
+  {
+   "age": 53,
+   "taille": 183,
+   "poids": 82,
+   "mesure": 0.63,
+   "bmi": 24.49,
+   "obese": false
+  },
+  {
+   "age": 28,
+   "taille": 165,
+   "poids": 68,
+   "mesure": 0.46,
+   "bmi": 24.98,
+   "obese": false
+  },
+  {
+   "age": 43,
+   "taille": 158,
+   "poids": 60,
+   "mesure": 0.49,
+   "bmi": 24.03,
+   "obese": false
+  },
+  {
+   "age": 52,
+   "taille": 163,
+   "poids": 57,
+   "mesure": 0.52,
+   "bmi": 21.45,
+   "obese": false
+  },
+  {
+   "age": 35,
+   "taille": 170,
+   "poids": 52,
+   "mesure": 0.46,
+   "bmi": 17.99,
+   "obese": false
+  }
+ ]
+}

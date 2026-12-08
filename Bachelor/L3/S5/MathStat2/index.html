@@ -17,6 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
+<style>
+.viz-tip { position: fixed; z-index: 30; pointer-events: none; display: none;
+           background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-chip);
+           padding: .35rem .65rem; font-size: .9rem; line-height: 1.45; color: var(--ink);
+           box-shadow: 0 2px 10px rgb(0 0 0 / .15); max-width: 22rem; }
+.viz-tip strong { display: block; }
+.viz-tip .k { display: block; color: var(--muted); }
+</style>
 </head>
 <body data-base="../../../../">
 
@@ -29,6 +37,64 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>110 subjects, the tested nine highlighted</h2>
+  <p>
+    Each point is one subject of the intima-media study, read straight from
+    <code>data/post-199413-Intima_Media.txt</code>: body mass index along the axis, the
+    thickness of the artery wall (<code>mesure</code>, in mm) up the side. The practical's
+    question is whether the 9 subjects whose body mass index exceeds 30 have a mean wall
+    thickness above 0.58 mm. The notebook's saved output gives the measured answer: their
+    mean is 0.6188889 mm, t&nbsp;=&nbsp;1.5272 on 8 degrees of freedom,
+    p&nbsp;=&nbsp;0.08262, so at the usual 5% level the study does not establish it. Pick
+    another horizontal axis, or hover a point to read one subject.
+  </p>
+  <figure>
+    <div class="controls">
+      <label for="intima-x">Horizontal axis</label>
+      <select id="intima-x">
+        <option value="bmi" selected>Body mass index</option>
+        <option value="age">Age</option>
+        <option value="poids">Weight</option>
+        <option value="taille">Height</option>
+      </select>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>body mass index over 30, 9 subjects</span>
+      <span><i style="background:var(--muted)"></i>the other 101 subjects</span>
+      <span><i style="height:2px;background:var(--orange)"></i>the tested value, 0.58 mm</span>
+    </div>
+    <div id="intima-plot" data-viz="intima"></div>
+    <p class="num" id="intima-readout" style="color:var(--muted);font-size:.9rem;margin:.55rem 0 0"></p>
+    <figcaption>
+      The blue points are the group the t-test runs on; the orange line marks the 0.58 mm
+      their mean is compared to; when the axis is body mass index, a faint vertical line
+      marks 30, the boundary of that group. Source: <code>data/post-199413-Intima_Media.txt</code>,
+      and the t-test read from the saved output of
+      <code>TPs/html/TP_Synthese_Fil_Conducteur.html</code>, rendered from
+      <code>TPs/code/TP_Synthese_Fil_Conducteur.qmd</code>.
+    </figcaption>
+  </figure>
+
+  <h2>A prevalence against its reference</h2>
+  <p>
+    The second dataset the folder ships records HIV prevalence in Africa. Among its 147
+    subjects aged 18 to 25, 10 tested positive, and the practical asks whether that share
+    sits below 10%. The saved output answers with an observed proportion of 0.06802721,
+    chi-square 1.6697, p&nbsp;=&nbsp;0.09815 and a 95% confidence interval running from 0
+    to 0.110572. At the 5% level that is not established either: the interval still
+    straddles the reference. Hover the interval to read the counts.
+  </p>
+  <figure>
+    <div id="prevalence-plot" data-viz="prevalence"></div>
+    <figcaption>
+      The point is the observed proportion among the 18 to 25 year olds; the whisker is
+      its one-sided 95% confidence interval; the orange line is the 10% reference. Source:
+      <code>data/post-199414-prevalsidafric.xls</code>, and the proportion test read from
+      the saved output of <code>TPs/html/TP_Synthese_Fil_Conducteur.html</code>.
+    </figcaption>
+  </figure>
+
   <div class="cards">
     <a class="card" href="TPs/html/">
       <span class="tag">Rendered</span>
@@ -47,5 +113,179 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const label = (svg, x, y, str, attrs = {}) => {
+  const t = el('text', { x, y, ...attrs });
+  t.textContent = str;
+  svg.append(t);
+  return t;
+};
+
+const [intima, prevalence] = await Promise.all([
+  fetch('web/intima.json').then(r => r.json()),
+  fetch('web/prevalence.json').then(r => r.json())
+]);
+
+/* one tooltip for both figures, filled with textContent only */
+const tip = document.createElement('div');
+tip.className = 'viz-tip';
+document.body.append(tip);
+function placeTip(x, y) {
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - r.width - 8) + 'px';
+  tip.style.top = (y - r.height - 14 < 8 ? y + 18 : y - r.height - 14) + 'px';
+}
+function showTip(x, y, strong, weak) {
+  tip.replaceChildren();
+  const s = document.createElement('strong');
+  s.textContent = strong;
+  tip.append(s);
+  if (weak) {
+    const w = document.createElement('span');
+    w.className = 'k';
+    w.textContent = weak;
+    tip.append(w);
+  }
+  tip.style.display = 'block';
+  placeTip(x, y);
+}
+const hideTip = () => { tip.style.display = 'none'; };
+
+/* ---- the intima-media scatter, redrawn for the chosen axis ---- */
+const AXES = {
+  bmi:    { label: 'body mass index', domain: [16, 40], ticks: [20, 25, 30, 35, 40], at: s => s.bmi },
+  age:    { label: 'age (years)', domain: [18, 68], ticks: [20, 30, 40, 50, 60], at: s => s.age },
+  poids:  { label: 'weight (kg)', domain: [40, 120], ticks: [40, 60, 80, 100, 120], at: s => s.poids },
+  taille: { label: 'height (cm)', domain: [146, 192], ticks: [150, 160, 170, 180, 190], at: s => s.taille }
+};
+const hostA = document.getElementById('intima-plot');
+const readout = document.getElementById('intima-readout');
+const select = document.getElementById('intima-x');
+const IDLE = 'Hover a point to read one subject.';
+
+function drawIntima(key) {
+  const conf = AXES[key];
+  const W = 640, H = 400, L = 56, R = 18, T = 34, B = 54;
+  const yLo = 0.38, yHi = 0.86, yTicks = [0.4, 0.5, 0.6, 0.7, 0.8];
+  const px = v => L + (v - conf.domain[0]) / (conf.domain[1] - conf.domain[0]) * (W - L - R);
+  const py = v => T + (1 - (v - yLo) / (yHi - yLo)) * (H - T - B);
+
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  svg.setAttribute('aria-label',
+    `Wall thickness in mm against ${conf.label} for the ${intima.n} subjects of the study;` +
+    ` the ${intima.n_obese} subjects of the tested group are highlighted.`);
+
+  yTicks.forEach(v => {
+    svg.append(el('line', { x1: L, x2: W - R, y1: py(v), y2: py(v), class: 'grid-line' }));
+    label(svg, L - 8, py(v) + 4, v.toFixed(1), { 'text-anchor': 'end' });
+  });
+  svg.append(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, class: 'grid-line' }));
+  conf.ticks.forEach(v => label(svg, px(v), H - B + 22, String(v), { 'text-anchor': 'middle' }));
+  const yMid = (T + H - B) / 2;
+  label(svg, 14, yMid, 'wall thickness (mm)',
+        { 'text-anchor': 'middle', transform: `rotate(-90 14 ${yMid})` });
+  label(svg, L, H - 6, conf.label, { 'text-anchor': 'start' });
+
+  /* the tested value, a mark in the university's orange; the legend names it */
+  svg.append(el('line', { x1: L, x2: W - R, y1: py(intima.mu), y2: py(intima.mu),
+                          stroke: 'var(--orange)', 'stroke-width': 1.5 }));
+
+  if (key === 'bmi') {
+    svg.append(el('line', { x1: px(intima.bmi_cut), x2: px(intima.bmi_cut), y1: T, y2: H - B,
+                            stroke: 'var(--muted)', 'stroke-width': 1, opacity: .45 }));
+    label(svg, px(intima.bmi_cut) + 6, T + 4, `body mass index ${intima.bmi_cut}`,
+          { fill: 'var(--muted)', 'font-size': '.85rem',
+            stroke: 'var(--paper)', 'stroke-width': 3, 'paint-order': 'stroke' });
+  }
+
+  const drawDot = s => {
+    const base = s.obese ? 6.5 : 5;
+    const dot = el('circle', {
+      cx: px(conf.at(s)), cy: py(s.mesure), r: base,
+      fill: s.obese ? 'var(--accent)' : 'var(--muted)',
+      stroke: 'var(--paper)', 'stroke-width': 2, opacity: s.obese ? 1 : .8
+    });
+    const title = el('title');
+    title.textContent = `${s.mesure} mm, ${s.age} years, ${s.taille} cm, ${s.poids} kg, body mass index ${s.bmi}`;
+    const weak = `${s.age} years, ${s.taille} cm, ${s.poids} kg, body mass index ${s.bmi}`;
+    const hit = el('circle', { cx: px(conf.at(s)), cy: py(s.mesure), r: 14, fill: 'transparent' });
+    hit.addEventListener('pointerenter', e => {
+      dot.setAttribute('r', base + 1.5);
+      showTip(e.clientX, e.clientY, `${s.mesure} mm wall thickness`, weak);
+      readout.textContent = `${s.mesure} mm wall thickness, ${weak}`;
+    });
+    hit.addEventListener('pointermove', e => placeTip(e.clientX, e.clientY));
+    hit.addEventListener('pointerleave', () => {
+      dot.setAttribute('r', base);
+      hideTip();
+      readout.textContent = IDLE;
+    });
+    const g = el('g');
+    g.append(dot, title, hit);
+    svg.append(g);
+  };
+  intima.subjects.filter(s => !s.obese).forEach(drawDot);
+  intima.subjects.filter(s => s.obese).forEach(drawDot);
+
+  hostA.replaceChildren(svg);
+}
+
+select.addEventListener('change', () => drawIntima(select.value));
+drawIntima(select.value);
+readout.textContent = IDLE;
+
+/* ---- the prevalence and its interval, against the reference ---- */
+const hostB = document.getElementById('prevalence-plot');
+{
+  const W = 640, H = 210, L = 56, R = 24, T = 40, B = 52;
+  const span = 0.15, y = 112;
+  const px = v => L + v / span * (W - L - R);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  svg.setAttribute('aria-label',
+    `Observed prevalence among the ${prevalence.n} subjects aged 18 to 25, with its` +
+    ` 95% confidence interval, against the ${prevalence.p0 * 100}% reference.`);
+
+  [0, 0.05, 0.1, 0.15].forEach(v => {
+    svg.append(el('line', { x1: px(v), x2: px(v), y1: T, y2: H - B, class: 'grid-line' }));
+    label(svg, px(v), H - B + 22, v === 0 ? '0' : v.toFixed(2), { 'text-anchor': 'middle' });
+  });
+  svg.append(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, class: 'grid-line' }));
+  label(svg, L, H - 6, 'share testing positive, 18 to 25 years old', { 'text-anchor': 'start' });
+
+  svg.append(el('line', { x1: px(prevalence.p0), x2: px(prevalence.p0), y1: T - 8, y2: H - B,
+                          stroke: 'var(--orange)', 'stroke-width': 1.5 }));
+  label(svg, px(prevalence.p0), T - 14, `the reference, ${prevalence.p0 * 100}%`,
+        { 'text-anchor': 'middle', fill: 'var(--orange-text)', 'font-size': '.85rem' });
+
+  svg.append(el('line', { x1: px(prevalence.ci_low), x2: px(prevalence.ci_high), y1: y, y2: y, class: 'err' }));
+  [prevalence.ci_low, prevalence.ci_high].forEach(v =>
+    svg.append(el('line', { x1: px(v), x2: px(v), y1: y - 7, y2: y + 7, class: 'err' })));
+  label(svg, px(prevalence.ci_high), y + 26, '95% confidence interval',
+        { 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': '.85rem' });
+
+  const dot = el('circle', { cx: px(prevalence.p_hat), cy: y, r: 7,
+                             fill: 'var(--accent)', stroke: 'var(--paper)', 'stroke-width': 2 });
+  label(svg, px(prevalence.p_hat), y - 18, `${prevalence.positive} of ${prevalence.n}`,
+        { 'text-anchor': 'middle', class: 'val' });
+
+  const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' });
+  hit.addEventListener('pointermove', e => {
+    showTip(e.clientX, e.clientY, `share ${prevalence.p_hat}`,
+            `${prevalence.positive} positives in ${prevalence.n} subjects aged 18 to 25;` +
+            ` 95% CI ${prevalence.ci_low} to ${prevalence.ci_high};` +
+            ` chi-square ${prevalence.chi2}, p = ${prevalence.p}`);
+  });
+  hit.addEventListener('pointerleave', hideTip);
+
+  svg.append(dot, hit);
+  hostB.replaceChildren(svg);
+}
+</script>
 </body>
 </html>
