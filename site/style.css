@@ -445,6 +445,7 @@ figure { margin: 1.4rem 0; }
 figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; max-width: var(--measure); }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg.matrix { max-width: 540px; }
+svg.line-chart { max-width: 760px; }
 svg text { font-family: var(--mono); font-size: 1rem; fill: var(--muted); }
 svg text.val { fill: var(--ink); }
 svg .bar { fill: var(--accent); }
@@ -457,3 +458,28 @@ svg .grid-line { stroke: var(--line); stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* lineChart: two highlighted series in the two brand hues, the rest recessive */
+svg .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg .series.muted { stroke: var(--muted); opacity: .55; }
+svg .series.accent { stroke: var(--accent); }
+svg .series.orange { stroke: var(--orange); }
+svg .dot { stroke: var(--surface); stroke-width: 2; }
+svg .dot.muted { fill: var(--muted); }
+svg .dot.accent { fill: var(--accent); }
+svg .dot.orange { fill: var(--orange); }
+
+/* A drawn tour: cities as dots, the tour as one closed line */
+.tour-plot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem; }
+.tour-plot svg { aspect-ratio: 1; }
+.tour-plot .edge { fill: none; stroke: var(--orange); stroke-width: 5; stroke-linejoin: round; }
+.tour-plot .edge.optimal { stroke: var(--accent); }
+.tour-plot .city { fill: var(--ink); }
+.tour-figures { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tour-figures figure { margin: 0; }
+
+/* An embedded page of its own, shown whole */
+.embed { width: 100%; height: 720px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+/* a page laid out for a desktop screen gives way to a link to it on a phone */
+.embed-link { display: none; }
+@media (max-width: 700px) { .embed { display: none; } .embed-link { display: grid; } }

@@ -203,3 +203,82 @@ export function groupedBars(host, { rows, metrics, format = v => v.toFixed(3), d
   host.replaceChildren(s);
   return s;
 }
+
+/**
+ * Lines on shared axes, linear or logarithmic, each series named at its last point.
+ * series: [{ label, points: [[x, y], ...], tone? }], tone 'accent' | 'orange' | 'muted' (default).
+ * Every point carries a <title>, so hovering a marker reads its exact value.
+ */
+export function lineChart(host, { series, logX = false, logY = false, xLabel = '', yLabel = '',
+                                  formatX = v => v, formatY = v => v, xTicks = null, yTicks = null }) {
+  const width = 640, height = 360, padL = 70, padR = 150, padT = 34, padB = 46;
+  const all = series.flatMap(s => s.points);
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const tx = v => (logX ? Math.log10(v) : v), ty = v => (logY ? Math.log10(v) : v);
+  const [x0, x1] = [Math.min(...xs.map(tx)), Math.max(...xs.map(tx))];
+  const [y0, y1] = [Math.min(...ys.map(ty)), Math.max(...ys.map(ty))];
+  const x = v => padL + ((tx(v) - x0) / (x1 - x0 || 1)) * (width - padL - padR);
+  const y = v => padT + (1 - (ty(v) - y0) / (y1 - y0 || 1)) * (height - padT - padB);
+  const decades = (lo, hi) => {
+    const out = [];
+    for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) out.push(10 ** e);
+    return out;
+  };
+
+  const s = frame(width, height);
+  s.setAttribute('class', 'line-chart');
+  (yTicks ?? (logY ? decades(y0, y1) : [])).forEach(v => {
+    s.append(svg('line', { x1: padL, x2: width - padR, y1: y(v), y2: y(v), class: 'grid-line' }));
+    const t = svg('text', { x: padL - 8, y: y(v) + 4, 'text-anchor': 'end' });
+    t.textContent = formatY(v);
+    s.append(t);
+  });
+  (xTicks ?? (logX ? decades(x0, x1) : [])).forEach(v => {
+    const t = svg('text', { x: x(v), y: height - padB + 20, 'text-anchor': 'middle' });
+    t.textContent = formatX(v);
+    s.append(t);
+  });
+  s.append(svg('line', { x1: padL, x2: width - padR, y1: height - padB, y2: height - padB, class: 'grid-line' }));
+  if (xLabel) {
+    const t = svg('text', { x: padL, y: height - 6 });
+    t.textContent = xLabel;
+    s.append(t);
+  }
+  if (yLabel) {
+    const t = svg('text', { x: 0, y: 14 });
+    t.textContent = yLabel;
+    s.append(t);
+  }
+
+  // muted series first, so the highlighted ones are drawn over them
+  const order = [...series].sort((a, b) => (a.tone && a.tone !== 'muted' ? 1 : 0) - (b.tone && b.tone !== 'muted' ? 1 : 0));
+  const ends = [];
+  order.forEach(sr => {
+    const tone = sr.tone || 'muted';
+    const pts = [...sr.points].sort((a, b) => a[0] - b[0]);
+    s.append(svg('polyline', { points: pts.map(p => `${x(p[0])},${y(p[1])}`).join(' '), class: `series ${tone}` }));
+    pts.forEach(p => {
+      const dot = svg('circle', { cx: x(p[0]), cy: y(p[1]), r: 4, class: `dot ${tone}` });
+      const title = svg('title');
+      title.textContent = `${sr.label}: ${formatY(p[1])} at ${formatX(p[0])}`;
+      dot.append(title);
+      s.append(dot);
+    });
+    const last = pts[pts.length - 1];
+    ends.push({ label: sr.label, tone, x: x(last[0]), y: y(last[1]) });
+  });
+
+  // labels at the line ends, nudged apart so none overlaps the next
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) {
+    if (ends[i].y - ends[i - 1].y < 18) ends[i].y = ends[i - 1].y + 18;
+  }
+  ends.forEach(e => {
+    const t = svg('text', { x: e.x + 10, y: e.y + 4, class: e.tone === 'muted' ? '' : 'val' });
+    t.textContent = e.label;
+    s.append(t);
+  });
+
+  host.replaceChildren(s);
+  return s;
+}
