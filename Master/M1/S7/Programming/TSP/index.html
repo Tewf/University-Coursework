@@ -55,8 +55,9 @@
 
   <h2>How far from the best known tour</h2>
   <figure>
-    <div id="gaps"></div>
+    <div id="gaps" data-alt="Furthest-pair insertion lands closest to the optimum of the heuristics, ahead of greedy edge and nearest neighbour."></div>
     <figcaption>
+      Furthest-pair insertion lands closest to the optimum of the three real heuristics.
       Median length above the published optimum over the fifteen TSPLIB&nbsp;95 instances the
       course provides (14 to 1002 cities); Held-Karp only where it finishes.
       <span id="off-scale"></span>
@@ -66,8 +67,9 @@
 
   <h2>What exactness costs</h2>
   <figure>
-    <div id="times"></div>
+    <div id="times" data-alt="Held-Karp's time explodes with the number of cities, while the heuristics' grows slowly."></div>
     <figcaption>
+      Exactness costs exponential time: Held-Karp's line climbs off the chart while the heuristics' stay low.
       Mean time of one solve on random instances, three per size, both axes logarithmic. Held-Karp
       runs in <i>O</i>(<i>n</i>&sup2;&nbsp;2<sup><i>n</i></sup>) and stops being usable in the mid-twenties;
       the heuristics stay polynomial up to 2000 cities. Hover a point for its value.

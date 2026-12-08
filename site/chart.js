@@ -43,6 +43,12 @@ function svg(tag, attrs = {}) {
   return n;
 }
 
+/** Puts a chart in its host; the host's data-alt, one sentence giving the chart's message, becomes its alt text. */
+function mount(host, s) {
+  if (host.dataset.alt) s.setAttribute('aria-label', host.dataset.alt);
+  host.replaceChildren(s);
+}
+
 function frame(width, height) {
   const s = svg('svg', {
     viewBox: `0 0 ${width} ${height}`,
@@ -105,7 +111,7 @@ export function barChart(host, { rows, format = v => v, max = null, alt = null, 
     s.append(t);
   }
 
-  host.replaceChildren(s);
+  mount(host, s);
   return s;
 }
 
@@ -164,7 +170,7 @@ export function matrixChart(host, { labels, colLabels = labels, get, format = v 
     s.append(t);
   }
 
-  host.replaceChildren(s);
+  mount(host, s);
   return s;
 }
 
@@ -218,7 +224,7 @@ export function groupedBars(host, { rows, metrics, format = v => v.toFixed(3), d
     s.append(t);
   });
 
-  host.replaceChildren(s);
+  mount(host, s);
   return s;
 }
 
@@ -300,7 +306,7 @@ export function lineChart(host, { series, logX = false, logY = false, xLabel = '
     s.append(t);
   });
 
-  host.replaceChildren(s);
+  mount(host, s);
   return s;
 }
 
@@ -345,6 +351,6 @@ export function dumbbellChart(host, { rows, names, format = v => v, axisLabel = 
     t.textContent = axisLabel;
     s.append(t);
   }
-  host.replaceChildren(s);
+  mount(host, s);
   return s;
 }

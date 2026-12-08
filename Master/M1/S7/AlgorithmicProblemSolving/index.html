@@ -42,8 +42,9 @@
 
   <h2>APP1: the maze is a tree, so the way out is a tree walk</h2>
   <figure>
-    <div id="app1-chart"></div>
+    <div id="app1-chart" data-alt="Reading the maze as a tree examines far fewer cells than Dijkstra or A*, and the gap widens as the maze grows."></div>
     <figcaption>
+      Reading the maze as a tree examines far fewer cells than either graph search.
       Cells a search examines to reach the far corner of a square maze, mean of 20 mazes per size,
       both axes logarithmic. Reading the maze as the tree of its divisions examines a small
       fraction of what a graph search does. Source: <code>APP1-maze/solution/implementation/python/benchmark.py</code>.
@@ -60,8 +61,9 @@
   <h2>APP2: dynamic programming against two to the <i>N</i></h2>
   <div class="stats" id="app2-stats"></div>
   <figure>
-    <div id="app2-chart"></div>
+    <div id="app2-chart" data-alt="The plain recursion's calls grow exponentially with the stick's length, the dynamic programme's iterations only polynomially."></div>
     <figcaption>
+      The recursion's work explodes with the length; the dynamic programme's barely moves.
       Work to solve one stick of length <i>N</i>: calls of the plain recursion against iterations of
       the bottom-up dynamic programme, logarithmic scale. Source:
       <code>APP2-candy-crush/solution/implementation/benchmark.py</code>.
@@ -77,7 +79,7 @@
 
   <h2>APP3: the fewest rooms, by maximum flow</h2>
   <figure>
-    <div id="app3-chart"></div>
+    <div id="app3-chart" data-alt="On timetables built against it, first-fit needs more rooms with every course, while maximum flow keeps the exact answer of two."></div>
     <figcaption>
       Rooms needed on a family of timetables built to defeat first-fit: the exact answer stays at
       two while the greedy one grows with every course. Source:
@@ -103,8 +105,9 @@
     </div>
   </div>
   <figure>
-    <div id="app4-chart"></div>
+    <div id="app4-chart" data-alt="Christofides gives the shortest drilling order, nearest hole and double tree follow, and the current order is by far the longest."></div>
     <figcaption>
+      Christofides drills the shortest route, the current order by far the longest.
       Length over the minimum spanning tree, mean of 20 boards of 100 holes: no tour can be
       shorter than the tree. Source: <code>APP4-hole-drilling/solution/implementation/benchmark.py</code>.
     </figcaption>
