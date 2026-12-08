@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
+<style>#app4-chart svg .bar.alt { fill: var(--orange); } #maze .edge { stroke-width: 12; stroke-linecap: round; }</style>
 </head>
 <body data-base="../../../../">
 
@@ -24,11 +25,97 @@
 
   <section class="hero">
     <p class="context">M1 Artificial Intelligence, semester 7, APP</p>
-    <h1>Algorithmic Problem Solving</h1>
-    <p class="lede">Taught by <em>apprentissage par probl&egrave;me</em>: four projects, each worked by a group across several sessions. Implementing one is optional, which is why all four have a folder waiting, and why not all of them hold code yet.</p>
+    <div class="hero-grid">
+      <div>
+        <h1>Four problems, each solved, proved and then measured.</h1>
+        <p class="lede">A maze, a candy stick, a school timetable and a circuit board: a method for each, a proof of what it guarantees, and an implementation that checks the proof against numbers.</p>
+        <p>Taught by <em>apprentissage par probl&egrave;me</em>: each project worked by a group across several sessions, the report written together. Every figure below is printed by the project's own benchmark.</p>
+      </div>
+      <div>
+        <div class="tour-plot"><svg id="maze" role="img" aria-label="A 24 by 24 maze and its one route from the top-left corner to the bottom-right"></svg></div>
+        <p class="num" id="maze-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
+      </div>
+    </div>
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>APP1: the maze is a tree, so the way out is a tree walk</h2>
+  <figure>
+    <div id="app1-chart"></div>
+    <figcaption>
+      Cells a search examines to reach the far corner of a square maze, mean of 20 mazes per size,
+      both axes logarithmic. Reading the maze as the tree of its divisions examines a small
+      fraction of what a graph search does. Source: <code>APP1-maze/solution/implementation/python/benchmark.py</code>.
+    </figcaption>
+  </figure>
+  <p>
+    A maze built by recursive division, each wall opened by a single door, is a spanning tree,
+    so there is one route and it runs through the lowest common ancestor of the start and the
+    exit in the tree of divisions. Implemented three times, in C11, C++20 and Python, giving the
+    same maze from the same seed. Report with Amine Nakari, Amir Ben Cheikh, Mohammed Mehdi
+    Berrahou and Omar Fathi.
+  </p>
+
+  <h2>APP2: dynamic programming against two to the <i>N</i></h2>
+  <div class="stats" id="app2-stats"></div>
+  <figure>
+    <div id="app2-chart"></div>
+    <figcaption>
+      Work to solve one stick of length <i>N</i>: calls of the plain recursion against iterations of
+      the bottom-up dynamic programme, logarithmic scale. Source:
+      <code>APP2-candy-crush/solution/implementation/benchmark.py</code>.
+    </figcaption>
+  </figure>
+  <p>
+    A stick of two kinds of segments is cut into pieces to sell as much length as possible. The
+    greedy first attempt is proved to sell at least half the optimum, and fails often; the
+    dynamic programme on prefixes, with its Bellman equation, is exact in quadratic time, and
+    every solver is tested against an exhaustive search. Report with Siwar Daghar, Riyyan Ahmed,
+    Amine Nakari and Helena Dardha.
+  </p>
+
+  <h2>APP3: the fewest rooms, by maximum flow</h2>
+  <figure>
+    <div id="app3-chart"></div>
+    <figcaption>
+      Rooms needed on a family of timetables built to defeat first-fit: the exact answer stays at
+      two while the greedy one grows with every course. Source:
+      <code>APP3-scheduling/solution/implementation/benchmark.py</code>.
+    </figcaption>
+  </figure>
+  <p>
+    A day of courses with headcounts, room capacity and cleaning delays between courses, reduced
+    to a minimum path cover of the compatibility graph and solved as a maximum flow, with the
+    minimum-cut argument for why it is optimal. On random days the greedy schedule is usually
+    right, <span id="app3-random"></span>. Report with Alexandre Cholat, Helena Dardha, Isamu
+    Shibata and Yu Matsuda.
+  </p>
+
+  <h2>APP4: a drilling order never worse than twice the shortest</h2>
+  <div class="demo">
+    <div>
+      <div class="tour-plot"><svg id="board" viewBox="-20 -20 1040 1040" role="img" aria-label="A circuit board of 100 holes and a drilling order"></svg></div>
+    </div>
+    <div>
+      <div class="controls" id="board-orders" role="group" aria-label="Order" style="margin-top:0"></div>
+      <p class="num" id="board-status" style="color:var(--muted);font-size:1rem"></p>
+    </div>
+  </div>
+  <figure>
+    <div id="app4-chart"></div>
+    <figcaption>
+      Length over the minimum spanning tree, mean of 20 boards of 100 holes: no tour can be
+      shorter than the tree. Source: <code>APP4-hole-drilling/solution/implementation/benchmark.py</code>.
+    </figcaption>
+  </figure>
+  <p>
+    The drill's current order has no constant factor against the best; Prim's tree, walked
+    twice and shortcut, gives an order at most twice the shortest, proved in two lemmas, and
+    Christofides' matching brings that to three halves. Each claim is checked on random boards,
+    against the tree bound at a hundred holes and against an exact Held-Karp tour at ten.
+    Report and implementation on my own.
+  </p>
 
   <h2>The practicals</h2>
 <!-- practicals -->
@@ -82,5 +169,6 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module" src="results/page.js"></script>
 </body>
 </html>
