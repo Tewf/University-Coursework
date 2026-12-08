@@ -17,6 +17,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../site/style.css">
+<style>
+/* the figure styles site/style.css does not carry: curves, hover, annotations */
+.viz .curve { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.viz .thin { stroke-width: 1.6; }
+.viz .dashed { stroke-dasharray: 5 4; }
+.viz text.tick { font-size: 13px; }
+.viz text.axis { font-size: 13px; }
+.viz text.note { font-size: 13px; fill: var(--ink); }
+.viz .field { stroke: var(--line); stroke-width: 1.1; opacity: .8; }
+.viz .hairline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.viz .dot { fill: var(--paper); stroke-width: 2; }
+.viz .bar.dim { fill: var(--sunken); stroke: var(--line); stroke-width: 1; }
+/* the TP2 notebook's filename is one long token; let it break inside a caption */
+figcaption code { overflow-wrap: anywhere; }
+</style>
 </head>
 <body data-base="../../../../">
 
@@ -29,6 +44,106 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>The handed-in series, term by term</h2>
+  <p>
+    The work handed in for this course draws the Fourier series of a 2&pi;-periodic ramp,
+    <i>f</i>(<i>x</i>) = &alpha;<i>x</i> + 1 on [&minus;&pi;, &pi;], with the slope
+    &alpha; = 1.572 chosen in the write-up. Slide the number of terms and watch the partial
+    sum cling to the line: it fits ever closer in the middle, and at the ends it overshoots
+    where the periodic extension snaps back, the Gibbs phenomenon the write-up points out.
+    Hover the curve for values.
+  </p>
+  <div class="controls" role="group" aria-label="Fourier partial sum">
+    <button id="f-play" aria-pressed="false">Play</button>
+    <label for="f-n">Terms</label>
+    <input id="f-n" type="range" min="1" max="20" value="20" step="1">
+    <span class="num" id="f-nlabel">N = 20</span>
+    <button id="f-target" aria-pressed="true">Target line</button>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--ramp-5)"></i>partial sum S<sub>N</sub>, darker as terms add</span>
+    <span><i style="border:1.5px dashed var(--muted)"></i>target <i>f</i>(<i>x</i>)</span>
+  </div>
+  <p class="num" id="f-status" style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0"></p>
+  <figure>
+    <div id="fourier" data-viz="fourier"></div>
+    <figcaption>
+      The N-th partial sum against the target line, recomputed from the notebook's own
+      definition: the coefficients are the integrals <code>code/TravauxRendre.qmd</code>
+      (part 1) evaluates with <code>integrate()</code>, done here by Simpson's rule in
+      <code>web/build.py</code>. The notebook plots N = 1, 5 and 20; the slider covers the
+      same range. Source: <code>code/TravauxRendre.qmd</code> and <code>web/data.json</code>.
+    </figcaption>
+  </figure>
+
+  <h2>One signal, sampled and read back as frequencies</h2>
+  <p>
+    The signal-processing practical builds a signal from three sines, samples it every
+    0.125 ms, then reads its spectrum with a fast Fourier transform and cleans it by
+    cutting every component below a threshold. Switch between the signal and its spectrum,
+    and move the threshold: the notebook's own filtering step, at any strictness.
+  </p>
+  <div class="controls" role="group" aria-label="Signal and spectrum">
+    <button id="s-view-signal" aria-pressed="true">Signal</button>
+    <button id="s-view-spectrum" aria-pressed="false">Spectrum</button>
+    <label for="s-threshold">Threshold</label>
+    <input id="s-threshold" type="range" min="0" max="25" value="5" step="0.5">
+    <span class="num" id="s-threshold-label">5</span>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>the mix, sampled where the notebook samples it</span>
+    <span><i style="background:var(--orange)"></i>after the filter</span>
+    <span><i style="border:1.5px dashed var(--gold)"></i>threshold</span>
+  </div>
+  <p class="num" id="s-status" style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0"></p>
+  <figure>
+    <div id="spectrum" data-viz="spectrum"></div>
+    <figcaption>
+      The mix <i>sin</i>(&pi;<i>t</i>) + 0.5 <i>sin</i>(3&pi;<i>t</i>) &minus;
+      2.5 <i>sin</i>(4&pi;<i>t</i> + 9) of <code>code/TP2_Transform&eacute;eDeFourierEtTraitementDuSignal.qmd</code>,
+      sampled at the notebook's 17 points and transformed with R's <code>fft()</code>
+      convention, recomputed in <code>web/build.py</code>. The notebook wraps the mix in
+      Gaussian noise of standard deviation 0.2 before sampling; that draw is saved nowhere,
+      so this figure shows the exact mix underneath. The threshold starts at the notebook's
+      own 5. Source: the TP2 notebook and <code>web/data.json</code>.
+    </figcaption>
+  </figure>
+
+  <h2>Two ways to fish one stock</h2>
+  <p>
+    The differential-equation study hands in a logistic stock <i>r y</i>(1 &minus;
+    <i>y</i>/<i>K</i>) with <i>K</i> = 5, fished either by an effort <i>E y</i>&sup2; or by
+    a fixed quota <i>Q</i>. Pick a rule. Both effort cases settle onto a small remnant,
+    0.37 at <i>E</i> = 0.2 and 0.09 at <i>E</i> = 0.9 (so close to the axis that the
+    write-up titles it extinction), while the high quota <i>Q</i> = 0.8 takes the stock to
+    zero and the low quota <i>Q</i> = 0.1 lets it grow to 4.79. The slope field shows why
+    the curves bend as they do.
+  </p>
+  <div class="controls" role="group" aria-label="Fishing scenario">
+    <span id="p-buttons" style="display:contents"></span>
+    <button id="p-field" aria-pressed="true">Slope field</button>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>the stock <i>y</i>(<i>t</i>)</span>
+    <span><i style="border:1.5px dashed var(--muted)"></i>equilibrium</span>
+    <span><i style="background:var(--hit)"></i>extinction</span>
+  </div>
+  <p class="num" id="p-status" style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0"></p>
+  <figure>
+    <div id="peche" data-viz="peche"></div>
+    <figcaption>
+      Each trajectory is the model of <code>code/TravauxRendre.qmd</code> (part 2) re-solved
+      by fourth-order Runge-Kutta in <code>web/build.py</code> on the notebook's own grid,
+      <i>t</i> from 0 to 30 by 0.1; the notebook solved the same models with
+      <code>deSolve</code>. The dashed line is the equilibrium the trajectory eases onto,
+      the root of growth minus catch; the dot marks where the stock reaches zero.
+      Source: <code>code/TravauxRendre.qmd</code> and <code>web/data.json</code>.
+    </figcaption>
+  </figure>
+
   <div class="cards">
     <a class="card" href="html/">
       <span class="tag">Rendered</span>
@@ -47,5 +162,354 @@
 
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
+<script type="module">
+import { rampColour } from '../../../../site/chart.js';
+
+const data = await (await fetch('web/data.json')).json();
+const NS = 'http://www.w3.org/2000/svg';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PI = Math.PI;
+const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+
+/* a plain xy frame: grid, ticks, one label per axis */
+function frame(host, { width = 640, height = 330, x, y, xTicks, yTicks, xLabel = '', yLabel = '', aria = '' }) {
+  const M = { l: 52, r: 18, t: 16, b: 42 };
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': aria, class: 'viz' });
+  const X = v => M.l + (v - x[0]) / (x[1] - x[0]) * (width - M.l - M.r);
+  const Y = v => M.t + (1 - (v - y[0]) / (y[1] - y[0])) * (height - M.t - M.b);
+  yTicks.forEach(([v, label]) => {
+    svg.append(el('line', { x1: M.l, x2: width - M.r, y1: Y(v), y2: Y(v), class: 'grid-line' }));
+    const t = el('text', { x: M.l - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' });
+    t.textContent = label;
+    svg.append(t);
+  });
+  xTicks.forEach(([v, label]) => {
+    svg.append(el('line', { x1: X(v), x2: X(v), y1: Y(y[0]), y2: Y(y[0]) + 5, stroke: 'var(--line)' }));
+    const t = el('text', { x: X(v), y: Y(y[0]) + 20, 'text-anchor': 'middle', class: 'tick' });
+    t.textContent = label;
+    svg.append(t);
+  });
+  if (xLabel) {
+    const t = el('text', { x: (M.l + width - M.r) / 2, y: height - 6, 'text-anchor': 'middle', class: 'axis' });
+    t.textContent = xLabel;
+    svg.append(t);
+  }
+  if (yLabel) {
+    // bottom-left, under the tick column, where barChart puts its axis label:
+    // the top-left corner belongs to the topmost tick
+    const t = el('text', { x: M.l, y: height - 6, class: 'axis' });
+    t.textContent = yLabel;
+    svg.append(t);
+  }
+  host.replaceChildren(svg);
+  return { svg, X, Y, M, width, height };
+}
+const path = (X, Y, xs, ys, attrs = {}) => {
+  const p = el('polyline', { points: xs.map((xv, i) => `${X(xv)},${Y(ys[i])}`).join(' '), ...attrs });
+  return p;
+};
+
+/* --------------------------------------------- the Fourier partial sums --- */
+const F = data.fourier;
+const fx = Array.from({ length: F.n_points }, (_, i) => -PI + i * 2 * PI / (F.n_points - 1));
+const target = fx.map(xv => F.alpha * xv + 1);
+const partial = (xv, n) => F.coefficients.slice(0, n + 1).reduce((s, c, k) =>
+  k === 0 ? c[0] : s + 2 * (c[0] * Math.cos(k * xv) - c[1] * Math.sin(k * xv)), 0);
+const s20 = fx.map(xv => partial(xv, 20));
+const fPad = 0.4;
+const fLo = Math.min(...target, ...s20) - fPad, fHi = Math.max(...target, ...s20) + fPad;
+const fYTicks = [];
+for (let v = Math.ceil(fLo / 2) * 2; v <= fHi; v += 2) fYTicks.push([v, String(v)]);
+const fPlot = frame(document.getElementById('fourier'), {
+  x: [-PI, PI],
+  y: [fLo, fHi],
+  xTicks: [[-PI, '−π'], [-PI / 2, '−π/2'], [0, '0'], [PI / 2, 'π/2'], [PI, 'π']],
+  yTicks: fYTicks, aria: 'Fourier partial sums against the target line'
+});
+const fTarget = path(fPlot.X, fPlot.Y, fx, target, { class: 'curve thin dashed', stroke: 'var(--muted)' });
+const fCurve = path(fPlot.X, fPlot.Y, fx, s20, { class: 'curve', stroke: rampColour(1) });
+const fHover = el('g');
+fPlot.svg.append(fTarget, fCurve, fHover);
+
+const fN = document.getElementById('f-n'), fNLabel = document.getElementById('f-nlabel');
+const fStatus = document.getElementById('f-status'), fTargetBtn = document.getElementById('f-target');
+function drawFourier() {
+  const n = +fN.value;
+  fNLabel.textContent = `N = ${n}`;
+  fCurve.setAttribute('points', path(fPlot.X, fPlot.Y, fx, fx.map(xv => partial(xv, n))).getAttribute('points'));
+  fCurve.setAttribute('stroke', rampColour(n / 20));
+  fStatus.textContent = `${n} of 20 terms · the highest sum overshoots the jump by ${F.overshoot_pct}%`;
+}
+// hover: map the pointer back into the plot, hairline plus a dot per curve
+fPlot.svg.onpointermove = e => {
+  const r = fPlot.svg.getBoundingClientRect();
+  const px = (e.clientX - r.left) * 640 / r.width;
+  if (px < fPlot.M.l || px > 640 - 18) return;
+  const xv = -PI + (px - fPlot.M.l) / (640 - 18 - fPlot.M.l) * 2 * PI;
+  const s = partial(xv, +fN.value), f = F.alpha * xv + 1;
+  fHover.replaceChildren(
+    el('line', { x1: px, x2: px, y1: 16, y2: 330 - 42, class: 'hairline' }),
+    el('circle', { cx: px, cy: fPlot.Y(f), r: 4, class: 'dot', stroke: 'var(--muted)' }),
+    el('circle', { cx: px, cy: fPlot.Y(s), r: 4, class: 'dot', stroke: 'var(--accent)' })
+  );
+  fStatus.textContent = `x = ${xv.toFixed(2)} · partial sum ${fmt(s)} · target ${fmt(f)}`;
+};
+fPlot.svg.onpointerleave = () => { fHover.replaceChildren(); drawFourier(); };
+fN.addEventListener('input', drawFourier);
+fTargetBtn.addEventListener('click', () => {
+  const on = fTargetBtn.getAttribute('aria-pressed') !== 'true';
+  fTargetBtn.setAttribute('aria-pressed', String(on));
+  fTarget.style.display = on ? '' : 'none';
+});
+const fPlay = document.getElementById('f-play');
+let fTimer = null;
+function fourierStop() {
+  clearInterval(fTimer); fTimer = null;
+  fPlay.textContent = 'Play'; fPlay.setAttribute('aria-pressed', 'false');
+}
+fPlay.addEventListener('click', () => {
+  if (fTimer) return fourierStop();
+  if (reduced) { fN.value = +fN.value >= 20 ? 1 : 20; drawFourier(); return; }
+  fPlay.textContent = 'Pause'; fPlay.setAttribute('aria-pressed', 'true');
+  fTimer = setInterval(() => {
+    const n = +fN.value >= 20 ? 1 : +fN.value + 1;
+    fN.value = n; drawFourier();
+    if (n === 20) fourierStop();
+  }, 160);
+});
+drawFourier();
+
+/* ------------------------------------------- the signal and its spectrum --- */
+const S = data.signal;
+const mixAt = t => S.components.reduce((s, c) => s + c.amp * Math.sin(c.mult * PI * t + c.phase), 0);
+const fineT = Array.from({ length: Math.round(S.t_end / S.fine_step) + 1 }, (_, i) => i * S.fine_step);
+const N = S.times.length;
+const magnitude = k => Math.hypot(S.fft[k][0], S.fft[k][1]);
+const filtered = threshold => S.times.map((_, j) => {
+  let re = 0;
+  for (let k = 0; k < N; k++) if (magnitude(k) >= threshold) {
+    const a = 2 * PI * j * k / N;
+    re += S.fft[k][0] * Math.cos(a) - S.fft[k][1] * Math.sin(a);
+  }
+  return re / N;
+});
+const freqs = S.times.map((_, k) => k / S.freq_scale);
+
+const sHost = document.getElementById('spectrum');
+const sStatus = document.getElementById('s-status');
+const sView = { mode: 'signal' };
+let sPlot = null, sHover = el('g'), sCurveA, sCurveB, sDots, sBars = [], sThresh;
+
+function drawSignal() {
+  const mixFine = fineT.map(mixAt);
+  const filt = filtered(+document.getElementById('s-threshold').value);
+  sPlot = frame(sHost, {
+    x: [0, S.t_end],
+    y: [Math.min(...mixFine, ...S.samples, ...filt) - 0.4, Math.max(...mixFine, ...S.samples, ...filt) + 0.4],
+    xTicks: [[0, '0'], [0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2']],
+    yTicks: [[-4, '−4'], [-2, '−2'], [0, '0'], [2, '2'], [4, '4']],
+    xLabel: 'time (ms)', yLabel: 'amplitude',
+    aria: 'The sampled signal and its filtered reconstruction'
+  });
+  sCurveA = path(sPlot.X, sPlot.Y, fineT, mixFine, { class: 'curve thin', stroke: 'var(--muted)' });
+  sCurveB = path(sPlot.X, sPlot.Y, S.times, filt, { class: 'curve', stroke: 'var(--orange)' });
+  sDots = el('g');
+  S.times.forEach((t, j) => sDots.append(el('circle', {
+    cx: sPlot.X(t), cy: sPlot.Y(S.samples[j]), r: 4, class: 'dot', stroke: 'var(--accent)'
+  })));
+  sHover = el('g');
+  sPlot.svg.append(sCurveA, sCurveB, sDots, sHover);
+  sPlot.svg.onpointermove = e => {
+    const r = sPlot.svg.getBoundingClientRect();
+    const xv = ((e.clientX - r.left) * 640 / r.width - sPlot.M.l) / (640 - 18 - sPlot.M.l) * S.t_end;
+    if (xv < 0 || xv > S.t_end) return;
+    const j = Math.min(N - 1, Math.max(0, Math.round(xv / S.step)));
+    sHover.replaceChildren(
+      el('line', { x1: sPlot.X(S.times[j]), x2: sPlot.X(S.times[j]), y1: 16, y2: 330 - 42, class: 'hairline' })
+    );
+    const thr = +document.getElementById('s-threshold').value;
+    sStatus.textContent = `t = ${S.times[j]} ms · sample ${fmt(S.samples[j])} · after the filter ${fmt(filtered(thr)[j])}`;
+  };
+  sPlot.svg.onpointerleave = () => { sHover.replaceChildren(); idleSignal(); };
+  idleSignal();
+}
+function drawSpectrum() {
+  const thr = +document.getElementById('s-threshold').value;
+  const top = Math.max(...freqs.map((_, k) => magnitude(k)));
+  sPlot = frame(sHost, {
+    x: [freqs[0], freqs[freqs.length - 1]],
+    y: [0, top * 1.15],
+    xTicks: [[0, '0'], [2000, '2000'], [4000, '4000'], [6000, '6000'], [8000, '8000']],
+    yTicks: [[0, '0'], [10, '10'], [20, '20']],
+    xLabel: 'frequency (Hz), the notebook’s axis', yLabel: '|FFT|',
+    aria: 'The spectrum of the sampled signal'
+  });
+  const w = (640 - 18 - sPlot.M.l) / N * 0.7;
+  sBars = [];
+  freqs.forEach((fv, k) => {
+    const m = magnitude(k);
+    const bar = el('rect', {
+      x: sPlot.X(fv) - w / 2, y: sPlot.Y(m), width: w, height: sPlot.Y(0) - sPlot.Y(m),
+      rx: 2, class: m < thr ? 'bar dim' : 'bar'
+    });
+    const t = el('title');
+    t.textContent = `${Math.round(fv)} Hz: ${m.toFixed(2)}`;
+    bar.append(t);
+    sPlot.svg.append(bar);
+    sBars.push(bar);
+  });
+  sThresh = el('line', { x1: sPlot.M.l, x2: 640 - 18, y1: sPlot.Y(thr), y2: sPlot.Y(thr), class: 'curve thin dashed', stroke: 'var(--gold)' });
+  sHover = el('g');
+  sPlot.svg.append(sThresh, sHover);
+  sPlot.svg.onpointermove = e => {
+    const r = sPlot.svg.getBoundingClientRect();
+    const px = (e.clientX - r.left) * 640 / r.width;
+    if (px < sPlot.M.l || px > 640 - 18) return;
+    const k = Math.min(N - 1, Math.max(0, Math.round((px - sPlot.M.l) / (640 - 18 - sPlot.M.l) * (N - 1))));
+    const m = magnitude(k);
+    sHover.replaceChildren(
+      el('line', { x1: sPlot.X(freqs[k]), x2: sPlot.X(freqs[k]), y1: 16, y2: 330 - 42, class: 'hairline' }),
+      el('circle', { cx: sPlot.X(freqs[k]), cy: sPlot.Y(m), r: 4, class: 'dot', stroke: m >= thr ? 'var(--accent)' : 'var(--muted)' })
+    );
+    sStatus.textContent = `${Math.round(freqs[k])} Hz · |FFT| ${m.toFixed(2)} · ${m >= thr ? 'kept' : 'cut'} by the filter`;
+  };
+  sPlot.svg.onpointerleave = () => { sHover.replaceChildren(); };
+  sStatus.textContent = `${S.times.length} samples every ${S.step} ms · threshold ${thr} (the notebook's is ${S.threshold})`;
+}
+function idleSignal() {
+  const thr = +document.getElementById('s-threshold').value;
+  sStatus.textContent = `${S.times.length} samples every ${S.step} ms · threshold ${thr} (the notebook's is ${S.threshold})`;
+}
+const sThr = document.getElementById('s-threshold'), sThrLabel = document.getElementById('s-threshold-label');
+sThr.addEventListener('input', () => {
+  sThrLabel.textContent = String(+sThr.value);
+  sView.mode === 'signal' ? drawSignal() : drawSpectrum();
+});
+const sBtnS = document.getElementById('s-view-signal'), sBtnP = document.getElementById('s-view-spectrum');
+function setView(mode) {
+  sView.mode = mode;
+  sBtnS.setAttribute('aria-pressed', String(mode === 'signal'));
+  sBtnP.setAttribute('aria-pressed', String(mode === 'spectrum'));
+  mode === 'signal' ? drawSignal() : drawSpectrum();
+}
+sBtnS.addEventListener('click', () => setView('signal'));
+sBtnP.addEventListener('click', () => setView('spectrum'));
+drawSignal();
+
+/* ----------------------------------------------------- the fishing model --- */
+const P = data.peche;
+const pHost = document.getElementById('peche');
+const pStatus = document.getElementById('p-status');
+const pButtons = document.getElementById('p-buttons');
+const pState = { i: 0, field: true };
+let pPlot = null, pHover = el('g'), pCurve, pMarks = el('g');
+
+const pPlotFrame = () => {
+  pPlot = frame(pHost, {
+    x: [0, P.t_end],
+    y: [0, P.scenarios[2].K * 1.1],
+    xTicks: [[0, '0'], [10, '10'], [20, '20'], [30, '30']],
+    yTicks: [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']],
+    xLabel: 'time', yLabel: 'stock y(t)',
+    aria: 'A fishing model trajectory over its slope field'
+  });
+  pMarks = el('g');
+  pHover = el('g');
+};
+function drawPeche() {
+  const sc = P.scenarios[pState.i];
+  pPlotFrame();
+  const rhs = (t, yv) => sc.kind === 'effort'
+    ? sc.r * yv * (1 - yv / sc.K) - sc.E * yv * yv
+    : sc.r * yv * (1 - yv / sc.K) - sc.Q;
+  if (pState.field) {
+    const g = el('g');
+    const sx = (640 - 18 - pPlot.M.l) / P.t_end, sy = (330 - 42 - 16) / (sc.K * 1.1);
+    for (let t = 1.25; t < P.t_end; t += 1.25) {
+      for (let yv = 0.4; yv < sc.K * 1.1; yv += 0.45) {
+        const m = rhs(t, yv);
+        let dx = sx, dy = -m * sy;
+        const norm = Math.hypot(dx, dy) || 1;
+        dx = dx / norm * 8; dy = dy / norm * 8;
+        g.append(el('line', {
+          x1: pPlot.X(t) - dx / 2, y1: pPlot.Y(yv) - dy / 2,
+          x2: pPlot.X(t) + dx / 2, y2: pPlot.Y(yv) + dy / 2, class: 'field'
+        }));
+      }
+    }
+    pPlot.svg.append(g);
+  }
+  pCurve = path(pPlot.X, pPlot.Y, sc.times, sc.values, { class: 'curve', stroke: 'var(--accent)' });
+  pPlot.svg.append(pCurve, pMarks, pHover);
+  pMarks.replaceChildren();
+  if (sc.extinct_t !== undefined) {
+    pMarks.append(el('line', { x1: pPlot.M.l, x2: 640 - 18, y1: pPlot.Y(0), y2: pPlot.Y(0), class: 'curve thin dashed', stroke: 'var(--muted)' }));
+    pMarks.append(el('circle', { cx: pPlot.X(sc.extinct_t), cy: pPlot.Y(0), r: 5, fill: 'var(--hit)' }));
+    const t = el('text', { x: pPlot.X(sc.extinct_t) + 9, y: pPlot.Y(0) - 10, class: 'note' });
+    t.textContent = `zero at t = ${sc.extinct_t}`;
+    pMarks.append(t);
+  } else {
+    pMarks.append(el('line', { x1: pPlot.M.l, x2: 640 - 18, y1: pPlot.Y(sc.steady), y2: pPlot.Y(sc.steady), class: 'curve thin dashed', stroke: 'var(--muted)' }));
+    const t = el('text', { x: 640 - 22, y: pPlot.Y(sc.steady) - 7, 'text-anchor': 'end', class: 'note' });
+    t.textContent = `equilibrium ${sc.steady}`;
+    pMarks.append(t);
+  }
+  pStatus.textContent = `${sc.label}: ${sc.extinct_t !== undefined ? `the stock reaches zero at t = ${sc.extinct_t}` : `eases onto ${sc.steady}`}`;
+  pPlot.svg.onpointermove = e => {
+    const r = pPlot.svg.getBoundingClientRect();
+    const tv = ((e.clientX - r.left) * 640 / r.width - pPlot.M.l) / (640 - 18 - pPlot.M.l) * P.t_end;
+    if (tv < 0 || tv > P.t_end) return;
+    const j = Math.min(sc.times.length - 1, Math.max(0, Math.round(tv / P.step)));
+    pHover.replaceChildren(
+      el('line', { x1: pPlot.X(sc.times[j]), x2: pPlot.X(sc.times[j]), y1: 16, y2: 330 - 42, class: 'hairline' }),
+      el('circle', { cx: pPlot.X(sc.times[j]), cy: pPlot.Y(sc.values[j]), r: 4, class: 'dot', stroke: 'var(--accent)' })
+    );
+    pStatus.textContent = `${sc.label} · t = ${sc.times[j]} · y = ${sc.values[j].toFixed(3)}`;
+  };
+  pPlot.svg.onpointerleave = () => {
+    pHover.replaceChildren();
+    pStatus.textContent = `${sc.label}: ${sc.extinct_t !== undefined ? `the stock reaches zero at t = ${sc.extinct_t}` : `eases onto ${sc.steady}`}`;
+  };
+}
+P.scenarios.forEach((sc, i) => {
+  const b = document.createElement('button');
+  b.textContent = sc.label;
+  b.addEventListener('click', () => { pState.i = i; syncPButtons(); drawPeche(); });
+  pButtons.append(b);
+});
+function syncPButtons() {
+  [...pButtons.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === pState.i)));
+}
+const pFieldBtn = document.getElementById('p-field');
+pFieldBtn.addEventListener('click', () => {
+  pState.field = pFieldBtn.getAttribute('aria-pressed') !== 'true';
+  pFieldBtn.setAttribute('aria-pressed', String(pState.field));
+  drawPeche();
+});
+syncPButtons();
+drawPeche();
+
+/* ----------------------------------------------------------- the numbers --- */
+const E02 = P.scenarios.find(sc => sc.E === 0.2), E09 = P.scenarios.find(sc => sc.E === 0.9);
+const stats = [
+  [String(F.alpha), 'the slope α of the ramp whose Fourier series was handed in', 'code/TravauxRendre.qmd'],
+  [`${F.overshoot_pct}%`, 'how far the N = 20 partial sum overshoots at the jump, as a share of the jump', 'web/data.json'],
+  [String(E09.steady), `where an effort of 0.9 leaves the stock (${E02.steady} at 0.2); a quota of 0.8 empties it`, 'web/data.json']
+];
+document.getElementById('stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = '<span class="v"></span><span class="k"></span><span class="src"></span>';
+  d.querySelector('.v').textContent = v;
+  d.querySelector('.k').textContent = k;
+  d.querySelector('.src').textContent = src;
+  return d;
+}));
+</script>
 </body>
 </html>
