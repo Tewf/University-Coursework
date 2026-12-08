@@ -29,6 +29,27 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>The syllabus and the engine, side by side</h2>
+  <p>
+    Both units of the folder on one measure, counted from the Java sources
+    themselves. On the left, one bar per directed exercise or mini-project of
+    the object-oriented syllabus; on the right, one bar per package of the
+    Battleship engine. Switch between lines of code and source files, hover a
+    bar to see the folder it counts, and open a unit from its title.
+  </p>
+  <figure>
+    <div data-viz="units"></div>
+    <figcaption>
+      Non-blank lines and file counts over the tracked Java sources of
+      <code>OOP/TD</code>, <code>OOP/TM</code>, <code>BattleshipAI/src</code>
+      and <code>BattleshipAI/tools</code>. The engine's bars carry short
+      English names; a bar's tooltip names the folder it counts.
+      <code>web/build.py</code> recounts <code>web/units.json</code> from
+      those files.
+    </figcaption>
+  </figure>
+
   <div class="cards">
     <a class="card" href="BattleshipAI/">
       <span class="tag">Pair project</span>
@@ -55,5 +76,71 @@
 
 <script type="module" src="../../site/nav.js"></script>
 <script type="module" src="../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../site/chart.js';
+
+/* The two child units side by side on one measure, recounted from the
+   folder's Java sources by web/build.py into web/units.json. */
+const host = document.querySelector('[data-viz="units"]');
+const data = await (await fetch('web/units.json')).json();
+
+const MEASURES = {
+  lines: { label: 'Lines of code', axis: 'non-blank lines of Java', get: p => p.lines },
+  files: { label: 'Source files', axis: 'Java source files', get: p => p.files }
+};
+const fmt = v => v.toLocaleString('en');
+
+const picker = document.createElement('div');
+picker.className = 'controls';
+picker.setAttribute('role', 'group');
+picker.setAttribute('aria-label', 'Measure');
+
+function draw(key) {
+  const m = MEASURES[key];
+  host.querySelector('.race')?.remove();
+  // both panels share one axis, so a bar on the left reads against one on the right
+  const max = Math.max(...data.units.flatMap(u => u.parts.map(m.get)));
+  const race = document.createElement('div');
+  race.className = 'race';
+  data.units.forEach((u, engine) => {
+    const cell = document.createElement('div');
+    const h = document.createElement('h3');
+    const a = document.createElement('a');
+    a.href = u.href;
+    a.textContent = u.name;
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = `${fmt(u.totals.files)} files, ${fmt(u.totals.lines)} lines`;
+    h.append(a, count);
+    const plot = document.createElement('div');
+    cell.append(h, plot);
+    race.append(cell);
+    const rows = u.parts.map(p => ({ label: p.label, value: m.get(p), p }))
+      .sort((x, y) => y.value - x.value);
+    const svg = barChart(plot, {
+      rows, max, format: fmt, alt: () => engine === 1, axisLabel: m.axis
+    });
+    svg.querySelectorAll('rect.bar').forEach((r, i) => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      t.textContent = `${rows[i].p.path}: ${rows[i].p.files} files, ${rows[i].p.lines} lines`;
+      r.append(t);
+    });
+  });
+  host.append(race);
+}
+
+Object.entries(MEASURES).forEach(([key, m], i) => {
+  const b = document.createElement('button');
+  b.textContent = m.label;
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.addEventListener('click', () => {
+    [...picker.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw(key);
+  });
+  picker.append(b);
+});
+host.append(picker);
+draw('lines');
+</script>
 </body>
 </html>

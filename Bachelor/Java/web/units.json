@@ -1,0 +1,132 @@
+{
+  "units": [
+    {
+      "name": "Object-oriented programming",
+      "href": "OOP/",
+      "totals": {
+        "files": 59,
+        "lines": 4326
+      },
+      "parts": [
+        {
+          "label": "TD1",
+          "path": "OOP/TD/src/TD1",
+          "files": 2,
+          "lines": 209
+        },
+        {
+          "label": "TD2",
+          "path": "OOP/TD/src/TD2",
+          "files": 3,
+          "lines": 144
+        },
+        {
+          "label": "TD3",
+          "path": "OOP/TD/src/TD3",
+          "files": 9,
+          "lines": 150
+        },
+        {
+          "label": "TD4",
+          "path": "OOP/TD/src/TD4",
+          "files": 8,
+          "lines": 214
+        },
+        {
+          "label": "TD5",
+          "path": "OOP/TD/src/TD5",
+          "files": 6,
+          "lines": 337
+        },
+        {
+          "label": "TM1",
+          "path": "OOP/TM/src/TM1",
+          "files": 4,
+          "lines": 649
+        },
+        {
+          "label": "TM2",
+          "path": "OOP/TM/src/TM2",
+          "files": 5,
+          "lines": 414
+        },
+        {
+          "label": "TM3",
+          "path": "OOP/TM/src/TM3",
+          "files": 9,
+          "lines": 1188
+        },
+        {
+          "label": "TM3bis",
+          "path": "OOP/TM/src/TM3bis",
+          "files": 10,
+          "lines": 926
+        },
+        {
+          "label": "Testing",
+          "path": "OOP/TM/src/Testing",
+          "files": 3,
+          "lines": 95
+        }
+      ]
+    },
+    {
+      "name": "Battleship AI",
+      "href": "BattleshipAI/",
+      "totals": {
+        "files": 21,
+        "lines": 2530
+      },
+      "parts": [
+        {
+          "label": "module",
+          "path": "BattleshipAI/src",
+          "files": 1,
+          "lines": 11
+        },
+        {
+          "label": "game",
+          "path": "BattleshipAI/src/bataillenavale",
+          "files": 3,
+          "lines": 349
+        },
+        {
+          "label": "aiming",
+          "path": "BattleshipAI/src/heuristic",
+          "files": 4,
+          "lines": 422
+        },
+        {
+          "label": "gui",
+          "path": "BattleshipAI/src/interfacegraphique",
+          "files": 2,
+          "lines": 180
+        },
+        {
+          "label": "players",
+          "path": "BattleshipAI/src/joueurs",
+          "files": 5,
+          "lines": 668
+        },
+        {
+          "label": "logic",
+          "path": "BattleshipAI/src/logique",
+          "files": 3,
+          "lines": 351
+        },
+        {
+          "label": "stats",
+          "path": "BattleshipAI/src/statistique",
+          "files": 2,
+          "lines": 281
+        },
+        {
+          "label": "replays",
+          "path": "BattleshipAI/tools",
+          "files": 1,
+          "lines": 268
+        }
+      ]
+    }
+  ]
+}
