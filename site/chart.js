@@ -4,11 +4,29 @@
 
 const NS = 'http://www.w3.org/2000/svg';
 
+/** One CSV line into its cells; a quoted cell may hold commas, and "" inside it is one quote. */
+function splitCsvLine(line) {
+  const cells = [];
+  let cell = '', quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { cells.push(cell); cell = ''; }
+    else cell += ch;
+  }
+  cells.push(cell);
+  return cells;
+}
+
 export function parseCsv(text) {
   const [head, ...lines] = text.trim().split(/\r?\n/);
-  const keys = head.split(',');
+  const keys = splitCsvLine(head);
   return lines.filter(Boolean).map(line => {
-    const cells = line.split(',');
+    const cells = splitCsvLine(line);
     const row = {};
     keys.forEach((k, i) => {
       const raw = cells[i];
@@ -282,6 +300,49 @@ export function lineChart(host, { series, logX = false, logY = false, xLabel = '
     s.append(t);
   });
 
+  host.replaceChildren(s);
+  return s;
+}
+
+/**
+ * Two values per row on one axis through zero, joined by a line: a change measured two ways.
+ * rows: [{ label, a, b }]; names: [name of a, name of b], a drawn in orange, b in the accent.
+ */
+export function dumbbellChart(host, { rows, names, format = v => v, axisLabel = '' }) {
+  const rowH = 26, padT = 34, padB = axisLabel ? 34 : 12, gutter = 140, right = 20, width = 640;
+  const height = padT + rows.length * rowH + padB;
+  const values = rows.flatMap(r => [r.a, r.b]);
+  const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+  const x = v => gutter + ((v - lo) / (hi - lo || 1)) * (width - gutter - right);
+  const s = frame(width, height);
+
+  s.append(svg('line', { x1: x(0), x2: x(0), y1: padT - 6, y2: padT + rows.length * rowH, class: 'grid-line' }));
+  names.forEach((name, i) => {
+    const cx = gutter + i * 220;
+    s.append(svg('circle', { cx: cx + 6, cy: 12, r: 6, class: i === 0 ? 'dot orange' : 'dot accent' }));
+    const t = svg('text', { x: cx + 18, y: 17 });
+    t.textContent = name;
+    s.append(t);
+  });
+  rows.forEach((r, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const label = svg('text', { x: gutter - 10, y: cy + 5, 'text-anchor': 'end' });
+    label.textContent = r.label;
+    s.append(label);
+    s.append(svg('line', { x1: x(r.a), x2: x(r.b), y1: cy, y2: cy, class: 'grid-line' }));
+    [['a', 'orange', names[0]], ['b', 'accent', names[1]]].forEach(([key, tone, name]) => {
+      const dot = svg('circle', { cx: x(r[key]), cy, r: 6, class: `dot ${tone}` });
+      const title = svg('title');
+      title.textContent = `${r.label}, ${name}: ${format(r[key])}`;
+      dot.append(title);
+      s.append(dot);
+    });
+  });
+  if (axisLabel) {
+    const t = svg('text', { x: gutter, y: height - 8 });
+    t.textContent = axisLabel;
+    s.append(t);
+  }
   host.replaceChildren(s);
   return s;
 }
