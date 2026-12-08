@@ -54,6 +54,30 @@
       Source: <code>Project/solution/M3_pipeline/results/tables/cluster_profile.csv</code>.
     </figcaption>
   </figure>
+<style>
+.era-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .era-grid { grid-template-columns: 1fr; } }
+#era-clusters svg { width: 100%; height: auto; display: block; }
+#era-clusters .tick { stroke: var(--ink); stroke-width: 2; }
+#era-pairs ol { margin: 0; padding-left: 1.4rem; }
+#era-pairs li { margin: .35rem 0; }
+#era-pairs .lift { font-family: var(--mono); color: var(--ink); }
+#era-pairs h3 { font-size: 1rem; margin: 0 0 .5rem; }
+</style>
+  <figure>
+    <div class="controls" id="era-pick" role="group" aria-label="Era"></div>
+    <div class="era-grid">
+      <div id="era-clusters" data-alt="Each cluster's share of the films of the chosen era, with a mark at its 2018-19 share."></div>
+      <div id="era-pairs" aria-live="polite"></div>
+    </div>
+    <figcaption>
+      The romantic TV-movie comedy, absent from the frequent itemsets of 2018-19, leads them from 2020-21 on,
+      while the clusters keep almost the same shares. Pick an era. Left, each cluster's share of that era's films, the thin mark being its share in
+      2018-19. Right, the frequent genre pairs and triples of that era, ranked by lift: how many times more
+      often the genres meet than they would by chance. Sources: <code>cluster_by_era.csv</code>,
+      <code>itemsets_by_era.csv</code>, in <code>Project/solution/M3_pipeline/results/tables/</code>.
+    </figcaption>
+  </figure>
   <p>
     The pull is cached and replayable without a key; every cleaning step is a logged decision
     with its row count; the survival control and the choice of seven clusters each have a
@@ -199,6 +223,59 @@ barChart(document.getElementById('dm-clusters'), {
   rows: clusters.map(r => ({ label: r.name, value: r.films })).sort((a, b) => b.value - a.value),
   format: int, axisLabel: 'films', gutter: 290
 });
+/* ---- the eras: cluster shares and genre itemsets, one era at a time ---- */
+const [byEra, itemsets] = await Promise.all(['cluster_by_era.csv', 'itemsets_by_era.csv'].map(csv));
+const ERAS = [['pre', '2018-19'], ['mid', '2020-21'], ['post', '2022-23']];
+const NS = 'http://www.w3.org/2000/svg';
+const node = (tag, attrs = {}, text = '') => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text) n.textContent = text;
+  return n;
+};
+const pct = v => `${(100 * v).toFixed(1)}%`;
+const order = [...byEra].sort((a, b) => b.pre - a.pre);
+const top = Math.max(...byEra.flatMap(r => ERAS.map(([e]) => +r[e])));
+const pick = document.getElementById('era-pick');
+function showEra(era) {
+  [...pick.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.era === era)));
+  const rowH = 30, gutter = 290, width = 640, right = 70;
+  const x = v => gutter + (v / top) * (width - gutter - right);
+  const svg = node('svg', { viewBox: `0 0 ${width} ${order.length * rowH + 8}`, role: 'img',
+    'aria-label': document.getElementById('era-clusters').dataset.alt });
+  order.forEach((r, i) => {
+    const y = 4 + i * rowH;
+    svg.append(node('text', { x: gutter - 10, y: y + 19, 'text-anchor': 'end' }, r.cluster_name));
+    const bar = node('rect', { x: gutter, y: y + 5, width: x(+r[era]) - gutter, height: rowH - 10, rx: 3, class: 'bar' });
+    bar.append(node('title', {}, `${r.cluster_name}: ${pct(+r[era])} of the films in ${ERAS.find(([e]) => e === era)[1]}, ${pct(+r.pre)} in 2018-19`));
+    svg.append(bar);
+    svg.append(node('line', { x1: x(+r.pre), x2: x(+r.pre), y1: y + 1, y2: y + rowH - 1, class: 'tick' }));
+    svg.append(node('text', { x: x(Math.max(+r[era], +r.pre)) + 6, y: y + 19, class: 'val' }, pct(+r[era])));
+  });
+  document.getElementById('era-clusters').replaceChildren(svg);
+  const sets = itemsets.filter(r => r.era === era).sort((a, b) => b.lift - a.lift).slice(0, 6);
+  const box = document.getElementById('era-pairs');
+  const h = document.createElement('h3');
+  h.textContent = `Genres that meet most, ${ERAS.find(([e]) => e === era)[1]}`;
+  const ol = document.createElement('ol');
+  for (const r of sets) {
+    const li = document.createElement('li');
+    const lift = document.createElement('span');
+    lift.className = 'lift';
+    lift.textContent = `${(+r.lift).toFixed(2)}x`;
+    li.append(`${r.itemset}: `, lift, `, in ${int(+r.n)} films`);
+    ol.append(li);
+  }
+  box.replaceChildren(h, ol);
+}
+for (const [era, years] of ERAS) {
+  const b = document.createElement('button');
+  b.dataset.era = era;
+  b.textContent = years;
+  b.addEventListener('click', () => showEra(era));
+  pick.append(b);
+}
+showEra('post');
 </script>
 </body>
 </html>
