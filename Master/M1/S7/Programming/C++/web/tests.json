@@ -1,0 +1,57 @@
+{
+  "suites": [
+    {
+      "tp": "TP1",
+      "label": "First programs",
+      "gtest": 10,
+      "pytest": 0
+    },
+    {
+      "tp": "TP2",
+      "label": "Without objects",
+      "gtest": 26,
+      "pytest": 0
+    },
+    {
+      "tp": "TP3",
+      "label": "The vector class",
+      "gtest": 17,
+      "pytest": 0
+    },
+    {
+      "tp": "TP4",
+      "label": "Objects and graphs",
+      "gtest": 22,
+      "pytest": 0
+    },
+    {
+      "tp": "TP5",
+      "label": "Subsets and iterators",
+      "gtest": 24,
+      "pytest": 0
+    },
+    {
+      "tp": "TP6",
+      "label": "Templates",
+      "gtest": 26,
+      "pytest": 0
+    },
+    {
+      "tp": "TP7",
+      "label": "Concurrency",
+      "gtest": 15,
+      "pytest": 0
+    },
+    {
+      "tp": "TP8",
+      "label": "Binding to Python",
+      "gtest": 5,
+      "pytest": 16
+    }
+  ],
+  "totals": {
+    "gtest": 145,
+    "pytest": 16,
+    "all": 161
+  }
+}

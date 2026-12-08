@@ -17,6 +17,30 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../../site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../../site/style.css">
+<style>
+/* The TP4 graph explorer, drawn by the page's module script. style.css styles
+   bars, matrices and the site map but has nothing for a node-link drawing, so
+   the marks it needs are defined here, from the same custom properties. */
+.graph-fig svg.plot { touch-action: none; user-select: none; }
+.graph-fig line.g-edge { stroke: var(--muted); stroke-width: 2.5; }
+.graph-fig line.g-hit { stroke: transparent; stroke-width: 18; }
+.graph-fig polyline.g-path { fill: none; stroke: var(--accent); stroke-width: 5;
+                             stroke-linecap: round; stroke-linejoin: round; }
+.graph-fig marker path { fill: var(--muted); }
+.graph-fig .g-node circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.graph-fig .g-node.on circle { fill: var(--accent-lo); stroke: var(--accent); stroke-width: 4; }
+.graph-fig .g-node circle.hit { fill: transparent; stroke: none; cursor: grab; }
+.graph-fig .g-node circle.hit:active { cursor: grabbing; }
+.graph-fig .g-node text { fill: var(--ink); font-family: var(--sans); font-size: 17px;
+                          /* a paper halo, so a label stays readable where the
+                             edges of a complete graph pass under it */
+                          paint-order: stroke; stroke: var(--paper); stroke-width: 5px;
+                          stroke-linejoin: round; }
+.graph-fig .g-node.on text { fill: var(--accent-text); font-weight: 600; }
+.graph-fig .legend svg line { stroke: var(--muted); stroke-width: 2.5; }
+.graph-fig .legend svg line.on { stroke: var(--accent); stroke-width: 5; }
+.graph-fig .legend svg circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+</style>
 </head>
 <body data-base="../../../../../">
 
@@ -29,6 +53,61 @@
   </section>
 
   <div class="site-map" data-map></div>
+
+  <h2>One find_path, three graphs</h2>
+  <p>TP4 ends with <code>find_path</code>, a depth-first search written once in
+  <code>Graph</code>, the abstract base class every kind of graph in the library
+  derives from. The same function searches the practical's three graphs: a social
+  network of who follows whom, a tram line weighted in minutes, and a map weighted
+  in kilometres. The figure replays the searches the four programs of
+  <code>TP4-oop-graphs/solution/apps/</code> printed when <code>web/build.py</code>
+  compiled and ran them. Pick a graph, pick a search, step along the answer, and
+  drag any vertex to spread the drawing.</p>
+
+  <figure class="graph-fig">
+    <div class="controls">
+      <select id="g-instance" aria-label="Graph"></select>
+      <select id="g-query" aria-label="Search"></select>
+      <label for="g-step">Step</label>
+      <input type="range" id="g-step" min="0" value="0" aria-label="Step along the path">
+    </div>
+    <div class="legend">
+      <span><svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6"/></svg>edge, weight on hover</span>
+      <span><svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><line class="on" x1="1" y1="6" x2="29" y2="6"/></svg>the path find_path returned</span>
+      <span><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><circle cx="15" cy="10" r="7"/></svg>vertex, draggable</span>
+    </div>
+    <div id="g-plot" data-viz="graphs"></div>
+    <p class="num" id="g-status" style="color:var(--muted);font-size:1rem;margin:.6rem 0 0"></p>
+    <p class="console" id="g-facts" style="margin:.9rem 0 0"></p>
+    <figcaption>
+      Everything on this figure comes from the recorded output of the four programs in
+      <code>TP4-oop-graphs/solution/apps/</code>, kept in <code>web/graphs.json</code>:
+      the vertices and edges, the weights read on hover, the printed lines under the
+      drawing, and the paths with their totals. The map keeps the coordinates of its
+      file; the other two graphs sit on a circle only so the edges stay readable. On
+      the social network an arrow runs from follower to followed, which is why some
+      searches find no path at all.
+    </figcaption>
+  </figure>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>What checks the work</h2>
+  <p>Every practical's solution carries its Google Test suite, and TP8 adds pytest
+  cases beside the C++ ones for its Python bindings. <code>web/build.py</code> counts
+  the <code>TEST(</code> and <code>def test_</code> cases of each
+  <code>solution/tests/</code> folder into <code>web/tests.json</code>, and the bars
+  show those counts. Hover a bar for the practical behind it.</p>
+
+  <figure>
+    <div id="tests" data-viz="tests"></div>
+    <figcaption>
+      Google Test cases per practical, counted from the test files of each
+      <code>solution/tests/</code> folder. TP8 carries 16 pytest cases beside its
+      5 Google Test cases, which the count keeps apart. Source:
+      <code>web/tests.json</code>, written by <code>web/build.py</code>.
+    </figcaption>
+  </figure>
 
   <h2>The practicals</h2>
 <!-- practicals -->
@@ -112,5 +191,251 @@
 
 <script type="module" src="../../../../../site/nav.js"></script>
 <script type="module" src="../../../../../site/map.js"></script>
+<script type="module">
+import { barChart } from '../../../../../site/chart.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const node = id => document.getElementById(id);
+
+const data = await (await fetch('web/graphs.json')).json();
+const tests = await (await fetch('web/tests.json')).json();
+const byKey = Object.fromEntries(data.runs.map(r => [r.key, r]));
+const queriesOf = key => data.queries.filter(q => q.graph === key);
+const INSTANCES = [
+  ['social', 'Social network (follows)'],
+  ['tram', 'Tram network (minutes)'],
+  ['map', 'Map (kilometres)']
+];
+
+/* ---- the stats strip: every value a recorded string ---- */
+const tramEnd = queriesOf('tram').find(q => q.from === 'Gares');
+const mapStraight = byKey.map.facts.find(f => f.startsWith('straight')).split(': ')[1];
+const mapQuery = queriesOf('map').find(q => q.from === 'Gare');
+const stats = [
+  [tramEnd.total, 'Gares to Grand\'Place, the whole tram line, as find_path answered it', 'graphs.json, find-paths.cpp'],
+  [mapStraight, `Gare to Campus straight, against ${mapQuery.total} through Bastille`, 'graphs.json, geographic-map.cpp and find-paths.cpp'],
+  [String(tests.totals.all), `test cases counted across the eight practicals: ${tests.totals.gtest} Google Test, ${tests.totals.pytest} pytest`, 'tests.json, each solution/tests/']
+];
+node('stats').replaceChildren(...stats.map(([v, k, src]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  const sv = document.createElement('span'); sv.className = 'v'; sv.textContent = v;
+  const sk = document.createElement('span'); sk.className = 'k'; sk.textContent = k;
+  const ss = document.createElement('span'); ss.className = 'src'; ss.textContent = src;
+  d.append(sv, sk, ss);
+  return d;
+}));
+
+/* ---- the TP4 graph explorer ---- */
+const W = 640, H = 480, R = 175;
+const plot = node('g-plot'), instanceSel = node('g-instance'), querySel = node('g-query');
+const step = node('g-step'), status = node('g-status'), facts = node('g-facts');
+
+let current = null, query = null, svg = null, pathLayer = null, pathEl = null;
+let placed = new Map(), nodes = new Map(), edgeEls = [];
+
+function layout(run) {
+  placed = new Map();
+  if (run.positions) {
+    const ps = Object.values(run.positions);
+    const xr = [Math.min(...ps.map(p => p[0])), Math.max(...ps.map(p => p[0]))];
+    const yr = [Math.min(...ps.map(p => p[1])), Math.max(...ps.map(p => p[1]))];
+    const m = 110, s = Math.min((W - 2 * m) / (xr[1] - xr[0]), (H - 2 * m) / (yr[1] - yr[0]));
+    for (const [name, [x, y]] of Object.entries(run.positions)) {
+      placed.set(name, [W / 2 + (x - (xr[0] + xr[1]) / 2) * s, H / 2 - (y - (yr[0] + yr[1]) / 2) * s]);
+    }
+  } else {
+    run.vertices.forEach((name, i) => {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / run.vertices.length;
+      placed.set(name, [W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a)]);
+    });
+  }
+}
+
+function labelSpot(run, i, name) {
+  // away from the middle of the drawing, where the edges crowd: on a complete
+  // graph an always-above label would sit on the lines
+  const [x, y] = placed.get(name);
+  const d = Math.hypot(x - W / 2, y - H / 2) || 1;
+  return [(x - W / 2) / d * 42, (y - H / 2) / d * 42 + 5, 'middle'];
+}
+
+const edgeStatus = (run, e) => {
+  status.textContent = run.directed
+    ? `${e.from} follows ${e.to}`
+    : `${e.from} to ${e.to}: ${e.weight} ${run.unit}`;
+};
+
+function nodeStatus(run, name) {
+  if (run.neighbours) {
+    const n = run.neighbours[name];
+    status.textContent = `${name} follows ${n.follows.join(' ') || 'nobody'}` +
+      ` · followed by ${n.followed_by.join(' ') || 'nobody'}`;
+    return;
+  }
+  const sides = run.edges.filter(e => e.from === name || e.to === name)
+    .map(e => `${e.from === name ? e.to : e.from} ${e.weight} ${run.unit}`);
+  status.textContent = `${name}: ${sides.join(' · ')}`;
+}
+
+function syncStatus() {
+  if (!query) return;
+  status.textContent = `${query.from} to ${query.to}: ` +
+    (query.path.length ? query.path.join(' > ') : 'no path') +
+    (query.total ? `, total ${query.total}` : '');
+}
+
+function updateGeometry() {
+  for (const { hit, line, a, b } of edgeEls) {
+    const [x1, y1] = placed.get(a), [x2, y2] = placed.get(b);
+    let X1 = x1, Y1 = y1, X2 = x2, Y2 = y2;
+    if (current.directed) {
+      const d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+      X1 = x1 + ux * 18; Y1 = y1 + uy * 18; X2 = x2 - ux * 24; Y2 = y2 - uy * 24;
+    }
+    for (const l of [hit, line]) {
+      l.setAttribute('x1', X1); l.setAttribute('y1', Y1);
+      l.setAttribute('x2', X2); l.setAttribute('y2', Y2);
+    }
+  }
+  for (const [name, g] of nodes) g.setAttribute('transform', `translate(${placed.get(name)})`);
+  drawPath();
+}
+
+function drawPath() {
+  pathEl?.remove();
+  pathEl = null;
+  for (const [, g] of nodes) g.classList.remove('on');
+  if (!query || query.path.length === 0) return;
+  const shown = query.path.slice(0, Math.min(+step.value, query.path.length - 1) + 1);
+  for (const name of shown) nodes.get(name)?.classList.add('on');
+  if (shown.length > 1) {
+    pathEl = el('polyline', {
+      class: 'g-path', points: shown.map(n => placed.get(n).join(',')).join(' ')
+    });
+    pathLayer.append(pathEl);
+  }
+}
+
+function render(run) {
+  current = run;
+  query = null;  // the pending query belongs to the previous instance; clear it
+                 // or drawPath, called from updateGeometry, reads vertices that
+                 // are no longer there
+  layout(run);
+  svg = el('svg', {
+    viewBox: `0 0 ${W} ${H}`, class: 'plot', role: 'img',
+    'aria-label': `${run.title}, with the path find_path returned`
+  });
+  if (run.directed) {
+    const marker = el('marker', { id: 'g-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5,
+      markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+    marker.append(el('path', { d: 'M0,0 L10,5 L0,10 z' }));
+    const defs = el('defs');
+    defs.append(marker);
+    svg.append(defs);
+  }
+  const edgesG = el('g');
+  pathLayer = el('g');
+  const nodesG = el('g');
+  svg.append(edgesG, pathLayer, nodesG);
+  plot.replaceChildren(svg);
+
+  edgeEls = [];
+  for (const e of run.edges) {
+    const hit = el('line', { class: 'g-hit' });
+    const line = el('line', { class: 'g-edge' });
+    if (run.directed) line.setAttribute('marker-end', 'url(#g-arrow)');
+    edgesG.append(hit, line);
+    edgeEls.push({ hit, line, a: e.from, b: e.to });
+    hit.addEventListener('pointerenter', () => edgeStatus(run, e));
+    hit.addEventListener('pointerleave', syncStatus);
+  }
+
+  nodes = new Map();
+  run.vertices.forEach((name, i) => {
+    const g = el('g', { class: 'g-node' });
+    const circle = el('circle', { r: 16 });
+    const hit = el('circle', { r: 30, class: 'hit' });
+    const [lx, ly, anchor] = labelSpot(run, i, name);
+    const text = el('text', { x: lx, y: ly, 'text-anchor': anchor });
+    text.textContent = name;
+    g.append(circle, hit, text);
+    nodesG.append(g);
+    nodes.set(name, g);
+    hit.addEventListener('pointerenter', () => nodeStatus(run, name));
+    hit.addEventListener('pointerleave', syncStatus);
+    hit.addEventListener('pointerdown', ev => {
+      ev.preventDefault();
+      hit.setPointerCapture(ev.pointerId);
+      const move = e => {
+        const rect = svg.getBoundingClientRect(), s = rect.width / W;
+        placed.set(name, [
+          Math.max(34, Math.min(W - 34, (e.clientX - rect.left) / s)),
+          Math.max(34, Math.min(H - 34, (e.clientY - rect.top) / s))
+        ]);
+        updateGeometry();
+      };
+      hit.addEventListener('pointermove', move);
+      hit.addEventListener('pointerup', () => hit.removeEventListener('pointermove', move), { once: true });
+    });
+  });
+  updateGeometry();
+}
+
+function selectQuery(i) {
+  query = queriesOf(current.key)[i];
+  const n = Math.max(0, query.path.length - 1);
+  step.max = n;
+  step.value = n;
+  step.disabled = n === 0;
+  drawPath();
+  syncStatus();
+}
+
+function selectInstance(key) {
+  render(byKey[key]);
+  facts.textContent = byKey[key].facts.join('\n');
+  querySel.replaceChildren(...queriesOf(key).map((q, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${q.from} to ${q.to}` +
+      (q.path.length === 0 ? ' (no path)' : q.total ? ` (${q.total})` : '');
+    return o;
+  }));
+  selectQuery(0);
+}
+
+INSTANCES.forEach(([key, label]) => {
+  const o = document.createElement('option');
+  o.value = key;
+  o.textContent = label;
+  instanceSel.append(o);
+});
+instanceSel.addEventListener('change', () => selectInstance(instanceSel.value));
+querySel.addEventListener('change', () => selectQuery(+querySel.value));
+step.addEventListener('input', drawPath);
+selectInstance('tram');
+
+/* ---- the test counts, straight from web/tests.json ---- */
+const rows = tests.suites.map(s => ({ label: s.tp, value: s.gtest, s }))
+  .sort((a, b) => b.value - a.value);
+const bars = barChart(node('tests'), {
+  rows, format: v => String(v), alt: r => r.s.tp === 'TP4',
+  axisLabel: 'Google Test cases'
+});
+bars.querySelectorAll('rect.bar').forEach((rect, i) => {
+  const s = rows[i].s;
+  const title = el('title');
+  title.textContent = `${s.tp} ${s.label}: ${s.gtest} Google Test cases` +
+    (s.pytest ? ` and ${s.pytest} pytest cases` : '');
+  rect.append(title);
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,310 @@
+{
+  "runs": [
+    {
+      "key": "social",
+      "app": "social-network.cpp",
+      "title": "Social network",
+      "directed": true,
+      "unit": "",
+      "vertices": [
+        "Alice",
+        "Bob",
+        "Chloe",
+        "Driss",
+        "Emma"
+      ],
+      "edges": [
+        {
+          "from": "Alice",
+          "to": "Bob"
+        },
+        {
+          "from": "Alice",
+          "to": "Chloe"
+        },
+        {
+          "from": "Bob",
+          "to": "Alice"
+        },
+        {
+          "from": "Chloe",
+          "to": "Bob"
+        },
+        {
+          "from": "Driss",
+          "to": "Alice"
+        },
+        {
+          "from": "Driss",
+          "to": "Bob"
+        },
+        {
+          "from": "Driss",
+          "to": "Chloe"
+        }
+      ],
+      "neighbours": {
+        "Alice": {
+          "follows": [
+            "Bob",
+            "Chloe"
+          ],
+          "followed_by": [
+            "Bob",
+            "Driss"
+          ]
+        },
+        "Bob": {
+          "follows": [
+            "Alice"
+          ],
+          "followed_by": [
+            "Alice",
+            "Chloe",
+            "Driss"
+          ]
+        },
+        "Chloe": {
+          "follows": [
+            "Bob"
+          ],
+          "followed_by": [
+            "Alice",
+            "Driss"
+          ]
+        },
+        "Driss": {
+          "follows": [
+            "Alice",
+            "Bob",
+            "Chloe"
+          ],
+          "followed_by": []
+        },
+        "Emma": {
+          "follows": [],
+          "followed_by": []
+        }
+      },
+      "facts": [
+        "5 users, 7 follow links",
+        "Bob follows Alice back: true",
+        "Bob follows Chloe back: false"
+      ]
+    },
+    {
+      "key": "tram",
+      "app": "tram-network.cpp",
+      "title": "Tram network",
+      "directed": false,
+      "unit": "min",
+      "vertices": [
+        "Gares",
+        "Alsace-Lorraine",
+        "Victor Hugo",
+        "Chavant",
+        "Grand'Place"
+      ],
+      "edges": [
+        {
+          "from": "Gares",
+          "to": "Alsace-Lorraine",
+          "weight": "3"
+        },
+        {
+          "from": "Alsace-Lorraine",
+          "to": "Victor Hugo",
+          "weight": "2"
+        },
+        {
+          "from": "Victor Hugo",
+          "to": "Chavant",
+          "weight": "4"
+        },
+        {
+          "from": "Chavant",
+          "to": "Grand'Place",
+          "weight": "9"
+        }
+      ],
+      "facts": [
+        "5 stops, 8 directed links (each two-way connection counts twice)",
+        "after set_weight(3, 4, 7.5): Chavant -> Grand'Place 7.5 min, back 9 min",
+        "get_weight(0, 4) refused: AdjacenceMatrixWeightedGraph::get_weight: no such edge"
+      ]
+    },
+    {
+      "key": "map",
+      "app": "geographic-map.cpp",
+      "title": "Map",
+      "directed": false,
+      "unit": "km",
+      "vertices": [
+        "Bastille",
+        "Gare",
+        "Campus",
+        "Musée",
+        "Stade"
+      ],
+      "edges": [
+        {
+          "from": "Bastille",
+          "to": "Gare",
+          "weight": "1.58114"
+        },
+        {
+          "from": "Bastille",
+          "to": "Campus",
+          "weight": "3.3541"
+        },
+        {
+          "from": "Bastille",
+          "to": "Musée",
+          "weight": "0.707107"
+        },
+        {
+          "from": "Bastille",
+          "to": "Stade",
+          "weight": "1.80278"
+        },
+        {
+          "from": "Gare",
+          "to": "Campus",
+          "weight": "4.60977"
+        },
+        {
+          "from": "Gare",
+          "to": "Musée",
+          "weight": "2.23607"
+        },
+        {
+          "from": "Gare",
+          "to": "Stade",
+          "weight": "3.04138"
+        },
+        {
+          "from": "Campus",
+          "to": "Musée",
+          "weight": "3.20156"
+        },
+        {
+          "from": "Campus",
+          "to": "Stade",
+          "weight": "1.58114"
+        },
+        {
+          "from": "Musée",
+          "to": "Stade",
+          "weight": "1.80278"
+        }
+      ],
+      "positions": {
+        "Bastille": [
+          0.0,
+          0.0
+        ],
+        "Gare": [
+          -1.5,
+          -0.5
+        ],
+        "Campus": [
+          3.0,
+          -1.5
+        ],
+        "Musée": [
+          0.5,
+          0.5
+        ],
+        "Stade": [
+          1.5,
+          -1.0
+        ]
+      },
+      "facts": [
+        "5 places, 20 directed edges",
+        "route Gare > Bastille > Musée > Stade > Campus: 5.67216 km",
+        "straight Gare - Campus: 4.60977 km",
+        "Manhattan Gare - Campus: 5.5 km",
+        "Manhattan Bastille - Musée: 1 km"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "graph": "social",
+      "from": "Driss",
+      "to": "Chloe",
+      "path": [
+        "Driss",
+        "Alice",
+        "Chloe"
+      ],
+      "total": ""
+    },
+    {
+      "graph": "social",
+      "from": "Chloe",
+      "to": "Driss",
+      "path": [],
+      "total": ""
+    },
+    {
+      "graph": "social",
+      "from": "Emma",
+      "to": "Alice",
+      "path": [],
+      "total": ""
+    },
+    {
+      "graph": "tram",
+      "from": "Gares",
+      "to": "Grand'Place",
+      "path": [
+        "Gares",
+        "Alsace-Lorraine",
+        "Victor Hugo",
+        "Chavant",
+        "Grand'Place"
+      ],
+      "total": "18 min"
+    },
+    {
+      "graph": "tram",
+      "from": "Chavant",
+      "to": "Gares",
+      "path": [
+        "Chavant",
+        "Victor Hugo",
+        "Alsace-Lorraine",
+        "Gares"
+      ],
+      "total": "9 min"
+    },
+    {
+      "graph": "map",
+      "from": "Gare",
+      "to": "Campus",
+      "path": [
+        "Gare",
+        "Bastille",
+        "Campus"
+      ],
+      "total": "4.93524 km"
+    },
+    {
+      "graph": "map",
+      "from": "Campus",
+      "to": "Campus",
+      "path": [
+        "Campus"
+      ],
+      "total": "0 km"
+    }
+  ],
+  "sources": [
+    "TP4-oop-graphs/solution/apps/social-network.cpp",
+    "TP4-oop-graphs/solution/apps/tram-network.cpp",
+    "TP4-oop-graphs/solution/apps/geographic-map.cpp",
+    "TP4-oop-graphs/solution/apps/find-paths.cpp"
+  ]
+}
