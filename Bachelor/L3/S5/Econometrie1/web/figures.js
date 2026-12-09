@@ -24,7 +24,7 @@ export async function loadResults(src) {
 export function drawR2(host, d) {
   barChart(host, {
     rows: d.models.filter(m => m.r2 !== null).map(m => ({ label: label(m), value: m.r2 })),
-    format: v => v.toFixed(3), max: 0.3, alt: r => r.value > 0.27, axisLabel: 'R squared'
+    format: v => v.toFixed(3), max: 0.3, alt: r => r.value > 0.27, axisLabel: 'R squared', gutter: 150
   });
 }
 
@@ -35,7 +35,7 @@ export function drawRmse(host, d) {
   barChart(host, {
     rows: euro.map(m => ({ label: label(m), value: m.rmse })),
     format: v => (v / 1000).toFixed(0) + 'k EUR', max: 300000,
-    alt: r => r.value < 100000, axisLabel: 'RMSE, euros'
+    alt: r => r.value < 100000, axisLabel: 'RMSE, euros', gutter: 150
   });
 }
 
