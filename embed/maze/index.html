@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A* against the tree walk</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/style.css">
+</head>
+<body data-embed="maze">
+
+<header class="embed-head">
+  <h1>A* against the tree walk</h1>
+  <a href="../../Master/M1/S7/AlgorithmicProblemSolving/" target="_top">Open the project page</a>
+</header>
+
+<div class="embed-main">
+  <div class="race">
+    <div><h3>A* on the graph</h3><svg id="race-astar" role="img" aria-label="The maze, with the cells A* has settled so far"></svg></div>
+    <div><h3>The walk down the tree of divisions</h3><svg id="race-tree" role="img" aria-label="The same maze, with the part of the tree of divisions walked so far"></svg></div>
+  </div>
+  <div class="controls" id="race-controls"></div>
+  <div class="controls" id="race-mazes" role="group" aria-label="Maze"></div>
+  <p class="play-status" id="race-status" aria-live="polite"></p>
+</div>
+
+<script type="module">
+import { mountRace } from '../../Master/M1/S7/AlgorithmicProblemSolving/results/play.js';
+
+mountRace(document.querySelector('.embed-main'));
+document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>

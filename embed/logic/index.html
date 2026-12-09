@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolution: three strategies, one knowledge base</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/style.css">
+</head>
+<body data-embed="logic">
+
+<header class="embed-head">
+  <h1>Resolution: three strategies, one knowledge base</h1>
+  <a href="../../Master/M1/S7/Logic/" target="_top">Open the project page</a>
+</header>
+
+<div class="embed-main" id="res-figure">
+  <div class="controls" id="res-n" role="group" aria-label="Entities in the knowledge base"></div>
+  <div id="res-chart" class="embed-plot" data-alt="Unit resolution answers all three goals at every size, where the naive and set-of-support strategies mostly stop at the cap."></div>
+  <p class="num" id="res-status" style="color:var(--muted);font-size:1rem"></p>
+</div>
+
+<script type="module">
+import { loadResolution, mountResolutionChart } from '../../Master/M1/S7/Logic/figures.js';
+
+const rows = await loadResolution('../../Master/M1/S7/Logic/results/resolution.csv');
+mountResolutionChart(document.getElementById('res-figure'), rows);
+document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>

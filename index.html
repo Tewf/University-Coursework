@@ -55,27 +55,72 @@
     </div>
   </div>
 
-  <div class="demo">
-    <div>
-      <p>
-        Here, the strongest project of the M1: a travelling salesman solver in
-        C++, built with Yousra Amachat. Where Held-Karp proves the shortest tour,
-        the tour you pick is drawn against it; <a href="Master/M1/S7/Programming/TSP/">the
-        project page</a> measures all six methods on fifteen TSPLIB instances.
-      </p>
-    </div>
-    <div>
-      <div class="controls" role="group" aria-label="Tour to draw">
-        <label>Instance <select id="tour-instance"></select></label>
-        <label>Method <select id="tour-method"></select></label>
+  <section class="carousel" data-carousel role="region" aria-roledescription="carousel"
+           aria-label="Five projects, live" data-index="0">
+    <div class="carousel-view">
+      <div class="carousel-track">
+        <article class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="1 / 5">
+          <p>
+            Here, the strongest project of the M1: a travelling salesman solver in
+            C++, built with Yousra Amachat. Where Held-Karp proves the shortest tour,
+            the tour you pick is drawn against it; <a href="Master/M1/S7/Programming/TSP/">the
+            project page</a> measures all six methods on fifteen TSPLIB instances.
+          </p>
+          <iframe data-src="embed/tsp/" title="The solver's tours, live: pick an instance and a method"></iframe>
+        </article>
+        <article class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="2 / 5">
+          <p>
+            First of the four APP projects, with Amine Nakari, Amir Ben Cheikh,
+            Mohammed Mehdi Berrahou and Omar Fathi: a maze built by recursive division
+            is a tree, so the way out is a tree walk, not a search. Play the race; on a
+            65,536-cell maze the tree walk examines 1,933 cells, Dijkstra 58,031.
+            <a href="Master/M1/S7/AlgorithmicProblemSolving/">The project page</a> holds all four.
+          </p>
+          <iframe data-src="embed/maze/" title="The maze race, live: A* against the tree walk"></iframe>
+        </article>
+        <article class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="3 / 5">
+          <p>
+            The Logic course's graded project, with Helena Dardha: one knowledge base
+            about the French Alps, grounded into 2,204 clauses and asked three goals.
+            Unit resolution answers each within 1,818 resolvents; 5 of the 6 other runs
+            stop at the 100,000 cap with no answer. <a href="Master/M1/S7/Logic/">The project
+            page</a> steps through the pair's hand proof.
+          </p>
+          <iframe data-src="embed/logic/" title="Resolution, live: three strategies on the Alps knowledge base"></iframe>
+        </article>
+        <article class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="4 / 5">
+          <p>
+            A kriging surrogate of an expensive building simulator: 150 annual EnergyPlus
+            runs are asked to predict the 850 they have never seen. Pick an output; on
+            thermal comfort the surrogate reaches R² 0.928 although no input correlates
+            with it above 0.25. <a href="Master/M1/S7/AppliedProbabilityAndStatistics/">The project
+            page</a> ranks all eight inputs.
+          </p>
+          <iframe data-src="embed/kriging/" title="The kriging surrogate, live: predictions against observations"></iframe>
+        </article>
+        <article class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="5 / 5">
+          <p>
+            What is a Grenoble flat worth? Hedonic pricing on DVF open data, 247 sales
+            of the first half of 2025. The log transform is what makes the linear model
+            work, and the random forest wins by giving up interpretability, dividing the
+            error by about 4.5. <a href="Bachelor/L3/S5/Econometrie1/">The project page</a>
+            draws the market and both fits.
+          </p>
+          <iframe data-src="embed/housing/" title="The housing models, live: R squared or RMSE"></iframe>
+        </article>
       </div>
-      <p class="num" id="tour-status" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0"></p>
-      <p class="legend" id="tour-legend" style="margin:.5rem 0 0"></p>
-      <div class="tour-plot" data-viz="tour">
-        <svg viewBox="-20 -20 1040 1040" role="img" aria-label="A tour through the solver's cities"></svg>
-      </div>
     </div>
-  </div>
+    <div class="carousel-bar">
+      <button data-prev aria-label="Previous slide">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="count num" aria-live="polite">1 / 5</span>
+      <button data-pause aria-pressed="false">Pause</button>
+      <button data-next aria-label="Next slide">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
 
   <h2>Projects</h2>
   <p>Work that runs end to end and reports a measured result, the M1 first.</p>
@@ -207,13 +252,6 @@
 
 <script type="module" src="site/nav.js"></script>
 <script type="module" src="site/map.js"></script>
-<script type="module">
-import { mountTourDemo } from './web/home.js';
-
-mountTourDemo(
-  document.querySelector('.demo [data-viz="tour"]'),
-  'Master/M1/S7/Programming/TSP/tours.json'
-);
-</script>
+<script type="module" src="web/carousel.js"></script>
 </body>
 </html>

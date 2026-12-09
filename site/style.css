@@ -490,3 +490,93 @@ svg .dot.orange { fill: var(--orange); }
 figure.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
   background: #fff; border: 1px solid var(--line); border-radius: 4px; }
 .report-link { margin-top: -.4rem; }
+
+/* ---------- widgets a course page and its embed share ---------- */
+
+/* Rules a framed widget needs beside the page that hosts it, so embed/<name>/
+   is dressed by the same lines the course page always used. Kept verbatim from
+   the pages they came from (Logic, Applied Probability and Statistics,
+   Algorithmic Problem Solving); they sit after the generic .race above so the
+   pages render exactly as they did when the rules were inline. */
+#res-chart svg .bar.alt { fill: var(--orange); }
+#validation svg .pt { fill: var(--accent); fill-opacity: .3; }
+#hump svg .pt { fill: var(--accent); fill-opacity: .25; }
+svg .mean-line { fill: none; stroke: var(--gold); stroke-width: 2.5; }
+svg .mean-dot { fill: var(--gold); }
+svg .diag { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+.race { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.race h3 { font-size: 1rem; margin: 0 0 .4rem; }
+@media (max-width: 700px) { .race { grid-template-columns: 1fr; } }
+.race svg, #dp-table { width: 100%; height: auto; display: block; }
+.race .wall { stroke: var(--ink); stroke-width: 4; stroke-linecap: square; fill: none; }
+.race .seen { fill: var(--accent); opacity: .35; }
+.race .dropped { fill: var(--muted); opacity: .18; }
+.race .focus { fill: none; stroke: var(--accent); stroke-width: 6; }
+.race .door { fill: var(--orange); }
+.race .edge { fill: none; stroke: var(--orange); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.race .dot-orange { fill: var(--orange); }
+#dp-table .seg-one { fill: var(--accent); }
+#dp-table .seg-zero { fill: var(--sunken, var(--line)); stroke: var(--line); }
+#dp-table .in-piece { stroke: var(--orange); stroke-width: 4; }
+#dp-table .seg-text { fill: var(--paper); font-family: var(--mono); font-size: 20px; }
+#dp-table .seg-zero + .seg-text { fill: var(--ink); }
+#dp-table .cut-mark { stroke: var(--orange); stroke-width: 5; }
+#dp-table .dp-cell { fill: none; stroke: var(--line); }
+#dp-table .dp-from { stroke: var(--accent); stroke-width: 4; }
+#dp-table .dp-here { stroke: var(--orange); stroke-width: 4; }
+#dp-table .dp-text, #dp-table .row-name { fill: var(--ink); font-family: var(--mono); font-size: 18px; }
+#dp-table .row-name { fill: var(--muted); }
+.play-status { color: var(--muted); font-size: 1rem; min-height: 3em; }
+
+/* ---------- an embed page: one widget, framed by another page ---------- */
+
+/* embed/<name>/index.html is one widget standing alone in a frame (the home's
+   carousel, or the personal site): a heading line, the drawing, its controls,
+   its status, a link out. The drawing takes whatever room the fixed lines
+   leave, so no frame size scrolls; the viewBox does the scaling. */
+body[data-embed] {
+  height: 100vh; margin: 0; display: flex; flex-direction: column; gap: .5rem;
+  padding: .55rem .8rem .7rem; font-size: 16px;
+}
+body[data-embed] > * { min-width: 0; }
+.embed-head { display: flex; justify-content: space-between; align-items: baseline;
+              gap: 1rem; margin: 0; flex-wrap: wrap; }
+.embed-head h1 { font-size: 1.05rem; margin: 0; }
+.embed-head a { font-size: .95rem; white-space: nowrap; }
+.embed-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .45rem; }
+.embed-main .controls { margin-top: 0; }
+.embed-main p { margin: 0; max-width: none; }
+.embed-plot { flex: 1; min-height: 0; }
+.embed-plot svg { width: 100%; height: 100%; }
+body[data-embed] .tour-plot { padding: .4rem; }
+body[data-embed] .tour-plot svg { aspect-ratio: auto; }
+body[data-embed] .race { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; }
+body[data-embed] .race > div { display: flex; flex-direction: column; min-height: 0; }
+body[data-embed] .race svg { flex: 1; min-height: 0; }
+body[data-embed] .play-status { min-height: 0; }
+
+/* ---------- the home's carousel: five live projects, one at a time ---------- */
+
+/* The track slides one slide per view; only the slide in view and the next
+   have their iframe src set (web/carousel.js does the setting). */
+.carousel { margin: 2.2rem 0 1rem; }
+.carousel-view { overflow: hidden; border: 1px solid var(--line);
+                 border-radius: var(--r); background: var(--surface); }
+.carousel-track { display: flex; transition: transform .5s ease; }
+.carousel-slide { flex: 0 0 100%; min-width: 0; }
+.carousel-slide > p { margin: 0; padding: .7rem .9rem .6rem; font-size: 1rem;
+                      color: var(--muted); max-width: none; }
+.carousel-slide iframe { display: block; width: 100%; height: 480px; border: 0;
+                         border-top: 1px solid var(--line); background: var(--paper); }
+.carousel-bar { display: flex; align-items: center; gap: .55rem; margin-top: .6rem; }
+.carousel-bar .count { color: var(--muted); }
+button[data-prev], button[data-next] {
+  width: 1.9rem; height: 1.9rem; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; line-height: 0;
+}
+button[data-prev] svg, button[data-next] svg { display: block; }
+@media (max-width: 700px) {
+  .carousel-slide > p { padding: .55rem .65rem .45rem; }
+  .carousel-slide iframe { height: 430px; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }

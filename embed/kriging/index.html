@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kriging: 150 runs predict 850</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/style.css">
+</head>
+<body data-embed="kriging">
+
+<header class="embed-head">
+  <h1>Kriging: 150 runs predict 850</h1>
+  <a href="../../Master/M1/S7/AppliedProbabilityAndStatistics/" target="_top">Open the project page</a>
+</header>
+
+<div class="embed-main" id="validation-figure">
+  <div class="controls">
+    <label for="viz-output">Output</label>
+    <select id="viz-output" aria-label="Output predicted"></select>
+    <span class="num" id="viz-score" style="color:var(--muted)"></span>
+  </div>
+  <div id="validation" class="embed-plot" data-viz="validation"></div>
+</div>
+
+<script type="module">
+import { mountValidation } from '../../Master/M1/S7/AppliedProbabilityAndStatistics/web/figures.js';
+
+const data = await (await fetch('../../Master/M1/S7/AppliedProbabilityAndStatistics/web/kriging.json')).json();
+mountValidation(document.getElementById('validation-figure'), data);
+document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>

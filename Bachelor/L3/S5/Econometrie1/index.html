@@ -104,32 +104,12 @@
 <script type="module" src="../../../../site/nav.js"></script>
 <script type="module" src="../../../../site/map.js"></script>
 <script type="module">
-import { parseCsv, barChart } from '../../../../site/chart.js';
-const d = await (await fetch('ProjetEconometrie/results.json')).json();
+import { parseCsv } from '../../../../site/chart.js';
+import { drawR2, drawRmse, loadResults } from './web/figures.js';
 
-// row labels short enough for chart.js's 108-unit gutter: the full names in
-// results.json paint past the left edge of the viewport on a narrow screen
-const SHORT = {
-  'OLS, base specification': 'base spec',
-  'OLS, extended specification': 'extended spec',
-  'OLS, log-linear': 'log-linear',
-  'OLS, alternative log spec': 'alt log spec',
-  'Random forest': 'Random forest'
-};
-const label = m => SHORT[m.name] ?? m.name;
-
-barChart(document.getElementById('r2'), {
-  rows: d.models.filter(m => m.r2 !== null).map(m => ({ label: label(m), value: m.r2 })),
-  format: v => v.toFixed(3), max: 0.3, alt: r => r.value > 0.27, axisLabel: 'R squared'
-});
-
-// euros only: the log-price rows are a different unit, not a smaller number
-const euro = d.models.filter(m => m.unit === 'EUR');
-barChart(document.getElementById('rmse'), {
-  rows: euro.map(m => ({ label: label(m), value: m.rmse })),
-  format: v => (v / 1000).toFixed(0) + 'k EUR', max: 300000,
-  alt: r => r.value < 100000, axisLabel: 'RMSE, euros'
-});
+const d = await loadResults('ProjetEconometrie/results.json');
+drawR2(document.getElementById('r2'), d);
+drawRmse(document.getElementById('rmse'), d);
 
 /* ---- the market figure: the transactions, and the fitted curves through them ---- */
 const models = await (await fetch('web/models.json')).json();

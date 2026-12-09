@@ -30,10 +30,10 @@
 
   <div class="site-map" data-map></div>
 
-<style>#res-chart svg .bar.alt { fill: var(--orange); }</style>
+<!-- the chart's marks are dressed by site/style.css, which embed/logic/ reads too -->
   <h2>The project: three resolution strategies, one knowledge base of the Alps</h2>
   <div class="stats" id="res-stats"></div>
-  <figure>
+  <figure id="res-figure">
     <div class="controls" id="res-n" role="group" aria-label="Entities in the knowledge base"></div>
     <div id="res-chart" data-alt="Unit resolution answers all three goals at every size, where the naive and set-of-support strategies mostly stop at the cap."></div>
     <figcaption>
@@ -81,56 +81,11 @@
   </figure>
 
 <script type="module">
-import { barChart, parseCsv } from '../../../../site/chart.js';
-const rows = parseCsv(await (await fetch('results/resolution.csv')).text())
-  .map(r => ({ ...r, n: +r.n, clauses: +r.clauses, resolvents: +r.resolvents }));
-const int = v => v.toLocaleString('en');
-const GOALS = { provable: 'true', refutation: 'false', unprovable: 'unknown' };
-const NAMES = { naive: 'naive', sos: 'set of support', unit: 'unit' };
-const ns = [...new Set(rows.map(r => r.n))];
-const largest = Math.max(...ns);
-const cap = Math.max(...rows.map(r => r.resolvents));
+import { fillResolutionStats, loadResolution, mountResolutionChart } from './figures.js';
 
-const at = rows.filter(r => r.n === largest);
-const unit = at.filter(r => r.strategy === 'unit');
-const others = at.filter(r => r.strategy !== 'unit');
-const saturated = unit.find(r => r.outcome === 'saturated');
-const stats = [
-  [int(Math.max(...unit.map(r => r.resolvents))), `resolvents at most for unit resolution to answer each goal, on ${largest} entities (${int(at[0].clauses)} clauses)`, 'resolution.csv'],
-  [`${others.filter(r => r.outcome === 'cap').length} of ${others.length}`, `runs of the two other strategies stopped at ${int(cap)} resolvents with no answer`, 'resolution.csv'],
-  [int(saturated.resolvents), 'resolvents for unit resolution to saturate on the goal that does not follow: a proof that it does not', 'resolution.csv']
-];
-document.getElementById('res-stats').replaceChildren(...stats.map(([v, k, src]) => {
-  const d = document.createElement('div');
-  d.className = 'stat';
-  for (const [cls, text] of [['v', v], ['k', k], ['src', src]]) {
-    const e = document.createElement('span');
-    e.className = cls;
-    e.textContent = text;
-    d.append(e);
-  }
-  return d;
-}));
-
-const buttons = document.getElementById('res-n');
-function show(n) {
-  [...buttons.children].forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
-  const these = rows.filter(r => r.n === n);
-  barChart(document.getElementById('res-chart'), {
-    rows: these.map(r => ({ label: `${GOALS[r.goal]}, ${NAMES[r.strategy]}`, value: r.resolvents, unit: r.strategy === 'unit' })),
-    max: cap * 1.6, gutter: 262, alt: r => r.unit, axisLabel: 'resolvents',
-    format: v => v === cap ? `${int(v)}, stopped` : int(v)
-  });
-  document.getElementById('res-status').textContent = `${n} entities, ${int(these[0].clauses)} clauses`;
-}
-ns.forEach(n => {
-  const b = document.createElement('button');
-  b.dataset.n = n;
-  b.textContent = `${n} entities`;
-  b.addEventListener('click', () => show(n));
-  buttons.append(b);
-});
-show(largest);
+const rows = await loadResolution('results/resolution.csv');
+fillResolutionStats(document.getElementById('res-stats'), rows);
+mountResolutionChart(document.getElementById('res-figure'), rows);
 
 /* ---- the hand refutation, read from the pair's own write-up ---- */
 {

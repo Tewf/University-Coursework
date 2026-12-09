@@ -1,6 +1,7 @@
-/* The home page's demo: the travelling salesman solver's own tours, drawn
-   from the file its evaluation wrote (Master/M1/S7/Programming/TSP/tours.json).
-   index.html names the container, the two selects and the data; this module
+/* The travelling salesman tour picker, the widget the home shows through
+   embed/tsp/ in its carousel: the solver's own tours, drawn from the file its
+   evaluation wrote (Master/M1/S7/Programming/TSP/tours.json). The page
+   mounting it names the container, the two selects and the data; this module
    draws what the data holds. SVG by hand like site/chart.js: no library, no
    build step, colours read from site/style.css (.edge, .edge.optimal, .city). */
 

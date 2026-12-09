@@ -1,6 +1,7 @@
-/* The two views a reader can play on the course page, replaying traces.json, which build_data.py records from the
-   films' own models: APP1's two solvers racing on one maze, APP2's dynamic programme filling its table. Nothing here
-   decides a step; each frame shows the first k records of a trace. */
+/* The two views a reader can play, replaying traces.json, which build_data.py records from the
+   films' own models: APP1's two solvers racing on one maze, APP2's dynamic programme filling its
+   table. The course page mounts both; embed/maze/ mounts the race alone. Nothing here decides a
+   step; each frame shows the first k records of a trace. */
 const NS = 'http://www.w3.org/2000/svg';
 const data = await (await fetch(new URL('traces.json', import.meta.url))).json();
 const int = v => v.toLocaleString('en');
@@ -39,12 +40,17 @@ function player(host, last, draw, label) {
 }
 
 /* ---- APP1: A* and the tree walk, one record each per step ---- */
-{
+
+/**
+ * Wires the maze race inside root, which holds #race-astar and #race-tree (the two
+ * drawings), #race-mazes (the maze picker), #race-controls (the player) and #race-status.
+ */
+export function mountRace(root) {
   const U = 40;
-  const picker = document.getElementById('race-mazes');
-  const controls = document.getElementById('race-controls');
-  const left = document.getElementById('race-astar'), right = document.getElementById('race-tree');
-  const status = document.getElementById('race-status');
+  const picker = root.querySelector('#race-mazes');
+  const controls = root.querySelector('#race-controls');
+  const left = root.querySelector('#race-astar'), right = root.querySelector('#race-tree');
+  const status = root.querySelector('#race-status');
   let current = null;
 
   function walls(m) {
@@ -103,11 +109,16 @@ function player(host, last, draw, label) {
 }
 
 /* ---- APP2: the iterative programme, one (i, j) step at a time, then RecoverCuts ---- */
-{
-  const picker = document.getElementById('dp-sticks');
-  const controls = document.getElementById('dp-controls');
-  const svg = document.getElementById('dp-table');
-  const status = document.getElementById('dp-status');
+
+/**
+ * Wires the candy-stick programme inside root, which holds #dp-sticks (the stick picker),
+ * #dp-controls (the player), #dp-table (the drawing) and #dp-status.
+ */
+export function mountStickProgram(root) {
+  const picker = root.querySelector('#dp-sticks');
+  const controls = root.querySelector('#dp-controls');
+  const svg = root.querySelector('#dp-table');
+  const status = root.querySelector('#dp-status');
   const W = 46;
   let current = null;
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travelling salesman tours</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/style.css">
+</head>
+<body data-embed="tsp">
+
+<header class="embed-head">
+  <h1>Travelling salesman tours</h1>
+  <a href="../../Master/M1/S7/Programming/TSP/" target="_top">Open the project page</a>
+</header>
+
+<div class="embed-main">
+  <div class="controls" role="group" aria-label="Tour to draw">
+    <label>Instance <select id="tour-instance"></select></label>
+    <label>Method <select id="tour-method"></select></label>
+  </div>
+  <div class="tour-plot embed-plot" data-viz="tour">
+    <svg viewBox="-20 -20 1040 1040" role="img" aria-label="A tour through the solver's cities"></svg>
+  </div>
+  <p class="num" id="tour-status" style="color:var(--muted);font-size:1rem"></p>
+  <p class="legend" id="tour-legend"></p>
+</div>
+
+<script type="module">
+import { mountTourDemo } from '../../web/home.js';
+
+await mountTourDemo(document.querySelector('[data-viz="tour"]'),
+                    '../../Master/M1/S7/Programming/TSP/tours.json');
+document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>

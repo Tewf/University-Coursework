@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grenoble housing prices: the models, measured</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/style.css">
+</head>
+<body data-embed="housing">
+
+<header class="embed-head">
+  <h1>Grenoble housing prices</h1>
+  <a href="../../Bachelor/L3/S5/Econometrie1/" target="_top">Open the project page</a>
+</header>
+
+<div class="embed-main" id="scores-figure">
+  <div class="controls">
+    <label for="scores-metric">Measure</label>
+    <select id="scores-metric" aria-label="Measure shown">
+      <option value="r2">R squared</option>
+      <option value="rmse">RMSE, euros</option>
+    </select>
+  </div>
+  <div id="scores-chart" class="embed-plot"></div>
+  <p class="num" id="scores-status" style="color:var(--muted);font-size:1rem"></p>
+</div>
+
+<script type="module">
+import { loadResults, mountScores } from '../../Bachelor/L3/S5/Econometrie1/web/figures.js';
+
+const d = await loadResults('../../Bachelor/L3/S5/Econometrie1/ProjetEconometrie/results.json');
+mountScores(document.getElementById('scores-figure'), d);
+document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>
